@@ -1243,7 +1243,7 @@
         pr.appendChild(document.createTextNode(pick("Betrifft: ", "Affects: ")));
         p.produkte.forEach(function (x, i) {
           if (i) pr.appendChild(document.createTextNode(" · "));
-          pr.appendChild(link(x.link, x.name));
+          var pl = link(x.link, x.name); pl.className = "kp-pl"; pr.appendChild(pl);
           if (x.kb) pr.appendChild(el("span", "mono", " " + x.kb));
         });
         li.appendChild(pr);

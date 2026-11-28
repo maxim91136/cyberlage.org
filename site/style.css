@@ -1066,3 +1066,4 @@ p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
 .kp-bestaetigt,.kp-untersucht{color:#ff8a7a}.kp-entschaerft{color:var(--amber)}.kp-behoben{color:var(--dim)}
 .kp-p{font-size:13px;margin-top:5px;line-height:1.55}
 .kp-zu{margin-top:13px}.kp-zu>summary{cursor:pointer;color:var(--green);font-size:13px}
+.kp-pl{color:var(--text);text-decoration:none}.kp-pl:hover{color:var(--green);text-decoration:underline}

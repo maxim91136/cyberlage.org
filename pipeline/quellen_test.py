@@ -43,7 +43,7 @@ def winhealth_roh():
     """Diagnose: Aufbau der öffentlichen Seite 'Windows release health' (bekannte Probleme): Überschriften und Tabellenkopf."""
     import html
     import re
-    for seite in ("status-windows-server-2022",):
+    for seite in ("status-windows-11-24h2", "status-windows-server-2022"):
         try:
             t = fp.lade_roh("https://learn.microsoft.com/en-us/windows/release-health/" + seite).decode("utf-8", "replace")
         except Exception as e:  # Diagnose: jede Störung nur melden
