@@ -584,7 +584,7 @@ def parse_bekannt(html_text, seite):
     """Öffentliche Seite 'Windows release health' eines Produkts: Tabelle 'Known issues' mit Summary, Originating update, Status, Last updated.
     Liefert je Zeile Kennung (Anker), Titel, Status, KB und Build des auslösenden Updates, behebendes KB und Änderungsdatum.
     Eine erreichbare Seite ohne Tabelle heißt: keine bekannten Probleme (leere Liste). Fehlt die Überschrift, ist es nicht die erwartete Seite."""
-    if not re.search(r"<h1[^>]*>[^<]*known issues", html_text, re.I):
+    if not re.search(r"<h1[^>]*>[^<]*known issues", html_text, re.I) and not re.search(r"<h2[^>]*>\s*Known issues\s*</h2>", html_text, re.I):
         raise QuellFehler("Seite %s ohne erwartete Überschrift" % seite)
     m = re.search(r"<h2[^>]*>\s*Known issues\s*</h2>(.*?)(?:<h2|\Z)", html_text, re.S | re.I)
     tab = re.search(r"<table.*?</table>", m.group(1), re.S) if m else None
