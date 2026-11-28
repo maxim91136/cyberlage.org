@@ -322,6 +322,17 @@
         waehleTab(ids[i]); $("t-" + ids[i]).focus(); e.preventDefault();
       });
     });
+    // Unterpunkte je Menüpunkt: der Pfeil klappt auf und zu (Tastatur, Touch); Klick daneben, Escape oder ein gewählter Unterpunkt schließt
+    var nms = Array.prototype.slice.call(document.querySelectorAll(".nm"));
+    var nmZu = function (ausser) { nms.forEach(function (n) { if (n !== ausser) { n.classList.remove("offen"); var b = n.querySelector(".nm-k"); if (b) b.setAttribute("aria-expanded", "false"); } }); };
+    nms.forEach(function (n) {
+      var b = n.querySelector(".nm-k"); if (!b) return;
+      if (window.I18N && window.I18N.lang === "en" && b.getAttribute("data-en")) b.setAttribute("aria-label", b.getAttribute("data-en"));
+      b.addEventListener("click", function (e) { e.stopPropagation(); var auf = !n.classList.contains("offen"); nmZu(n); n.classList.toggle("offen", auf); b.setAttribute("aria-expanded", auf ? "true" : "false"); });
+      Array.prototype.forEach.call(n.querySelectorAll(".nm-box a"), function (l) { l.addEventListener("click", function () { nmZu(null); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }); });
+    });
+    document.addEventListener("click", function (e) { if (!(e.target.closest && e.target.closest(".nm"))) nmZu(null); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") nmZu(null); });
     var menues = Array.prototype.slice.call(document.querySelectorAll(".dd"));
     menues.forEach(function (m) {
       m.addEventListener("toggle", function () { if (m.open) menues.forEach(function (o) { if (o !== m) o.open = false; }); });
