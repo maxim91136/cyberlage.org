@@ -521,6 +521,9 @@ def _patches(ergebnis):
     life = lese_optional(WURZEL / "data" / "patches" / "lifecycle.json")
     if life and life.get("produkte"):
         ergebnis.setdefault("patches", {})["lifecycle"] = life
+    bek = lese_optional(WURZEL / "data" / "patches" / "bekannt.json")
+    if bek and "probleme" in bek:
+        ergebnis.setdefault("patches", {})["bekannt"] = bek
     hers = lese_optional(WURZEL / "data" / "patches" / "hersteller.json")
     if hers and hers.get("quellen"):
         ergebnis.setdefault("patches", {})["hersteller"] = {"meta": hers.get("meta"), "quellen": {k: {f: w for f, w in q.items() if f != "reihe"} for k, q in hers["quellen"].items()}}

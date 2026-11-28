@@ -1057,3 +1057,12 @@ p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
   @media (hover:hover){.nav-row>a:hover+.nm .nm-box,.nm:hover .nm-box{display:flex}}
   html.alarm .nm-box{background:#12070a;border-color:#5a1a22}
 }
+
+/* Bekannte Probleme nach Updates */
+.kp-l{list-style:none;margin:8px 0 0;padding:0}
+.kp-i{padding:13px 0;border-top:1px solid var(--line)}
+.kp-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 13px}
+.kp-s{font-size:12px;border:1px solid currentColor;border-radius:4px;padding:0 6px;white-space:nowrap}
+.kp-bestaetigt,.kp-untersucht{color:#ff8a7a}.kp-entschaerft{color:var(--amber)}.kp-behoben{color:var(--dim)}
+.kp-p{font-size:13px;margin-top:5px;line-height:1.55}
+.kp-zu{margin-top:13px}.kp-zu>summary{cursor:pointer;color:var(--green);font-size:13px}

@@ -771,6 +771,37 @@ class HerstellerPatchTests(unittest.TestCase):
         self.assertEqual(fetch_patches._datum("Tue, 10 Nov 2026 21:46:16 Z").isoformat(), "2026-11-10")
         self.assertIsNone(fetch_patches._datum("irgendwas"))
 
+    def test_bekannte_probleme(self):
+        def seite(zeilen, h1="Windows 11, version 24H2 known issues and notifications"):
+            return "<h1>%s</h1><h2>Known issues</h2><table><tr><th>Summary</th><th>Originating update</th><th>Status</th><th>Last updated</th></tr>%s</table><h2>Issue details</h2><table><tr><td>x</td></tr></table>" % (h1, zeilen)
+        z1 = '<tr><td><a href="#3721msgdesc">SQL Server linked server connections might remain open</a><div>Connections to …</div></td><td>OS Build 26100.9711<br><a href="https://support.microsoft.com/help/5127648">KB5127648</a><br>2026-10-13</td><td>Confirmed</td><td>2026-11-23<br>18:35 PT</td></tr>'
+        z2 = '<tr><td><a href="#4984msgdesc">USB audio devices might fail</a></td><td>OS Build 26100.9445 KB5124008 2026-09-08</td><td>Resolved<br><a href="x">KB5132061</a></td><td>2026-11-10 10:27 PT</td></tr>'
+        r = fetch_patches.parse_bekannt(seite(z1 + z2), "status-windows-11-24h2")
+        self.assertEqual([(x["id"], x["status"], x["kb"], x["build"], x["fix_kb"], x["geaendert"]) for x in r],
+                         [("3721msgdesc", "bestaetigt", "KB5127648", "26100.9711", None, "2026-11-23"), ("4984msgdesc", "behoben", "KB5124008", "26100.9445", "KB5132061", "2026-11-10")])
+        self.assertTrue(r[0]["link"].endswith("status-windows-11-24h2#3721msgdesc"))
+        self.assertEqual(fetch_patches.parse_bekannt("<h1>Windows 10 known issues and notifications</h1><p>none</p>", "s"), [])
+        with self.assertRaises(fetch_patches.QuellFehler):
+            fetch_patches.parse_bekannt("<h1>Sign in</h1>", "s")
+        from datetime import datetime, timezone
+        jetzt = datetime(2026, 11, 28, 12, 0, tzinfo=timezone.utc)
+
+        def lade(url):
+            if "11-24h2" in url:
+                return seite(z1 + z2).encode()
+            if "server-2025" in url:
+                return seite(z1.replace("26100.9711", "26100.33650").replace("5127648", "5126646"), "Windows Server 2025 known issues and notifications").encode()
+            raise OSError("404")
+        bk = fetch_patches.aktualisiere_bekannt(None, jetzt, lade)
+        self.assertEqual((bk["offen"], len(bk["probleme"]), bk["meta"]["seiten"], len(bk["meta"]["fehler"])), (1, 2, ["Windows 11 24H2", "Windows Server 2025"], 6))
+        self.assertEqual((bk["probleme"][0]["status"], [p["name"] for p in bk["probleme"][0]["produkte"]], bk["probleme"][0]["produkte"][1]["kb"]), ("bestaetigt", ["Windows 11 24H2", "Windows Server 2025"], "KB5126646"))
+        self.assertEqual(bk["probleme"][1]["status"], "behoben")
+        # Fällt eine Seite später aus, bleiben ihre Einträge stehen
+        bk2 = fetch_patches.aktualisiere_bekannt(bk, jetzt, lambda u: lade(u) if "server-2025" in u else (_ for _ in ()).throw(OSError("aus")))
+        self.assertEqual([p["name"] for p in bk2["probleme"][0]["produkte"]], ["Windows 11 24H2", "Windows Server 2025"])
+        with self.assertRaises(fetch_patches.QuellFehler):
+            fetch_patches.aktualisiere_bekannt(None, jetzt, lambda u: (_ for _ in ()).throw(OSError("aus")))
+
     def test_broadcom_vmware(self):
         roh = json.dumps({"success": True, "data": {"list": [
             {"affectedCve": "CVE-2026-123890, CVE-2026-123891", "documentId": "VCDSA39495", "notificationId": 39495,

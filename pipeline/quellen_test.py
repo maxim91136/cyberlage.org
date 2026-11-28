@@ -68,6 +68,12 @@ def main(ids):
         return broadcom_roh()
     if ids == ["winhealth-roh"]:
         return winhealth_roh()
+    if ids == ["bekannt"]:
+        bk = fp.aktualisiere_bekannt(None, datetime.now(timezone.utc))
+        print("Seiten:", bk["meta"]["seiten"], "| Fehler:", bk["meta"]["fehler"], "| offen:", bk["offen"])
+        for g in bk["probleme"]:
+            print(" %-11s %s | %s | fix %s | %s" % (g["status"], g["geaendert"], g["titel"][:70], g["fix_kb"], ", ".join("%s %s" % (x["name"], x["kb"]) for x in g["produkte"])))
+        return 0
     heute = datetime.now(timezone.utc).date()
     ok = True
     for qid in ids or [q["id"] for q in fp.QUELLEN]:

@@ -298,6 +298,7 @@
     zeigePatchLevel(d.patches && d.patches.microsoft, d_life);
     zeigeLebenszyklen(d_life);
     zeigeMicrosoft(d.patches && d.patches.microsoft);
+    zeigeBekannt(d.patches && d.patches.bekannt);
     zeigeHersteller(d.patches && d.patches.hersteller);
 
     var h = $("hinweise");
@@ -1221,6 +1222,41 @@
     det.appendChild(el("p", "mono dim fine", pick("CVEs je Patch Day, letzte ", "CVEs per patch day, last ") + monate.length + pick(" Monate. Gelb: mindestens eine ausgenutzte Lücke.", " months. Yellow: at least one exploited flaw.")));
     box.appendChild(det);
     box.hidden = false;
+  }
+  /* Bekannte Probleme nach Windows-Updates (Microsoft, Windows release health): offen zuerst, behoben darunter eingeklappt. Titel bleiben im Wortlaut von Microsoft. */
+  function zeigeBekannt(bk) {
+    var box = $("p-kp"); if (!box) return;
+    box.textContent = ""; box.hidden = false;
+    box.appendChild(el("p", "dim", pick("Macht ein Update gerade Ärger? Hier steht, was Microsoft selbst als bekanntes Problem führt, je Windows-Version mit dem auslösenden Update. Vor der Freigabe prüfen, ob ein eigenes System betroffen ist.", "Is an update causing trouble right now? This lists what Microsoft itself records as a known issue, per Windows version with the originating update. Check before release whether one of your systems is affected.")));
+    if (!bk || !bk.probleme) { box.appendChild(el("p", "mono dim fine", pick("Keine Daten: Die Seiten von Microsoft waren nicht abrufbar.", "No data: Microsoft's pages could not be retrieved."))); return; }
+    var NAME = { bestaetigt: ["bestätigt", "confirmed"], untersucht: ["wird untersucht", "investigating"], entschaerft: ["entschärft, Umgehung vorhanden", "mitigated, workaround available"], behoben: ["behoben", "resolved"] };
+    var offen = bk.probleme.filter(function (p) { return p.status !== "behoben"; }), zu = bk.probleme.filter(function (p) { return p.status === "behoben"; });
+    box.appendChild(el("p", "mono", offen.length + pick(" offen", " open") + " · " + zu.length + pick(" behoben", " resolved") + " · " + pick("Stand ", "as of ") + datum(bk.meta.abgerufen_am)));
+    function liste(ps) {
+      var ul = el("ul", "kp-l");
+      ps.forEach(function (p) {
+        var li = el("li", "kp-i"), kopf = el("div", "kp-k");
+        kopf.appendChild(el("span", "mono kp-s kp-" + p.status, pick(NAME[p.status][0], NAME[p.status][1])));
+        kopf.appendChild(link(p.produkte[0] && p.produkte[0].link, p.titel));
+        li.appendChild(kopf);
+        var pr = el("div", "kp-p dim");
+        pr.appendChild(document.createTextNode(pick("Betrifft: ", "Affects: ")));
+        p.produkte.forEach(function (x, i) {
+          if (i) pr.appendChild(document.createTextNode(" · "));
+          pr.appendChild(link(x.link, x.name));
+          if (x.kb) pr.appendChild(el("span", "mono", " " + x.kb));
+        });
+        li.appendChild(pr);
+        li.appendChild(el("div", "kp-p dim", (p.fix_kb ? pick("Behoben mit ", "Resolved with ") + p.fix_kb + " · " : "") + pick("zuletzt geändert ", "last updated ") + datum(p.geaendert)));
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+    if (offen.length) box.appendChild(liste(offen));
+    else box.appendChild(el("p", "", pick("Microsoft führt derzeit kein offenes bekanntes Problem für die geprüften Versionen.", "Microsoft currently lists no open known issue for the versions checked.")));
+    if (zu.length) { var d = el("details", "kp-zu"); d.appendChild(el("summary", "mono", pick("Behoben (" + zu.length + ")", "Resolved (" + zu.length + ")"))); d.appendChild(liste(zu)); box.appendChild(d); }
+    var fe = (bk.meta.fehler || []).length;
+    box.appendChild(el("p", "mono dim fine", pick("Geprüft: ", "Checked: ") + (bk.meta.seiten || []).join(", ") + (fe ? pick(". Nicht abrufbar: ", ". Not retrievable: ") + bk.meta.fehler.map(function (f) { return f.split(":")[0]; }).join(", ") : "") + pick(". Quelle: Microsoft, Windows release health. Titel im Wortlaut von Microsoft; es fehlen Probleme, die Microsoft nicht veröffentlicht.", ". Source: Microsoft, Windows release health. Titles in Microsoft's wording; issues Microsoft does not publish are missing.")));
   }
   /* Weitere Browser neben Chromium: nur Firmenversionen (Firefox ESR); wo keine offene Quelle angebunden ist, steht „keine Daten“ */
   function zeigeBrowser(hs) {

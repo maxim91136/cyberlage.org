@@ -568,6 +568,79 @@ def parse_broadcom(roh):
     return out
 
 
+BEKANNT_DATEI = WURZEL / "data" / "patches" / "bekannt.json"
+BEKANNT_BASIS = "https://learn.microsoft.com/en-us/windows/release-health/"
+BEKANNT_SEITEN = (("status-windows-11-25h2", "Windows 11 25H2"), ("status-windows-11-24h2", "Windows 11 24H2"), ("status-windows-11-23h2", "Windows 11 23H2"),
+                  ("status-windows-10-22h2", "Windows 10 22H2"), ("status-windows-server-2025", "Windows Server 2025"), ("status-windows-server-2022", "Windows Server 2022"),
+                  ("status-windows-10-1809-and-windows-server-2019", "Windows Server 2019"), ("status-windows-10-1607-and-windows-server-2016", "Windows Server 2016"))
+BEKANNT_STATUS = {"confirmed": "bestaetigt", "investigating": "untersucht", "mitigated": "entschaerft", "mitigated external": "entschaerft", "resolved": "behoben", "resolved external": "behoben"}
+
+
+def _zelle(z):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", z))).strip()
+
+
+def parse_bekannt(html_text, seite):
+    """Öffentliche Seite 'Windows release health' eines Produkts: Tabelle 'Known issues' mit Summary, Originating update, Status, Last updated.
+    Liefert je Zeile Kennung (Anker), Titel, Status, KB und Build des auslösenden Updates, behebendes KB und Änderungsdatum.
+    Eine erreichbare Seite ohne Tabelle heißt: keine bekannten Probleme (leere Liste). Fehlt die Überschrift, ist es nicht die erwartete Seite."""
+    if not re.search(r"<h1[^>]*>[^<]*known issues", html_text, re.I):
+        raise QuellFehler("Seite %s ohne erwartete Überschrift" % seite)
+    m = re.search(r"<h2[^>]*>\s*Known issues\s*</h2>(.*?)(?:<h2|\Z)", html_text, re.S | re.I)
+    tab = re.search(r"<table.*?</table>", m.group(1), re.S) if m else None
+    out = []
+    for zeile in re.findall(r"<tr.*?</tr>", tab.group(0), re.S) if tab else []:
+        zellen = re.findall(r"<td[^>]*>(.*?)</td>", zeile, re.S)
+        if len(zellen) < 4:
+            continue
+        anker = re.search(r'href="#([A-Za-z0-9_-]+)"', zellen[0])
+        t = re.search(r"<(a|b|strong)\b[^>]*>(.*?)</\1>", zellen[0], re.S)
+        titel = _zelle(t.group(2)) if t else _zelle(zellen[0])[:160]
+        ursprung, status_roh = _zelle(zellen[1]), _zelle(zellen[2])
+        sm = re.match(r"([A-Za-z ]+?)(?:\s+KB\d+|\s*$)", status_roh)
+        status = BEKANNT_STATUS.get((sm.group(1) if sm else status_roh).strip().lower())
+        kb, build = re.search(r"KB(\d{6,8})", ursprung), re.search(r"OS Builds? ([\d.]+)", ursprung)
+        fix, ud, gd = re.search(r"KB(\d{6,8})", status_roh), re.search(r"(\d{4}-\d{2}-\d{2})", ursprung), re.search(r"(\d{4}-\d{2}-\d{2})", _zelle(zellen[3]))
+        if not titel or not status or not gd:
+            continue
+        out.append({"id": anker.group(1) if anker else titel, "titel": titel, "status": status, "kb": "KB" + kb.group(1) if kb else None, "build": build.group(1) if build else None,
+                    "update": ud.group(1) if ud else None, "fix_kb": "KB" + fix.group(1) if fix else None, "geaendert": gd.group(1),
+                    "link": BEKANNT_BASIS + seite + ("#" + anker.group(1) if anker else "")})
+    return out
+
+
+def aktualisiere_bekannt(alt, jetzt, lade=None):
+    """Bekannte Probleme nach Windows-Updates über alle Produktseiten; gleiches Problem (gleiche Kennung und gleicher Titel) wird zusammengefasst.
+    Fällt eine Seite aus, bleiben ihre Einträge aus dem alten Stand stehen und die Seite wird als Fehler genannt."""
+    lade = lade or lade_roh
+    alt = alt or {}
+    fehler, gruppen, ok = [], {}, []
+    for seite, name in BEKANNT_SEITEN:
+        try:
+            zeilen = parse_bekannt(lade(BEKANNT_BASIS + seite).decode("utf-8", "replace"), seite)
+            ok.append(name)
+        except Exception as e:  # je Seite weich ausfallen: Netz, 404 (Produkt ohne Seite), geänderter Aufbau
+            fehler.append("%s: %s" % (name, str(e)[:80] or type(e).__name__))
+            zeilen = [dict(p2, **{"titel": p["titel"], "status": p["status"], "geaendert": p["geaendert"], "fix_kb": p.get("fix_kb"), "id": p["id"]})
+                      for p in alt.get("probleme", []) for p2 in p.get("produkte", []) if p2.get("name") == name]
+            for z in zeilen:
+                z.pop("name", None)
+        for z in zeilen:
+            g = gruppen.setdefault((z["id"], z["titel"]), {"id": z["id"], "titel": z["titel"], "status": z["status"], "fix_kb": z.get("fix_kb"), "geaendert": z["geaendert"], "produkte": []})
+            g["produkte"].append({"name": name, "kb": z.get("kb"), "build": z.get("build"), "update": z.get("update"), "link": z.get("link")})
+            if z["geaendert"] > g["geaendert"]:
+                g["geaendert"] = z["geaendert"]
+            if z["status"] != "behoben":  # offen, sobald es auf einem Produkt offen ist
+                g["status"] = z["status"] if g["status"] == "behoben" else g["status"]
+    if not ok:
+        raise QuellFehler("keine Seite lesbar: " + "; ".join(fehler)[:300])
+    probleme = sorted(gruppen.values(), key=lambda g: (g["status"] == "behoben", g["geaendert"]), reverse=False)
+    probleme.sort(key=lambda g: g["geaendert"], reverse=True)
+    probleme.sort(key=lambda g: g["status"] == "behoben")
+    return {"meta": {"abgerufen_am": jetzt.strftime("%Y-%m-%dT%H:%MZ"), "quelle": "Microsoft, Windows release health", "quelle_url": BEKANNT_BASIS, "seiten": ok, "fehler": fehler},
+            "offen": sum(1 for g in probleme if g["status"] != "behoben"), "probleme": probleme}
+
+
 def lade_roh(url):
     req = urllib.request.Request(sicher.nur_https(url), headers={"User-Agent": UA, "Accept": "*/*"})
     with urllib.request.urlopen(req, timeout=120) as r:  # nosec B310 (Adresse über sicher.nur_https geprüft)
@@ -1318,6 +1391,12 @@ def main():
         print("Support-Ende: %s%s" % (", ".join("%s %d" % (k, len(v["zyklen"])) for k, v in lc["produkte"].items()), ("; Fehler: " + "; ".join(lc["meta"]["fehler"])) if lc["meta"]["fehler"] else ""))
     except Exception as e:
         print("Support-Ende: Fehler (%s)" % e)
+    try:
+        bk = aktualisiere_bekannt(lese_datei(BEKANNT_DATEI), jetzt)
+        BEKANNT_DATEI.write_text(json.dumps(bk, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        print("Bekannte Probleme: %d, davon %d offen; Seiten %d%s" % (len(bk["probleme"]), bk["offen"], len(bk["meta"]["seiten"]), ("; Fehler: " + "; ".join(bk["meta"]["fehler"])) if bk["meta"]["fehler"] else ""))
+    except Exception as e:
+        print("Bekannte Probleme: Abruf fehlgeschlagen, alter Stand bleibt (%s)" % e)
     try:
         hs = aktualisiere_hersteller(lese_datei(HERSTELLER_DATEI), jetzt.date(), jetzt, kev=kev_cves())
         HERSTELLER_DATEI.parent.mkdir(parents=True, exist_ok=True)
