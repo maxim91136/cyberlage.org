@@ -974,3 +974,45 @@ main .p-rang .p-det>summary{padding:2px 0}
 .fix-mehr{background:none;border:0;padding:0 2px;color:var(--green);font-size:.85em;cursor:pointer;text-decoration:underline;min-height:24px}
 
 .recht h2,.recht h3,.recht p,.recht li{text-align:left}.recht p,.recht ul{max-width:760px;margin-left:auto;margin-right:auto}.recht h2,.recht h3{max-width:760px;margin-left:auto;margin-right:auto}
+
+/* === Ruhe (28.11.2026): Farbe nur mit Bedeutung. Grün = anklickbar im Inhalt, Gelb/Rot = Status, alles andere neutral. === */
+/* Navigation neutral, Grün erst bei Hover und am aktiven Punkt */
+.nav-row a,.leiste details.dd>summary{color:var(--text)}
+.nav-row a:hover,.leiste details.dd>summary:hover{color:var(--green)}
+/* Überschriften und Etiketten neutral */
+main h2.mono,main h3.rd-t,main h4.rd-t,main h4.kc-gh,.rd-t,.kc-gh{color:var(--text)}
+.begriffe dt,.guide-dl dt,.fz-dl dt:last-of-type,.p-fix b,.p-emp-k,.fazit .fh,.gr-k>b{color:var(--dim)}
+.begriffe dt{color:var(--text)}
+/* Einstieg und Blue-Team-Zeichen ohne Eigenfarbe */
+.guide>summary{color:var(--dim);border-color:var(--dash);background:none}
+.guide>summary:hover{color:var(--text)}
+.hero .blau,.blau{color:var(--dim);border-color:var(--dash);background:none;box-shadow:none}
+.blau svg{color:var(--dim);stroke:currentColor}
+/* Ticker und Termine: ruhig, unter dem Lageblock */
+.tk-l{background:var(--line);color:var(--text)}
+.tk-b a,.tk-b a.warn,.tk-i,.tk-i.warn{color:var(--dim)}
+.tk-b a:hover{color:var(--text)}
+.bd a,.bd-n a{color:var(--text);text-decoration:none}.bd a:hover{color:var(--green)}
+.bd-m{color:var(--dim)}
+main>.ticker{border-top:1px solid var(--line);margin-top:6px}
+main>.board{margin-bottom:26px}
+/* Farbige linke Kante nur am Pegel; Fazit und Bausteine tragen sie nicht */
+.verbund .fazit,.fazit{border-left:1px solid var(--line)}
+.verbund .radar-box{border-left:1px solid var(--line)}
+.p-emp{border-left-color:var(--dash)}
+/* Sätze in normaler Schrift, Schreibmaschinenschrift nur für Zahlen, Menü, Titel und Kennungen */
+p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s,li.mono.fine,.b-leg,.skt,.hero .lbl,.lage .lbl,.rd-kurz,.sk-ab,.p-nx,.tk-b,.bd-n,.bd-in,.stufe-rest,.sp-t{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
+p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
+/* Kopf kürzer: der Pegel ist die Antwort, der Satz darüber wiederholt ihn nur */
+.hero{padding-top:22px;padding-bottom:16px}
+.hero-kurz{font-size:13px;margin-top:6px}
+.rd-score .st>span.mono,.spark-w,.spark-w .dim{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;font-size:13px}
+/* Goldener Schnitt am Desktop (1 : 1,618): Lesespalten auf 61,8 % der Fläche, Schriftstufen 16 → 26 → 68 */
+@media (min-width:900px){
+  .hero h1{font-size:26px;line-height:1.25}
+  .lage .stufe-sinn{max-width:61.8%}
+  .fz-dl dd{max-width:61.8%}
+  .lage #stufe-wert,.lage .stufe{font-size:68px}
+  main>.ticker{margin-top:10px}
+}
+.verbund>details,.verbund>.fazit,.verbund .radar-box,.verbund .fazit{border-left-color:var(--line)!important}
