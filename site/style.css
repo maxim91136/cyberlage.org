@@ -1035,3 +1035,8 @@ p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
   .kopfzeile p.blau.blau-k{display:inline-flex;margin:0}
 }
 .blau-k{display:none}
+
+/* Einstieg macht beim Laden dreimal kurz auf sich aufmerksam, danach Ruhe. Nichts wird gespeichert; ohne Bewegung, wenn das Gerät das so will. */
+@keyframes guide-puls{0%,100%{border-color:var(--dash);box-shadow:0 0 0 0 rgba(111,224,160,0);color:var(--dim)}50%{border-color:var(--green);box-shadow:0 0 0 4px rgba(111,224,160,.16);color:var(--text)}}
+.guide:not([open])>summary{animation:guide-puls 1.3s ease-in-out 1.2s 3}
+@media (prefers-reduced-motion:reduce){.guide:not([open])>summary{animation:none}}
