@@ -1014,3 +1014,9 @@ p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
   main>.ticker{margin-top:10px}
 }
 .verbund>details,.verbund>.fazit,.verbund .radar-box,.verbund .fazit{border-left-color:var(--line)!important}
+
+/* Sprungziele: Abstand = Höhe der klebenden Leiste (am Desktop zweizeilig), sonst verdeckt sie die Überschrift */
+@media (min-width:900px){main section[id],main details[id],main [id].akk,main summary,#signale,#radar,#p-kev,main h2[id],main h3[id],main div[id],main table[id],main p[id]{scroll-margin-top:calc(var(--navh,109px) + 10px)}}
+/* Kleinste Schrift 12 px (Termin-Streifen, Marken) */
+.bd-mo,.bd-h,.bd-x .bd-c,.fz-mk{font-size:12px}
+.fr-over.mono,.fr-bald.mono{font-weight:600}

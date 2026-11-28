@@ -87,6 +87,12 @@
   if (knopf) {
     var weich = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     knopf.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: weich ? "smooth" : "auto" }); });
+    // Höhe der klebenden Leiste als CSS-Variable: Sprungziele halten diesen Abstand, sonst liegt die Überschrift unter der Leiste
+    var leisteH = function () { var n = document.querySelector("nav.leiste"); if (n) document.documentElement.style.setProperty("--navh", n.offsetHeight + "px"); };
+    leisteH(); window.addEventListener("resize", leisteH); window.addEventListener("load", leisteH);
+    // Überschriften wie „# teil 1 · lage“: Vorlesehilfen bekommen den Namen ohne die Zeichen
+    var ohneRaute = function () { Array.prototype.forEach.call(document.querySelectorAll("main h2, main h3"), function (h) { var t = h.textContent.trim(); if (/^#+\s/.test(t)) h.setAttribute("aria-label", t.replace(/^#+\s*/, "").replace(/\s·\s/g, ": ")); }); };
+    ohneRaute(); setTimeout(ohneRaute, 1500);
     var navLinks = Array.prototype.slice.call(document.querySelectorAll(".navin a[data-sec], .navin summary[data-sec]"));
     var abschnitte = navLinks.map(function (a) { return document.getElementById(a.getAttribute("data-sec")); });
     var ticks = false, letzterAktiv = -2, knopfAn = null;
@@ -775,7 +781,10 @@
         li.appendChild(document.createTextNode(" · " + e.hersteller + " " + e.produkt));
         if (wahl === "alle" && bname[e.bereich]) li.appendChild(el("span", "mono dim", " · " + bname[e.bereich]));
         if (e.ransomware_bekannt) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "fz-mk mono rw", "Ransomware")); }
-        li.appendChild(el("span", "mono dim", " · " + pick("Frist ", "deadline ") + datum(e.frist)));
+        // Frist wie in der Tabelle: abgelaufen rot, in weniger als 7 Tagen gelb
+        var fdL = Date.parse(e.frist), tgL = (fdL - Date.now()) / 86400000;
+        li.appendChild(el("span", "mono dim", " · " + pick("Frist ", "deadline ")));
+        li.appendChild(el("span", "mono " + (isNaN(fdL) ? "dim" : (tgL < 0 ? "fr-over" : (tgL < 7 ? "fr-bald" : "dim"))), datum(e.frist) + (isNaN(fdL) ? "" : (tgL < -1 ? pick(" (abgelaufen)", " (passed)") : (tgL < 0 ? pick(" (heute)", " (today)") : "")))));
         ul.appendChild(li);
       });
       /* Ohne Filter ist die Liste lang: die ersten zehn zeigen, der Rest per Knopf */
