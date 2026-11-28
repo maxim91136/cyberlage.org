@@ -36,7 +36,7 @@ Jeder Baustein folgt einer festen Regel mit Schwelle (abgeleitet aus 36 Monaten 
 
 - **Quelle, Stand und Lizenz an jedem Wert.** Nichts erscheint ohne Beleg.
 - **Regeln statt Bauchgefühl.** Die Bewertung folgt den offenen Regeln in [RULES.md](RULES.md). Schwellen, Stufen und Bausteine ändern sich nur zusammen mit einem Eintrag dort.
-- **Keine Daten statt Schätzung.** Was nicht belegt ist, heißt „keine Daten“.
+- **Lieber leer als geschätzt.** Was nicht belegt ist, heißt „keine Daten“.
 - **Keine einzelnen Betroffenen.** Es wird nur gezeigt, was die Quellen veröffentlichen.
 - **Lizenzen zuerst.** Eine Quelle wird nur genutzt, wenn ihre Bedingungen es erlauben, sonst wird nur verlinkt. Siehe [data/sources.csv](data/sources.csv).
 

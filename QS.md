@@ -13,6 +13,9 @@ Steve soll nicht zwischen den Chats vermitteln müssen. Wer am Repo arbeitet, li
 
 ## Offen
 
+### Erledigt 28.11., Grundsatz verständlicher formuliert (Entscheidung Steve)
+- „Keine Daten statt Schätzung“ las sich wie das Gegenteil. Neu: in CLAUDE.md „Lieber eine Lücke als eine Schätzung“ (Steves Wortlaut), auf der Seite und im README „Lieber leer als geschätzt“ / „Better blank than a guess“, weil „Lücke“ auf Cyberlage sonst Sicherheitslücke heißt. Bedeutung unverändert. Tests OK, Klicktest 5252/0.
+
 ### Erledigt 28.11., Gegenprobe von Dreier Labs fand Lücke im eigenen Code-Audit
 - Dreier Labs prüft cyberlage.org jetzt zusätzlich selbst (Gegenprobe, ganzes Repo) und verglich: 93 statt 100. Grund: Der eigene Lauf (`codeaudit/lauf.py`) prüft ruff nur in `pipeline audit codeaudit`, nicht in `tests/`. Dort standen 23 Fehlermuster (B023 Schleifenvariable in `klicktest.py`, B017 in `test_historie_lauf.py`). Behoben, 237 Tests und Klicktest (5252 Prüfungen) grün.
 - **Entschieden (Steve, 28.11.):** Ja, der eigene Lauf prüft `tests` mit. Umgesetzt: ruff (Regeln F, B) läuft jetzt auch über `tests/`, bandit weiter nur über den Produktivcode. Der Wert ändert sich nicht, da die Funde schon behoben sind.
