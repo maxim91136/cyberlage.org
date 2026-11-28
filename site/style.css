@@ -983,11 +983,9 @@ main .p-rang .p-det>summary{padding:2px 0}
 main h2.mono,main h3.rd-t,main h4.rd-t,main h4.kc-gh,.rd-t,.kc-gh{color:var(--text)}
 .begriffe dt,.guide-dl dt,.fz-dl dt:last-of-type,.p-fix b,.p-emp-k,.fazit .fh,.gr-k>b{color:var(--dim)}
 .begriffe dt{color:var(--text)}
-/* Einstieg und Blue-Team-Zeichen ohne Eigenfarbe */
+/* Einstieg ohne Eigenfarbe; das Blue-Team-Zeichen bleibt blau (Name und Farbe gehören zusammen) */
 .guide>summary{color:var(--dim);border-color:var(--dash);background:none}
 .guide>summary:hover{color:var(--text)}
-.hero .blau,.blau{color:var(--dim);border-color:var(--dash);background:none;box-shadow:none}
-.blau svg{color:var(--dim);stroke:currentColor}
 /* Ticker und Termine: ruhig, unter dem Lageblock */
 .tk-l{background:var(--line);color:var(--text)}
 .tk-b a,.tk-b a.warn,.tk-i,.tk-i.warn{color:var(--dim)}
