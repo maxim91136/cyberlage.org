@@ -986,14 +986,12 @@ main h2.mono,main h3.rd-t,main h4.rd-t,main h4.kc-gh,.rd-t,.kc-gh{color:var(--te
 /* Einstieg ohne Eigenfarbe; das Blue-Team-Zeichen bleibt blau (Name und Farbe gehören zusammen) */
 .guide>summary{color:var(--dim);border-color:var(--dash);background:none}
 .guide>summary:hover{color:var(--text)}
-/* Ticker und Termine: ruhig, unter dem Lageblock */
+/* Ticker und Termine: ruhig (stehen wieder oben, Steve 28.11.) */
 .tk-l{background:var(--line);color:var(--text)}
 .tk-b a,.tk-b a.warn,.tk-i,.tk-i.warn{color:var(--dim)}
 .tk-b a:hover{color:var(--text)}
 .bd a,.bd-n a{color:var(--text);text-decoration:none}.bd a:hover{color:var(--green)}
 .bd-m{color:var(--dim)}
-main>.ticker{border-top:1px solid var(--line);margin-top:6px}
-main>.board{margin-bottom:26px}
 /* Farbige linke Kante nur am Pegel; Fazit und Bausteine tragen sie nicht */
 .verbund .fazit,.fazit{border-left:1px solid var(--line)}
 .verbund .radar-box{border-left:1px solid var(--line)}
@@ -1011,7 +1009,6 @@ p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
   .lage .stufe-sinn{max-width:61.8%}
   .fz-dl dd{max-width:61.8%}
   .lage #stufe-wert,.lage .stufe{font-size:68px}
-  main>.ticker{margin-top:10px}
 }
 .verbund>details,.verbund>.fazit,.verbund .radar-box,.verbund .fazit{border-left-color:var(--line)!important}
 
