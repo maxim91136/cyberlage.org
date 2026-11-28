@@ -771,6 +771,22 @@ class HerstellerPatchTests(unittest.TestCase):
         self.assertEqual(fetch_patches._datum("Tue, 10 Nov 2026 21:46:16 Z").isoformat(), "2026-11-10")
         self.assertIsNone(fetch_patches._datum("irgendwas"))
 
+    def test_broadcom_vmware(self):
+        roh = json.dumps({"success": True, "data": {"list": [
+            {"affectedCve": "CVE-2026-123890, CVE-2026-123891", "documentId": "VCDSA39495", "notificationId": 39495,
+             "notificationUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39495",
+             "published": "19 November 2026", "severity": "CRITICAL", "status": "OPEN",
+             "title": "VMSA-2026-0009: VMware vCenter, Tools, and SDDC Manager updates address multiple vulnerabilities (CVE-2026-123890, CVE-2026-123891)"},
+            {"title": "ohne Datum", "notificationUrl": "https://support.broadcom.com/x", "published": ""},
+            {"title": "VMSA-2026-0001: fremder Link", "notificationUrl": "https://example.org/x", "published": "1 January 2026"}], "pageInfo": {}}}).encode()
+        r = fetch_patches.parse_broadcom(roh)
+        self.assertEqual(len(r), 1)
+        self.assertEqual((r[0]["id"], r[0]["datum"].isoformat(), r[0]["schwere"], r[0]["cves"]), ("VMSA-2026-0009", "2026-11-19", "kritisch", ["CVE-2026-123890", "CVE-2026-123891"]))
+        for kaputt in (b"<html>", b'{"data": {}}', b'{"data": {"list": 5}}'):
+            with self.assertRaises(fetch_patches.QuellFehler):
+                fetch_patches.parse_broadcom(kaputt)
+        self.assertEqual(fetch_patches.hole_quelle("vmware", date(2026, 11, 28), lambda u: roh)[0]["id"], "VMSA-2026-0009")
+
     def test_chrome_kanaele_und_safari(self):
         atom = b"""<?xml version='1.0'?><feed xmlns='http://www.w3.org/2005/Atom'>
           <entry><title>Stable Channel Update for Desktop</title><published>2026-11-11T10:00:00-08:00</published><link rel='alternate' href='https://chromereleases.googleblog.com/2026/11/a.html'/>

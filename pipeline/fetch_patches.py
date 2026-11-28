@@ -531,6 +531,43 @@ FENSTER = 30
 _MONATE_EN = {m: i + 1 for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"])}
 
 
+BROADCOM_URL = "https://support.broadcom.com/web/ecx/security-advisory/-/securityadvisory/getSecurityAdvisoryList"
+BROADCOM_ANFRAGE = {"pageNumber": 0, "pageSize": 50, "searchVal": "", "segment": "VC", "sortInfo": {"column": "", "order": ""}}
+
+
+def lade_post(url, daten):
+    """POST mit JSON-Körper (Broadcom liefert die Liste der Meldungen nur so)."""
+    req = urllib.request.Request(sicher.nur_https(url), data=json.dumps(daten).encode("utf-8"), method="POST",
+                                 headers={"User-Agent": UA, "Accept": "application/json", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:  # nosec B310 (Adresse über sicher.nur_https geprüft)
+        return r.read()
+
+
+def parse_broadcom(roh):
+    """Antwort der Broadcom-Abfrage (Segment VC = VMware): data.list mit title 'VMSA-2026-0011: …', published '24 November 2026', severity, affectedCve, notificationUrl."""
+    try:
+        d = json.loads(roh.decode("utf-8") if isinstance(roh, (bytes, bytearray)) else roh)
+        liste = d["data"]["list"]
+    except (ValueError, KeyError, TypeError) as e:
+        raise QuellFehler("Broadcom-Antwort nicht lesbar: %s" % type(e).__name__) from None
+    if not isinstance(liste, list):
+        raise QuellFehler("Broadcom-Antwort ohne Liste")
+    stufe = {"critical": "kritisch", "important": "hoch", "high": "hoch", "moderate": "mittel", "medium": "mittel", "low": "niedrig"}
+    out = []
+    for e in liste:
+        if not isinstance(e, dict):
+            continue
+        titel = re.sub(r"\s+", " ", str(e.get("title") or "")).strip()
+        datum = _datum(str(e.get("published") or ""))
+        link = str(e.get("notificationUrl") or "")
+        if not titel or not datum or not link.startswith("https://support.broadcom.com/"):
+            continue
+        m = re.match(r"(VMSA-\d{4}-\d{3,5})", titel)
+        out.append({"id": m.group(1) if m else str(e.get("documentId") or titel), "datum": datum, "titel": titel, "link": link,
+                    "schwere": stufe.get(str(e.get("severity") or "").lower()), "cves": sorted(set(CVE_RE.findall(str(e.get("affectedCve") or "") + " " + titel)))})
+    return out
+
+
 def lade_roh(url):
     req = urllib.request.Request(sicher.nur_https(url), headers={"User-Agent": UA, "Accept": "*/*"})
     with urllib.request.urlopen(req, timeout=120) as r:  # nosec B310 (Adresse über sicher.nur_https geprüft)
@@ -924,6 +961,7 @@ QUELLEN = [
     {"id": "cisco", "bereich": "netzwerk", "name": "Cisco Security Advisories", "typ": "hersteller", "url": "https://sec.cloudapps.cisco.com/security/center/publicationListing.x", "lizenz": "Feed nennt nur ein Urheberrecht, keine Nutzungsbedingungen; nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "fortinet", "bereich": "netzwerk", "name": "Fortinet PSIRT Advisories", "typ": "hersteller", "url": "https://www.fortiguard.com/psirt", "lizenz": "Öffentlicher Feed des Herstellers, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "paloalto", "bereich": "netzwerk", "name": "Palo Alto Networks Security Advisories", "typ": "hersteller", "url": "https://security.paloaltonetworks.com/", "lizenz": "Öffentlicher Feed des Herstellers, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Kennung, Titel, Datum, Link"},
+    {"id": "vmware", "bereich": "virtualisierung", "name": "VMware Security Advisories (Broadcom)", "typ": "hersteller", "url": "https://support.broadcom.com/web/ecx/security-advisory?segment=VC", "lizenz": "Öffentliche Abfrage des Herstellers (von Broadcom dokumentiert, ohne Anmeldung), Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Kennung, Titel, Datum, Schweregrad, Link"},
     {"id": "ivanti", "bereich": "fernwartung", "name": "Ivanti Security Advisories", "typ": "hersteller", "url": "https://www.ivanti.com/blog/topics/security-advisory", "lizenz": "Öffentlicher Feed des Herstellers, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Titel, Datum, Link"},
     {"id": "apple", "bereich": "arbeitsplatz", "name": "Apple Security Releases", "typ": "hersteller", "url": "https://support.apple.com/en-us/100100", "lizenz": "Öffentliche Übersichtsseite, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Name, Datum, Link"},
     {"id": "chrome", "bereich": "arbeitsplatz", "name": "Chrome Releases (Stable, Extended Stable)", "typ": "hersteller", "url": "https://chromereleases.googleblog.com/", "lizenz": "Öffentlicher Atom-Feed des Herstellers, nur Versionsnummer, Kanal, Datum und Verweis"},
@@ -1035,6 +1073,8 @@ def hole_quelle(qid, heute, lade=lade_roh):
         return einzel[qid]()
     if qid in FEEDS:
         return _hole_feed(qid, lade)
+    if qid == "vmware":  # im echten Lauf per POST; in Tests liefert der übergebene Lader die Antwort
+        return parse_broadcom(lade_post(BROADCOM_URL, BROADCOM_ANFRAGE) if lade is lade_roh else lade(BROADCOM_URL))
     if qid == "chrome":
         return parse_chrome(lade(CHROME_URL))
     if qid == "mozilla":
