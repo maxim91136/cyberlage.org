@@ -124,7 +124,7 @@
     i_grid: '<div class="panel pad"><strong>Published data only</strong><p class="dim">We do not know what is in use where, and we do not claim to.</p></div>' +
       '<div class="panel pad"><strong>Better blank than a guess</strong><p class="dim">If a sourced value is missing, it says “no data”.</p></div>' +
       '<div class="panel pad"><strong>Open rules</strong><p class="dim">Window, thresholds and derivation are in the <a href="/RULES.md">rules</a>.</p></div>',
-    f_fuss: 'A project by <a href="https://dreierlabs.com">Dreier Labs</a>. Private project, not an official body, no connection to the BSI or any authority. No warranty.',
+    f_fuss: 'A project by <a href="https://dreierlabs.com">Dreier Labs™</a>. Private project, not an official body, no connection to the BSI or any authority. No warranty.',
     f_links: '<a href="/impressum.html">legal notice</a> · <a href="/hinweise.html">notes &amp; privacy</a> · <a href="/LICENSE">licence</a>',
     top: "Back to top",
     // hinweise.html

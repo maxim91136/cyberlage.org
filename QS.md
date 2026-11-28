@@ -13,6 +13,9 @@ Steve soll nicht zwischen den Chats vermitteln müssen. Wer am Repo arbeitet, li
 
 ## Offen
 
+### Erledigt 29.11., Dreier Labs™ im Fuß (HQ, Steves Auftrag)
+- Marke „Dreier Labs“ beim DPMA angemeldet; im Fuß „Ein Projekt von Dreier Labs™“ (DE/EN, i18n). Erzeugte Berichtsseiten unverändert. Tests OK, Klicktest 5264/0.
+
 ### Erledigt 28.11., Grundsatz verständlicher formuliert (Entscheidung Steve)
 - „Keine Daten statt Schätzung“ las sich wie das Gegenteil. Neu: in CLAUDE.md „Lieber eine Lücke als eine Schätzung“ (Steves Wortlaut), auf der Seite und im README „Lieber leer als geschätzt“ / „Better blank than a guess“, weil „Lücke“ auf Cyberlage sonst Sicherheitslücke heißt. Bedeutung unverändert. Tests OK, Klicktest 5252/0.
 
