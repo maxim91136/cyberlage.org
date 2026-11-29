@@ -686,6 +686,8 @@
     if (pb && !pb.getAttribute("data-an")) { pb.setAttribute("data-an", "1"); pb.addEventListener("click", function () { var an = bar.classList.toggle("halt"); pb.setAttribute("aria-pressed", an ? "true" : "false"); pb.textContent = an ? "\u25B6" : "\u275A\u275A"; }); }
   }
   /* Ausgenutzte Lücken der letzten 30 Tage, nach Bereich (config/bereiche.json). Die Auswahl bleibt nur im Browser. */
+  /* Eine Auswahl für alles: Der Bereich aus „Was betreue ich?“ filtert auch die Liste „Diese Woche zuerst“. */
+  var berWahl = "alle", berName = {}, berHook = null, berSetzen = null;
   function zeigeBereiche(d) {
     var box = $("p-bereich"); if (!box) return;
     var bl = d.bereiche && d.bereiche.liste, neu = d.neu || [];
@@ -779,6 +781,7 @@
       if (mein.length > 5) zbox.appendChild(el("p", "mono dim fine", pick("und " + (mein.length - 5) + " weitere in der Liste „Diese Woche zuerst“ darunter", "and " + (mein.length - 5) + " more in the list “This week first” below")));
     }
     function zeige() {
+      berWahl = wahl; berName = bname; if (berHook) berHook();
       zeigeZuerstBereich();
       zeigeHersteller();
       Array.prototype.forEach.call(bt.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.b === wahl)); });
@@ -811,6 +814,7 @@
       var k = el("button", ""); knopfText(k, pick("Alle", "All"), prl.length, bl.reduce(function (n, x) { return n + x.anzahl; }, 0)); k.type = "button"; k.dataset.b = "alle";
       k.addEventListener("click", function () { wahl = "alle"; lsSet("cl_bereich", wahl); zeige(); }); bt.appendChild(k);
     })();
+    berSetzen = function (w) { wahl = w; lsSet("cl_bereich", wahl); zeige(); };
     bl.forEach(function (b) {
       var k = el("button", ""); knopfText(k, pick(b.name, b.name_en), prn[b.id] || 0, b.anzahl); k.type = "button"; k.dataset.b = b.id;
       k.addEventListener("click", function () { wahl = b.id; lsSet("cl_bereich", wahl); zeige(); }); bt.appendChild(k);
@@ -877,7 +881,7 @@
         kopf.appendChild(el("span", "mono p-q", k.wer)); kopf.appendChild(link(k.link, k.cve)); kopf.appendChild(el("span", "mono dim", " · " + datum(k.datum)));
         li.appendChild(kopf); li.appendChild(el("div", "p-t", k.was));
         if (k.aktion) li.appendChild(el("div", "p-w mono dim fine", k.aktion));
-        li.setAttribute("data-t", li.textContent.toLowerCase()); li.setAttribute("data-q", k.wer || ""); ul.appendChild(li);
+        li.setAttribute("data-t", li.textContent.toLowerCase()); ul.appendChild(li);
       });
       op.appendChild(ul);
     }
@@ -903,19 +907,12 @@
     if (!pr || !pr.liste || !pr.liste.length) { host.hidden = true; return; }
     host.hidden = false; host.textContent = "";
     var erledigt = {}; try { erledigt = JSON.parse(lsGet("cl_erledigt") || "{}") || {}; } catch (e) { erledigt = {}; }
-    /* Produktwahl: ein Knopf je Hersteller, der diese Woche in der Liste steht. Ohne Auswahl ist alles sichtbar. */
-    function kurzName(q) { return String(q || "").replace(/\s*\((Broadcom)\)/, "").replace(/\s+(Security (Advisories|Updates|Notices)|Errata)\s*$/, ""); }
-    var zahlJe = {}, namen = []; pr.liste.forEach(function (k) { var nm = kurzName(k.quelle); if (!zahlJe[nm]) { zahlJe[nm] = 0; namen.push(nm); } zahlJe[nm]++; });
-    var gew = []; try { gew = JSON.parse(lsGet("cl_produkte") || "[]") || []; } catch (e) { gew = []; }
-    if (!Array.isArray(gew)) gew = [];
-    function aktiv() { return gew.filter(function (x) { return zahlJe[x]; }); }
-    host.appendChild(el("h4", "mono rd-t", pick("Deine Produkte", "Your products")));
-    host.appendChild(el("p", "dim", pick("Tippe an, was du betreibst. Die Liste darunter zeigt dann nur das. Ohne Auswahl siehst du alles.", "Tap what you run. The list below then shows only that. With nothing picked you see everything.")));
-    var pw = el("div", "p-btns mono b-btns pw"); pw.setAttribute("role", "group"); pw.setAttribute("aria-label", pick("Produkte", "Products")); host.appendChild(pw);
-    function pwKnopf(name, zahlTxt, fn) { var b = el("button", "mono", name); b.type = "button"; if (zahlTxt !== "") { b.appendChild(document.createTextNode(" ")); b.appendChild(el("span", "b-z", String(zahlTxt))); } b.addEventListener("click", fn); pw.appendChild(b); return b; }
-    var pwAlle = pwKnopf(pick("Alle", "All"), pr.liste.length, function () { gew = []; lsSet("cl_produkte", "[]"); anwenden(); });
-    var pwK = {}; namen.forEach(function (nm) { pwK[nm] = pwKnopf(nm, zahlJe[nm], function () { var a = aktiv(), ix = a.indexOf(nm); if (ix >= 0) a.splice(ix, 1); else a.push(nm); gew = a; lsSet("cl_produkte", JSON.stringify(gew)); anwenden(); }); });
-    host.appendChild(el("label", "lbl", pick("Oder ein Stichwort", "Or a keyword"))).setAttribute("for", "p-filter");
+    host.appendChild(el("h4", "mono rd-t", pick("Deine Auswahl", "Your choice")));
+    var bz = el("p", "pw-z"), bzT = el("span", ""), bzAlle = el("button", "mono b-mehr", pick("Alle zeigen", "Show all")), bzAuf = el("a", "", pick("Bereich ändern", "Change area"));
+    bzAlle.type = "button"; bzAlle.addEventListener("click", function () { if (berSetzen) berSetzen("alle"); });
+    bzAuf.href = "#p-bereich";
+    bz.appendChild(bzT); bz.appendChild(document.createTextNode(" ")); bz.appendChild(bzAlle); bz.appendChild(document.createTextNode(" ")); bz.appendChild(bzAuf); host.appendChild(bz);
+    host.appendChild(el("label", "lbl", pick("Stichwort (wenn du magst)", "Keyword (if you like)"))).setAttribute("for", "p-filter");
     var inp = el("input", "filter mono"); inp.id = "p-filter"; inp.type = "search"; inp.autocomplete = "off"; inp.placeholder = pick("z. B. windows 11, outlook", "e.g. windows 11, outlook"); inp.value = lsGet("cl_filter") || "";
     host.appendChild(inp);
     host.appendChild(el("p", "dim fine", pick("Mehrere Stichwörter mit Komma trennen. Mit dem Kästchen an einem Eintrag hakst du Erledigtes ab. Die sichtbare Liste kannst du kopieren oder exportieren.", "Separate several keywords with commas. Use the box on an entry to tick off what is done. You can copy or export the visible list.")));
@@ -925,18 +922,20 @@
     function lis() { return Array.prototype.slice.call(document.querySelectorAll("#p-zuerst li[data-t]")); }
     function sichtbar() { return lis().filter(function (li) { return !li.hidden && li.hasAttribute("data-i"); }).map(function (li) { return pr.liste[+li.getAttribute("data-i")]; }); }
     function anwenden() {
-      var ts = inp.value.toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean), alle = lis(), n = 0, erl = 0, rest = false, akt = aktiv();
-      pwAlle.setAttribute("aria-pressed", String(!akt.length)); namen.forEach(function (nm) { pwK[nm].setAttribute("aria-pressed", String(akt.indexOf(nm) >= 0)); });
+      var ts = inp.value.toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean), alle = lis(), n = 0, erl = 0, rest = false, ber = berWahl;
+      bzT.textContent = ber === "alle" ? pick("Alle Bereiche. Oben bei „Was betreue ich?“ kannst du einen Bereich wählen, dann zeigt auch diese Liste nur ihn.", "All areas. Pick an area under “What do I look after?” above and this list shows only that area too.") : pick("Bereich: ", "Area: ") + (berName[ber] || ber) + ".";
+      bzAlle.hidden = ber === "alle";
       alle.forEach(function (li) {
         var eintrag = li.hasAttribute("data-i") ? pr.liste[+li.getAttribute("data-i")] : null;
-        var treffer = (!ts.length || ts.some(function (t) { return li.getAttribute("data-t").indexOf(t) >= 0; })) && (!akt.length || akt.indexOf(kurzName(eintrag ? eintrag.quelle : li.getAttribute("data-q"))) >= 0);
+        var treffer = (!ts.length || ts.some(function (t) { return li.getAttribute("data-t").indexOf(t) >= 0; })) && (ber === "alle" || !eintrag || eintrag.bereich === ber);
         li.hidden = !treffer; if (treffer) n++;
         var cb = li.querySelector("input[type=checkbox]");
         if (cb) { var an = !!erledigt[cb.getAttribute("data-k")]; cb.checked = an; li.classList.toggle("p-done", an); if (treffer && an) erl++; }
-        if (treffer && (ts.length || akt.length) && li.closest(".p-mehr")) rest = true;
+        if (treffer && (ts.length || ber !== "alle") && li.closest(".p-mehr")) rest = true;
       });
       var dt = document.querySelector("#p-zuerst .p-mehr"); if (dt && rest) dt.open = true;
-      info.textContent = (ts.length || akt.length ? pick("Treffer: ", "Matches: ") + n + pick(" von ", " of ") + alle.length : alle.length + pick(" Einträge", " entries")) + " · " + erl + pick(" erledigt", " done");
+      info.textContent = (ts.length || ber !== "alle" ? pick("Treffer: ", "Matches: ") + n + pick(" von ", " of ") + alle.length : alle.length + pick(" Einträge", " entries")) + " · " + erl + pick(" erledigt", " done");
+      if (!n && ber !== "alle" && !ts.length) info.textContent = pick("In diesem Bereich steht diese Woche nichts in der Liste.", "Nothing in the list for this area this week.");
       lsSet("cl_filter", inp.value);
     }
     inp.addEventListener("input", anwenden);
@@ -974,6 +973,7 @@
     });
     knopf(pick("Drucken", "Print"), function () { window.print(); });
     knopf(pick("Haken zurücksetzen", "Reset ticks"), function () { erledigt = {}; lsSet("cl_erledigt", "{}"); anwenden(); return pick("zurückgesetzt", "reset"); });
+    berHook = anwenden;
     anwenden();
   }
   function zeigeEdge(m) {
