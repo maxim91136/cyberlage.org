@@ -1075,16 +1075,18 @@ p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
 /* Logo-Gag (Brief #40, Steves Entscheidung 29.11.): Am Rechner zeigt das Logo beim Überfahren mit der Maus „cyber[p]lage“.
    Unabhängig vom Pegel, nur Deutsch, nur per CSS: Das [p] steht nicht im Text der Seite, das aria-label bleibt „cyberlage.org“. */
 @media (hover:hover) and (pointer:fine){
-  html[lang="de"] .brand .pl::before{content:"[p]";font-size:0;opacity:0;color:var(--dim);font-weight:500;letter-spacing:0;vertical-align:.14em;transition:font-size .25s ease,opacity .25s ease}
+  html[lang="de"] .brand .pl::before{content:"[p]";font-size:0;opacity:0;color:var(--green);text-shadow:0 0 .45em var(--green);font-weight:500;letter-spacing:0;vertical-align:.14em;transition:font-size .25s ease,opacity .25s ease}
   html[lang="de"] .brand:hover .pl::before{font-size:.62em;opacity:1}
 }
 @media (prefers-reduced-motion:reduce){html[lang="de"] .brand .pl::before{transition:none}}
+/* Das Logo selbst bleibt beim Überfahren weiß; nur das [p] leuchtet grün (Steve, 29.11.) */
+.brand:hover,html.alarm .brand:hover{color:var(--text)}
 /* Inhalte, die es nur auf Deutsch gibt */
 html[lang="en"] .nur-de{display:none}
 /* 404-Seite */
 .nf{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:13px;max-width:640px}
 .nf .nf-logo{font:600 clamp(28px,7vw,44px)/1.1 ui-monospace,"SFMono-Regular","Cascadia Mono",Menlo,Consolas,monospace;color:var(--text);margin:0}
-.nf .nf-logo .p{color:var(--dim);font-size:.62em;font-weight:500;vertical-align:.14em}
+.nf .nf-logo .p{color:var(--green);text-shadow:0 0 .45em var(--green);font-size:.62em;font-weight:500;vertical-align:.14em}
 .nf h1{font-size:clamp(20px,4.6vw,26px);margin:8px 0 0}
 .nf p{margin:0}
 .nf .nf-en{margin-top:21px;padding-top:13px;border-top:1px solid var(--line)}
