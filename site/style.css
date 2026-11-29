@@ -1105,3 +1105,11 @@ html[lang="en"] .nur-de{display:none}
   .nm-mob .nm-box a{padding:8px 10px;min-height:36px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--text);text-decoration:none}
   .nm-mob .nm-box a:last-child{display:none}
 }
+/* Menüpfeile einheitlich und etwas größer: gezeichnet statt Schriftzeichen, damit sie in jedem Browser gleich aussehen (Steve, 29.11.) */
+.dd>summary::after,.dd[open]>summary::after{content:"";display:inline-block;width:0;height:0;margin-left:8px;vertical-align:middle;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--dim);font-size:0}
+.dd[open]>summary::after{transform:rotate(180deg);border-top-color:var(--green)}
+@media (min-width:900px){
+  .nm-k{font-size:0;padding:12px 8px 12px 0;display:inline-flex;align-items:center}
+  .nm-k::before{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor}
+  .nm.offen .nm-k::before{transform:rotate(180deg)}
+}
