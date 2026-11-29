@@ -1109,7 +1109,9 @@ html[lang="en"] .nur-de{display:none}
 .dd>summary::after,.dd[open]>summary::after{content:"";display:inline-block;width:0;height:0;margin-left:8px;vertical-align:middle;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--dim);font-size:0}
 .dd[open]>summary::after{transform:rotate(180deg);border-top-color:var(--green)}
 @media (min-width:900px){
-  .nm-k{font-size:0;padding:12px 8px 12px 0;display:inline-flex;align-items:center}
+  .nm-k{font-size:0;padding:12px 7px;min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}  /* Zielfläche mindestens 24 × 24 px (WCAG 2.2, 2.5.8) */
+  .nm{margin-left:-11px}
   .nm-k::before{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor}
   .nm.offen .nm-k::before{transform:rotate(180deg)}
 }
+.dd>summary:focus-visible{outline:2px solid var(--green);outline-offset:1px}

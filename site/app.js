@@ -340,21 +340,26 @@
     // Unterpunkte je Menüpunkt: der Pfeil klappt auf und zu (Tastatur, Touch); Klick daneben, Escape oder ein gewählter Unterpunkt schließt
     var nms = Array.prototype.slice.call(document.querySelectorAll(".nm"));
     var nmZu = function (ausser) { nms.forEach(function (n) { if (n !== ausser) { n.classList.remove("offen"); var b = n.querySelector(".nm-k"); if (b) b.setAttribute("aria-expanded", "false"); } }); };
-    nms.forEach(function (n) {
+    /* Muster „Disclosure Navigation Menu“ der ARIA Authoring Practices: Knopf mit aria-expanded und aria-controls,
+       Escape schließt und gibt den Fokus an den Knopf zurück, das Menü schließt, wenn der Fokus es verlässt. */
+    nms.forEach(function (n, nr) {
       var b = n.querySelector(".nm-k"); if (!b) return;
+      var bx = n.querySelector(".nm-box"); if (bx) { if (!bx.id) bx.id = "nm-box-" + nr; b.setAttribute("aria-controls", bx.id); }
+      n.addEventListener("focusout", function (e) { if (n.classList.contains("offen") && e.relatedTarget && !n.contains(e.relatedTarget)) nmZu(null); });
       if (window.I18N && window.I18N.lang === "en" && b.getAttribute("data-en")) b.setAttribute("aria-label", b.getAttribute("data-en"));
       b.addEventListener("click", function (e) { e.stopPropagation(); var auf = !n.classList.contains("offen"); nmZu(n); if (auf) Array.prototype.forEach.call(document.querySelectorAll(".leiste details.dd[open]"), function (d) { d.open = false; }); n.classList.toggle("offen", auf); b.setAttribute("aria-expanded", auf ? "true" : "false"); });
       Array.prototype.forEach.call(n.querySelectorAll(".nm-box a"), function (l) { l.addEventListener("click", function () { nmZu(null); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }); });
     });
     document.addEventListener("click", function (e) { if (!(e.target.closest && e.target.closest(".nm"))) nmZu(null); });
     Array.prototype.forEach.call(document.querySelectorAll(".leiste details.dd"), function (d) { d.addEventListener("toggle", function () { if (d.open) nmZu(null); }); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") nmZu(null); });
+    document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var auf = nms.filter(function (n) { return n.classList.contains("offen"); })[0]; nmZu(null); if (auf && auf.contains(document.activeElement)) { var k = auf.querySelector(".nm-k"); if (k) k.focus(); } });
     var menues = Array.prototype.slice.call(document.querySelectorAll(".dd"));
     menues.forEach(function (m) {
       m.addEventListener("toggle", function () { if (m.open) menues.forEach(function (o) { if (o !== m) o.open = false; }); });
     });
     document.addEventListener("click", function (e) { menues.forEach(function (m) { if (!m.contains(e.target)) m.open = false; }); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") menues.forEach(function (m) { m.open = false; }); });
+    document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; menues.forEach(function (m) { if (m.open) { var drin = m.contains(document.activeElement), sm = m.querySelector("summary"); m.open = false; if (drin && sm) sm.focus(); } }); });
+    menues.forEach(function (m) { m.addEventListener("focusout", function (e) { if (m.open && e.relatedTarget && !m.contains(e.relatedTarget)) m.open = false; }); });
     Array.prototype.forEach.call(document.querySelectorAll(".dd-box a, a[data-offen]"), function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
