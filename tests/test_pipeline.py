@@ -1385,7 +1385,7 @@ class SuchmaschinenTests(unittest.TestCase):
         en = prerender.englisch(self.KOPF, self.LAGE)
         self.assertIn('<html lang="en">', en)
         self.assertIn('<link rel="canonical" href="https://cyberlage.org/en/">', en)
-        self.assertIn("<title>HIGH 65 · Cyberlage: cyber threat level today</title>", en)
+        self.assertIn("<title>Cyberlage: cyber threat level today</title>", en)
         self.assertIn("Dreier Gauge on 2026-11-25: high, 65 out of 100", en)
         self.assertIn('"@type": "Dataset"', en)
         self.assertNotIn("<!--ssr-start-->de<", en)
