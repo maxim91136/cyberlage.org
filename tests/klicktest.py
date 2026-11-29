@@ -76,7 +76,7 @@ def pruefe_bereiche(pg, p):
     ids = pg.evaluate("[...document.querySelectorAll('#p-bereich .b-btns button')].map(b => b.dataset.b)")
     p.ok(len(ids) >= 3 and ids[0] == "alle", "Bereichsknöpfe fehlen oder „Alle“ steht nicht vorn: %s" % ids)
     zustand = """() => { const box = document.getElementById('p-bereich'), an = [...box.querySelectorAll('.b-btns button[aria-pressed=true]')];
-        const z = an[0] ? an[0].querySelector('.b-z').textContent.split('·').map(x => parseInt(x, 10)) : [];
+        const z = [0, 0]; an.forEach(k => { const t = k.querySelector('.b-z').textContent.split('·').map(x => parseInt(x, 10)); z[0] += t[0]; z[1] += t[1]; });
         const li = [...box.querySelectorAll('ul.b-liste li')];
         return { an: an.map(b => b.dataset.b), patch: z[0], kev: z[1], rang: box.querySelectorAll('.b-zu ol li').length, rangLeer: !!box.querySelector('.b-zu p.dim'),
                  kevSichtbar: li.filter(x => !x.hidden && !x.classList.contains('dim')).length, kevAlle: li.filter(x => !x.classList.contains('dim')).length,
@@ -86,16 +86,23 @@ def pruefe_bereiche(pg, p):
         for b in ids:
             if a == b:
                 continue
+            # Bereiche lassen sich kombinieren: „Alle“ leert die Auswahl, jeder andere Knopf schaltet seinen Bereich um
+            pg.click("#p-bereich .b-btns button[data-b=alle]")
             pg.click("#p-bereich .b-btns button[data-b=%s]" % a)
             pg.click("#p-bereich .b-btns button[data-b=%s]" % b)
             z, weg = pg.evaluate(zustand), "erst „%s“, dann „%s“" % (a, b)
-            p.ok(z["an"] == [b], "%s: gewählt ist %s" % (weg, z["an"]))
+            soll = ["alle"] if b == "alle" else sorted(x for x in (a, b) if x != "alle")
+            alle = z["an"] == ["alle"]
+            p.ok(sorted(z["an"]) == soll, "%s: gewählt ist %s, erwartet %s" % (weg, z["an"], soll))
             p.ok(z["rang"] == min(z["patch"], 5) and (z["patch"] > 0 or z["rangLeer"]), "%s: Rangliste zeigt %d Einträge, am Knopf steht %d" % (weg, z["rang"], z["patch"]))
             p.ok(z["kevAlle"] == z["kev"] and z["kevLeer"] == (z["kev"] == 0), "%s: Liste „angegriffen“ hat %d Einträge, am Knopf steht %d" % (weg, z["kevAlle"], z["kev"]))
-            soll_mehr = 1 if (b == "alle" and z["kev"] > 10) else 0
+            soll_mehr = 1 if z["kev"] > 10 else 0
             p.ok(z["mehr"] == soll_mehr, "%s: Knopf „alle zeigen“ %d-mal vorhanden, erwartet %d" % (weg, z["mehr"], soll_mehr))
-            p.ok(z["kevSichtbar"] == (min(z["kev"], 10) if b == "alle" else z["kev"]), "%s: %d sichtbare Einträge bei %d" % (weg, z["kevSichtbar"], z["kev"]))
-            p.ok(not (b == "alle" and z["kacheln"]), "%s: Hersteller-Kacheln ohne gewählten Bereich" % weg)
+            p.ok(z["kevSichtbar"] == min(z["kev"], 10), "%s: %d sichtbare Einträge bei %d" % (weg, z["kevSichtbar"], z["kev"]))
+            p.ok(not (alle and z["kacheln"]), "%s: Hersteller-Kacheln ohne gewählten Bereich" % weg)
+            # Die Liste „Diese Woche zuerst“ darunter folgt derselben Auswahl
+            lz = pg.evaluate("[...document.querySelectorAll('#p-zuerst li[data-i]')].filter(l => !l.hidden).length")
+            p.ok(lz == z["patch"], "%s: Liste „Diese Woche zuerst“ zeigt %d, an den Knöpfen steht %d" % (weg, lz, z["patch"]))
             p.ok(not MUELL.search(z["text"]), "%s: Platzhalter im Text (%s)" % (weg, (MUELL.search(z["text"]) or [""])[0]))
             p.ok(rand(pg) <= 1, "%s: %d px über dem Rand" % (weg, rand(pg)))
     pg.click("#p-bereich .b-btns button[data-b=alle]")
