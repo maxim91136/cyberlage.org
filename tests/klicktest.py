@@ -12,6 +12,9 @@ Geprüft wird in zwei Breiten (Handy 390, Desktop 1280) und zwei Sprachen:
   7. Barrierefreiheit: axe-core prüft nach WCAG 2.0/2.1/2.2 Stufe A und AA (plus Best Practices) die Startseite (alles
      aufgeklappt, Menü offen, Alarm-Modus) und die Unterseiten. Jede Beanstandung ist ein Fehler.
      Braucht axe-core aus werkzeuge/ (npm ci --prefix werkzeuge --ignore-scripts).
+
+Mit `--bericht` schreibt ein vollständiger Lauf das Ergebnis der Barrierefreiheits-Prüfung nach data/barrierefreiheit.json
+(Stand, Werkzeug mit Version, Zahl der geprüften Ansichten und der Beanstandungen). Die Audit-Seite zeigt es als Pilot an.
 """
 import functools
 import json
@@ -37,6 +40,7 @@ UNTERSEITEN = ("/hinweise.html", "/impressum.html", "/404.html", "/audit/", "/en
 class Pruefer:
     def __init__(self):
         self.fehler, self.geprueft, self.wo = [], 0, ""
+        self.ax_ansichten, self.ax_regeln, self.ax_stellen, self.ax_luecke = 0, set(), 0, False
 
     def ok(self, bedingung, text):
         self.geprueft += 1
@@ -178,10 +182,14 @@ def barrieren(pg, p, was):
     """axe-core auf der Seite im jetzigen Zustand laufen lassen; jede Beanstandung ist ein Fehler."""
     if not AXE_DATEI.is_file():
         p.ok(False, "Barrierefreiheit nicht geprüft: %s fehlt (npm ci --prefix werkzeuge --ignore-scripts)" % AXE_DATEI.relative_to(SITE.parent))
+        p.ax_luecke = True
         return
     if not pg.evaluate("typeof window.axe === 'object'"):
         pg.add_script_tag(content=AXE_DATEI.read_text(encoding="utf-8"))
     befunde = pg.evaluate(AXE_LAUF)
+    p.ax_ansichten += 1
+    p.ax_regeln.update(b.split(" ", 1)[0] for b in befunde)
+    p.ax_stellen += sum(int(re.search(r"\((\d+)×", b).group(1)) for b in befunde)
     p.ok(not befunde, "Barrierefreiheit (%s): %s" % (was, " | ".join(befunde[:4])))
 
 
@@ -217,7 +225,24 @@ def pruefe_unterseiten_barrieren(browser, basis, p):
             barrieren(pg, p, "Unterseite")
         except Exception as e:
             p.ok(False, "nicht prüfbar: %s" % str(e).splitlines()[0][:200])
+            p.ax_luecke = True
     ctx.close()
+
+
+def schreibe_bericht(p):
+    """Ergebnis der Barrierefreiheits-Prüfung ablegen. Nur nach einem Lauf ohne Lücke: lieber kein Bericht als ein halber."""
+    from datetime import datetime, timezone
+    ziel = SITE.parent / "data" / "barrierefreiheit.json"
+    if p.ax_luecke or not p.ax_ansichten:
+        print("Kein Bericht geschrieben: die Prüfung der Barrierefreiheit war nicht vollständig.")
+        return
+    version = json.loads((AXE_DATEI.parent / "package.json").read_text(encoding="utf-8"))["version"]
+    bericht = {"stand": datetime.now(timezone.utc).date().isoformat(), "werkzeug": "axe-core", "version": version,
+               "massstab": "WCAG 2.0, 2.1 und 2.2, Stufe A und AA, dazu Best Practices", "massstab_en": "WCAG 2.0, 2.1 and 2.2, levels A and AA, plus best practices",
+               "ansichten": p.ax_ansichten, "beanstandungen": p.ax_stellen, "regeln": sorted(p.ax_regeln),
+               "hinweis": "Automatische Prüfung im Klicktest (tests/klicktest.py). Sie findet nur einen Teil der Barrieren und ersetzt keinen BITV-Test."}
+    ziel.write_text(json.dumps(bericht, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("Bericht: %s (%d Ansichten, %d Beanstandungen)" % (ziel.relative_to(SITE.parent), p.ax_ansichten, p.ax_stellen))
 
 
 def pruefe_direktlinks(pg, basis, p):
@@ -450,6 +475,8 @@ def main():
         pruefe_unterseiten_barrieren(browser, basis, p)
         browser.close()
     server.shutdown()
+    if "--bericht" in sys.argv[1:]:
+        schreibe_bericht(p)
     print("Klicktest: %d Prüfungen, %d Fehler" % (p.geprueft, len(p.fehler)))
     for f in p.fehler[:60]:
         print("  FEHLER", f)

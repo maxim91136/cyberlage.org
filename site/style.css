@@ -1116,3 +1116,5 @@ html[lang="en"] .nur-de{display:none}
 }
 .dd>summary:focus-visible{outline:2px solid var(--green);outline-offset:1px}
 main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);letter-spacing:0}
+/* Audit-Seite: Zeile zur Barrierefreiheit (Pilot) unter den Siegeln */
+.au-bf{margin:13px 0 21px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;max-width:80ch}.au-bf>h2{margin:0 0 8px}.au-bf p{margin:0 0 8px}

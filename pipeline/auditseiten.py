@@ -6,6 +6,7 @@ Das Siegel ist kein Zertifikat einer Prüfstelle, sondern der Stand eines automa
 älter als SIEGEL_TAGE, wird es grau."""
 import html
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -231,7 +232,34 @@ def _karte(domain, d, regeln, sp, jetzt, weiter, svg=None, profil_text=None, kop
     return "".join(z)
 
 
-def seite(sp, daten, regeln, jetzt, code=None):
+BF_TEXT = {
+    "de": {"h": "Barrierefreiheit (Pilot)", "leer": "",
+           "satz": "Die Seiten von cyberlage.org werden automatisch auf Barrieren geprüft: mit %s %s nach %s. Stand %s: %s in %d geprüften Ansichten.",
+           "null": "keine Beanstandung", "eins": "1 Beanstandung", "viele": "%d Beanstandungen",
+           "grenze": "Pilot: Das Ergebnis zählt nicht in die beiden Siegel. Eine automatische Prüfung findet nur einen Teil der Barrieren und ersetzt keinen BITV-Test; echte Bildschirmleser sind nicht getestet.",
+           "link": "Mehr unter Hinweise", "ziel": "/hinweise#barrierefreiheit"},
+    "en": {"h": "Accessibility (pilot)", "leer": "",
+           "satz": "The pages of cyberlage.org are checked for barriers automatically: with %s %s against %s. As of %s: %s in %d views checked.",
+           "null": "no issues", "eins": "1 issue", "viele": "%d issues",
+           "grenze": "Pilot: the result does not count towards the two seals. An automated check finds only part of the barriers and is no substitute for a manual audit; real screen readers have not been tested.",
+           "link": "More under Notes", "ziel": "/hinweise#barrierefreiheit"}}
+
+
+def barrierefreiheit(sp, bf):
+    """Zeile zur Barrierefreiheit unter den Siegeln. Ohne vollständigen Bericht gibt es keine Zeile."""
+    if not isinstance(bf, dict) or not isinstance(bf.get("beanstandungen"), int) or not isinstance(bf.get("ansichten"), int) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(bf.get("stand") or "")):
+        return ""
+    t = BF_TEXT[sp]
+    n = bf["beanstandungen"]
+    zahl = t["null"] if n == 0 else t["eins"] if n == 1 else t["viele"] % n
+    j, m, tg = bf["stand"].split("-")
+    stand = "%s.%s.%s" % (tg, m, j) if sp == "de" else bf["stand"]
+    satz = t["satz"] % (bf.get("werkzeug") or "axe-core", bf.get("version") or "", bf.get("massstab_en" if sp == "en" else "massstab") or "WCAG", stand, zahl, bf["ansichten"])
+    return ('<section class="au-sp au-bf" aria-labelledby="h-bf">\n<h2 class="mono" id="h-bf">%s</h2>\n<p>%s</p>\n<p class="dim au-hint">%s <a href="%s">%s</a></p>\n</section>\n'
+            % (_e(t["h"]), _e(satz), _e(t["grenze"]), t["ziel"], _e(t["link"])))
+
+
+def seite(sp, daten, regeln, jetzt, code=None, bf=None):
     t = T[sp]
     pfad_de, pfad_en = "/audit/", "/en/audit/"
     weiter = {dom: "cyberlage.org" for dom, d in daten if d.get("profil") == "weiterleitung"}
@@ -268,6 +296,7 @@ def seite(sp, daten, regeln, jetzt, code=None):
     if code:
         z.append('<section class="au-sp">\n<details class="au-dd"><summary class="mono">%s</summary>\n' % _e(t["so_code"]) + codeauditseiten.details(sp, code[1]) + "</details></section>\n")
     z.append("</div>\n")
+    z.append(barrierefreiheit(sp, bf))
     andere = pfad_de if sp == "en" else pfad_en
     z.append('<p class="bs-nav mono"><a href="%s">%s</a> · <a href="%s">%s</a> · <a href="%s">%s</a> · <a href="/RULES.md">RULES</a> · <a href="%s" hreflang="%s">%s</a></p>\n'
              '<p class="mono dim fine">%s</p>\n</main></body></html>\n' % (
@@ -289,10 +318,14 @@ def schreibe(wurzel, jetzt=None):
     code = (cd, codeauditseiten.regeln_lesen(wurzel)) if cd else None
     regeln = json.loads((wurzel / "audit" / "regeln.json").read_text(encoding="utf-8"))
     site = wurzel / "site"
+    try:
+        bf = json.loads((wurzel / "data" / "barrierefreiheit.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        bf = None
     for sp in ("de", "en"):
         ziel = site / T[sp]["pfad"].strip("/")
         ziel.mkdir(parents=True, exist_ok=True)
-        (ziel / "index.html").write_text(seite(sp, daten, regeln, jetzt, code), encoding="utf-8")
+        (ziel / "index.html").write_text(seite(sp, daten, regeln, jetzt, code, bf), encoding="utf-8")
     (site / "audit" / "siegel").mkdir(parents=True, exist_ok=True)
     for dom, d in daten:
         (site / "audit" / "siegel" / ("%s.svg" % dom)).write_text(siegel(dom, d, jetzt, regeln) + "\n", encoding="utf-8")
