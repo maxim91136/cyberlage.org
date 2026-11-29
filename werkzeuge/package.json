@@ -2,9 +2,10 @@
   "name": "cyberlage-werkzeuge",
   "version": "1.0.0",
   "private": true,
-  "description": "Werkzeuge für das Code-Audit (nur ESLint). Feste Version, Prüfsummen in package-lock.json; im Workflow mit npm ci installiert.",
+  "description": "Werkzeuge für Code-Audit (ESLint) und Klicktest (axe-core, Prüfung der Barrierefreiheit). Feste Versionen, Prüfsummen in package-lock.json; in den Workflows mit npm ci installiert.",
   "license": "UNLICENSED",
   "devDependencies": {
+    "axe-core": "4.14.1",
     "eslint": "10.15.0"
   }
 }

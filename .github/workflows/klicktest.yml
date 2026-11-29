@@ -8,6 +8,7 @@ on:
     paths:
       - "site/**"
       - "tests/klicktest.py"
+      - "werkzeuge/**"
       - ".github/workflows/klicktest.yml"
   schedule:
     - cron: "40 6 * * *"
@@ -33,5 +34,7 @@ jobs:
         run: |
           pip install "playwright==1.63.0"
           python -m playwright install --with-deps chromium
+      - name: axe-core für die Prüfung der Barrierefreiheit (feste Version aus werkzeuge/package-lock.json)
+        run: npm ci --prefix werkzeuge --ignore-scripts --no-audit --no-fund
       - name: Klicktest
         run: python tests/klicktest.py

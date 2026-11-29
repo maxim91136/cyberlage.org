@@ -9,6 +9,9 @@ Geprüft wird in zwei Breiten (Handy 390, Desktop 1280) und zwei Sprachen:
   4. Berichte: jeden Zeitraum in jeder Art wählen; jeder Bericht ist vollständig.
   5. Reiter in "neu", Direktlinks (?bericht=, #patches), Sprachknopf, eigene Berichtsseiten, Hinweiszeile für englische Browser.
   6. Am Ende, alles aufgeklappt: kein "undefined", "NaN" oder "[object" im Text, Sprungziele vorhanden, kein Knopf ohne Namen.
+  7. Barrierefreiheit: axe-core prüft nach WCAG 2.0/2.1/2.2 Stufe A und AA (plus Best Practices) die Startseite (alles
+     aufgeklappt, Menü offen, Alarm-Modus) und die Unterseiten. Jede Beanstandung ist ein Fehler.
+     Braucht axe-core aus werkzeuge/ (npm ci --prefix werkzeuge --ignore-scripts).
 """
 import functools
 import json
@@ -25,6 +28,10 @@ BREITEN = ((390, 844, "Handy"), (1280, 900, "Desktop"))
 # Sprache hängt an der Adresse. Der Browser meldet absichtlich die jeweils andere Sprache: sie darf nichts entscheiden.
 SPRACHEN = (("en-US", "de", "/"), ("de-DE", "en", "/en/"))
 MUELL = re.compile(r"undefined|NaN|\[object|\bnull\b")
+AXE_DATEI = SITE.parent / "werkzeuge" / "node_modules" / "axe-core" / "axe.min.js"
+AXE_LAUF = """() => axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']}})
+    .then(r => r.violations.map(v => v.id + ' (' + v.nodes.length + '×, ' + v.impact + '): ' + v.help + ' · ' + v.nodes[0].target.join(' ').slice(0, 80)))"""
+UNTERSEITEN = ("/hinweise.html", "/impressum.html", "/404.html", "/audit/", "/en/audit/", "/links/", "/en/links/")
 
 
 class Pruefer:
@@ -165,6 +172,52 @@ def pruefe_alles_offen(pg, p):
     p.ok(not leer, "Knopf oder Link ohne Namen: %s" % leer[:3])
     schlecht = pg.evaluate("""[...document.querySelectorAll('main a[href]')].map(a => a.getAttribute('href')).filter(h => /^(javascript:|undefined|null)/.test(h) || h === '')""")
     p.ok(not schlecht, "kaputte Links: %s" % schlecht[:3])
+
+
+def barrieren(pg, p, was):
+    """axe-core auf der Seite im jetzigen Zustand laufen lassen; jede Beanstandung ist ein Fehler."""
+    if not AXE_DATEI.is_file():
+        p.ok(False, "Barrierefreiheit nicht geprüft: %s fehlt (npm ci --prefix werkzeuge --ignore-scripts)" % AXE_DATEI.relative_to(SITE.parent))
+        return
+    if not pg.evaluate("typeof window.axe === 'object'"):
+        pg.add_script_tag(content=AXE_DATEI.read_text(encoding="utf-8"))
+    befunde = pg.evaluate(AXE_LAUF)
+    p.ok(not befunde, "Barrierefreiheit (%s): %s" % (was, " | ".join(befunde[:4])))
+
+
+def pruefe_barrieren(pg, basis, p):
+    """Startseite alles aufgeklappt, dann mit offenem Menü, dann im Alarm-Modus."""
+    pg.evaluate("document.querySelectorAll('main details').forEach(d => d.open = true)")
+    pg.wait_for_timeout(600)
+    barrieren(pg, p, "alles aufgeklappt")
+    breit = pg.evaluate("innerWidth >= 900")
+    pg.click("#n-links + .nm .nm-k" if breit else "#menue-knopf")
+    pg.wait_for_timeout(200)
+    barrieren(pg, p, "Menü offen")
+    pg.keyboard.press("Escape")
+    if not breit:
+        pg.click("#menue-knopf")
+    pg.evaluate("document.documentElement.classList.add('alarm')")
+    pg.wait_for_timeout(200)
+    barrieren(pg, p, "Alarm-Modus")
+    pg.evaluate("document.documentElement.classList.remove('alarm')")
+    lade(pg, basis, p)
+
+
+def pruefe_unterseiten_barrieren(browser, basis, p):
+    """Unterseiten in Handybreite: jede lädt und hat keine Beanstandung."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="de-DE")
+    pg = ctx.new_page()
+    for pfad in UNTERSEITEN:
+        p.wo = "Unterseite %s" % pfad
+        try:
+            pg.goto(basis + pfad)
+            pg.wait_for_timeout(500)
+            p.ok(rand(pg) <= 1, "%d px über dem Rand" % rand(pg))
+            barrieren(pg, p, "Unterseite")
+        except Exception as e:
+            p.ok(False, "nicht prüfbar: %s" % str(e).splitlines()[0][:200])
+    ctx.close()
 
 
 def pruefe_direktlinks(pg, basis, p):
@@ -378,6 +431,7 @@ def main():
                 pg.on("console", lambda m, s=skript: s.append(m.text[:200]) if m.type == "error" and "favicon" not in m.text else None)
                 schritte = (("Klappen", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_klappen(pg, p)), ("Bereiche", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_bereiche(pg, p)), ("Berichte", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_berichte(pg, p)),
                             ("Reiter", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_reiter(pg, p)), ("Alles offen", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_alles_offen(pg, p)),
+                            ("Barrierefreiheit", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_barrieren(pg, basis + pfad, p)),
                             ("Direktlinks", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_direktlinks(pg, basis + pfad, p)), ("Sprachknopf", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_sprachknopf(pg, basis + pfad, sprache, p)),
                             ("Menü und Kurztext", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_menue_und_kurztext(pg, basis + pfad, p)), ("Menüknopf", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_menueknopf(pg, basis + pfad, p)), ("Berichtsseiten", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_berichtseiten(pg, basis, sprache, p)), ("Audit-Seite", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_auditseite(pg, basis, sprache, p)), ("Linkseite", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_linkseite(pg, basis, sprache, p)), ("Hinweiszeile", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_en_zeile(pg, basis, sprache, p)))
                 try:
@@ -393,6 +447,7 @@ def main():
                     p.ok(False, "Seite nicht ladbar: %s" % str(e).splitlines()[0][:200])
                 p.ok(not skript, "Skriptfehler: %s" % skript[:3])
                 ctx.close()
+        pruefe_unterseiten_barrieren(browser, basis, p)
         browser.close()
     server.shutdown()
     print("Klicktest: %d Prüfungen, %d Fehler" % (p.geprueft, len(p.fehler)))
