@@ -1448,7 +1448,11 @@
     var b = document.createElement("button"); b.type = "button"; b.className = "menue-knopf mono"; b.id = "menue-knopf";
     b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "menue-panel");
     var t = document.createElement("span"); b.appendChild(document.createTextNode("☰ ")); b.appendChild(t);
-    ni.insertBefore(b, ni.firstChild);
+    // Bis 899 px stehen Logo und Menüknopf in einer Zeile; darüber bleibt das Logo in der Kopfzeile.
+    var mz = el("div", "mz"), mk = document.querySelector(".kopfzeile .marke"), kz = mk && mk.parentNode, mq = window.matchMedia("(max-width:899px)");
+    ni.insertBefore(mz, ni.firstChild); mz.appendChild(b);
+    function ort() { if (mk) { if (mq.matches) mz.insertBefore(mk, b); else kz.insertBefore(mk, kz.firstChild); } }
+    ort(); if (mq.addEventListener) mq.addEventListener("change", ort);
     var nl = ni.querySelector(".nav-links"); if (nl) nl.id = "menue-panel";
     function setz(o) { le.classList.toggle("menue-offen", o); b.setAttribute("aria-expanded", o ? "true" : "false"); t.textContent = o ? pick("Schließen", "Close") : pick("Menü", "Menu"); }
     setz(false);

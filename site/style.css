@@ -1144,3 +1144,13 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 }
 @media (max-width:600px){.bd-h{display:none}.bd-r{max-width:300px}.bd-x .bd-n{display:block;white-space:nowrap;text-overflow:ellipsis}}
 @media (max-width:600px){.hero{padding-bottom:0}#lage{padding-top:4px}#lage-box{padding-top:18px}}
+/* Bis 899 px: Logo und Menüknopf in einer Zeile (app.js hängt das Logo dafür in die Leiste um). */
+.mz{display:contents}
+@media (max-width:899px){
+  .mz{display:flex;align-items:center;gap:10px;width:100%;padding:4px 12px;box-sizing:border-box}
+  .mz .marke{padding:0;flex:none}
+  .mz .brand{font-size:clamp(17px,5vw,22px);gap:8px}
+  .mz .brand img{width:clamp(28px,8vw,36px);height:clamp(28px,8vw,36px)}
+  .mz .menue-knopf{flex:1;width:auto;min-width:0;margin:0;padding:0 10px;font-size:17px}
+  .guide-wrap{padding-top:8px}
+}
