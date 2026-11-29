@@ -124,10 +124,8 @@ def stufe_en(lage):
 
 
 def titel(lage, en=False):
-    """Seitentitel: Tagesstand vorn (im Reiter sichtbar), dahinter der feste Teil mit dem Suchbegriff. Derselbe Aufbau wie in app.js."""
-    fest = "Cyberlage: cyber threat level today" if en else "Cyberlage: Cyber-Bedrohungslage heute"
-    pg, name = lage.get("pegel") or {}, (stufe_en(lage) if en else NAME.get(lage.get("stufe")))
-    return "%s %d · %s" % (name.upper(), pg["wert"], fest) if name and lage.get("stufe") and isinstance(pg.get("wert"), int) else fest
+    """Seitentitel: fest, ohne Tageswert. Suchmaschinen zeigen den Titel oft tagelang; ein Pegelwert dort wäre veraltet und stünde ohne Stand da."""
+    return "Cyberlage: cyber threat level today" if en else "Cyberlage: Cyber-Bedrohungslage heute"
 
 
 def kurzlage_en(lage):

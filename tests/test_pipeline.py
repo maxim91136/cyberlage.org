@@ -1376,8 +1376,8 @@ class SuchmaschinenTests(unittest.TestCase):
 
     def test_titel_mit_tagesstand_vorn(self):
         import prerender
-        self.assertEqual(prerender.titel(self.LAGE), "HOCH 65 · Cyberlage: Cyber-Bedrohungslage heute")
-        self.assertEqual(prerender.titel(self.LAGE, en=True), "HIGH 65 · Cyberlage: cyber threat level today")
+        self.assertEqual(prerender.titel(self.LAGE), "Cyberlage: Cyber-Bedrohungslage heute")
+        self.assertEqual(prerender.titel(self.LAGE, en=True), "Cyberlage: cyber threat level today")
         self.assertEqual(prerender.titel({"stand": "2026-11-25"}), "Cyberlage: Cyber-Bedrohungslage heute")
 
     def test_englische_seite_hat_eigene_adresse(self):

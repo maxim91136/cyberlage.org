@@ -186,7 +186,7 @@
     var hatStufe = d.stufe !== null && d.stufe !== undefined;
     var name = hatStufe ? txt(String(d.stufe)) : null;
     $("stufe-wert").textContent = hatStufe ? name : "null";
-    if (hatStufe && d.pegel && typeof d.pegel.wert === "number") document.title = name.toUpperCase() + " " + d.pegel.wert + pick(" · Cyberlage: Cyber-Bedrohungslage heute", " · Cyberlage: cyber threat level today");
+    // Der Seitentitel bleibt fest (ohne Pegelwert): Suchmaschinen zeigen ihn oft tagelang, ein Wert dort wäre veraltet.
     Array.prototype.forEach.call(document.querySelectorAll(".fuss-siegel"), function (fsg) {  // Web-Audit und Code-Audit im Fuß
       fsg.href = pick("/audit/", "/en/audit/") + (fsg.id === "fuss-siegel-code" ? "#code-audit" : ""); fsg.querySelector("span").textContent = pick(fsg.getAttribute("data-de"), fsg.getAttribute("data-en"));
     });
