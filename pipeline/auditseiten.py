@@ -26,13 +26,13 @@ GRUPPE_EN = {"tls": "TLS and certificate", "csp": "Content Security Policy", "fr
              "datenschutz": "Privacy headers", "altlasten": "Legacy leftovers"}
 LAUF_UHR = "05:20"  # UTC, steht so in .github/workflows/audit.yml (ein Test prüft das)
 WEITERLEITUNG_ENTFAELLT = ("csp", "fremd", "inhalt", "datenschutz", "altlasten", "auffindbar")  # gleich audit/lauf.py NICHT_ZUTREFFEND (ein Test prüft das)
-REIHE = ("cyberlage.org", "cyberlage.com")  # Reihenfolge auf der Seite
+REIHE = ("cyberlage.org", "cyberlage.com", "cyberplage.org")  # Reihenfolge auf der Seite
 
 T = {
-    "de": {"pfad": "/audit/", "start": "/", "titel": "Web-Audit: Dreier-Web-Siegel für cyberlage.org und cyberlage.com · Cyberlage", "h1": "Web-Audit", "gruppen_zeigen": "Prüfgruppen anzeigen", "so_web": "So funktioniert das Web-Audit", "so_code": "So funktioniert das Code-Audit", "h1_seite": "Audit", "intro_seite": "Zwei Siegel, zwei Prüfungen: Das Web-Audit prüft die Adressen von außen, das Code-Audit den Quelltext dieses Projekts. Beide laufen täglich nach offenen Regeln. Hier gilt: hoch ist gut.",
+    "de": {"pfad": "/audit/", "start": "/", "titel": "Web-Audit: Dreier-Web-Siegel für cyberlage.org, cyberlage.com und cyberplage.org · Cyberlage", "h1": "Web-Audit", "gruppen_zeigen": "Prüfgruppen anzeigen", "so_web": "So funktioniert das Web-Audit", "so_code": "So funktioniert das Code-Audit", "h1_seite": "Audit", "intro_seite": "Zwei Siegel, zwei Prüfungen: Das Web-Audit prüft die Adressen von außen, das Code-Audit den Quelltext dieses Projekts. Beide laufen täglich nach offenen Regeln. Hier gilt: hoch ist gut.",
            "intro": "Ein selbst gebautes, regelbasiertes Web-Audit prüft diese Adressen jeden Tag von außen: Kopfzeilen, Verschlüsselung, DNS, Mail-Schutz und Weiterleitung. "
                     "Wie beim Dreier-Pegel liegen Regeln, Gewichte und Quellen offen. Hier gilt: hoch ist gut.",
-           "beschr": "Das Dreier-Web-Siegel zeigt den Stand des automatischen Web-Audits von cyberlage.org und cyberlage.com: Score, Datum, Prüfgruppen. Regeln und Quellen offen.",
+           "beschr": "Das Dreier-Web-Siegel zeigt den Stand des automatischen Web-Audits von cyberlage.org, cyberlage.com und cyberplage.org: Score, Datum, Prüfgruppen. Regeln und Quellen offen.",
            "abz": "Abzeichen", "kein_abz": "keins", "stand": "Stand", "profil": "Profil", "seite": "Seite", "weiter": "Weiterleitung auf %s", "regeln": "Regeln", "abdeckung": "Abdeckung",
            "befunde": "Befunde", "hinweise": "Hinweise", "ohne": "keine", "offen": "Einzelheiten zu offenen Punkten werden erst nach der Behebung genannt.",
            "veraltet": "Der letzte Lauf ist älter als %d Tage, das Siegel ist deshalb grau.", "kein_score": "ohne Score", "entfaellt": "entfällt",
@@ -46,7 +46,7 @@ T = {
                     "Der Betreiber wird nur benachrichtigt, wenn sich das Ergebnis gegenüber dem letzten Lauf ändert.",
                     "Regeln, Gewichte und Grenzen ändern sich nur mit einer neuen Regelversion (jetzt %s). Jede Änderung steht im Verlauf des Quelltexts."),
            "h_ausn": "Ausnahmen für reine Weiterleitungen", "ausn_hint": "Diese Adresse leitet nur weiter, deshalb gelten Ausnahmen:", "ausn_link": "siehe Ausnahmen",
-           "ausn": ("%s liefert keine Seite aus, sondern leitet nur auf %s weiter. Dafür gilt ein eigenes Profil „Weiterleitung“.",
+           "ausn": ("%s: keine eigene Seite, nur Weiterleitung auf %s. Dafür gilt ein eigenes Profil „Weiterleitung“.",
                     "Es entfallen die Gruppen, die Seiteninhalt voraussetzen: %s. Sie zählen weder gut noch schlecht, die Abdeckung bleibt bei 100 %%.",
                     "Stattdessen wird zusätzlich geprüft: dauerhafte Weiterleitung (301) mit Pfad und Abfrage auf das Ziel, ebenso bei www, ob das Ziel antwortet, und ob die Domain ausdrücklich keine Mail annimmt (Null-MX).",
                     "Alle übrigen Prüfungen (TLS, HSTS, DNSSEC, CAA, SPF, DMARC) gelten unverändert und mit denselben Gewichten.",
@@ -63,10 +63,10 @@ T = {
                       "Geprüft wird nur von außen, mit offenen Regeln. Schwachstellensuche und Angriffstests gehören nicht dazu."),
            "svg": "Siegel als SVG", "quell": "Quelltext des Web-Audits", "heute": "Dreier-Pegel heute", "andere": "English", "alle": "Berichte",
            "fuss": "Ein privates Projekt von Dreier Labs, keine amtliche Stelle. Feste Regeln, keine Vorhersage."},
-    "en": {"pfad": "/en/audit/", "start": "/en/", "titel": "Web audit: Dreier Web Seal for cyberlage.org and cyberlage.com · Cyberlage", "h1": "Web audit", "gruppen_zeigen": "Show check groups", "so_web": "How the web audit works", "so_code": "How the code audit works", "h1_seite": "Audit", "intro_seite": "Two seals, two checks: the web audit checks the addresses from the outside, the code audit checks the source code of this project. Both run daily by open rules. Here, high is good.",
+    "en": {"pfad": "/en/audit/", "start": "/en/", "titel": "Web audit: Dreier Web Seal for cyberlage.org, cyberlage.com and cyberplage.org · Cyberlage", "h1": "Web audit", "gruppen_zeigen": "Show check groups", "so_web": "How the web audit works", "so_code": "How the code audit works", "h1_seite": "Audit", "intro_seite": "Two seals, two checks: the web audit checks the addresses from the outside, the code audit checks the source code of this project. Both run daily by open rules. Here, high is good.",
            "intro": "A self-built, rule-based web audit checks these addresses from the outside every day: headers, encryption, DNS, mail protection and redirects. "
                     "As with the Dreier Gauge, rules, weights and sources are open. Here, high is good.",
-           "beschr": "The Dreier Web Seal shows the state of the automated web audit of cyberlage.org and cyberlage.com: score, date, check groups. Rules and sources are open.",
+           "beschr": "The Dreier Web Seal shows the state of the automated web audit of cyberlage.org, cyberlage.com and cyberplage.org: score, date, check groups. Rules and sources are open.",
            "abz": "Badge", "kein_abz": "none", "stand": "As of", "profil": "Profile", "seite": "Site", "weiter": "Redirect to %s", "regeln": "Rules", "abdeckung": "Coverage",
            "befunde": "Findings", "hinweise": "Notes", "ohne": "none", "offen": "Details on open items are named only after they are fixed.",
            "veraltet": "The last run is older than %d days, so the seal is grey.", "kein_score": "no score", "entfaellt": "n/a",
@@ -80,7 +80,7 @@ T = {
                     "The operator is notified only when the result changes compared with the last run.",
                     "Rules, weights and limits change only with a new rules version (now %s). Every change is in the history of the source code."),
            "h_ausn": "Exceptions for pure redirects", "ausn_hint": "This address only redirects, so exceptions apply:", "ausn_link": "see exceptions",
-           "ausn": ("%s does not serve a page, it only redirects to %s. It is checked with its own profile, “Redirect”.",
+           "ausn": ("%s: no page of its own, only a redirect to %s. It is checked with its own profile, “Redirect”.",
                     "Groups that need page content are left out: %s. They count neither good nor bad, and coverage stays at 100 %%.",
                     "Instead, additional checks apply: a permanent redirect (301) to the target keeping path and query, the same for www, whether the target answers, and whether the domain explicitly accepts no mail (Null MX, RFC 7505).",
                     "All other checks (TLS, HSTS, DNSSEC, CAA, SPF, DMARC) apply unchanged and with the same weights.",
@@ -276,7 +276,7 @@ def seite(sp, daten, regeln, jetzt, code=None, bf=None):
     z.append('<h3 class="mono">%s</h3>\n<ul class="au-ul">%s</ul>\n' % (_e(t["h_wann"]), "".join("<li>%s</li>" % _e(x) for x in wann)))
     wd = [(dom, d) for dom, d in daten if d.get("profil") == "weiterleitung"]
     if wd:
-        doms = ", ".join(dom for dom, _d in wd)
+        doms = (" and " if sp == "en" else " und ").join(dom for dom, _d in wd)
         ziele = ", ".join(sorted({weiter[dom] for dom, _d in wd}))
         fehlt = ", ".join((GRUPPE_EN[g] if sp == "en" else i["name"]) for g, i in regeln["gruppen"].items() if g in WEITERLEITUNG_ENTFAELLT)
         ausn = (t["ausn"][0] % (doms, ziele), t["ausn"][1] % fehlt, t["ausn"][2], t["ausn"][3], t["ausn"][4] % ziele)

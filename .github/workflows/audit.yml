@@ -1,6 +1,6 @@
 name: audit
 
-# Prüft die eigenen Domains von außen (täglich; cyberlage.org als Seite, cyberlage.com als Weiterleitung auf cyberlage.org) (Kopfzeilen, TLS, Dateien) mit audit/lauf.py.
+# Prüft die eigenen Domains von außen (täglich; cyberlage.org als Seite, cyberlage.com und cyberplage.org als Weiterleitung auf cyberlage.org) (Kopfzeilen, TLS, Dateien) mit audit/lauf.py.
 # Das Protokoll ist öffentlich: es zeigt nur Score und Zahlen. Telegram nur bei einer Änderung gegenüber dem letzten Lauf.
 # Läuft in derselben Gruppe wie der Datenlauf, damit beide nie zugleich ins Repo schreiben.
 on:
@@ -42,6 +42,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_AUDIT_CHAT_ID: ${{ secrets.TELEGRAM_AUDIT_CHAT_ID }}
         run: python audit/lauf.py cyberlage.com --zusammenfassung data/audit/cyberlage.com.json --telegram ${{ inputs.testmeldung && '--immer' || '' }}
+      - name: cyberplage.org prüfen (Weiterleitung auf cyberlage.org)
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_AUDIT_CHAT_ID: ${{ secrets.TELEGRAM_AUDIT_CHAT_ID }}
+        run: python audit/lauf.py cyberplage.org --zusammenfassung data/audit/cyberplage.org.json --telegram ${{ inputs.testmeldung && '--immer' || '' }}
       - name: Audit-Seite neu schreiben
         run: python pipeline/prerender.py
       - name: Ergebnis speichern

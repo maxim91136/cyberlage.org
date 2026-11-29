@@ -260,7 +260,7 @@ class WeiterleitungTests(unittest.TestCase):
         self.assertTrue(90 <= r["score"] < 100, r)
 
     def test_profile(self):
-        self.assertEqual(lauf.WEITERLEITUNG, {"cyberlage.com": "cyberlage.org"})
+        self.assertEqual(lauf.WEITERLEITUNG, {"cyberlage.com": "cyberlage.org", "cyberplage.org": "cyberlage.org"})
         self.assertTrue(set(lauf.WEITERLEITUNG) <= lauf.ERLAUBT and set(lauf.WEITERLEITUNG.values()) <= lauf.ERLAUBT)
         self.assertEqual(set(lauf.NICHT_ZUTREFFEND), {"csp", "fremd", "inhalt", "datenschutz", "altlasten", "auffindbar"})
 

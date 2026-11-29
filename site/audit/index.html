@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
-<title>Web-Audit: Dreier-Web-Siegel für cyberlage.org und cyberlage.com · Cyberlage</title>
-<meta name="description" content="Das Dreier-Web-Siegel zeigt den Stand des automatischen Web-Audits von cyberlage.org und cyberlage.com: Score, Datum, Prüfgruppen. Regeln und Quellen offen.">
+<title>Web-Audit: Dreier-Web-Siegel für cyberlage.org, cyberlage.com und cyberplage.org · Cyberlage</title>
+<meta name="description" content="Das Dreier-Web-Siegel zeigt den Stand des automatischen Web-Audits von cyberlage.org, cyberlage.com und cyberplage.org: Score, Datum, Prüfgruppen. Regeln und Quellen offen.">
 <link rel="canonical" href="https://cyberlage.org/audit/">
 <link rel="alternate" hreflang="de" href="https://cyberlage.org/audit/">
 <link rel="alternate" hreflang="en" href="https://cyberlage.org/en/audit/">
 <link rel="alternate" hreflang="x-default" href="https://cyberlage.org/audit/">
-<meta property="og:title" content="Web-Audit: Dreier-Web-Siegel für cyberlage.org und cyberlage.com · Cyberlage">
-<meta property="og:description" content="Das Dreier-Web-Siegel zeigt den Stand des automatischen Web-Audits von cyberlage.org und cyberlage.com: Score, Datum, Prüfgruppen. Regeln und Quellen offen.">
+<meta property="og:title" content="Web-Audit: Dreier-Web-Siegel für cyberlage.org, cyberlage.com und cyberplage.org · Cyberlage">
+<meta property="og:description" content="Das Dreier-Web-Siegel zeigt den Stand des automatischen Web-Audits von cyberlage.org, cyberlage.com und cyberplage.org: Score, Datum, Prüfgruppen. Regeln und Quellen offen.">
 <meta property="og:url" content="https://cyberlage.org/audit/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://cyberlage.org/og.png">
@@ -41,7 +41,7 @@
 <h3 class="mono">Wann und wie geprüft wird</h3>
 <ul class="au-ul"><li>Der Lauf startet jeden Tag automatisch gegen 05:20 Uhr UTC (06:20 Uhr MEZ) in GitHub Actions. Zusätzlich kann er von Hand gestartet werden.</li><li>Jede Adresse wird mit höchstens etwa 40 kurzen Abrufen von außen geprüft, ohne Anmeldung, mit dem Kennzeichen „cyberlage-audit“ und einem Link auf die Hinweise.</li><li>Der neue Lauf ersetzt den vorigen. Die Seite zeigt immer den letzten Lauf mit Datum und Uhrzeit (UTC).</li><li>Fällt ein Lauf aus, bleibt der letzte Stand sichtbar. Nach mehr als 3 Tagen ohne neuen Lauf wird das Siegel grau.</li><li>Ist eine Adresse nicht erreichbar, gibt es kein Ergebnis, statt falscher Befunde.</li><li>Der Betreiber wird nur benachrichtigt, wenn sich das Ergebnis gegenüber dem letzten Lauf ändert.</li><li>Regeln, Gewichte und Grenzen ändern sich nur mit einer neuen Regelversion (jetzt 1.0). Jede Änderung steht im Verlauf des Quelltexts.</li></ul>
 <h3 class="mono" id="ausnahmen">Ausnahmen für reine Weiterleitungen</h3>
-<ul class="au-ul"><li>cyberlage.com liefert keine Seite aus, sondern leitet nur auf cyberlage.org weiter. Dafür gilt ein eigenes Profil „Weiterleitung“.</li><li>Es entfallen die Gruppen, die Seiteninhalt voraussetzen: Content-Security-Policy, Fremde Inhalte, Inhaltstyp und Einbettung, Auffindbarkeit, Datenschutz-Header, Altlasten. Sie zählen weder gut noch schlecht, die Abdeckung bleibt bei 100 %.</li><li>Stattdessen wird zusätzlich geprüft: dauerhafte Weiterleitung (301) mit Pfad und Abfrage auf das Ziel, ebenso bei www, ob das Ziel antwortet, und ob die Domain ausdrücklich keine Mail annimmt (Null-MX).</li><li>Alle übrigen Prüfungen (TLS, HSTS, DNSSEC, CAA, SPF, DMARC) gelten unverändert und mit denselben Gewichten.</li><li>Die Seite cyberlage.org wird getrennt und vollständig geprüft.</li></ul>
+<ul class="au-ul"><li>cyberlage.com: keine eigene Seite, nur Weiterleitung auf cyberlage.org. Dafür gilt ein eigenes Profil „Weiterleitung“.</li><li>Es entfallen die Gruppen, die Seiteninhalt voraussetzen: Content-Security-Policy, Fremde Inhalte, Inhaltstyp und Einbettung, Auffindbarkeit, Datenschutz-Header, Altlasten. Sie zählen weder gut noch schlecht, die Abdeckung bleibt bei 100 %.</li><li>Stattdessen wird zusätzlich geprüft: dauerhafte Weiterleitung (301) mit Pfad und Abfrage auf das Ziel, ebenso bei www, ob das Ziel antwortet, und ob die Domain ausdrücklich keine Mail annimmt (Null-MX).</li><li>Alle übrigen Prüfungen (TLS, HSTS, DNSSEC, CAA, SPF, DMARC) gelten unverändert und mit denselben Gewichten.</li><li>Die Seite cyberlage.org wird getrennt und vollständig geprüft.</li></ul>
 <h3 class="mono">So wird gerechnet</h3>
 <ul class="au-ul"><li>Jede Prüfung zählt 1 (bestanden), ½ (Hinweis) oder 0 (nicht bestanden). Nicht zutreffende Prüfungen zählen nicht, nicht geprüfte senken die Abdeckung.</li><li>Der Wert einer Gruppe ist der Mittelwert ihrer Prüfungen. Der Score ist das gewichtete Mittel der Gruppen mal 100.</li><li>Hat die Gruppe TLS oder Weiterleitung den Wert 0, ist der Score höchstens 59.</li><li>Ohne 90 % geprüftes Gewicht gibt es keinen Score, nur einen Teilwert.</li></ul>
 <h3 class="mono">Stufen und Abzeichen</h3>

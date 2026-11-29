@@ -61,11 +61,13 @@ def seite(sp, daten):
     andere = T["en" if sp == "de" else "de"]["pfad"]
     z = [bs._kopf(sp, t["titel"], t["beschr"], T["de"]["pfad"], T["en"]["pfad"]),
          '<main class="wrap bs-main"><h1>%s</h1>\n%s\n' % (_e(t["h1"]), "".join('<p class="dim ln-intro">%s</p>' % _e(p) for p in t["intro"]))]
-    for g in daten["gruppen"]:
+    gruppen = [g for g in daten["gruppen"] if any(x["gruppe"] == g["id"] for x in daten["links"])]
+    # Sprungzeile: bei mehreren Gruppen direkt zur gesuchten, ohne zu scrollen
+    if len(gruppen) > 1:
+        z.append('<p class="ln-sprung mono">%s</p>\n' % " · ".join('<a href="#g-%s">%s</a>' % (_e(g["id"]), _e(g[sp])) for g in gruppen))
+    for g in gruppen:
         eintraege = [x for x in daten["links"] if x["gruppe"] == g["id"]]
-        if not eintraege:
-            continue
-        z.append('<h2 class="ln-h">%s</h2>\n<div class="ln-liste">\n' % _e(g[sp]))
+        z.append('<h2 class="ln-h" id="g-%s">%s</h2>\n<div class="ln-liste">\n' % (_e(g["id"]), _e(g[sp])))
         for x in eintraege:
             marke = '<span class="ln-pegel mono">%s</span>' % _e(t["pegel"]) if x["im_pegel"] else ""
             pflege = x["pflege"] if sp == "de" else _pflege_en(x["pflege"])

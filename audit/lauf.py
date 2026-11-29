@@ -24,9 +24,9 @@ import dateien  # noqa: E402
 import kopfzeilen  # noqa: E402
 import tls  # noqa: E402
 
-ERLAUBT = {"cyberlage.org", "cyberlage.com"}  # nur die Domains dieses Projekts (Dreier Labs bekommt eine eigene Kopie des Werkzeugs)
-OHNE_MAIL = {"cyberlage.org", "cyberlage.com"}  # Domains, die keine Mail verschicken: SPF "-all" ist das Ziel
-WEITERLEITUNG = {"cyberlage.com": "cyberlage.org"}  # Profil "Weiterleitung": Domain -> Ziel. Alle anderen haben das Profil "Seite".
+ERLAUBT = {"cyberlage.org", "cyberlage.com", "cyberplage.org"}  # nur die Domains dieses Projekts (Dreier Labs bekommt eine eigene Kopie des Werkzeugs)
+OHNE_MAIL = {"cyberlage.org", "cyberlage.com", "cyberplage.org"}  # Domains, die keine Mail verschicken: SPF "-all" ist das Ziel
+WEITERLEITUNG = {"cyberlage.com": "cyberlage.org", "cyberplage.org": "cyberlage.org"}  # Profil "Weiterleitung": Domain -> Ziel. Alle anderen haben das Profil "Seite".
 TESTPFAD = "/hinweise?pruefung=weiterleitung"  # Pfad und Abfrage müssen auf dem Ziel ankommen
 NICHT_ZUTREFFEND = {  # Gruppen, die bei einer reinen Weiterleitung keinen Inhalt zum Prüfen haben
     "csp": "keine Seite, nur Weiterleitung", "fremd": "keine Seite, nur Weiterleitung", "inhalt": "keine Seite, nur Weiterleitung",

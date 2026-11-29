@@ -1118,3 +1118,13 @@ html[lang="en"] .nur-de{display:none}
 main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);letter-spacing:0}
 /* Audit-Seite: Zeile zur Barrierefreiheit (Pilot) unter den Siegeln */
 .au-bf{margin:13px 0 21px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;max-width:80ch}.au-bf>h2{margin:0 0 8px}.au-bf p{margin:0 0 8px}
+/* Linkseite kompakt: Zeilen statt Karten. Links Name, Betreiber und Pflege, rechts die Beschreibung; oben eine Sprungzeile zu den Gruppen. */
+.ln-intro{margin:0 0 5px;font-size:14px}.ln-sprung{margin:13px 0 0;font-size:13px;line-height:1.9}.ln-sprung a{overflow-wrap:anywhere}
+.ln-h{margin:21px 0 0;padding:0 0 5px;font-size:15px;scroll-margin-top:13px}
+.ln-liste{display:block;margin:0;border-top:1px solid var(--line)}
+.ln-k{display:block;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;padding:8px 0}
+.ln-k h3{font-size:15px}.ln-text{font-size:14px;line-height:1.45;margin:3px 0 0}.ln-meta{margin:3px 0 0;font-size:11.5px;line-height:1.45}
+@media(min-width:900px){
+  .ln-k{display:grid;grid-template-columns:minmax(240px,32%) minmax(0,1fr);gap:2px 21px;align-items:start}
+  .ln-k h3{grid-column:1;grid-row:1}.ln-meta{grid-column:1;grid-row:2;margin:0}.ln-text{grid-column:2;grid-row:1/span 2;margin:0;max-width:78ch}
+}

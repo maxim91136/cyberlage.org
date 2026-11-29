@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
-<title>Web audit: Dreier Web Seal for cyberlage.org and cyberlage.com · Cyberlage</title>
-<meta name="description" content="The Dreier Web Seal shows the state of the automated web audit of cyberlage.org and cyberlage.com: score, date, check groups. Rules and sources are open.">
+<title>Web audit: Dreier Web Seal for cyberlage.org, cyberlage.com and cyberplage.org · Cyberlage</title>
+<meta name="description" content="The Dreier Web Seal shows the state of the automated web audit of cyberlage.org, cyberlage.com and cyberplage.org: score, date, check groups. Rules and sources are open.">
 <link rel="canonical" href="https://cyberlage.org/en/audit/">
 <link rel="alternate" hreflang="de" href="https://cyberlage.org/audit/">
 <link rel="alternate" hreflang="en" href="https://cyberlage.org/en/audit/">
 <link rel="alternate" hreflang="x-default" href="https://cyberlage.org/audit/">
-<meta property="og:title" content="Web audit: Dreier Web Seal for cyberlage.org and cyberlage.com · Cyberlage">
-<meta property="og:description" content="The Dreier Web Seal shows the state of the automated web audit of cyberlage.org and cyberlage.com: score, date, check groups. Rules and sources are open.">
+<meta property="og:title" content="Web audit: Dreier Web Seal for cyberlage.org, cyberlage.com and cyberplage.org · Cyberlage">
+<meta property="og:description" content="The Dreier Web Seal shows the state of the automated web audit of cyberlage.org, cyberlage.com and cyberplage.org: score, date, check groups. Rules and sources are open.">
 <meta property="og:url" content="https://cyberlage.org/en/audit/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://cyberlage.org/og.png">
@@ -41,7 +41,7 @@
 <h3 class="mono">When and how it runs</h3>
 <ul class="au-ul"><li>The run starts automatically every day at about 05:20 UTC (06:20 CET) in GitHub Actions. It can also be started by hand.</li><li>Each address is checked from the outside with at most about 40 short requests, without logging in, identified as “cyberlage-audit” with a link to the notices.</li><li>The new run replaces the previous one. The page always shows the latest run with date and time (UTC).</li><li>If a run fails, the last state stays visible. After more than 3 days without a new run the seal turns grey.</li><li>If an address cannot be reached there is no result rather than false findings.</li><li>The operator is notified only when the result changes compared with the last run.</li><li>Rules, weights and limits change only with a new rules version (now 1.0). Every change is in the history of the source code.</li></ul>
 <h3 class="mono" id="ausnahmen">Exceptions for pure redirects</h3>
-<ul class="au-ul"><li>cyberlage.com does not serve a page, it only redirects to cyberlage.org. It is checked with its own profile, “Redirect”.</li><li>Groups that need page content are left out: Content Security Policy, Third-party content, Content type and framing, Discoverability, Privacy headers, Legacy leftovers. They count neither good nor bad, and coverage stays at 100 %.</li><li>Instead, additional checks apply: a permanent redirect (301) to the target keeping path and query, the same for www, whether the target answers, and whether the domain explicitly accepts no mail (Null MX, RFC 7505).</li><li>All other checks (TLS, HSTS, DNSSEC, CAA, SPF, DMARC) apply unchanged and with the same weights.</li><li>The site cyberlage.org is checked separately and in full.</li></ul>
+<ul class="au-ul"><li>cyberlage.com: no page of its own, only a redirect to cyberlage.org. It is checked with its own profile, “Redirect”.</li><li>Groups that need page content are left out: Content Security Policy, Third-party content, Content type and framing, Discoverability, Privacy headers, Legacy leftovers. They count neither good nor bad, and coverage stays at 100 %.</li><li>Instead, additional checks apply: a permanent redirect (301) to the target keeping path and query, the same for www, whether the target answers, and whether the domain explicitly accepts no mail (Null MX, RFC 7505).</li><li>All other checks (TLS, HSTS, DNSSEC, CAA, SPF, DMARC) apply unchanged and with the same weights.</li><li>The site cyberlage.org is checked separately and in full.</li></ul>
 <h3 class="mono">How it is calculated</h3>
 <ul class="au-ul"><li>Each check counts 1 (passed), ½ (note) or 0 (failed). Checks that do not apply are left out, checks not run lower the coverage.</li><li>A group’s value is the mean of its checks. The score is the weighted mean of the groups times 100.</li><li>If the group TLS or Redirects has the value 0, the score is capped at 59.</li><li>Without 90 % of the weight checked there is no score, only a partial value.</li></ul>
 <h3 class="mono">Levels and badges</h3>
