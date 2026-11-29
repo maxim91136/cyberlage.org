@@ -1090,3 +1090,7 @@ html[lang="en"] .nur-de{display:none}
 .nf h1{font-size:clamp(20px,4.6vw,26px);margin:8px 0 0}
 .nf p{margin:0}
 .nf .nf-en{margin-top:21px;padding-top:13px;border-top:1px solid var(--line)}
+.nf-frage{border-left:2px solid var(--line);padding:5px 0 5px 13px;margin:8px 0;display:grid;gap:5px}
+.nf-frage[hidden]{display:none}
+.nf .nf-q{color:var(--dim);font-size:var(--t-klein,14px)}
+.nf .nf-a{font-size:clamp(18px,4.4vw,22px);font-weight:600}
