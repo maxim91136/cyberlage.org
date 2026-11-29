@@ -1067,3 +1067,6 @@ p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
 .kp-p{font-size:13px;margin-top:5px;line-height:1.55}
 .kp-zu{margin-top:13px}.kp-zu>summary{cursor:pointer;color:var(--green);font-size:13px}
 .kp-pl{color:var(--text);text-decoration:none}.kp-pl:hover{color:var(--green);text-decoration:underline}
+
+/* Produktwahl bei den Patches: Zahl im Knopf leiser, Abstand zum Stichwortfeld */
+.pw .b-z{color:var(--dim,#8a938f);margin-left:2px}.pw+.lbl{display:block;margin-top:13px}
