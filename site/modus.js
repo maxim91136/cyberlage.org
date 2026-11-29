@@ -4,6 +4,11 @@
      Gespeichert: "alarm" (Stufe 1, wie bisher), "alarm2" (Stufe 2), sonst "normal". */
   var R = document.documentElement, stufe = 0;
   try { var v = localStorage.getItem("modus"); stufe = v === "alarm2" ? 2 : v === "alarm" ? 1 : 0; } catch (e) { }
+  /* Kein Vorab-Bild: Die Seite wird erst gezeigt, wenn app.js sie fertig gezeichnet hat (sonst springt sie beim Laden).
+     Ohne JavaScript greift das nicht; nach 3 Sekunden wird sie in jedem Fall gezeigt. */
+  R.classList.add("lade");
+  window.__bereit = function () { R.classList.remove("lade"); };
+  setTimeout(window.__bereit, 3000);
   if (stufe > 0) R.classList.add("alarm");
   if (stufe === 2) R.classList.add("alarm2");
   document.addEventListener("DOMContentLoaded", function () {

@@ -119,7 +119,9 @@
   fetch("/data/lage.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(render)
+    .then(function () { if (window.__bereit) window.__bereit(); })
     .catch(function (err) { if (window.console) console.error(err);
+      if (window.__bereit) window.__bereit();
       $("stand").textContent = txt("keine");
       $("stufe-wert").textContent = txt("keine");
       $("stufe-text").textContent = txt("laden_fehler");
