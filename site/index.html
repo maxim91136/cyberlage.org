@@ -79,13 +79,13 @@
       <a href="#info" data-offen="i-hinweise" data-t="i_hinweise">Hinweise</a>
     </div></details>
       <span class="nav-br" aria-hidden="true"></span><span id="alarm-grp" class="mono sw-grp" role="group" aria-label="Alarm"><span>ALARM</span><button type="button" id="modus" class="mq" aria-pressed="false">□</button><button type="button" id="modus2" class="mq" aria-pressed="false">□</button></span>
-      <button type="button" id="sprache" class="spr mono" aria-label="Sprache wechseln / Change language">EN</button>
+      <button type="button" id="sprache" class="spr mono" aria-label="EN: Switch to English" lang="en">EN</button>
     </div>
   </nav>
-<div class="kopfzeile">
-<header class="marke">
+<header class="kopfzeile">
+<div class="marke">
   <a class="brand" href="./" aria-label="cyberlage.org, Startseite"><img src="/favicon.svg" width="30" height="30" alt="" aria-hidden="true"><span>cyber<span class="pl">lage</span><span class="dim">.org</span></span></a>
-</header>
+</div>
 <div class="wrap guide-wrap">
     <details class="guide" id="guide">
       <summary class="mono"><span data-t="g_sum">Neu hier? So liest du die Seite</span></summary>
@@ -109,7 +109,7 @@
     </details>
 </div>
 <p class="blau mono blau-k" title="Für alle, die Systeme verteidigen"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.2 13.5 3v4.4c0 3.3-2.2 6-5.5 7.4-3.3-1.4-5.5-4.1-5.5-7.4V3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m5.6 8 1.7 1.7 3.1-3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="h_blau">BLUE TEAM</span></p>
-</div>
+</header>
 
 <main>
   <section class="wrap hero">
@@ -402,27 +402,27 @@
       </dl>
     </details>
     <details class="akk" id="i-faq"><summary class="mono" data-t="i_faq">faq</summary>
-      <h4 class="mono faq-q" data-t="f1q">Was ist der Dreier-Pegel?</h4>
+      <h3 class="mono faq-q" data-t="f1q">Was ist der Dreier-Pegel?</h3>
       <p class="dim faq-a" data-t="f1a">Unser eigener Score, kein Standard und keine Norm. Er fasst mehrere Bausteine zu einer Zahl von 0 bis 100 zusammen und leitet daraus eine Stufe ab: ruhig, unauffällig, angespannt, hoch oder außergewöhnlich. 50 heißt: die Regelschwellen der Bausteine sind im Schnitt erreicht. Er misst Aktivität und Signale, nicht die Zahl der Angriffe, und sagt nichts voraus.</p>
-      <h4 class="mono faq-q" data-t="f1cq">Warum heißt er „Dreier“-Pegel?</h4>
+      <h3 class="mono faq-q" data-t="f1cq">Warum heißt er „Dreier“-Pegel?</h3>
       <p class="dim faq-a" data-t="f1ca">Der Name kommt von Dreier Labs, dem Projekt hinter Cyberlage, und hat nichts mit der Zahl der Stufen zu tun: Der Pegel hat fünf Stufen (ruhig, unauffällig, angespannt, hoch, außergewöhnlich).</p>
-      <h4 class="mono faq-q" data-t="f1bq">Aus welchen Bausteinen besteht er?</h4>
+      <h3 class="mono faq-q" data-t="f1bq">Aus welchen Bausteinen besteht er?</h3>
       <p class="dim faq-a" data-t="f1ba">Aus zehn Bausteinen in vier Gruppen. Ausnutzung: KEV-Menge (neu im CISA-Katalog, 30 Tage), Tempo bis KEV (wie schnell neue Lücken ausgenutzt werden), EU-KEV (neu als ausgenutzt gemeldet) und Microsoft (ausgenutzte Lücken im letzten Patch Day). Warnungen: CERT-Bund (neue kritische und hohe Warnungen, 30 Tage) und NCSC-NL (neue Advisories, 30 Tage). Angriffsaktivität: DShield (angreifende Quellen je Tag im weltweiten Sensornetz des SANS Internet Storm Center) und Ransomware (neue Opfer-Einträge auf den Leak-Seiten der Täter in 30 Tagen, gezählt von RansomLook). Externe Einschätzungen: BSI Cyber Index und SANS Infocon. Jeder Baustein wird an seiner eigenen Schwelle gemessen, dem oberen Viertel seiner Historie. Erst wird je Gruppe gemittelt, dann über die Gruppen. 50 heißt: die Schwellen sind im Schnitt erreicht.</p>
-      <h4 class="mono faq-q" data-t="f2q">Woher kommen die Daten?</h4>
+      <h3 class="mono faq-q" data-t="f2q">Woher kommen die Daten?</h3>
       <p class="dim faq-a" data-t="f2a">Aus öffentlichen Quellen, täglich abgerufen: CISA-KEV, CVE-Liste, EU-KEV (ENISA), Microsoft MSRC, CERT-Bund, NCSC-NL, BSI Cyber Index, SANS ISC (Infocon und DShield) und RansomLook. Alle zehn Bausteine gehen in den Score ein. Jeder Wert nennt Quelle und Stand.</p>
-      <h4 class="mono faq-q" data-t="f3q">Was sind KEV und CISA?</h4>
+      <h3 class="mono faq-q" data-t="f3q">Was sind KEV und CISA?</h3>
       <p class="dim faq-a" data-t="f3a">CISA ist die US-Behörde für Cybersicherheit. KEV (Known Exploited Vulnerabilities) ist ihr Katalog von Schwachstellen, deren Ausnutzung in der Praxis belegt ist. Aufnahme heißt also: nachweislich ausgenutzt, nicht nur theoretisch gefährlich (anders als der CVSS-Schweregrad oder die EPSS-Wahrscheinlichkeit). Einschränkung: Es ist die US-Sicht, und es zählt nur, was die CISA aufnimmt.</p>
-      <h4 class="mono faq-q" data-t="f4q">Was sind die Schwellenwerte, und wer legt sie fest?</h4>
+      <h3 class="mono faq-q" data-t="f4q">Was sind die Schwellenwerte, und wer legt sie fest?</h3>
       <p class="dim faq-a" data-t="f4a">Es gibt keine amtlichen oder genormten Schwellen. Wir haben sie selbst festgelegt, aus der Verteilung der 30-Tage-Zählung über 36 Monate: Für den Baustein KEV-Menge ergibt das 75. Perzentil (25 Einträge) „erhöht“, das 90. Perzentil (32) „hoch“; sind mindestens 5 der Einträge in Ransomware-Kampagnen genutzt, steigt die Stufe des Bausteins um eine. Die anderen Bausteine haben eigene feste Regeln (RULES.md). Die Werte sind fest, stehen mit Begründung in config/regeln.json und werden von Hand neu geprüft. Jede Änderung ist im Verlauf des Repos sichtbar, Einwände gern als Issue auf GitHub.</p>
-      <h4 class="mono faq-q" data-t="f5q">Heißt „hoch“, dass ich angegriffen werde?</h4>
+      <h3 class="mono faq-q" data-t="f5q">Heißt „hoch“, dass ich angegriffen werde?</h3>
       <p class="dim faq-a" data-t="f5a">Nein. Die Stufe gilt allgemein, nicht für einen Sektor oder eine Organisation, und sie sagt nichts voraus. Ob eine Lücke dich betrifft, hängt vom eigenen Bestand ab. Dafür gibt es unter „neu“ die Liste der frisch aufgenommenen Einträge zum Abgleich.</p>
-      <h4 class="mono faq-q" data-t="f6q">Was ist die Schwäche dieser Methode?</h4>
+      <h3 class="mono faq-q" data-t="f6q">Was ist die Schwäche dieser Methode?</h3>
       <p class="dim faq-a" data-t="f6a">Die Skala ist relativ und folgt den Quellen: Wird die CISA insgesamt aktiver, erreicht die KEV-Menge häufiger ihre Marken, ohne dass sich die Lage im absoluten Sinn ändert. Darum die lange Basis von 36 Monaten und die Prüfung von Hand. Außerdem zählt der Score nur, was gemeldet wird, nicht, was unentdeckt ausgenutzt wird.</p>
-      <h4 class="mono faq-q" data-t="f7q">Wie belastbar ist der Score?</h4>
+      <h3 class="mono faq-q" data-t="f7q">Wie belastbar ist der Score?</h3>
       <p class="dim faq-a" data-t="f7a">Er ist ein eigenes Modell, kein amtliches Maß: Die Bausteine haben verschiedene Zeiträume und mischen Messungen mit Einschätzungen, das Gewicht ist gleich und noch nicht begründet. Die Stufengrenzen (35, 50, 64, 80) sind vorläufig und am Verlauf der KEV-Menge der letzten 36 Monate ausgerichtet. Der Tagesstand des vollen Pegels wird seit dem 25.11.2026 gespeichert, der Verlauf davor ist aus Archivdaten rückgerechnet; nach etwa 90 Tagen leiten wir die Grenzen aus der eigenen Verteilung neu ab. Bis dahin ist er ein Gesamteindruck, kein objektives Maß.</p>
-      <h4 class="mono faq-q" data-t="f8q">Was bedeuten Prognose und EPSS?</h4>
+      <h3 class="mono faq-q" data-t="f8q">Was bedeuten Prognose und EPSS?</h3>
       <p class="dim faq-a" data-t="f8a">Die Prognose zeigt Schwachstellen, die noch nicht im KEV stehen, aber laut EPSS (FIRST) wahrscheinlich bald ausgenutzt werden. Sie beeinflusst die Stufe nicht. Ob sie stimmt, prüft die Seite selbst: Die Trefferquote erscheint, sobald genug Prognosen 30 Tage alt sind.</p>
-      <h4 class="mono faq-q nur-de">Warum steht im Logo manchmal ein [p]?</h4>
+      <h3 class="mono faq-q nur-de">Warum steht im Logo manchmal ein [p]?</h3>
       <p class="dim faq-a nur-de">Ein Augenzwinkern: An manchen Tagen wird die Lage zur Plage. Wer am Rechner mit der Maus über das Logo fährt, liest deshalb „cyber[p]lage“, und die Seite erreichst du auch über cyberplage.org. Mit dem Pegel hat das nichts zu tun. Die Hauptadresse bleibt cyberlage.org.</p>
     </details>
     <details class="akk" id="i-methode"><summary class="mono" data-t="i_methode">methode</summary>

@@ -1115,3 +1115,4 @@ html[lang="en"] .nur-de{display:none}
   .nm.offen .nm-k::before{transform:rotate(180deg)}
 }
 .dd>summary:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);letter-spacing:0}

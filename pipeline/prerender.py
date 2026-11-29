@@ -173,7 +173,7 @@ def englisch(s, lage):
         if n != 1:
             raise ValueError("englische Seite: Muster fehlt: " + muster[:40])
     # Was es nur auf Deutsch gibt (Klasse nur-de), steht in der englischen Seite gar nicht erst drin
-    s = re.sub(r'[ \t]*<(h4|p|li|div)\b[^>]*\bclass="[^"]*\bnur-de\b[^"]*"[^>]*>.*?</\1>\n?', "", s, flags=re.S)
+    s = re.sub(r'[ \t]*<(h3|h4|p|li|div)\b[^>]*\bclass="[^"]*\bnur-de\b[^"]*"[^>]*>.*?</\1>\n?', "", s, flags=re.S)
     s = s.replace('<a href="/audit/"', '<a href="/en/audit/"')  # Menüpunkt Audit zeigt auf die englische Seite
     s = s.replace('<a href="/links/"', '<a href="/en/links/"')  # Menüpunkt Links zeigt auf die englische Seite
     s = re.sub(r"<!--sg-start-->.*?<!--sg-end-->", lambda m: "<!--sg-start-->" + siegel_fuss(True) + "<!--sg-end-->", s, count=1, flags=re.S)

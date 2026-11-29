@@ -93,7 +93,7 @@
   function stoppe(o) { if (!o) return; clearInterval(o.timer); o.timer = null; o.cx.clearRect(0, 0, o.cv.width, o.cv.height); }
   function regen() {
     if (ruhe) return;
-    var m = document.querySelector("header.marke, header.kopf");
+    var m = document.querySelector("header.kopfzeile .marke, header.marke, header.kopf");
     if (m) { if (!kopf) kopf = neu("matrix-regen", m, false); starte(kopf, stufe === 2 ? 55 : 70); }
     if (stufe === 2) { if (!voll) voll = neu("matrix-voll", document.body, true); starte(voll, 80); } else stoppe(voll);
   }

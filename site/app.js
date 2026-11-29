@@ -199,6 +199,8 @@
     }
     var ls = document.querySelector('[data-t="l_stufe"]');
     if (ls && d.pegel && d.pegel.modell) ls.textContent = pick("dreier-pegel " + d.pegel.modell + " · von dreier labs · weltweit", "dreier gauge " + d.pegel.modell + " · by dreier labs · worldwide");
+    var rkh = document.querySelector('[data-t="rd_kon_h"]');  // die Überschrift der Bausteine nennt dieselbe Modellversion wie die Pegel-Karte
+    if (rkh && d.pegel && d.pegel.modell) rkh.textContent = pick("Bausteine des Dreier-Pegels " + d.pegel.modell, "Components of the Dreier Gauge " + d.pegel.modell);
     var rv = document.querySelector('[data-t="r_rscore"]');
     if (rv && d.pegel && d.pegel.modell) rv.textContent = pick("Dreier-Pegel " + d.pegel.modell + " im Verlauf · 3 Jahre", "Dreier Gauge " + d.pegel.modell + " over time · 3 years");
     window.DP = hatStufe ? name + (d.pegel && typeof d.pegel.wert === "number" ? " " + d.pegel.wert : "") : "";
@@ -763,9 +765,10 @@
     var prl = (((d.patches || {}).prioritaet || {}).liste) || [], prn = {}; prl.forEach(function (p) { prn[p.bereich] = (prn[p.bereich] || 0) + 1; });
     /* Zwei Zahlen je Knopf: Einträge in „Diese Woche zuerst patchen“ und neu im KEV (30 Tage) */
     function knopfText(k, name, patch, kev) {
+      /* Der vorgelesene Name enthält den sichtbaren Text (WCAG 2.5.3): die Erklärung der beiden Zahlen steht unsichtbar im Knopf, nicht in einem abweichenden aria-label */
       k.textContent = ""; k.appendChild(document.createTextNode(name + " "));
-      var z = el("span", "b-z"); z.appendChild(el("b", patch ? "rw" : "", String(patch))); z.appendChild(document.createTextNode(" · " + kev)); k.appendChild(z);
-      k.setAttribute("aria-label", name + pick(": " + patch + " zuerst patchen, " + kev + " neu angegriffen", ": " + patch + " to patch first, " + kev + " newly attacked"));
+      var z = el("span", "b-z"); z.appendChild(el("b", patch ? "rw" : "", String(patch))); z.appendChild(el("span", "sr", pick(" zuerst patchen,", " to patch first,")));
+      z.appendChild(document.createTextNode(" · " + kev)); z.appendChild(el("span", "sr", pick(" neu angegriffen", " newly attacked"))); k.appendChild(z);
     }
     var bt = el("div", "p-btns mono b-btns"); bt.setAttribute("role", "group"); bt.setAttribute("aria-label", pick("Bereich", "Area")); box.appendChild(bt);
     var leg = el("p", "mono dim fine b-leg"); leg.appendChild(document.createTextNode(pick("Zahlen je Bereich: ", "Figures per area: "))); leg.appendChild(el("b", "rw", pick("zuerst patchen", "patch first"))); leg.appendChild(document.createTextNode(pick(" · neu angegriffen (CISA-KEV, 30 Tage)", " · newly attacked (CISA KEV, 30 days)"))); box.appendChild(leg);
@@ -1386,7 +1389,7 @@
     if (!qs.length) { box.hidden = true; return; }
     box.textContent = "";
     box.appendChild(el("h3", "mono rd-t", titel));
-    var tw = el("div", "tabelle"); tw.setAttribute("role", "region"); tw.tabIndex = 0;
+    var tw = el("div", "tabelle"); tw.setAttribute("role", "region"); tw.setAttribute("aria-label", titel); tw.tabIndex = 0;
     var t = el("table", ""); var th = el("tr", "");
     [pick("Quelle", "Source"), pick("neu 7 Tage", "new 7 days"), pick("neu 30 Tage", "new 30 days"), pick("davon kritisch", "of them critical"), pick("CVEs 30 Tage", "CVEs 30 days"), pick("Stand", "as of")].forEach(function (h) { th.appendChild(el("th", "", h)); });
     t.appendChild(el("thead", "")).appendChild(th);

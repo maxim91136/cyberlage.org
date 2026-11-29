@@ -210,15 +210,19 @@
     if (!START || EN_PFAD || (navigator.language || "de").slice(0, 2) === "de") return;
     try { if (localStorage.getItem("cl_en_zeile") === "aus") return; } catch (e) { }
     var z = document.createElement("div"), a = document.createElement("a"), x = document.createElement("button");
-    z.className = "en-zeile mono"; z.lang = "en"; z.setAttribute("role", "note"); z.appendChild(document.createTextNode("This page is available in English. "));
+    z.className = "en-zeile mono"; z.lang = "en"; z.setAttribute("role", "region"); z.setAttribute("aria-label", "Language"); z.appendChild(document.createTextNode("This page is available in English. "));
     a.href = "/en/" + location.search + location.hash; a.textContent = "Switch to English"; a.hreflang = "en"; z.appendChild(a);
     x.type = "button"; x.textContent = "\u00d7"; x.setAttribute("aria-label", "Hide this note");
     x.addEventListener("click", function () { try { localStorage.setItem("cl_en_zeile", "aus"); } catch (e) { } z.parentNode.removeChild(z); });
-    z.appendChild(x); document.body.insertBefore(z, document.body.firstChild);
+    z.appendChild(x);
+    var sk = document.querySelector("a.skip");  // der Sprunglink „Zum Inhalt“ bleibt das Erste auf der Seite
+    document.body.insertBefore(z, sk ? sk.nextSibling : document.body.firstChild);
   })();
   var b = document.getElementById("sprache");
   if (b) {
     b.textContent = L === "de" ? "EN" : "DE";
+    b.setAttribute("aria-label", L === "de" ? "EN: Switch to English" : "DE: Auf Deutsch wechseln");  // der vorgelesene Name beginnt mit dem sichtbaren Text (WCAG 2.5.3)
+    b.lang = L === "de" ? "en" : "de";
     b.addEventListener("click", function () {
       try { localStorage.setItem("lang", L === "de" ? "en" : "de"); } catch (e) { }
       if (START) location.href = (L === "de" ? "/en/" : "/") + location.search + location.hash; else location.reload();
