@@ -1528,7 +1528,7 @@ class LinkMenue(unittest.TestCase):
         im_pegel = {x["url"] for x in links if x.get("im_pegel")}
         for datei in ("index.html", "en/index.html"):
             seite = (wurzel / "site" / datei).read_text(encoding="utf-8")
-            box = re.search(r'id="n-links">/links</a><span class="nm">.*?<span class="nm-box">(.*?)</span></span>', seite, flags=re.S).group(1)
+            box = re.search(r'id="n-links">/links</a><span class="nm nm-mob">.*?<span class="nm-box">(.*?)</span></span>', seite, flags=re.S).group(1)
             ziele = re.findall(r'href="([^"]+)"', box)
             self.assertEqual(set(z for z in ziele if z.startswith("http")), im_pegel, datei)
             self.assertEqual(ziele[-1], "/en/links/" if datei.startswith("en") else "/links/")

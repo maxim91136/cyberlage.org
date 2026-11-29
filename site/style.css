@@ -1097,3 +1097,11 @@ html[lang="en"] .nur-de{display:none}
 /* Vergleich mit gestern unter der Stufe; Hinweis auf neue Daten unter dem Stand */
 .stufe-vortag{margin:8px 0 0;font-size:var(--t-klein,14px);line-height:1.5;color:var(--dim);max-width:42em}
 .neu-daten{margin:5px 0 0;color:var(--amber,#e3b341)}.neu-daten .b-mehr{margin:0 0 0 8px}
+/* Handy-Menü: unter /links stehen die fünf Quellen aus dem Pegel als kurze Zeile; der Rest über /links */
+@media (max-width:899px){
+  .leiste.menue-offen .nm.nm-mob{display:block;grid-column:1/-1;margin:-2px 0 0}
+  .nm-mob .nm-k{display:none}
+  .nm-mob .nm-box{display:flex;flex-wrap:wrap;gap:5px 8px;position:static;padding:0;border:0;background:none;box-shadow:none;min-width:0}
+  .nm-mob .nm-box a{padding:8px 10px;min-height:36px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--text);text-decoration:none}
+  .nm-mob .nm-box a:last-child{display:none}
+}
