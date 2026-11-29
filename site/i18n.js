@@ -34,6 +34,7 @@
     h_titel: "A cyber threat seismograph. <br>Worldwide, rule-based, openly sourced.",
     h_lead: "Worldwide, across all vendors: the Dreier Gauge combines ten components under open rules into one score from 0 to 100. Like a seismograph it shows the situation, it predicts nothing. A score of its own by Dreier Labs, no statement about any one country or sector. Made for everyone who protects systems, from the admin to the security team.",
     tg_btn: "Subscribe to the Telegram channel",
+    eb_btn: "Embed the gauge: copy code", eb_txt: "a small image with level, value and date for an intranet or wiki. It is renewed with every data run.", eb_bild: "View image",
     rss_btn: "Copy the RSS feed address",
     rss_txt: "paste it into your feed reader (Feedly, Inoreader, NetNewsWire), no account needed.", rss_roh: "raw file",
     tg_txt: "one daily report; instant messages only for a level change or a ransomware alert.",

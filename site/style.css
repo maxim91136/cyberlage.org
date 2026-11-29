@@ -1094,3 +1094,6 @@ html[lang="en"] .nur-de{display:none}
 .nf-frage[hidden]{display:none}
 .nf .nf-q{color:var(--dim);font-size:var(--t-klein,14px)}
 .nf .nf-a{font-size:clamp(18px,4.4vw,22px);font-weight:600}
+/* Vergleich mit gestern unter der Stufe; Hinweis auf neue Daten unter dem Stand */
+.stufe-vortag{margin:8px 0 0;font-size:var(--t-klein,14px);line-height:1.5;color:var(--dim);max-width:42em}
+.neu-daten{margin:5px 0 0;color:var(--amber,#e3b341)}.neu-daten .b-mehr{margin:0 0 0 8px}

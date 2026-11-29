@@ -572,6 +572,47 @@ def _logbuch(ergebnis):
     ergebnis["logbuch"] = sorted(lb.get("eintraege", []), key=lambda e: e["datum"], reverse=True)[:40]
 
 
+def vortag(stand, score_reihe, baustein_reihe, mcfg):
+    """Vergleich mit dem Kalendertag davor: Pegel gestern und die Bausteine, die sich am stärksten bewegt haben.
+
+    Nur aus gespeicherten Tageswerten desselben Modells; fehlt der Vortag, gibt es keinen Vergleich (None).
+    Die Ausschläge werden wie im Pegel an der Obergrenze gekappt: Bewegung darüber ändert den Pegel nicht."""
+    heute, gestern = stand.isoformat(), (stand - timedelta(days=1)).isoformat()
+    sw = {x.get("stand"): x for x in score_reihe or []}
+    bw = {x.get("stand"): x for x in baustein_reihe or []}
+    sh, sg, bh, bg = sw.get(heute), sw.get(gestern), bw.get(heute), bw.get(gestern)
+    if not (sh and sg and bh and bg) or not isinstance(sg.get("wert"), (int, float)) or not isinstance(sh.get("wert"), (int, float)):
+        return None
+    if len({sh.get("modell"), sg.get("modell"), bh.get("modell"), bg.get("modell")}) != 1:
+        return None
+    ober = mcfg.get("obergrenze")
+    bew = []
+    for b in mcfg.get("bausteine", []):
+        if b.get("status") != "aktiv":
+            continue
+        h, g = (bh.get("aktiv") or {}).get(b["id"]), (bg.get("aktiv") or {}).get(b["id"])
+        if not isinstance(h, (int, float)) or not isinstance(g, (int, float)):
+            continue
+        if isinstance(ober, (int, float)):
+            h, g = min(h, ober), min(g, ober)
+        d = round(h - g, 2)
+        if d:
+            bew.append({"id": b["id"], "name": b.get("kurz") or b["name"], "name_en": b.get("kurz") or b["name_en"], "heute": round(h, 2), "gestern": round(g, 2), "delta": d})
+    bew.sort(key=lambda x: (-abs(x["delta"]), x["id"]))
+    return {"stand": gestern, "wert": sg["wert"], "delta": sh["wert"] - sg["wert"], "bewegung": bew[:3]}
+
+
+def _vortag(ergebnis, stand):
+    """Vortagsvergleich in den Pegel schreiben, wenn die Tageswerte von gestern vorliegen."""
+    pg = ergebnis.get("pegel")
+    if not isinstance(pg, dict) or not isinstance(pg.get("wert"), (int, float)):
+        return
+    v = vortag(stand, (lese_optional(WURZEL / "data" / "radar" / "score.json") or {}).get("reihe"),
+               (lese_optional(WURZEL / "data" / "radar" / "bausteine.json") or {}).get("reihe"), lese_optional(WURZEL / "config" / "modell.json") or {})
+    if v:
+        pg["vortag"] = v
+
+
 def _schmale_pegelreihe(ergebnis):
     """Lange Tagesreihe des Pegels spaltenweise ablegen."""
     pg = ergebnis.get("pegel") or {}
@@ -625,6 +666,7 @@ def main(argv):
     ziel = WURZEL / "site" / "data" / "lage.json"
     ziel.parent.mkdir(parents=True, exist_ok=True)
     _logbuch(ergebnis)
+    _vortag(ergebnis, stand)
     _schmale_pegelreihe(ergebnis)
     ziel.write_text(json.dumps(ergebnis, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     _status_schreiben(ergebnis)

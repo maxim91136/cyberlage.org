@@ -188,6 +188,38 @@ def englisch(s, lage):
     return kopf(s, lage, en=True)
 
 
+PEGEL_FARBEN = {"ruhig": "#6fe0a0", "unauffaellig": "#a6f0c4", "angespannt": "#e3b341", "hoch": "#ff8a7a", "ausserordentlich": "#ff3b5c"}
+
+
+def pegel_svg(lage, en=False):
+    """Pegel zum Einbetten: kleines Bild mit Stufe, Wert und Stand. Ohne Bewertung steht das im Bild, kein alter Wert."""
+    pg = lage.get("pegel") or {}
+    st = pg.get("stufe") or {}
+    wert, stand = pg.get("wert"), str(lage.get("stand") or "")
+    ok = isinstance(wert, (int, float)) and st.get("ampel") in PEGEL_FARBEN and re.fullmatch(r"\d{4}-\d{2}-\d{2}", stand)
+    farbe = PEGEL_FARBEN[st["ampel"]] if ok else "#8a99a6"
+    if ok:
+        j, m, t = stand.split("-")
+        tag = ("%d %s %s" % (int(t), ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")[int(m) - 1], j)) if en else "%s.%s.%s" % (t, m, j)
+        gross = "%d · %s" % (wert, st["name_en"] if en else st["name"])
+        klein = ("as of %s · cyberlage.org" if en else "Stand %s · cyberlage.org") % tag
+        titel = ("Dreier Gauge %d of 100, level %s, as of %s" if en else "Dreier-Pegel %d von 100, Stufe %s, Stand %s") % (wert, st["name_en"] if en else st["name"], tag)
+    else:
+        gross = "no rating" if en else "keine Bewertung"
+        klein = "cyberlage.org"
+        titel = "Dreier Gauge: no rating available" if en else "Dreier-Pegel: keine Bewertung verfügbar"
+    kopf = "Cyber threat level · Dreier Gauge" if en else "Cyber-Bedrohungslage · Dreier-Pegel"
+    mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="72" viewBox="0 0 320 72" role="img" aria-labelledby="t">'
+            '<title id="t">%s</title>'
+            '<rect x=".5" y=".5" width="319" height="71" rx="6" fill="#06090b" stroke="#1d262e"/>'
+            '<rect x=".5" y=".5" width="5" height="71" rx="2" fill="%s"/>'
+            '<text x="18" y="20" fill="#8a99a6" font-family="%s" font-size="11">%s</text>'
+            '<text x="18" y="45" fill="%s" font-family="%s" font-size="22" font-weight="700">%s</text>'
+            '<text x="18" y="62" fill="#8a99a6" font-family="%s" font-size="11">%s</text>'
+            '</svg>\n') % (html.escape(titel), farbe, mono, html.escape(kopf), farbe, mono, html.escape(gross), mono, html.escape(klein))
+
+
 def sitemap(lage, berichte=()):
     """Nur die Adressen, die im Index stehen sollen; lastmod für die beiden Startseiten ist der Stand der Daten.
     berichte: [(pfad_de, pfad_en, lastmod oder None)] aus berichtseiten.schreibe."""
@@ -238,6 +270,8 @@ def main():
         bs += linkseiten.schreibe(WURZEL)  # Linkseite aus data/links.json
     except (OSError, ValueError, KeyError) as err:
         print("Hinweis: Linkseite nicht geschrieben:", err)
+    (WURZEL / "site" / "pegel.svg").write_text(pegel_svg(lage), encoding="utf-8")  # Pegel zum Einbetten
+    (WURZEL / "site" / "en" / "pegel.svg").write_text(pegel_svg(lage, en=True), encoding="utf-8")
     (WURZEL / "site" / "sitemap.xml").write_text(sitemap(lage, bs), encoding="utf-8")
     (WURZEL / "site" / "RULES.md").write_text((WURZEL / "RULES.md").read_text(encoding="utf-8"), encoding="utf-8")  # Regeln auch unter cyberlage.org/RULES.md
     (WURZEL / "site" / "data" / "sources.csv").write_text((WURZEL / "data" / "sources.csv").read_text(encoding="utf-8"), encoding="utf-8")  # Quellenliste öffentlich

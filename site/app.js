@@ -222,6 +222,20 @@
       }
     }
 
+    /* Vergleich mit gestern: nur wenn der Datenlauf die Tageswerte von gestern mitliefert (pegel.vortag) */
+    var vt = $("stufe-vortag"), vg = d.pegel && d.pegel.vortag;
+    if (vt) {
+      vt.hidden = !(vg && typeof vg.wert === "number" && typeof d.pegel.wert === "number");
+      if (!vt.hidden) {
+        var dv = d.pegel.wert - vg.wert, bw = (vg.bewegung || []).slice(0, 2).map(function (b) { return pick(b.name, b.name_en) + " (" + (b.delta > 0 ? pick("gestiegen", "up") : pick("gesunken", "down")) + ")"; });
+        vt.textContent = pick("Gestern " + vg.wert + ", heute " + d.pegel.wert, "Yesterday " + vg.wert + ", today " + d.pegel.wert)
+          + " (" + (dv === 0 ? pick("unverändert", "unchanged") : (dv > 0 ? "+" : "−") + Math.abs(dv)) + ")."
+          + (bw.length ? pick(" Am stärksten bewegt: ", " Moved most: ") + bw.join(pick(" und ", " and ")) + "." : "");
+      }
+    }
+    /* Selbst-Aktualisierung: merkt sich, von wann die geladenen Daten sind */
+    datenStand = (d.radar && d.radar.abgerufen_am) || d.stand || null;
+
     var k = d.kev || {};
     $("k7").textContent = zahl(k.neu_7_tage);
     $("k30").textContent = zahl(k.neu_30_tage);
@@ -515,6 +529,44 @@
       return r;
     }), 8);
   }
+
+  /* Eine offene Seite soll nicht veralten: Bei Rückkehr zum Tab und alle 30 Minuten wird die kleine Statusdatei gelesen.
+     Gibt es neuere Daten, lädt die Seite neu, wenn gerade niemand liest (oben, kein Teil aufgeklappt, 5 Minuten keine Eingabe),
+     zum Beispiel auf einem Wandbildschirm. Sonst erscheint nur ein Hinweis mit Knopf. */
+  var datenStand = null;
+  (function () {
+    var letzteEingabe = Date.now(), letztePruefung = 0, hinweis = $("neu-daten");
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, function () { letzteEingabe = Date.now(); }, { passive: true }); });
+    function ruhig() { return Date.now() - letzteEingabe > 5 * 60000 && window.scrollY < 200 && !document.querySelector("details.teil[open], .guide[open], .dd[open], #radar[open]"); }
+    function pruefe() {
+      if (!datenStand || document.hidden || Date.now() - letztePruefung < 60000) return;
+      letztePruefung = Date.now();
+      fetch("/data/status.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (s) {
+        var neu = s && (s.abgerufen_am || s.stand);
+        if (!neu || neu === datenStand || String(neu) < String(datenStand)) return;
+        if (ruhig()) { location.reload(); return; }
+        if (hinweis && hinweis.hidden) {
+          hinweis.textContent = pick("Neue Daten liegen vor. ", "New data is available. ");
+          var kn = el("button", "mono b-mehr", pick("Jetzt laden", "Load now")); kn.type = "button"; kn.addEventListener("click", function () { location.reload(); });
+          hinweis.appendChild(kn); hinweis.hidden = false;
+        }
+      }).catch(function () { });
+    }
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) pruefe(); });
+    setInterval(pruefe, 30 * 60000);
+    window.__pruefeNeu = pruefe;  // für den Klicktest
+  })();
+
+  (function () {
+    var b = $("einbett-kopieren"); if (!b) return;
+    var bild = $("einbett-bild"); if (bild) bild.href = pick("/pegel.svg", "/en/pegel.svg");
+    b.addEventListener("click", function () {
+      var en = pick("", "en/"), code = '<a href="https://cyberlage.org/' + en + '"><img src="https://cyberlage.org/' + en + 'pegel.svg" width="320" height="72" alt="' + pick("Dreier-Pegel von cyberlage.org: aktuelle Stufe der Cyber-Bedrohungslage", "Dreier Gauge by cyberlage.org: current cyber threat level") + '"></a>';
+      var t = $("einbett-btn"), ok = function () { t.textContent = pick("Kopiert – jetzt in die Seite einfügen", "Copied – now paste it into your page"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, function () { window.location.href = pick("/pegel.svg", "/en/pegel.svg"); });
+      else window.location.href = pick("/pegel.svg", "/en/pegel.svg");
+    });
+  })();
 
   (function () {
     var b = $("rss-kopieren"); if (!b) return;

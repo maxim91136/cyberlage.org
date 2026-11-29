@@ -42,7 +42,7 @@
         // Abstand nach unten: Die Stufe beginnt bei der Grenze selbst (z. B. „hoch“ ab 64), 65 liegt also 1 darüber
         if (ix > 0) { var ub = sc.wert - st0[ix - 1].bis, gz = st0[ix - 1].bis; teile.push(ub === 0 ? pick("genau an der Schwelle zu „" + st0[ix].name + "“ (" + gz + ")", "exactly at the threshold to “" + st0[ix].name_en + "” (" + gz + ")") : pick(ub + " über der Schwelle zu „" + st0[ix].name + "“ (" + gz + ")", ub + " above the threshold to “" + st0[ix].name_en + "” (" + gz + ")")); }
         var lv = ((window.__pegel || {}).reihe_k || {}).live || {}, tg = Object.keys(lv).sort(), gest = tg.length > 1 ? lv[tg[tg.length - 2]][0] : null;
-        if (typeof gest === "number") teile.push(pick("am Vortag " + gest, "previous day " + gest));
+        if (typeof gest === "number" && !(window.__pegel || {}).vortag) teile.push(pick("am Vortag " + gest, "previous day " + gest));  // steht sonst in der Zeile „Gestern …, heute …“ darüber
         if (teile.length) tx.appendChild(el("span", "mono", pick("Abstand: ", "Margin: ") + teile.join(" · ")));
         var rk9 = (window.__pegel || {}).reihe_k, a9 = rk9 && rk9.a ? rk9.a.slice(-90) : [];
         if (a9.length > 20) {
