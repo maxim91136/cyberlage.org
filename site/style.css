@@ -1129,3 +1129,18 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
   .ln-k{display:grid;grid-template-columns:minmax(240px,32%) minmax(0,1fr);gap:2px 21px;align-items:start}
   .ln-k h3{grid-column:1;grid-row:1}.ln-meta{grid-column:1;grid-row:2;margin:0}.ln-text{grid-column:2;grid-row:1/span 2;margin:0;max-width:78ch}
 }
+/* Handy: oben kompakter, damit der Pegel früher im Bild ist (Terminkarten einzeilig, weniger Leerraum um Logo, Menü und Einleitung). */
+@media (max-width:600px){
+  .bd{padding:5px 12px;gap:8px}
+  .bd-x{padding:4px 9px}
+  .bd-x .bd-n{-webkit-line-clamp:1}
+  .bd-tg{font-size:19px}
+  .menue-knopf{margin:4px 12px;min-height:40px}
+  .marke{padding:8px 18px 4px}
+  .guide-wrap{padding-bottom:4px}
+  .guide>summary{padding:5px 14px}
+  .hero{padding-top:8px;padding-bottom:6px}
+  .hero .blau{margin-top:8px}
+}
+@media (max-width:600px){.bd-h{display:none}.bd-r{max-width:300px}.bd-x .bd-n{display:block;white-space:nowrap;text-overflow:ellipsis}}
+@media (max-width:600px){.hero{padding-bottom:0}#lage{padding-top:4px}#lage-box{padding-top:18px}}
