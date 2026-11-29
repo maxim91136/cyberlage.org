@@ -1,10 +1,10 @@
 {
-  "abgerufen_am": "2026-11-29T14:29:33+00:00",
+  "abgerufen_am": "2026-11-29T16:12:35+00:00",
   "fenster_tage": 14,
-  "geprueft": 7474,
+  "geprueft": 7550,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 15,
-  "epss_datum": "2026-11-28",
+  "epss_datum": "2026-11-29",
   "liste": [
     {
       "cve": "CVE-2026-115560",
@@ -19,7 +19,7 @@
     {
       "cve": "CVE-2026-114938",
       "epss": 0.72539,
-      "perzentil": 0.99603,
+      "perzentil": 0.99602,
       "veroeffentlicht": "2026-11-17",
       "cvss": 8.1,
       "beschreibung": "Vulnerability in the Oracle Java SE, Oracle GraalVM for JDK, Oracle GraalVM Enterprise Edition product of Oracle Java SE (component: Compiler).",
@@ -29,7 +29,7 @@
     {
       "cve": "CVE-2026-123007",
       "epss": 0.46134,
-      "perzentil": 0.99104,
+      "perzentil": 0.99105,
       "veroeffentlicht": "2026-11-18",
       "cvss": 9.2,
       "beschreibung": "This issue affects NGINX Plus or NGINX Open Source configurations that use HTTP/2.",
@@ -59,7 +59,7 @@
     {
       "cve": "CVE-2026-126714",
       "epss": 0.316,
-      "perzentil": 0.98693,
+      "perzentil": 0.98694,
       "veroeffentlicht": "2026-11-19",
       "cvss": 9.2,
       "beschreibung": "Partially overwritten session files can lead to remote code execution.",
@@ -89,7 +89,7 @@
     {
       "cve": "CVE-2026-123633",
       "epss": 0.22445,
-      "perzentil": 0.9821,
+      "perzentil": 0.98211,
       "veroeffentlicht": "2026-11-18",
       "cvss": 9.2,
       "beschreibung": "When NGINX Plus or NGINX Open Source is configured to use HTTP/2 for client connections and proxy client requests to a backend, a specially crafted request can result in…",
