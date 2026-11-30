@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2026-11-30T14:12:34+00:00",
+  "abgerufen_am": "2026-11-30T16:12:36+00:00",
   "fenster_tage": 14,
-  "geprueft": 7390,
+  "geprueft": 7562,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 15,
-  "epss_datum": "2026-11-29",
+  "epss_datum": "2026-11-30",
   "liste": [
     {
       "cve": "CVE-2026-115560",
       "epss": 0.86584,
-      "perzentil": 0.99825,
+      "perzentil": 0.99824,
       "veroeffentlicht": "2026-11-19",
       "cvss": 9.2,
       "beschreibung": "Session serializer mismatch can lead to remote code execution.",
@@ -29,7 +29,7 @@
     {
       "cve": "CVE-2026-123007",
       "epss": 0.46134,
-      "perzentil": 0.99105,
+      "perzentil": 0.99104,
       "veroeffentlicht": "2026-11-18",
       "cvss": 9.2,
       "beschreibung": "This issue affects NGINX Plus or NGINX Open Source configurations that use HTTP/2.",
@@ -39,7 +39,7 @@
     {
       "cve": "CVE-2026-129289",
       "epss": 0.44302,
-      "perzentil": 0.99063,
+      "perzentil": 0.99062,
       "veroeffentlicht": "2026-11-19",
       "cvss": 9.2,
       "beschreibung": "PHP-FPM request smuggling through an unread HTTP request body.",
@@ -59,7 +59,7 @@
     {
       "cve": "CVE-2026-126714",
       "epss": 0.316,
-      "perzentil": 0.98694,
+      "perzentil": 0.98693,
       "veroeffentlicht": "2026-11-19",
       "cvss": 9.2,
       "beschreibung": "Partially overwritten session files can lead to remote code execution.",
@@ -69,7 +69,7 @@
     {
       "cve": "CVE-2026-95643",
       "epss": 0.26985,
-      "perzentil": 0.98491,
+      "perzentil": 0.9849,
       "veroeffentlicht": "2026-11-18",
       "cvss": 9.1,
       "beschreibung": "Zohocorp Manageengine DDI Central build below 6500 are affected by a authenticated PowerShell command injection vulnerability in the Telnet connectivity feature, allowin…",
@@ -89,7 +89,7 @@
     {
       "cve": "CVE-2026-123633",
       "epss": 0.22445,
-      "perzentil": 0.98211,
+      "perzentil": 0.9821,
       "veroeffentlicht": "2026-11-18",
       "cvss": 9.2,
       "beschreibung": "When NGINX Plus or NGINX Open Source is configured to use HTTP/2 for client connections and proxy client requests to a backend, a specially crafted request can result in…",
@@ -99,7 +99,7 @@
     {
       "cve": "CVE-2026-129474",
       "epss": 0.21169,
-      "perzentil": 0.98115,
+      "perzentil": 0.98116,
       "veroeffentlicht": "2026-11-19",
       "cvss": 9.2,
       "beschreibung": "Use-after-free in magic method backtraces can lead to remote code execution.",
