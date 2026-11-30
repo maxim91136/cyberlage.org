@@ -3,10 +3,18 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-11-30T08:12:32+00:00",
-  "anzahl": 704
+  "abgerufen_am": "2026-11-30T10:12:39+00:00",
+  "anzahl": 705
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-4567",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Budibase: Mehrere Schwachstellen",
+   "datum": "2026-11-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4567"
+  },
   {
    "id": "WID-SEC-2026-4846",
    "schwere": "mittel",
