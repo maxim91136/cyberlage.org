@@ -1201,3 +1201,10 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
   .guide-audio>.guide-blatt~p{grid-column:2;grid-row:5}
   .guide-audio audio,.guide-blatt a{max-width:none}
 }
+/* Schaubild groß in der Seite: füllt das Fenster, „Schließen“ bleibt oben stehen; am Handy lässt sich das Bild seitlich schieben. */
+.blatt-dlg{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--text);overflow:auto}
+.blatt-dlg::backdrop{background:rgba(0,0,0,.8)}
+.blatt-dlg img{display:block;width:max(100%,900px);height:auto;margin:0 auto}
+.blatt-zu{position:sticky;top:0;left:0;z-index:1;display:block;width:100%;min-height:44px;padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--green);font-size:14px;text-align:right;cursor:pointer}
+.blatt-zu:hover,.blatt-zu:focus-visible{color:var(--text)}
+@media (min-width:900px){.blatt-dlg img{width:auto;max-width:100%;max-height:calc(100vh - 46px)}}

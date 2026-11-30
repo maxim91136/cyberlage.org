@@ -433,7 +433,7 @@
   (function () {
     var letzteEingabe = Date.now(), letztePruefung = 0, hinweis = $("neu-daten");
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, function () { letzteEingabe = Date.now(); }, { passive: true }); });
-    function ruhig() { return Date.now() - letzteEingabe > 5 * 60000 && window.scrollY < 200 && !document.querySelector("details.teil[open], .guide[open], .dd[open], #radar[open]") &&
+    function ruhig() { return Date.now() - letzteEingabe > 5 * 60000 && window.scrollY < 200 && !document.querySelector("details.teil[open], .guide[open], .dd[open], #radar[open], dialog[open]") &&
       ![].some.call(document.querySelectorAll("audio"), function (au) { return !au.paused; }); }  // nicht neu laden, solange eine Aufnahme läuft
     function pruefe() {
       if (!datenStand || document.hidden || Date.now() - letztePruefung < 60000) return;
@@ -1461,4 +1461,15 @@
     le.addEventListener("click", function (ev) { var a = ev.target.closest && ev.target.closest(".nav-links a"); if (a) setz(false); });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setz(false); });
   })();
+  // Schaubild im Guide: in der Seite vergrößern statt die Bilddatei zu öffnen (in der installierten Web-App gibt es dort kein Zurück).
+  var blatt = document.querySelector(".guide-blatt a");
+  if (blatt && window.HTMLDialogElement) {
+    var bd = el("dialog", "blatt-dlg"), bz = el("button", "blatt-zu mono", pick("Schließen ✕", "Close ✕")), bi = document.createElement("img");
+    bz.type = "button"; bi.alt = blatt.querySelector("img").alt; bd.setAttribute("aria-label", pick("Schaubild in voller Größe", "Diagram at full size"));
+    bd.appendChild(bz); bd.appendChild(bi); document.body.appendChild(bd);
+    blatt.addEventListener("click", function (ev) { ev.preventDefault(); if (!bi.src) bi.src = blatt.getAttribute("href"); bd.showModal(); });
+    bz.addEventListener("click", function () { bd.close(); });
+    bd.addEventListener("click", function (ev) { if (ev.target === bd) bd.close(); });
+    bd.addEventListener("close", function () { blatt.focus(); });
+  }
 })();
