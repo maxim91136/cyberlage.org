@@ -414,3 +414,4 @@ Lokal mit Playwright (1280 px und 390 px, Deutsch und Englisch, alle Klappen off
 
 - 30.11.2026 (HQ, auf Steves Anweisung): Impressum auf die neue Anschrift umgestellt (c/o-Adresse, wie auf dreierlabs.com). Nur `site/impressum.html`, Deutsch und Englisch. Tests grün.
 - 30.11. Kleine Verlaufslinie in der Pegelkarte: 1 Jahr statt 90 Tage (Entscheidung Steve) und etwas größer (260 × 46 statt 180 × 32 px). Nur Anzeige; die Tageswerte lagen schon für drei Jahre in `lage.json` (`pegel.reihe_k`). Der Hinweis „ohne BSI und SANS zurückgerechnet“ bleibt.
+- 30.11. Verlaufslinie in der Pegelkarte steht samt Beschriftung mittig (Entscheidung Steve), am Handy die Beschriftung mittig darunter. Nur CSS.
