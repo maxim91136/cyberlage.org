@@ -6,7 +6,8 @@ html.alarm .matrix-grp{color:#ff6b6b;border-color:#5a1a22}
 html.matrix2 .matrix-regen{opacity:.34}
 .matrix-voll{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.2}
 html.matrix header.marke,html.matrix header.kopf{overflow:hidden}
-html.matrix header.marke{position:relative}
+html.matrix header.marke,html.matrix .kopfzeile .marke,html.matrix .mz .marke{position:relative}
+html.matrix .kopfzeile .marke,html.matrix .mz .marke{overflow:hidden}
 html.matrix .marke .brand,html.matrix .bs-zurueck{position:relative;z-index:1}
 html.matrix main h1{text-shadow:0 0 14px rgba(111,224,160,.28)}
 html.matrix2 main h2{text-shadow:0 0 10px rgba(111,224,160,.2)}
