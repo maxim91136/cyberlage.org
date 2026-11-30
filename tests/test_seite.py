@@ -142,6 +142,16 @@ class EinstiegZumAnhoeren(unittest.TestCase):
         self.assertNotIn("guide.m4a", (site / "en" / "index.html").read_text(encoding="utf-8"))
         self.assertIn("media-src 'self'", (site / "_headers").read_text(encoding="utf-8"))
 
+    def test_schaubild_im_guide(self):
+        site = Path(__file__).resolve().parent.parent / "site"
+        de = (site / "index.html").read_text(encoding="utf-8")
+        self.assertIn('src="/auf-einen-blick-klein.webp"', de)
+        self.assertIn("Ausnutzung vier, Warnungen zwei, Angriffsaktivität zwei, externe Einschätzungen zwei", de)  # Beschreibung für Vorleseprogramme
+        self.assertIn("zehn statt dreizehn Würfel", de)  # Korrektur von Hand ist offengelegt
+        for datei in ("auf-einen-blick.webp", "auf-einen-blick-klein.webp"):
+            self.assertTrue((site / datei).stat().st_size > 20000, datei)
+        self.assertNotIn("auf-einen-blick", (site / "en" / "index.html").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

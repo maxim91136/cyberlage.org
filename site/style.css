@@ -1186,3 +1186,7 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 .guide-audio>p.fine{font-size:10px;line-height:1.45}
 .guide-tx>summary{cursor:pointer;color:var(--green);font-size:13px;min-height:24px}
 .guide-tx p{max-width:70ch}
+.guide-blatt{margin:4px 0 6px}
+.guide-blatt a{display:block;max-width:520px;color:var(--green);font-size:12px;text-decoration:none}
+.guide-blatt img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r2);margin-bottom:4px}
+.guide-blatt a:hover img,.guide-blatt a:focus-visible img{border-color:var(--green)}
