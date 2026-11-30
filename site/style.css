@@ -1156,3 +1156,16 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 }
 /* Verlaufslinie in der Pegelkarte mittig (Entscheidung Steve): Linie samt Beschriftung als Block in der Kartenmitte. */
 .lage .rd-score .spark-w{justify-content:center;text-align:center;margin-top:8px;width:100%}
+/* Wochenkerzen. Gestiegen = gefüllt (Bernstein), gesunken = hohl (Grün): Form und Farbe tragen die Aussage, nicht die Farbe allein. */
+.spark{width:min(100%,340px);height:auto}
+.spark line{stroke-width:1;vector-effect:non-scaling-stroke}
+.spark rect{stroke-width:1;vector-effect:non-scaling-stroke}
+.spark .kz-h{stroke:var(--amber);fill:var(--amber)}
+.spark .kz-r{stroke:var(--green);fill:var(--panel)}
+.spark-t{display:flex;flex-direction:column;gap:2px}
+.spark-t b{font-weight:600;color:var(--text)}
+/* Desktop nach dem Goldenen Schnitt: Kerzen 61,8 % der Kartenbreite, Beschriftung 38,2 %; die Zeile schließt links und rechts mit dem Balken ab. */
+@media (min-width:900px){
+  .lage .rd-score .spark-w{display:grid;grid-template-columns:61.8fr 38.2fr;gap:0 24px;align-items:center;justify-content:normal;text-align:left;margin-top:13px}
+  .lage .rd-score .spark{width:100%}
+}
