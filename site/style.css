@@ -1178,3 +1178,4 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 .gl-knopf[aria-pressed="false"]{opacity:.7}
 .gl-m{display:inline-block;width:16px;height:0;border-top:1.5px solid currentColor}.gl-m200{border-top-style:dashed;margin-left:6px}
 .gl-z{margin-left:4px;color:var(--text)}
+.gl-f{color:var(--text)}

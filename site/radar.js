@@ -71,14 +71,22 @@
           var gk = el("button", "gl-knopf"), glAn = true; try { glAn = localStorage.getItem("cl_gl") !== "0"; } catch (e) { /* ohne Speicher bleibt es an */ }
           gk.type = "button"; gk.appendChild(el("i", "gl-m gl-m50")); gk.appendChild(document.createTextNode(pick("GL 50", "MA 50"))); gk.appendChild(el("i", "gl-m gl-m200")); gk.appendChild(document.createTextNode(pick("GL 200", "MA 200")));
           var gz = el("span", "gl-z"); gk.appendChild(gz); gk.title = pick("Gleitende Linien: Durchschnitt der letzten 50 und 200 Tage. Klicken blendet sie ein oder aus.", "Moving averages over the last 50 and 200 days. Click to show or hide.");
-          var glSetze = function () { sv.classList.toggle("gl-aus", !glAn); gk.setAttribute("aria-pressed", glAn ? "true" : "false"); gz.textContent = pick(glAn ? "an" : "aus", glAn ? "on" : "off"); };
+          // Ein Satz nur aus Zahlen der Reihe: wie lange sie schon über oder unter dem 200-Tage-Schnitt liegt und wo dieser steht. Keine Aussage nach vorn.
+          var f9 = el("span", "gl-f"), m2 = function (en) { var su = 0; for (var q = en - 200; q < en; q++) su += alle[q]; return su / 200; };
+          if (alle.length > 200) {
+            var L9 = alle.length, ueb = alle[L9 - 1] > m2(L9), tg9 = 0, k1 = function (v) { return pick(v.toFixed(1).replace(".", ","), v.toFixed(1)); };
+            while (L9 - tg9 > 200 && (alle[L9 - 1 - tg9] > m2(L9 - tg9)) === ueb) tg9++;
+            f9.textContent = pick("Seit " + tg9 + (tg9 === 1 ? " Tag " : " Tagen ") + (ueb ? "über" : "nicht über") + " dem 200-Tage-Schnitt. Dieser steht bei " + k1(m2(L9)), (ueb ? "Above" : "Not above") + " the 200-day average for " + tg9 + (tg9 === 1 ? " day" : " days") + ". It stands at " + k1(m2(L9))) +
+              (L9 >= 565 ? pick(", vor einem Jahr bei " + k1(m2(L9 - 365)) + ".", ", a year ago at " + k1(m2(L9 - 365)) + ".") : ".");
+          }
+          var glSetze = function () { f9.hidden = !glAn || !f9.textContent; sv.classList.toggle("gl-aus", !glAn); gk.setAttribute("aria-pressed", glAn ? "true" : "false"); gz.textContent = pick(glAn ? "an" : "aus", glAn ? "on" : "off"); };
           gk.addEventListener("click", function () { glAn = !glAn; try { localStorage.setItem("cl_gl", glAn ? "1" : "0"); } catch (e) { /* egal */ } glSetze(); }); glSetze();
           l9.appendChild(el("b", null, pick("1 Jahr in Wochenkerzen: " + mn + " bis " + mx, "1 year in weekly candles: " + mn + " to " + mx)));
           l9.appendChild(el("span", null, pick("gefüllt = Woche gestiegen, hohl = gesunken · Farbe = Stufe der Woche", "filled = week rose, hollow = fell · colour = level of the week")));
           var h9 = a9[a9.length - 1];  // Die Kerzen sind eine Vergleichsreihe aus 8 von 10 Bausteinen; weicht ihr letzter Wert vom Pegel ab, steht das dabei.
           l9.appendChild(el("span", null, pick("Vergleichsreihe aus 8 von 10 Bausteinen, zurückgerechnet ohne BSI und SANS (dafür gibt es kein Archiv).", "Comparison series from 8 of 10 components, back-calculated without BSI and SANS (no archive exists for them).") +
             (h9 !== sc.wert ? pick(" Sie steht heute bei " + h9 + ", der Pegel mit allen 10 Bausteinen bei " + sc.wert + ".", " It stands at " + h9 + " today, the gauge with all 10 components at " + sc.wert + ".") : "")));
-          w9.appendChild(l9); w9.appendChild(gk);
+          l9.insertBefore(f9, l9.children[1] || null); w9.appendChild(l9); w9.appendChild(gk);
           tx.appendChild(w9);
         }
       }
