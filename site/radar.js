@@ -44,7 +44,7 @@
         var lv = ((window.__pegel || {}).reihe_k || {}).live || {}, tg = Object.keys(lv).sort(), gest = tg.length > 1 ? lv[tg[tg.length - 2]][0] : null;
         if (typeof gest === "number" && !(window.__pegel || {}).vortag) teile.push(pick("am Vortag " + gest, "previous day " + gest));  // steht sonst in der Zeile „Gestern …, heute …“ darüber
         if (teile.length) tx.appendChild(el("span", "mono", pick("Abstand: ", "Margin: ") + teile.join(" · ")));
-        // Wochenkerzen über ein Jahr: je 7 Tage eine Kerze (Schluss der Vorwoche, letzter Tag, Hoch, Tief). Gestiegen = gefüllt, gesunken = hohl.
+        // Wochenkerzen über ein Jahr: je 7 Tage eine Kerze (Schluss der Vorwoche, letzter Tag, Hoch, Tief). Gestiegen = gefüllt, gesunken = hohl; die Farbe ist die Stufe der Woche.
         var rk9 = (window.__pegel || {}).reihe_k, a9 = rk9 && rk9.a ? rk9.a.slice(-364) : [];
         if (a9.length > 27) {
           var NSs = "http://www.w3.org/2000/svg", Ws = 520, Hs = 84, mn = Math.min.apply(null, a9), mx = Math.max.apply(null, a9), sp = Math.max(mx - mn, 1), wo = [];
@@ -54,13 +54,15 @@
           var sv = document.createElementNS(NSs, "svg"); sv.setAttribute("viewBox", "0 0 " + Ws + " " + Hs); sv.setAttribute("class", "spark"); sv.setAttribute("role", "img");
           n9("title", {}).textContent = pick("Verlauf der letzten 12 Monate in Wochenkerzen", "Course of the last 12 months in weekly candles");
           wo.forEach(function (w, i) {
-            var x9 = +(i * bw + bw / 2).toFixed(1), ho = w[1] >= w[0], ob = y9(Math.max(w[0], w[1])), un = y9(Math.min(w[0], w[1])), kl = ho ? "kz-h" : "kz-r";
+            var x9 = +(i * bw + bw / 2).toFixed(1), ho = w[1] >= w[0], ob = y9(Math.max(w[0], w[1])), un = y9(Math.min(w[0], w[1])), am = "";
+            st0.forEach(function (x) { if (!am && w[1] < x.bis) am = x.ampel; });  // Farbe = Stufe, in der die Woche schloss (wie der Balken darüber)
+            var kl = (ho ? "kz-h" : "kz-r") + " kz-" + (am || "ausserordentlich");
             n9("line", { x1: x9, x2: x9, y1: y9(w[2]), y2: y9(w[3]) }, kl);
             n9("rect", { x: +(x9 - bw * 0.31).toFixed(1), y: ob, width: +(bw * 0.62).toFixed(1), height: Math.max(un - ob, 1.5) }, kl);
           });
           var w9 = el("div", "spark-w mono"), l9 = el("span", "dim spark-t"); w9.appendChild(sv);
           l9.appendChild(el("b", null, pick("1 Jahr in Wochenkerzen: " + mn + " bis " + mx, "1 year in weekly candles: " + mn + " to " + mx)));
-          l9.appendChild(el("span", null, pick("gefüllt = Woche gestiegen, hohl = gesunken · ohne BSI und SANS zurückgerechnet", "filled = week rose, hollow = fell · back-calculated without BSI and SANS")));
+          l9.appendChild(el("span", null, pick("gefüllt = Woche gestiegen, hohl = gesunken · Farbe = Stufe der Woche · ohne BSI und SANS zurückgerechnet", "filled = week rose, hollow = fell · colour = level of the week · back-calculated without BSI and SANS")));
           w9.appendChild(l9);
           tx.appendChild(w9);
         }

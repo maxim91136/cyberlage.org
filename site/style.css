@@ -1156,16 +1156,16 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 }
 /* Verlaufslinie in der Pegelkarte mittig (Entscheidung Steve): Linie samt Beschriftung als Block in der Kartenmitte. */
 .lage .rd-score .spark-w{justify-content:center;text-align:center;margin-top:8px;width:100%}
-/* Wochenkerzen. Gestiegen = gefüllt (Bernstein), gesunken = hohl (Grün): Form und Farbe tragen die Aussage, nicht die Farbe allein. */
+/* Wochenkerzen. Gestiegen = gefüllt, gesunken = hohl; die Farbe ist die Stufe, in der die Woche schloss (dieselben Farben wie der Balken). */
 .spark{width:min(100%,340px);height:auto}
-.spark line{stroke-width:1;vector-effect:non-scaling-stroke}
-.spark rect{stroke-width:1;vector-effect:non-scaling-stroke}
-.spark .kz-h{stroke:var(--amber);fill:var(--amber)}
-.spark .kz-r{stroke:var(--green);fill:var(--panel)}
+.spark line,.spark rect{stroke-width:1;vector-effect:non-scaling-stroke;stroke:var(--kz)}
+.spark .kz-h{fill:var(--kz)}
+.spark .kz-r{fill:var(--panel)}
+.kz-ruhig{--kz:var(--ra-ruhig)}.kz-unauffaellig{--kz:var(--ra-unauffaellig)}.kz-angespannt{--kz:var(--ra-angespannt)}.kz-hoch{--kz:var(--ra-hoch)}.kz-ausserordentlich{--kz:var(--ra-ausserordentlich)}
 .spark-t{display:flex;flex-direction:column;gap:2px}
 .spark-t b{font-weight:600;color:var(--text)}
-/* Desktop nach dem Goldenen Schnitt: Kerzen 61,8 % der Kartenbreite, Beschriftung 38,2 %; die Zeile schließt links und rechts mit dem Balken ab. */
+/* Desktop: Kerzen mittig, 61,8 % der Kartenbreite (Goldener Schnitt), Beschriftung mittig darunter. */
 @media (min-width:900px){
-  .lage .rd-score .spark-w{display:grid;grid-template-columns:61.8fr 38.2fr;gap:0 24px;align-items:center;justify-content:normal;text-align:left;margin-top:13px}
-  .lage .rd-score .spark{width:100%}
+  .lage .rd-score .spark-w{flex-direction:column;gap:8px;margin-top:13px}
+  .lage .rd-score .spark{width:61.8%}
 }
