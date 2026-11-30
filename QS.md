@@ -413,3 +413,4 @@ Lokal mit Playwright (1280 px und 390 px, Deutsch und Englisch, alle Klappen off
 - 30.11. Code-Audit (Brief #45): Der erste Lauf nach dem Aufteilen zeigte 93 statt 100. Ursache war mein Fehler in der neuen `tests/test_seite.py`: zwei Module doppelt importiert (ruff F811), lokal nicht gesehen, weil ruff in der Sandbox fehlte. Behoben, Lauf auf d739a2e: 100, alle Gruppen 100 %, kein Befund, kein Hinweis. Merker: vor dem Push `ruff check --select F,B .` laufen lassen.
 
 - 30.11.2026 (HQ, auf Steves Anweisung): Impressum auf die neue Anschrift umgestellt (c/o-Adresse, wie auf dreierlabs.com). Nur `site/impressum.html`, Deutsch und Englisch. Tests grün.
+- 30.11. Kleine Verlaufslinie in der Pegelkarte: 1 Jahr statt 90 Tage (Entscheidung Steve) und etwas größer (260 × 46 statt 180 × 32 px). Nur Anzeige; die Tageswerte lagen schon für drei Jahre in `lage.json` (`pegel.reihe_k`). Der Hinweis „ohne BSI und SANS zurückgerechnet“ bleibt.

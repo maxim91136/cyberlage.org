@@ -44,15 +44,15 @@
         var lv = ((window.__pegel || {}).reihe_k || {}).live || {}, tg = Object.keys(lv).sort(), gest = tg.length > 1 ? lv[tg[tg.length - 2]][0] : null;
         if (typeof gest === "number" && !(window.__pegel || {}).vortag) teile.push(pick("am Vortag " + gest, "previous day " + gest));  // steht sonst in der Zeile „Gestern …, heute …“ darüber
         if (teile.length) tx.appendChild(el("span", "mono", pick("Abstand: ", "Margin: ") + teile.join(" · ")));
-        var rk9 = (window.__pegel || {}).reihe_k, a9 = rk9 && rk9.a ? rk9.a.slice(-90) : [];
+        var rk9 = (window.__pegel || {}).reihe_k, a9 = rk9 && rk9.a ? rk9.a.slice(-365) : [];
         if (a9.length > 20) {
           var NSs = "http://www.w3.org/2000/svg", Ws = 260, Hs = 46, mn = Math.min.apply(null, a9), mx = Math.max.apply(null, a9), sp = Math.max(mx - mn, 1);
           var sv = document.createElementNS(NSs, "svg"); sv.setAttribute("viewBox", "0 0 " + Ws + " " + Hs); sv.setAttribute("class", "spark"); sv.setAttribute("role", "img");
-          var ti = document.createElementNS(NSs, "title"); ti.textContent = pick("Verlauf der letzten 90 Tage", "Course of the last 90 days"); sv.appendChild(ti);
-          var pl = document.createElementNS(NSs, "polyline"); pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "currentColor"); pl.setAttribute("stroke-width", "1.6");
+          var ti = document.createElementNS(NSs, "title"); ti.textContent = pick("Verlauf der letzten 12 Monate", "Course of the last 12 months"); sv.appendChild(ti);
+          var pl = document.createElementNS(NSs, "polyline"); pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "currentColor"); pl.setAttribute("stroke-width", "1.4");
           pl.setAttribute("points", a9.map(function (v, i) { return (i * (Ws - 4) / (a9.length - 1) + 2).toFixed(1) + "," + (Hs - 4 - (v - mn) / sp * (Hs - 8)).toFixed(1); }).join(" ")); sv.appendChild(pl);
           var w9 = el("div", "spark-w mono"); w9.appendChild(sv);
-          w9.appendChild(el("span", "dim", pick("90 Tage: " + mn + " bis " + mx + " · ohne BSI und SANS zurückgerechnet", "90 days: " + mn + " to " + mx + " · back-calculated without BSI and SANS")));
+          w9.appendChild(el("span", "dim", pick("1 Jahr: " + mn + " bis " + mx + " · ohne BSI und SANS zurückgerechnet", "1 year: " + mn + " to " + mx + " · back-calculated without BSI and SANS")));
           tx.appendChild(w9);
         }
       }
