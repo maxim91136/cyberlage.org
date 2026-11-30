@@ -1205,6 +1205,7 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 .blatt-dlg{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--text);overflow:auto}
 .blatt-dlg::backdrop{background:rgba(0,0,0,.8)}
 .blatt-dlg img{display:block;width:max(100%,900px);height:auto;margin:0 auto}
-.blatt-zu{position:sticky;top:0;left:0;z-index:1;display:block;width:100%;min-height:44px;padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--green);font-size:14px;text-align:right;cursor:pointer}
-.blatt-zu:hover,.blatt-zu:focus-visible{color:var(--text)}
-@media (min-width:900px){.blatt-dlg img{width:auto;max-width:100%;max-height:calc(100vh - 46px)}}
+.blatt-dlg{padding-top:calc(60px + env(safe-area-inset-top,0px))}
+.blatt-zu{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:1;min-height:36px;padding:6px 16px;border:1px solid rgba(111,224,160,.45);border-radius:999px;background:var(--panel);color:var(--green);font-size:13px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.6)}
+.blatt-zu:hover,.blatt-zu:focus-visible{border-color:var(--green);color:var(--text)}
+@media (min-width:900px){.blatt-dlg img{width:auto;max-width:100%;max-height:calc(100vh - 72px)}}
