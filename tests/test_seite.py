@@ -135,7 +135,7 @@ class EinstiegZumAnhoeren(unittest.TestCase):
     def test_aufnahme_im_guide(self):
         site = Path(__file__).resolve().parent.parent / "site"
         de = (site / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<audio controls preload="none" src="/guide.m4a"', de)
+        self.assertIn('<audio controls preload="metadata" src="/guide.m4a"', de)
         self.assertIn("Mit KI erzeugt", de)
         self.assertIn("Text zum Mitlesen", de)
         self.assertTrue((site / "guide.m4a").stat().st_size > 100000)

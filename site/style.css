@@ -1190,3 +1190,12 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 .guide-blatt a{display:block;max-width:520px;color:var(--green);font-size:12px;text-decoration:none}
 .guide-blatt img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r2);margin-bottom:4px}
 .guide-blatt a:hover img,.guide-blatt a:focus-visible img{border-color:var(--green)}
+/* Desktop: Aufnahme links, Schaubild rechts, damit die Karte die Breite nutzt (Kinder der Reihe nach: h4, audio, p, details | h4, p.guide-blatt, p). */
+@media (min-width:900px){
+  .guide-audio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:32px;align-items:start}
+  .guide-audio>*{grid-column:1}
+  .guide-audio>h4:nth-of-type(2){grid-column:2;grid-row:1;margin-top:4px}
+  .guide-audio>.guide-blatt{grid-column:2;grid-row:2/span 3}
+  .guide-audio>.guide-blatt~p{grid-column:2;grid-row:5}
+  .guide-audio audio,.guide-blatt a{max-width:none}
+}
