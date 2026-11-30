@@ -1808,7 +1808,9 @@
    "CVE-2026-133469",
    "CVE-2026-120705",
    "CVE-2026-129243",
-   "CVE-2026-136716"
+   "CVE-2026-136716",
+   "CVE-2026-125160",
+   "CVE-2026-61500"
   ],
   "bsi": [
    "WID-SEC-2026-4879",
@@ -2657,6 +2659,8 @@
    "WID-SEC-2022-1243"
   ],
   "eu": [
+   "EUVD-2026-43505",
+   "EUVD-2026-126977",
    "EUVD-2026-139619",
    "EUVD-2026-139618",
    "EUVD-2026-135954",
@@ -2755,14 +2759,19 @@
  "stufe": "hoch",
  "zusammenfassung": "2026-11-30",
  "offen": {
-  "kev": [],
+  "kev": [
+   "• Rejetto HTTP File Server (HFS) – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-61500\">CVE-2026-61500</a>",
+   "• TYPO3 TYPO3 CMS – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-125160\">CVE-2026-125160</a>"
+  ],
   "bsi": [
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4854\">Red Hat JBoss: Mehrere Schwachstellen gefährden die Integrität, Vertraulichkeit und Verfügbarkeit</a>",
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0033\">VMware Tanzu Spring Framework: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode</a>"
   ],
   "eu": [
    "• geoserver – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-139619\">CVE-2026-129243</a>",
-   "• geoserver – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-139618\">CVE-2026-120705</a>"
+   "• geoserver – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-139618\">CVE-2026-120705</a>",
+   "• Rejetto  – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-43505\">CVE-2026-61500</a>",
+   "• TYPO3 – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-126977\">CVE-2026-125160</a>"
   ],
   "ms": []
  },
