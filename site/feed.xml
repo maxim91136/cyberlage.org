@@ -5,7 +5,7 @@
 <description>Dreier-Pegel: hoch. Gesamtscore 64 von 100 aus 10 von 10 Bausteinen. Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>
 <language>de</language>
 <atom:link href="https://cyberlage.org/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0000</lastBuildDate>
 <item><title>KEV: CVE-2026-136716 – Drupal Core</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-136716</link><guid isPermaLink="false">kev-CVE-2026-136716</guid><pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-11-27). Frist für Bundesbehörden der USA: 2026-11-30. Quelle: CISA KEV.</description></item>
 <item><title>KEV: CVE-2026-129243 – OSGeo GeoServer</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-129243</link><guid isPermaLink="false">kev-CVE-2026-129243</guid><pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-11-27). Frist für Bundesbehörden der USA: 2026-11-30. Quelle: CISA KEV.</description></item>
 <item><title>KEV: CVE-2026-120705 – OSGeo GeoServer</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-120705</link><guid isPermaLink="false">kev-CVE-2026-120705</guid><pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-11-27). Frist für Bundesbehörden der USA: 2026-11-30. Quelle: CISA KEV.</description></item>
