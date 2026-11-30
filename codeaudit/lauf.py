@@ -17,7 +17,7 @@ WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL))
 sys.path.insert(0, str(WURZEL / "pipeline"))
 from audit import auswertung  # noqa: E402
-from codeaudit import pruefungen  # noqa: E402
+from codeaudit import abdeckung, pruefungen  # noqa: E402
 import notify  # noqa: E402
 
 REGELN = json.loads((Path(__file__).parent / "regeln.json").read_text(encoding="utf-8"))
@@ -77,19 +77,38 @@ def sammle():
     return erg
 
 
+AUSSER = ("node_modules", ".git", ".next", "dist", "build", "out", "venv", ".venv", "__pycache__", "vendor", ".wrangler", "werkzeuge")
+
+
+def _js_lcov():
+    """JavaScript-Tests (*.test.js, *.test.mjs, *.test.cjs unter tests/) mit node --test und eingebauter Abdeckung. Ohne Tests oder ohne Node: (None, {})."""
+    js = [str(p.relative_to(WURZEL)) for p in sorted((WURZEL / "tests").rglob("*.test.*js"))] if (WURZEL / "tests").is_dir() else []
+    if not js or shutil.which("node") is None:
+        return (None, {}) if js else (0, {})
+    with tempfile.TemporaryDirectory() as d:
+        lcov = Path(d) / "c.lcov"
+        rc, _ = starte(["node", "--test", "--experimental-test-coverage", "--test-reporter=lcov", "--test-reporter-destination=" + str(lcov)] + js)
+        daten = abdeckung.aus_lcov(lcov.read_text(encoding="utf-8"), WURZEL) if rc is not None and lcov.exists() else {}
+    return rc, daten
+
+
 def tests():
+    """Alle Tests unter tests/; die Abdeckung zählt allen eigenen Code dieses Repos (Python, JavaScript), auch die Browser-Skripte unter site/ (codeaudit/abdeckung.py)."""
+    quellen = abdeckung.quelldateien(WURZEL, AUSSER)
     if shutil.which("coverage") is None:
         rc, _ = starte([sys.executable, "-m", "unittest", "discover", "-s", "tests"])
         return pruefungen.tests(None if rc is None else rc == 0, None)
-    rc, _ = starte(["coverage", "run", "--source=pipeline,audit,codeaudit", "-m", "unittest", "discover", "-s", "tests"])
+    rc, _ = starte(["coverage", "run", "--source=.", "--omit=" + ",".join("*/%s/*" % a for a in AUSSER + ("tests",)), "-m", "unittest", "discover", "-s", "tests"])
     if rc is None:
         return pruefungen.tests(None, None)
     with tempfile.TemporaryDirectory() as d:
         ziel = Path(d) / "c.json"
         starte(["coverage", "json", "-o", str(ziel)])
-        z = json_aus(ziel.read_text(encoding="utf-8")) if ziel.exists() else None
-    prozent = (z or {}).get("totals", {}).get("percent_covered")
-    return pruefungen.tests(rc == 0, prozent)
+        gem_py = abdeckung.aus_coverage_json(abdeckung.lies_json(ziel))
+    rcj, gem_js = _js_lcov()
+    ok = None if rcj is None else (rc == 0 and rcj == 0)
+    prozent, _ = abdeckung.gesamt(WURZEL, quellen, gem_py, gem_js)
+    return pruefungen.tests(ok, prozent)
 
 
 def zusammenfassung(erg, jetzt=None):

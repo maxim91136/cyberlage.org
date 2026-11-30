@@ -186,13 +186,28 @@ class LaufTest(unittest.TestCase):
             self.assertTrue(lauf.tests())
 
     def test_tests_mit_coverage_und_bericht(self):
+        quellen = lauf.abdeckung.quelldateien(lauf.WURZEL, lauf.AUSSER)
+        py = [q for q in quellen if q.endswith(".py")]
+        js = {q: (10, 10) for q in quellen if not q.endswith(".py")}
+
         def fake(befehl, **kw):
             if befehl[1] == "json":
-                Path(befehl[befehl.index("-o") + 1]).write_text(json.dumps({"totals": {"percent_covered": 85.0}}), encoding="utf-8")
+                daten = {"files": {q: {"summary": {"num_statements": 10, "covered_lines": 10}} for q in py}}
+                Path(befehl[befehl.index("-o") + 1]).write_text(json.dumps(daten), encoding="utf-8")
             return 0, ""
-        with mock.patch.object(lauf.shutil, "which", return_value="/x/coverage"), mock.patch.object(lauf, "starte", fake):
+        with mock.patch.object(lauf.shutil, "which", return_value="/x/coverage"), mock.patch.object(lauf, "starte", fake), mock.patch.object(lauf, "_js_lcov", return_value=(0, js)):
             erg = lauf.tests()
         self.assertTrue(all(e[2] == "bestanden" for e in erg))
+
+    def test_ungetesteter_code_zieht_die_abdeckung_herunter(self):
+        """Seit 30.11.2026 zählt aller eigene Code: Fehlen Messwerte für Dateien, gehen sie mit 0 % ein."""
+        def fake(befehl, **kw):
+            if befehl[1] == "json":
+                Path(befehl[befehl.index("-o") + 1]).write_text(json.dumps({"files": {}}), encoding="utf-8")
+            return 0, ""
+        with mock.patch.object(lauf.shutil, "which", return_value="/x/coverage"), mock.patch.object(lauf, "starte", fake), mock.patch.object(lauf, "_js_lcov", return_value=(0, {})):
+            erg = dict((e[1], e) for e in lauf.tests())
+        self.assertEqual(erg["abdeckung"][2], "nicht_bestanden")
 
     def test_main_schreibt_zusammenfassung_und_meldet_ohne_telegram(self):
         erg = [("geheimnisse", "a", "bestanden", ""), ("tests", "b", "nicht_bestanden", "Test rot")]

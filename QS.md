@@ -142,6 +142,7 @@ Klein, kann der Bau-Chat danach erledigen:
 
 ## Entscheidungen von Steve
 
+- 30.11.2026: Code-Audit misst die Testabdeckung über allen eigenen Code (Python, JavaScript, auch Browser-Skripte unter site/), ungetestete Dateien mit 0 %. Als Messfehler-Korrektur, Version bleibt 1.0. „Wir sind streng, no excuses.“ Folge für Cyberlage: Abdeckung 53 % statt nur Python, Prüfpunkt nicht bestanden, Code-Siegel voraussichtlich Silber, bis die Browser-Skripte Tests haben.
 - **Keine Trägheitsregel (25.11. abends).** Die Stufe wechselt genau an der Grenze, auch wenn der Pegel um einen Punkt pendelt („irgendwo muss er ja umswitchen“). Steht in RULES.md unter „Logbuch“. Nicht erneut vorschlagen.
 
 - 25.11.2026 (spät): Alle Bereichs-Knöpfe in „Was betreue ich?“ bleiben immer sichtbar, auch bei 0 und auch „Sonstige“. Das sind die Kategorien, der Inhalt entscheidet nicht über die Anzeige. Nichts ausblenden.
