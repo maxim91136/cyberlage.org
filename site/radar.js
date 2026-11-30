@@ -60,13 +60,25 @@
             n9("line", { x1: x9, x2: x9, y1: y9(w[2]), y2: y9(w[3]) }, kl);
             n9("rect", { x: +(x9 - bw * 0.31).toFixed(1), y: ob, width: +(bw * 0.62).toFixed(1), height: Math.max(un - ob, 1.5) }, kl);
           });
+          // Gleitende Linien über 50 und 200 Tage (Tageswerte, je Wochenschluss ein Punkt). Dezent, abschaltbar, Wahl wird gemerkt.
+          var alle = rk9.a, e0 = alle.length - a9.length + a9.length % 7 + 6, gl = function (tg, kl) {
+            var pk = []; wo.forEach(function (_w, i) { var en = e0 + i * 7 + 1; if (en >= tg) { var su = 0; for (var q = en - tg; q < en; q++) su += alle[q];
+              pk.push((i * bw + bw / 2).toFixed(1) + "," + y9(Math.min(Math.max(su / tg, mn), mx))); } });
+            if (pk.length > 1) n9("polyline", { points: pk.join(" "), fill: "none" }, "gl " + kl);
+          };
+          gl(50, "gl-50"); gl(200, "gl-200");
           var w9 = el("div", "spark-w mono"), l9 = el("span", "dim spark-t"); w9.appendChild(sv);
+          var gk = el("button", "gl-knopf"), glAn = true; try { glAn = localStorage.getItem("cl_gl") !== "0"; } catch (e) { /* ohne Speicher bleibt es an */ }
+          gk.type = "button"; gk.appendChild(el("i", "gl-m gl-m50")); gk.appendChild(document.createTextNode(pick("GL 50", "MA 50"))); gk.appendChild(el("i", "gl-m gl-m200")); gk.appendChild(document.createTextNode(pick("GL 200", "MA 200")));
+          var gz = el("span", "gl-z"); gk.appendChild(gz); gk.title = pick("Gleitende Linien: Durchschnitt der letzten 50 und 200 Tage. Klicken blendet sie ein oder aus.", "Moving averages over the last 50 and 200 days. Click to show or hide.");
+          var glSetze = function () { sv.classList.toggle("gl-aus", !glAn); gk.setAttribute("aria-pressed", glAn ? "true" : "false"); gz.textContent = pick(glAn ? "an" : "aus", glAn ? "on" : "off"); };
+          gk.addEventListener("click", function () { glAn = !glAn; try { localStorage.setItem("cl_gl", glAn ? "1" : "0"); } catch (e) { /* egal */ } glSetze(); }); glSetze();
           l9.appendChild(el("b", null, pick("1 Jahr in Wochenkerzen: " + mn + " bis " + mx, "1 year in weekly candles: " + mn + " to " + mx)));
           l9.appendChild(el("span", null, pick("gefüllt = Woche gestiegen, hohl = gesunken · Farbe = Stufe der Woche", "filled = week rose, hollow = fell · colour = level of the week")));
           var h9 = a9[a9.length - 1];  // Die Kerzen sind eine Vergleichsreihe aus 8 von 10 Bausteinen; weicht ihr letzter Wert vom Pegel ab, steht das dabei.
           l9.appendChild(el("span", null, pick("Vergleichsreihe aus 8 von 10 Bausteinen, zurückgerechnet ohne BSI und SANS (dafür gibt es kein Archiv).", "Comparison series from 8 of 10 components, back-calculated without BSI and SANS (no archive exists for them).") +
             (h9 !== sc.wert ? pick(" Sie steht heute bei " + h9 + ", der Pegel mit allen 10 Bausteinen bei " + sc.wert + ".", " It stands at " + h9 + " today, the gauge with all 10 components at " + sc.wert + ".") : "")));
-          w9.appendChild(l9);
+          w9.appendChild(l9); w9.appendChild(gk);
           tx.appendChild(w9);
         }
       }
