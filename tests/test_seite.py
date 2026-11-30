@@ -129,5 +129,19 @@ class KeinVorabBild(unittest.TestCase):
             self.assertNotIn("modus.js", (site / seite).read_text(encoding="utf-8"), seite)
 
 
+class EinstiegZumAnhoeren(unittest.TestCase):
+    """Die Aufnahme im Guide: nur auf Deutsch, als KI-erzeugt gekennzeichnet, mit Text zum Mitlesen; die CSP erlaubt sie."""
+
+    def test_aufnahme_im_guide(self):
+        site = Path(__file__).resolve().parent.parent / "site"
+        de = (site / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<audio controls preload="none" src="/guide.m4a"', de)
+        self.assertIn("Mit KI erzeugt", de)
+        self.assertIn("Text zum Mitlesen", de)
+        self.assertTrue((site / "guide.m4a").stat().st_size > 100000)
+        self.assertNotIn("guide.m4a", (site / "en" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("media-src 'self'", (site / "_headers").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

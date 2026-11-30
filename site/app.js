@@ -433,7 +433,8 @@
   (function () {
     var letzteEingabe = Date.now(), letztePruefung = 0, hinweis = $("neu-daten");
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, function () { letzteEingabe = Date.now(); }, { passive: true }); });
-    function ruhig() { return Date.now() - letzteEingabe > 5 * 60000 && window.scrollY < 200 && !document.querySelector("details.teil[open], .guide[open], .dd[open], #radar[open]"); }
+    function ruhig() { return Date.now() - letzteEingabe > 5 * 60000 && window.scrollY < 200 && !document.querySelector("details.teil[open], .guide[open], .dd[open], #radar[open]") &&
+      ![].some.call(document.querySelectorAll("audio"), function (au) { return !au.paused; }); }  // nicht neu laden, solange eine Aufnahme läuft
     function pruefe() {
       if (!datenStand || document.hidden || Date.now() - letztePruefung < 60000) return;
       letztePruefung = Date.now();

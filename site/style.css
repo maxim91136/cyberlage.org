@@ -1179,3 +1179,9 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 .gl-m{display:inline-block;width:16px;height:0;border-top:1.5px solid currentColor}.gl-m200{border-top-style:dashed;margin-left:6px}
 .gl-z{margin-left:4px;color:var(--text)}
 .gl-f{color:var(--text)}
+/* Einstieg zum Anhören im Guide (nur Deutsch). */
+.guide-audio{margin:4px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.guide-audio audio{display:block;width:100%;max-width:520px;height:40px;margin:2px 0 6px}
+.guide-audio p{margin:6px 0}
+.guide-tx>summary{cursor:pointer;color:var(--green);font-size:13px;min-height:24px}
+.guide-tx p{max-width:70ch}
