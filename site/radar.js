@@ -62,7 +62,10 @@
           });
           var w9 = el("div", "spark-w mono"), l9 = el("span", "dim spark-t"); w9.appendChild(sv);
           l9.appendChild(el("b", null, pick("1 Jahr in Wochenkerzen: " + mn + " bis " + mx, "1 year in weekly candles: " + mn + " to " + mx)));
-          l9.appendChild(el("span", null, pick("gefüllt = Woche gestiegen, hohl = gesunken · Farbe = Stufe der Woche · ohne BSI und SANS zurückgerechnet", "filled = week rose, hollow = fell · colour = level of the week · back-calculated without BSI and SANS")));
+          l9.appendChild(el("span", null, pick("gefüllt = Woche gestiegen, hohl = gesunken · Farbe = Stufe der Woche", "filled = week rose, hollow = fell · colour = level of the week")));
+          var h9 = a9[a9.length - 1];  // Die Kerzen sind eine Vergleichsreihe aus 8 von 10 Bausteinen; weicht ihr letzter Wert vom Pegel ab, steht das dabei.
+          l9.appendChild(el("span", null, pick("Vergleichsreihe aus 8 von 10 Bausteinen, zurückgerechnet ohne BSI und SANS (dafür gibt es kein Archiv).", "Comparison series from 8 of 10 components, back-calculated without BSI and SANS (no archive exists for them).") +
+            (h9 !== sc.wert ? pick(" Sie steht heute bei " + h9 + ", der Pegel mit allen 10 Bausteinen bei " + sc.wert + ".", " It stands at " + h9 + " today, the gauge with all 10 components at " + sc.wert + ".") : "")));
           w9.appendChild(l9);
           tx.appendChild(w9);
         }
