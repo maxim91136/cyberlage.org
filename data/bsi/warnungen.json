@@ -3,10 +3,18 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-01T06:12:35+00:00",
-  "anzahl": 844
+  "abgerufen_am": "2026-12-01T08:12:38+00:00",
+  "anzahl": 845
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-4478",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Microsoft Windows: Mehrere Schwachstellen",
+   "datum": "2026-12-01",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4478"
+  },
   {
    "id": "WID-SEC-2026-4879",
    "schwere": "mittel",
