@@ -1,0 +1,124 @@
+/* Skins (Menü /skins, Auswahl in modus.js und skins.js). Nur Optik. Jeder Skin setzt vor allem Farbvariablen aus style.css um;
+   Pegel und Stufen bleiben lesbar, die Reihenfolge der Stufenfarben bleibt gleich. Klasse am <html>: skin, skin-NAME, helle zusätzlich skin-hell.
+   Eigene Looks, keine Nachbildung bestimmter Werke oder Marken. */
+
+/* ---- für alle Skins: Diagrammfarben, die als SVG-Attribut gesetzt sind, auf die Variablen des Skins legen ---- */
+html.skin svg [stroke="#1d262e"],html.skin svg [stroke="#263340"],html.skin svg [stroke="#2a343f"]{stroke:var(--line)}
+html.skin svg [fill="#8a99a6"],html.skin svg [fill="#9aa7b4"],html.skin svg [fill="#6b7785"]{fill:var(--dim)}
+html.skin svg [fill="#1a222b"]{fill:var(--line)}
+html.skin svg [fill="#e6edf3"],html.skin svg [stroke="#e6edf3"]{fill:var(--text);stroke:var(--text)}
+html.skin svg [stroke="#e6edf3"]{fill:none}
+html.skin svg [fill="#0d1117"]{fill:var(--bg)}
+html.skin svg [fill="#ff8a7a"]{fill:var(--ra-hoch)}html.skin svg [stroke="#ff8a7a"]{stroke:var(--ra-hoch)}
+html.skin svg [fill="#e3b341"]{fill:var(--ra-angespannt)}html.skin svg [stroke="#e3b341"]{stroke:var(--ra-angespannt)}
+html.skin svg [fill="#6fe0a0"],html.skin svg [fill="#3fae7a"],html.skin svg [fill="#4fa57a"]{fill:var(--ra-ruhig)}
+html.skin svg [stroke="#6fe0a0"],html.skin svg [stroke="#5a8f74"]{stroke:var(--ra-ruhig)}
+html.skin .ska .mkz{background:var(--bg);color:var(--text);border-color:var(--text)}
+html.skin .kc{background:var(--bg2)}
+html.skin .kopf,html.skin .leiste{background:var(--glas)}
+html.skin .lz-12 td.lz-r{color:var(--amber)}html.skin .lz-esu td.lz-r{color:var(--dim)}
+html.skin .p-fix{background:color-mix(in srgb,var(--green) 8%,var(--panel))}
+html.skin .sc-blip,html.skin .sc-tx{stroke:var(--bg)}
+html.skin .bd-r:not(.bd-nah)>.bd-bl{background:var(--bg2);box-shadow:inset -1px 0 0 var(--line)}
+
+/* ---- helle Skins (Papier, Seismograph): dunklere Stufenfarben, damit sie auf Weiß lesbar sind ---- */
+html.skin-hell{--ra-ruhig:#1d8a52;--ra-unauffaellig:#3f8f66;--ra-angespannt:#8f6400;--ra-hoch:#c0392f;--ra-ausserordentlich:#a8102b;
+  --warn:#c0392f;--amber:#8f6400;--green:#0b7a43;--green2:#0b7a43;color-scheme:light}
+html.skin-hell body{background-image:none}
+html.skin-hell :is(nav a.aktiv,.navin .aktiv,.nav-row a.aktiv,.bd-tg){color:var(--text)}
+html.skin-hell a:hover{color:var(--text)}
+html.skin-hell .lage .stufe{text-shadow:none}
+html.skin-hell .lage.st-hoch{background:linear-gradient(90deg,rgba(192,57,47,.07),transparent 75%)}
+html.skin-hell .lage.st-erhoeht{background:linear-gradient(90deg,rgba(143,100,0,.07),transparent 75%)}
+html.skin-hell .lage.st-niedrig{background:linear-gradient(90deg,rgba(11,122,67,.06),transparent 75%)}
+html.skin-hell .blau{color:#1f56b0;border-color:#1f56b0;background:none;box-shadow:none;text-shadow:none}
+html.skin-hell .en-zeile{background:var(--bg2);border-color:var(--line)}
+html.skin-hell .ska .mk{background:var(--text);box-shadow:0 0 0 1px var(--bg)}
+html.skin-hell .tk-l{background:var(--line);color:var(--text)}
+html.skin-hell .en-zeile a,html.skin-hell .lb-modell .lb-art{color:#1f56b0}
+
+/* ---- 1 Papier: hell und ruhig ---- */
+html.skin-papier{--bg:#f7f7f4;--panel:#ffffff;--line:#d5dbe0;--dash:#c4ccd3;--text:#15191d;--dim:#4e5a65;--bg2:#efefe9;--bg3:#efefe9;--raster:#ecece6;--glas:rgba(247,247,244,.94)}
+html.skin-papier #lage-box,html.skin-papier .dd-box{box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+/* ---- 2 Kontrast: Schwarz-Weiß, größere Schrift, keine Effekte ---- */
+html.skin-kontrast{--bg:#000;--panel:#000;--line:#fff;--dash:#fff;--text:#fff;--dim:#e8e8e8;--green:#7dffb3;--green2:#c8ffe0;--amber:#ffd84d;--warn:#ffa08f;--bg2:#000;--bg3:#000;--raster:#000;--glas:#000;
+  --ra-ruhig:#7dffb3;--ra-unauffaellig:#c8ffe0;--ra-angespannt:#ffd84d;--ra-hoch:#ffa08f;--ra-ausserordentlich:#ff6b81;--t-titel:17px;--t-text:16px;--t-klein:15px;--t-fein:14px}
+html.skin-kontrast body{background-image:none;font-size:18px}
+html.skin-kontrast a,html.skin-kontrast .nav-row a,html.skin-kontrast .navin a{color:#ffff66;text-decoration:underline;text-underline-offset:3px}
+html.skin-kontrast *,html.skin-kontrast *::before,html.skin-kontrast *::after{text-shadow:none!important;box-shadow:none!important;animation:none!important;transition:none!important}
+html.skin-kontrast :is(#lage-box,.dd-box,.bd-x,.bd-r){border:2px solid #fff}
+html.skin-kontrast .lage.st-hoch,html.skin-kontrast .lage.st-erhoeht,html.skin-kontrast .lage.st-niedrig{background:#000}
+html.skin-kontrast :focus-visible{outline:3px solid #ffff66!important;outline-offset:2px}
+html.skin-kontrast .tk-l{background:#000;color:#fff;box-shadow:inset -2px 0 0 #fff!important}
+
+/* ---- 3 Seismograph: Messpapier mit Millimeterraster, Nadelkurve unter dem Titel ---- */
+html.skin-seismograph{--bg:#fbfaf6;--panel:#ffffff;--line:#dcb4b4;--dash:#e6c4c4;--text:#1a1c22;--dim:#535866;--green:#1f3a93;--green2:#1f3a93;--bg2:#f6efe8;--bg3:#f6efe8;--glas:rgba(251,250,246,.94)}
+html.skin-seismograph body{background-color:var(--bg);
+  background-image:linear-gradient(rgba(190,60,60,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(190,60,60,.10) 1px,transparent 1px),linear-gradient(rgba(190,60,60,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(190,60,60,.22) 1px,transparent 1px);
+  background-size:10px 10px,10px 10px,50px 50px,50px 50px}
+html.skin-seismograph main h1{font-family:Georgia,"Times New Roman",serif}
+html.skin-seismograph main{overflow-x:clip}
+html.skin-seismograph .hero{position:relative;padding-bottom:max(48px,1em)}
+html.skin-seismograph .hero::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:100vw;bottom:2px;height:46px;z-index:-1;pointer-events:none;opacity:.85;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 46' preserveAspectRatio='none'%3E%3Cpolyline fill='none' stroke='%231f3a93' stroke-width='1.2' vector-effect='non-scaling-stroke' points='0,23 20,23 30,21 38,26 45,18 52,28 60,23 90,23 96,16 101,32 106,8 111,40 116,14 121,30 126,21 140,23 170,23 176,19 180,27 186,22 220,23 226,10 230,38 235,2 240,44 245,6 250,36 255,18 262,26 270,23 310,23 316,18 321,28 327,22 360,23 366,20 372,26 380,23 400,23'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* ---- 4 Bernstein: Monochrom-Bildschirm mit Zeilenstreifen ---- */
+html.skin-bernstein{--bg:#0e0800;--panel:#140b00;--line:#4a2f00;--dash:#5a3a00;--text:#ffb52e;--dim:#d39a2a;--green:#ffd37a;--green2:#ffd37a;--bg2:#0b0600;--bg3:#0b0600;--raster:#170d00;--glas:rgba(14,8,0,.9)}
+html.skin-bernstein body{background-image:none}
+html.skin-bernstein body,html.skin-bernstein main h1,html.skin-bernstein p,html.skin-bernstein small{font-family:ui-monospace,"SFMono-Regular","Cascadia Mono",Menlo,Consolas,monospace}
+html.skin-bernstein main h1,html.skin-bernstein main h2,html.skin-bernstein .brand{text-shadow:0 0 8px rgba(255,170,40,.5)}
+html.skin-bernstein::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
+@media print{html.skin-bernstein::after{display:none}}
+
+/* ---- 5 Bauplan: technische Zeichnung, weiße Linien auf Blau ---- */
+html.skin-bauplan{--bg:#0d3270;--panel:#0f3878;--line:rgba(255,255,255,.4);--dash:rgba(255,255,255,.3);--text:#f2f7ff;--dim:#c3d5f2;--green:#ffffff;--green2:#ffffff;--bg2:#0b2c63;--bg3:#0b2c63;--glas:rgba(13,50,112,.94);--r:0px;--r2:0px}
+html.skin-bauplan body{background-color:var(--bg);
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px);
+  background-size:20px 20px,20px 20px,100px 100px,100px 100px}
+html.skin-bauplan :is(#lage-box,.bd-x,.dd-box){border:1px solid rgba(255,255,255,.65)}
+html.skin-bauplan a{text-decoration-style:dotted}
+
+/* ---- 6 Lagezentrum: Leitstand-Grün, kreisender Radarstrahl hinter dem Pegel ---- */
+html.skin-lagezentrum{--bg:#020d06;--panel:#04180c;--line:#145030;--dash:#186236;--text:#c6f7d4;--dim:#86c79b;--green:#3dff8a;--green2:#9dffc4;--bg2:#031008;--bg3:#031008;--raster:#06190d;--glas:rgba(2,13,6,.92)}
+html.skin-lagezentrum body{background-image:radial-gradient(circle at 50% 25%,rgba(61,255,138,.07),transparent 60%)}
+html.skin-lagezentrum #lage-box{position:relative;overflow:hidden;isolation:isolate}
+html.skin-lagezentrum #lage-box::after{content:"";position:absolute;right:-140px;top:-140px;width:540px;height:540px;border-radius:50%;pointer-events:none;z-index:-1;opacity:.55;
+  background:repeating-radial-gradient(circle,transparent 0 66px,rgba(61,255,138,.22) 66px 67px)}
+html.skin-lagezentrum #lage-box::before{content:"";position:absolute;right:-140px;top:-140px;width:540px;height:540px;border-radius:50%;pointer-events:none;z-index:-1;opacity:.5;
+  background:conic-gradient(from 0deg,rgba(61,255,138,.4),rgba(61,255,138,0) 55deg,transparent 360deg);animation:lz-radar 9s linear infinite}
+@keyframes lz-radar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){html.skin-lagezentrum #lage-box::before{animation:none}}
+html.skin-lagezentrum main h1{text-shadow:0 0 12px rgba(61,255,138,.35)}
+
+/* ---- 7 8-Bit: Heimcomputer-Look mit Rahmen und Pixelkanten ---- */
+html.skin-8bit{--bg:#1b1b4d;--panel:#26266a;--line:#8080ff;--dash:#8080ff;--text:#dedeff;--dim:#b0b0ee;--green:#a6ff94;--green2:#d0ffc6;--bg2:#202060;--bg3:#202060;--glas:#1b1b4d;--r:0px;--r2:0px}
+html.skin-8bit body{background-image:none;border:12px solid #5050cc;min-height:100vh;box-sizing:border-box}
+html.skin-8bit *{border-radius:0!important}
+html.skin-8bit :is(#lage-box,.bd-x,.dd-box){border:3px solid #8080ff;box-shadow:5px 5px 0 #0c0c2c}
+html.skin-8bit body,html.skin-8bit main h1,html.skin-8bit p,html.skin-8bit small{font-family:ui-monospace,"SFMono-Regular","Cascadia Mono",Menlo,Consolas,monospace}
+html.skin-8bit main h1{text-transform:uppercase;letter-spacing:.05em}
+@media (max-width:480px){html.skin-8bit body{border-width:6px}}
+
+/* Skin „Drive“: Neon-Horizont mit Gitterboden unter dem Titel, Logo in Chrom. Nur mit html.skin-drive (Menü /skins).
+   Eigener Look, keine Nachbildung eines bestimmten Werks. Stufenfarben und Pegel bleiben unverändert. */
+html.skin-drive{background:#06090b}
+html.skin-drive body{background:transparent}
+html.skin-drive main{overflow-x:clip}  /* breiter Boden ragt seitlich hinaus: nur waagerecht abschneiden, nach oben darf der Himmel hinaus */
+html.skin-drive .hero{position:relative;padding-bottom:max(28px,1em)}  /* etwas Luft bis zur Horizontlinie */
+html.skin-drive .hero::before,html.skin-drive .hero::after{content:"";position:absolute;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;z-index:-1}
+/* Himmel: violetter Schein bis zur Horizontlinie am Fuß des Titelbereichs */
+html.skin-drive .hero::before{bottom:0;height:calc(100% + 120px);
+  background:linear-gradient(transparent 0%,rgba(40,10,80,.5) 45%,rgba(140,20,130,.5) calc(100% - 3px),rgba(255,120,220,.95) calc(100% - 2px));
+  -webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+/* Boden: Gitter in Perspektive, läuft unter der Pegelkarte aus */
+html.skin-drive .hero::after{top:100%;height:420px;width:300vw;transform:translateX(-50%) perspective(240px) rotateX(64deg);transform-origin:50% 0;
+  background-image:linear-gradient(rgba(255,60,200,.4) 2px,transparent 2px),linear-gradient(90deg,rgba(255,60,200,.4) 2px,transparent 2px);background-size:56px 56px;
+  -webkit-mask-image:linear-gradient(#000 5%,transparent 40%);mask-image:linear-gradient(#000 5%,transparent 40%)}
+html.skin-drive main h1,html.skin-drive #hero-kurz,html.skin-drive #stand{text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.9)}
+html.skin-drive #lage-box{background-color:#0c0a14}
+html.skin-drive .brand>span,html.skin-drive .brand>span .dim,html.skin-drive .brand>span .pl{
+  background:linear-gradient(180deg,#fff 0%,#d6ecff 42%,#5b5bd6 50%,#ff8fd8 72%,#ffd0ef 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 6px rgba(255,90,200,.45))}
+html.skin-drive .brand>span .pl::before{-webkit-text-fill-color:var(--green)}
+@media (forced-colors:active){html.skin-drive .hero::before,html.skin-drive .hero::after{display:none}html.skin-drive .brand>span,html.skin-drive .brand>span .dim,html.skin-drive .brand>span .pl{color:CanvasText;background:none;filter:none}}

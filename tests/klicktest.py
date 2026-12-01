@@ -195,6 +195,24 @@ def barrieren(pg, p, was):
     p.ok(not befunde, "Barrierefreiheit (%s): %s" % (was, " | ".join(befunde[:4])))
 
 
+def pruefe_skins_barrieren(browser, basis, p):
+    """Jeder Skin aus modus.js (?skin=NAME), Startseite alles aufgeklappt, Handy und Desktop: Barrierefreiheit wie bei Klar."""
+    skins = re.findall(r'"([a-z0-9]+)"', re.search(r"var SKINS = \[([^\]]*)\]", (SITE / "modus.js").read_text(encoding="utf-8")).group(1))
+    p.ok(len(skins) >= 8, "Skin-Liste in modus.js nicht gefunden")
+    for skin in skins:
+        for breite, hoehe, name in ((390, 844, "Handy"), (1280, 900, "Desktop")):
+            p.wo = "Skin %s %s" % (skin, name)
+            ctx = browser.new_context(viewport={"width": breite, "height": hoehe}, locale="de-DE")
+            pg = ctx.new_page()
+            pg.goto(basis + "/?skin=" + skin)
+            pg.wait_for_timeout(900)
+            p.ok(pg.evaluate("(s) => document.documentElement.classList.contains('skin-' + s)", skin), "Skin %s wird nicht gesetzt" % skin)
+            pg.evaluate("document.querySelectorAll('main details').forEach(d => d.open = true)")
+            pg.wait_for_timeout(200)
+            barrieren(pg, p, "Skin %s %s" % (skin, name))
+            ctx.close()
+
+
 def pruefe_barrieren(pg, basis, p):
     """Startseite alles aufgeklappt, dann mit offenem Menü, dann im Alarm-Modus."""
     pg.evaluate("document.querySelectorAll('main details').forEach(d => d.open = true)")
@@ -434,6 +452,7 @@ def main():
                 p.wo = "Bedienung %s %s" % (name, sprache.upper())
                 bedienung.pruefe_bedienung(browser, basis, p, breite, hoehe, locale, pfad, cache)
         bedienung.pruefe_unterseiten_links(browser, basis, p, UNTERSEITEN, cache)
+        pruefe_skins_barrieren(browser, basis, p)
         pruefe_unterseiten_barrieren(browser, basis, p)
         browser.close()
     server.shutdown()

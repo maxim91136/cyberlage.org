@@ -58,6 +58,11 @@ for sprache, pfad in (("de", "/"), ("en", "/en/")):
             ("%s-%s-skins" % (sprache, geraet), pfad, breite, hoehe, menue + "document.querySelector('#skins > summary').click(); document.querySelector('#skins').scrollIntoView({block: 'start'});", None),
         ]
 
+# Jeder weitere Skin einmal oben (Deutsch, Handy und Desktop); Drive steht schon oben in der Liste
+for skin in ("papier", "kontrast", "seismograph", "bernstein", "bauplan", "lagezentrum", "8bit"):
+    for breite, hoehe, geraet in ((390, 844, "handy"), (1280, 900, "desktop")):
+        ANSICHTEN.append(("skin-%s-%s" % (skin, geraet), "/?skin=" + skin, breite, hoehe, "", None))
+
 
 def umgebung(browser):
     try:
