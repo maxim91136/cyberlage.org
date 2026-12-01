@@ -165,5 +165,14 @@ class MatrixKopfregen(unittest.TestCase):
         self.assertIn("header.kopfzeile .marke, .mz .marke", js)
 
 
+class AboMenueLinks(unittest.TestCase):
+    """Der Sprung-Handler im Menü darf nur Anker abfangen; Telegram, Feed und Bild müssen sich öffnen lassen."""
+
+    def test_nur_anker_werden_abgefangen(self):
+        app = (Path(__file__).resolve().parent.parent / "site" / "app.js").read_text(encoding="utf-8")
+        self.assertIn('if (!a.getAttribute("data-offen") && !/^#[\\w-]+$/.test(hr)) return;', app)
+        self.assertIn('document.querySelectorAll(".guide-blatt a, #einbett-bild")', app)
+
+
 if __name__ == "__main__":
     unittest.main()

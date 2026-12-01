@@ -368,6 +368,8 @@
     menues.forEach(function (m) { m.addEventListener("focusout", function (e) { if (m.open && e.relatedTarget && !m.contains(e.relatedTarget)) m.open = false; }); });
     Array.prototype.forEach.call(document.querySelectorAll(".dd-box a, a[data-offen]"), function (a) {
       a.addEventListener("click", function (e) {
+        var hr = a.getAttribute("href") || "";
+        if (!a.getAttribute("data-offen") && !/^#[\w-]+$/.test(hr)) return;  // nur Sprünge in der Seite; Telegram, Feed und Bild normal öffnen
         e.preventDefault();
         var tab = a.getAttribute("data-tab"), offen = a.getAttribute("data-offen"), ziel = document.querySelector(a.getAttribute("href"));
         if (tab) waehleTab(tab);
@@ -1461,16 +1463,23 @@
     le.addEventListener("click", function (ev) { var a = ev.target.closest && ev.target.closest(".nav-links a"); if (a) setz(false); });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setz(false); });
   })();
-  // Schaubild im Guide: in der Seite vergrößern statt die Bilddatei zu öffnen (in der installierten Web-App gibt es dort kein Zurück).
-  var blatt = document.querySelector(".guide-blatt a");
-  if (blatt && window.HTMLDialogElement) {
-    var bd = el("dialog", "blatt-dlg"), bz = el("button", "blatt-zu mono", pick("Schließen ✕", "Close ✕")), bi = document.createElement("img");
-    bz.type = "button"; bi.alt = blatt.querySelector("img").alt; bd.setAttribute("aria-label", pick("Schaubild in voller Größe", "Diagram at full size"));
-    bd.appendChild(bz); bd.appendChild(bi); document.body.appendChild(bd);
-    blatt.addEventListener("click", function (ev) { ev.preventDefault(); if (!bi.src) bi.src = blatt.getAttribute("href"); bd.showModal(); });
+  // Bilder in der Seite vergrößern statt die Datei zu öffnen (in der installierten Web-App gibt es dort kein Zurück):
+  // das Schaubild im Guide und das Pegel-Bild zum Einbetten im Abo-Menü.
+  var gross = [].slice.call(document.querySelectorAll(".guide-blatt a, #einbett-bild"));
+  if (gross.length && window.HTMLDialogElement) {
+    var bd = el("dialog", "blatt-dlg"), bz = el("button", "blatt-zu mono", pick("Schließen ✕", "Close ✕")), bi = document.createElement("img"), von = null;
+    bz.type = "button"; bd.appendChild(bz); bd.appendChild(bi); document.body.appendChild(bd);
+    gross.forEach(function (a) {
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault(); von = a; var vi = a.querySelector("img"), klein = /\.svg$/.test(a.getAttribute("href"));
+        bi.src = a.getAttribute("href"); bi.alt = vi ? vi.alt : pick("Pegel zum Einbetten: Stufe, Wert und Stand", "Embeddable gauge: level, value and date");
+        bd.classList.toggle("blatt-klein", klein); bd.setAttribute("aria-label", vi ? pick("Schaubild in voller Größe", "Diagram at full size") : pick("Pegel zum Einbetten", "Embeddable gauge"));
+        bd.showModal();
+      });
+    });
     bz.addEventListener("click", function () { bd.close(); });
     bd.addEventListener("click", function (ev) { if (ev.target === bd) bd.close(); });
-    bd.addEventListener("close", function () { blatt.focus(); });
+    bd.addEventListener("close", function () { if (von) von.focus(); });
   }
 })();
 

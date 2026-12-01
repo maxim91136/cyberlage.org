@@ -1216,3 +1216,10 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 .blatt-zu{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:1;min-height:36px;padding:6px 16px;border:1px solid rgba(111,224,160,.45);border-radius:999px;background:var(--panel);color:var(--green);font-size:13px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.6)}
 .blatt-zu:hover,.blatt-zu:focus-visible{border-color:var(--green);color:var(--text)}
 @media (min-width:900px){.blatt-dlg img{width:auto;max-width:100%;max-height:calc(100vh - 72px)}}
+/* Abo-Menü: alle drei Einträge gleich (grün, gleiche Größe), die kleinen Links darunter als Links erkennbar. */
+.nav-row .dd-abo a,.navin .dd-abo a{color:var(--green)}
+.navin .dd-abo button,.navin .dd-abo>.abo-z>a{font-size:15px;padding:0}
+.nav-row .dd-abo small a,.navin .dd-abo small a{font-size:12px;text-decoration:underline;text-underline-offset:2px}
+.nav-row .dd-abo a:hover,.navin .dd-abo a:hover{color:var(--text)}
+/* Kleines Bild (Pegel zum Einbetten) im Fenster: mittig, nicht hochgezogen. */
+.blatt-dlg.blatt-klein img{width:min(640px,92vw);margin-top:12vh}
