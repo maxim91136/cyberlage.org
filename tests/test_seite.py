@@ -139,7 +139,20 @@ class EinstiegZumAnhoeren(unittest.TestCase):
         self.assertIn("Mit KI erzeugt", de)
         self.assertIn("Text zum Mitlesen", de)
         self.assertTrue((site / "guide.m4a").stat().st_size > 100000)
-        self.assertNotIn("guide.m4a", (site / "en" / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn('src="/guide.m4a"', (site / "en" / "index.html").read_text(encoding="utf-8"))
+
+    def test_englische_aufnahme(self):
+        site = Path(__file__).resolve().parent.parent / "site"
+        de = (site / "index.html").read_text(encoding="utf-8")
+        en = (site / "en" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<div class="guide-audio nur-en" hidden>', de)  # auf Deutsch verborgen
+        self.assertIn('<audio controls preload="none" src="/guide-en.m4a"', de)  # und lädt dort nichts
+        self.assertIn('<div class="guide-audio nur-en">', en)
+        self.assertIn('<audio controls preload="metadata" src="/guide-en.m4a"', en)
+        self.assertIn("Generated with AI", en)
+        self.assertTrue((site / "guide-en.m4a").stat().st_size > 100000)
+        css = (site / "style.css").read_text(encoding="utf-8")
+        self.assertIn('.guide-audio[hidden],html[lang="de"] .nur-en{display:none!important}', css)
         self.assertIn("media-src 'self'", (site / "_headers").read_text(encoding="utf-8"))
 
     def test_schaubild_im_guide(self):

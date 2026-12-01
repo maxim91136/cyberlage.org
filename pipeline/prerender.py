@@ -174,6 +174,9 @@ def englisch(s, lage):
             raise ValueError("englische Seite: Muster fehlt: " + muster[:40])
     # Was es nur auf Deutsch gibt (Klasse nur-de), steht in der englischen Seite gar nicht erst drin
     s = re.sub(r'[ \t]*<(h3|h4|p|li|div)\b[^>]*\bclass="[^"]*\bnur-de\b[^"]*"[^>]*>.*?</\1>\n?', "", s, flags=re.S)
+    # Was es nur auf Englisch gibt (Klasse nur-en), ist in der deutschen Seite verborgen und wird hier sichtbar; die Aufnahme lädt dann ihre Eckdaten vor
+    s = re.sub(r'(<div class="[^"]*\bnur-en\b[^"]*") hidden>', r"\1>", s)
+    s = s.replace('<audio controls preload="none" src="/guide-en.m4a"', '<audio controls preload="metadata" src="/guide-en.m4a"')
     s = s.replace('<a href="/audit/"', '<a href="/en/audit/"')  # Menüpunkt Audit zeigt auf die englische Seite
     s = s.replace('<a href="/links/"', '<a href="/en/links/"')  # Menüpunkt Links zeigt auf die englische Seite
     s = re.sub(r"<!--sg-start-->.*?<!--sg-end-->", lambda m: "<!--sg-start-->" + siegel_fuss(True) + "<!--sg-end-->", s, count=1, flags=re.S)
