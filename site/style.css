@@ -1226,20 +1226,24 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 /* Verborgen heißt verborgen: die englische Aufnahme auf der deutschen Seite (die Gitter-Regel oben würde hidden sonst überstimmen). */
 .guide-audio[hidden],html[lang="de"] .nur-en{display:none!important}
 /* Menü /skins */
-.dd-skin{width:min(330px,88vw);align-items:stretch}
-.dd-skin .sk-z{display:flex;align-items:center;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}.dd-skin .sk-z:first-child{border-top:none}
-.dd-skin .sk-n{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.dd-skin b{font-weight:500;font-size:15px;color:var(--green)}
-.dd-skin small{font-size:12px;line-height:1.4;color:var(--dim)}
+.dd-skin{width:min(290px,88vw);display:grid!important;grid-template-columns:1fr 1fr;gap:4px;padding:8px!important;align-items:stretch}
+.dd-skin .sk-z{display:flex;align-items:center;gap:4px;padding:0}
+.dd-skin .sk-z:has(.sk-v){grid-column:1/-1;padding:4px 2px 0;border-top:1px solid var(--line)}
+.dd-skin .sk-z:has(.sk-v)~.sk-z:has(.sk-v){border-top:none;padding-top:0}
+.dd-skin .sk-n{flex:1;min-width:0;padding-left:6px}
+.dd-skin b{font-weight:500;font-size:14px;color:var(--green)}
+.dd-skin small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dd-skin .sk{background:none;border:1px solid transparent;color:var(--text);font:inherit;cursor:pointer;border-radius:4px}
-.dd-skin .sk:not(.sk-v){flex:1;display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:0;min-height:24px}
+.dd-skin .sk:not(.sk-v){flex:1;text-align:left;padding:5px 6px;min-height:30px}
+.dd-skin .sk:not(.sk-v):hover{background:color-mix(in srgb,var(--green) 10%,transparent)}
+.dd-skin .sk:not(.sk-v)[aria-pressed="true"]{border-color:var(--green)}
 .dd-skin .sk:not(.sk-v)[aria-pressed="true"] b::after{content:" ✓";color:var(--text)}
-.dd-skin .sk-v{font-size:13px;color:var(--dim);border-color:var(--line);padding:4px 8px;min-height:28px;min-width:24px}
+.dd-skin .sk-v{font-size:12px;color:var(--dim);border-color:var(--line);padding:3px 7px;min-height:26px;min-width:24px}
 .dd-skin .sk-v[aria-pressed="true"]{color:var(--bg);background:var(--green);border-color:var(--green)}
-.dd-skin .sk:hover b,.dd-skin .sk-v:hover{text-decoration:underline}
-.dd-skin .sk:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.dd-skin .sk-fuss{margin:0;padding:8px 12px 4px;font-size:11px;color:var(--dim);border-top:1px solid var(--line)}
+.dd-skin .sk-v:hover{text-decoration:underline}
+.dd-skin .sk:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.dd-skin .sk-fuss{grid-column:1/-1;margin:0;padding:6px 6px 0;font-size:11px;color:var(--dim);border-top:1px solid var(--line)}
 .dd-box.dd-l.dd-skin{left:auto;right:0;transform:none}
 #skins{position:static}
 @media (min-width:900px){#skins{position:relative}}
-@media (max-width:899px){.dd-box.dd-l.dd-skin{left:8px;right:8px;width:auto;min-width:0}}
+@media (max-width:899px){.dd-box.dd-l.dd-skin{left:auto;right:8px;width:min(290px,calc(100vw - 16px));min-width:0}}
