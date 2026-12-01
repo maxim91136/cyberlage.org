@@ -36,7 +36,7 @@ MUELL = re.compile(r"undefined|NaN|\[object|\bnull\b")
 AXE_DATEI = SITE.parent / "werkzeuge" / "node_modules" / "axe-core" / "axe.min.js"
 AXE_LAUF = """() => axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']}})
     .then(r => r.violations.map(v => v.id + ' (' + v.nodes.length + '×, ' + v.impact + '): ' + v.help + ' · ' + v.nodes[0].target.join(' ').slice(0, 80)))"""
-UNTERSEITEN = ("/hinweise.html", "/impressum.html", "/404.html", "/audit/", "/en/audit/", "/links/", "/en/links/")
+UNTERSEITEN = ("/hinweise.html", "/impressum.html", "/404.html", "/links/", "/en/links/")
 
 
 class Pruefer:
@@ -281,14 +281,14 @@ def pruefe_menue_und_kurztext(pg, basis, p):
 def pruefe_menueknopf(pg, basis, p):
     lade(pg, basis, p)
     if not pg.locator("#menue-knopf").is_visible():
-        p.ok(pg.locator("#n-audit").is_visible(), "Desktop: Menüpunkte müssen ohne Knopf sichtbar sein")
+        p.ok(pg.locator("#n-links").is_visible(), "Desktop: Menüpunkte müssen ohne Knopf sichtbar sein")
         return
-    p.ok(not pg.locator("#n-audit").is_visible(), "Handy: Menüpunkte sind zugeklappt sichtbar")
+    p.ok(not pg.locator("#n-links").is_visible(), "Handy: Menüpunkte sind zugeklappt sichtbar")
     pg.click("#menue-knopf")
-    p.ok(pg.locator("#n-audit").is_visible() and pg.locator('.navin a[data-sec="lage"]').is_visible(), "Handy: Menü öffnet nicht")
+    p.ok(pg.locator("#n-links").is_visible() and pg.locator('.navin a[data-sec="lage"]').is_visible(), "Handy: Menü öffnet nicht")
     p.ok(rand(pg) <= 1, "Handy: geöffnetes Menü %d px über dem Rand" % rand(pg))
     pg.keyboard.press("Escape")
-    p.ok(not pg.locator("#n-audit").is_visible() and pg.get_attribute("#menue-knopf", "aria-expanded") == "false", "Handy: Escape schließt das Menü nicht")
+    p.ok(not pg.locator("#n-links").is_visible() and pg.get_attribute("#menue-knopf", "aria-expanded") == "false", "Handy: Escape schließt das Menü nicht")
 
 
 def pruefe_sprachknopf(pg, basis, sprache, p):
@@ -336,65 +336,19 @@ def pruefe_berichtseiten(pg, wurzel, sprache, p):
         p.ok(pg.evaluate("location.pathname") == ziel and pg.locator("article.br").count() == 1, "Nachbar-Link führt nicht nach %s" % ziel)
 
 
-def _pruefe_fuss_siegel(pg, pfad, p):
-    """Web- und Code-Siegel im Fuß der Startseite: da, geladen, richtig verlinkt und beschriftet."""
-    fs = pg.evaluate("""() => { const a = document.getElementById('fuss-siegel'); if (!a) return null; const i = a.querySelector('img');
-        return { href: a.getAttribute('href'), text: a.querySelector('span').textContent, geladen: i.complete && i.naturalWidth > 0, sichtbar: a.offsetHeight > 0 }; }""")
-    org = json.loads((SITE.parent / "data" / "audit" / "cyberlage.org.json").read_text(encoding="utf-8"))
-    p.ok(fs is not None and fs["sichtbar"], "Siegel im Fuß der Startseite fehlt")
-    if fs:
-        p.ok(fs["href"] == pfad and fs["geladen"], "Siegel im Fuß: Link %s, Bild geladen: %s" % (fs["href"], fs["geladen"]))
-        p.ok(fs["text"].startswith(("Web-Audit:", "Web audit:")) and (" %d / 100" % org["score"] in fs["text"] or "last run" in fs["text"] or "letzter Lauf" in fs["text"]), "Siegel im Fuß: Text %s" % fs["text"])
-    cs = pg.evaluate("""() => { const a = document.getElementById('fuss-siegel-code'); if (!a) return null; const i = a.querySelector('img');
-        return { href: a.getAttribute('href'), text: a.querySelector('span').textContent, geladen: i.complete && i.naturalWidth > 0, sichtbar: a.offsetHeight > 0 }; }""")
-    p.ok(cs is not None and cs["sichtbar"], "Code-Siegel im Fuß der Startseite fehlt")
-    if cs:
-        p.ok(cs["href"] == pfad + "#code-audit" and cs["geladen"], "Code-Siegel im Fuß: Link %s, Bild geladen: %s" % (cs["href"], cs["geladen"]))
-        p.ok(cs["text"].startswith(("Code-Audit:", "Code audit:")), "Code-Siegel im Fuß: Text %s" % cs["text"])
-    p.ok(rand(pg) <= 1, "Fuß mit zwei Siegeln: %d px über dem Rand" % rand(pg))
-
-
-def _pruefe_audit_karten(pg, sprache, pfad, p):
-    """Karten, Kacheln, Zahlen und Kopf der Audit-Seite gegen data/audit und data/codeaudit."""
-    daten = {}
-    for f in sorted((SITE.parent / "data" / "audit").glob("*.json")):
-        d = json.loads(f.read_text(encoding="utf-8"))
-        daten[d["domain"]] = d
-    seite = pg.evaluate("""() => ({ karten: [...document.querySelectorAll('.au-karte')].map(k => ({ dom: k.querySelector('.au-dom').textContent, score: k.querySelector('.au-sc strong').textContent,
-            code: k.querySelector('svg').textContent.includes('DREIER-CODE-SIEGEL'), svg: k.querySelectorAll('svg').length, svgtext: k.querySelector('svg').textContent, kacheln: k.nextElementSibling.querySelectorAll('.au-k').length })),
-        skripte: document.querySelectorAll('script:not([type="application/ld+json"]):not([src="/matrix.js"])').length, lang: document.documentElement.lang, alt: document.querySelectorAll('link[hreflang]').length,
-        kanon: document.querySelector('link[rel=canonical]').href, text: document.body.innerText })""")
-    web = [k for k in seite["karten"] if not k["code"]]
-    code = [k for k in seite["karten"] if k["code"]]
-    p.ok(len(web) == len(daten) and len(daten) >= 2, "Audit-Seite zeigt %d Karten für %d Domains" % (len(web), len(daten)))
-    cd = json.loads((SITE.parent / "data" / "codeaudit" / "cyberlage.org.json").read_text(encoding="utf-8"))
-    p.ok(len(code) == 1 and code[0]["score"] == str(cd["score"]) and code[0]["svg"] == 1 and code[0]["kacheln"] == len(cd["gruppen"]), "Code-Audit auf der Audit-Seite: %s" % code)
-    p.ok(pg.locator("#code-audit").count() == 1, "Code-Audit: Abschnitt mit Anker #code-audit fehlt")
-    for k in web:
-        d = daten.get(k["dom"])
-        p.ok(d is not None and k["score"] == str(d["score"]), "Audit-Seite %s: Score %s statt %s" % (k["dom"], k["score"], d and d["score"]))
-        p.ok(k["svg"] == 1 and "DREIER-WEB-SIEGEL" in k["svgtext"] and k["kacheln"] == 12, "Audit-Seite %s: Siegel oder Kacheln fehlen (%s)" % (k["dom"], {x: k[x] for x in ("svg", "kacheln")}))
-    p.ok(seite["skripte"] == 0 and seite["lang"] == sprache and seite["alt"] == 3 and seite["kanon"].endswith(pfad), "Audit-Seite: Kopf %s" % {x: seite[x] for x in ("skripte", "lang", "alt", "kanon")})
-    p.ok(not MUELL.search(seite["text"]), "Audit-Seite: Platzhalter im Text")
-    zur = pg.locator(".bs-zurueck a")
-    p.ok(zur.count() == 1 and zur.get_attribute("href") == ("/en/" if sprache == "en" else "/"), "Audit-Seite: Zurück-Link zum Dreier-Pegel fehlt")
-    p.ok(rand(pg) <= 1, "Audit-Seite: %d px über dem Rand" % rand(pg))
-
-
-def pruefe_auditseite(pg, wurzel, sprache, p):
-    """Menüpunkt /audit führt auf die Audit-Seite in der Sprache; Siegel, Kacheln und Zahlen stimmen mit data/audit überein."""
-    pfad = "/en/audit/" if sprache == "en" else "/audit/"
+def pruefe_fuss_siegel(pg, wurzel, sprache, p):
+    """Dreier-Labs-360-Siegel im Fuß der Startseite: da, Bild geladen, Link zur Zeile von cyberlage.org auf dreierlabs.com/audit, Text in der Sprache."""
     lade(pg, wurzel + ("/en/" if sprache == "en" else "/"), p)
-    p.ok(pg.locator("#n-audit").get_attribute("href") == pfad, "Menüpunkt /audit zeigt auf %s" % pg.locator("#n-audit").get_attribute("href"))
-    p.ok(rand(pg) <= 1, "Menü mit /audit: %d px über dem Rand" % rand(pg))
-    _pruefe_fuss_siegel(pg, pfad, p)
-    menue_auf(pg)
-    pg.click("#n-audit")
-    pg.wait_for_load_state()
-    p.ok(pg.evaluate("location.pathname") == pfad, "Menüpunkt /audit führt nach %s" % pg.evaluate("location.pathname"))
-    _pruefe_audit_karten(pg, sprache, pfad, p)
-    r = pg.request.get(wurzel + "/audit/siegel/cyberlage.org.svg")
+    fs = pg.evaluate("""() => { const a = document.getElementById('dl360-marke'); if (!a) return null; const i = a.querySelector('img');
+        return { href: a.getAttribute('href'), text: a.querySelector('span').textContent, geladen: i.complete && i.naturalWidth > 0, sichtbar: a.offsetHeight > 0 }; }""")
+    p.ok(fs is not None and fs["sichtbar"], "360-Siegel im Fuß der Startseite fehlt")
+    if fs:
+        ziel = "https://dreierlabs.com/%saudit/#dl360-cyberlage.org" % ("en/" if sprache == "en" else "")
+        p.ok(fs["href"] == ziel and fs["geladen"], "360-Siegel im Fuß: Link %s, Bild geladen: %s" % (fs["href"], fs["geladen"]))
+        p.ok(fs["text"] == ("Dreier Labs 360 Seal ↗" if sprache == "en" else "Dreier-Labs-360-Siegel ↗"), "360-Siegel im Fuß: Text %s" % fs["text"])
+    r = pg.request.get(wurzel + "/dl360.svg")
     p.ok(r.status == 200 and "svg" in r.headers.get("content-type", ""), "Siegel-Datei: Status %s, Typ %s" % (r.status, r.headers.get("content-type")))
+    p.ok(rand(pg) <= 1, "Fuß mit Siegel: %d px über dem Rand" % rand(pg))
 
 
 def pruefe_linkseite(pg, wurzel, sprache, p):
@@ -460,7 +414,7 @@ def main():
                             ("Reiter", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_reiter(pg, p)), ("Alles offen", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_alles_offen(pg, p)),
                             ("Barrierefreiheit", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_barrieren(pg, basis + pfad, p)),
                             ("Direktlinks", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_direktlinks(pg, basis + pfad, p)), ("Sprachknopf", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_sprachknopf(pg, basis + pfad, sprache, p)),
-                            ("Menü und Kurztext", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_menue_und_kurztext(pg, basis + pfad, p)), ("Menüknopf", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_menueknopf(pg, basis + pfad, p)), ("Berichtsseiten", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_berichtseiten(pg, basis, sprache, p)), ("Audit-Seite", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_auditseite(pg, basis, sprache, p)), ("Linkseite", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_linkseite(pg, basis, sprache, p)), ("Hinweiszeile", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_en_zeile(pg, basis, sprache, p)))
+                            ("Menü und Kurztext", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_menue_und_kurztext(pg, basis + pfad, p)), ("Menüknopf", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_menueknopf(pg, basis + pfad, p)), ("Berichtsseiten", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_berichtseiten(pg, basis, sprache, p)), ("360-Siegel", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_fuss_siegel(pg, basis, sprache, p)), ("Linkseite", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_linkseite(pg, basis, sprache, p)), ("Hinweiszeile", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_en_zeile(pg, basis, sprache, p)))
                 try:
                     lade(pg, basis + pfad, p)
                     p.ok(pg.evaluate("document.documentElement.lang") == sprache, "Sprache der Seite %s ist %s" % (pfad, pg.evaluate("document.documentElement.lang")))

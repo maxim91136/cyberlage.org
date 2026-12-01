@@ -21,7 +21,7 @@ T = {
            "fuss_h": "Hinweise",
            "fuss": ("Von Hand gepflegte Listen können Lücken haben oder veralten. Wo eine Seite Vorfälle sammelt, heißt das nicht, dass jeder Vorfall erfasst ist.",
                     "Fehlt eine gute Seite? Vorschläge gern per Hinweis an uns. Aufgenommen wird nur, was wir geprüft haben."),
-           "heute": "Dreier-Pegel heute", "audit": "Web-Audit", "regeln": "Regeln", "projekt": "Ein privates Projekt von Dreier Labs, keine amtliche Stelle. Feste Regeln, keine Vorhersage."},
+           "heute": "Dreier-Pegel heute", "audit": "Dreier-Labs-360-Siegel", "regeln": "Regeln", "projekt": "Ein privates Projekt von Dreier Labs, keine amtliche Stelle. Feste Regeln, keine Vorhersage."},
     "en": {"pfad": "/en/links/", "andere": "Deutsch", "start": "/en/", "titel": "More sources: selected situation reports and data sites · Cyberlage",
            "beschr": "Sites selected and individually checked by Cyberlage on the cyber situation, vulnerabilities and attack data: agencies, municipalities, sensors, ransomware.",
            "h1": "More sources",
@@ -31,7 +31,7 @@ T = {
            "fuss_h": "Notes",
            "fuss": ("Hand-kept lists can have gaps or go stale. Where a site collects incidents, that does not mean every incident is covered.",
                     "Missing a good site? Suggestions welcome via the contact notice. We only add what we have checked."),
-           "heute": "Dreier Gauge today", "audit": "Web audit", "regeln": "Rules", "projekt": "A private project by Dreier Labs, not an official body. Fixed rules, no forecast."},
+           "heute": "Dreier Gauge today", "audit": "Dreier Labs 360 Seal", "regeln": "Rules", "projekt": "A private project by Dreier Labs, not an official body. Fixed rules, no forecast."},
 }
 
 
@@ -77,7 +77,7 @@ def seite(sp, daten):
         z.append("</div>\n")
     z.append('<h2 class="ln-h">%s</h2>\n%s' % (_e(t["fuss_h"]), "".join('<p class="dim ln-intro">%s</p>' % _e(p) for p in t["fuss"])))
     z.append('<p class="bs-nav mono"><a href="%s">%s</a> · <a href="%s">%s</a> · <a href="/RULES.md">%s</a> · <a href="%s" hreflang="%s">%s</a></p>\n<p class="mono dim fine">%s</p>\n</main></body></html>\n'
-             % (t["start"], _e(t["heute"]), "/audit/" if sp == "de" else "/en/audit/", _e(t["audit"]), _e(t["regeln"]), andere, "en" if sp == "de" else "de", _e(t["andere"]), _e(t["projekt"])))
+             % (t["start"], _e(t["heute"]), "https://dreierlabs.com/audit/#dl360-cyberlage.org" if sp == "de" else "https://dreierlabs.com/en/audit/#dl360-cyberlage.org", _e(t["audit"]), _e(t["regeln"]), andere, "en" if sp == "de" else "de", _e(t["andere"]), _e(t["projekt"])))
     return "".join(z)
 
 

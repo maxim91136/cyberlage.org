@@ -42,39 +42,16 @@ def baustein(lage):
 
 
 def siegel_fuss(en=False):
-    """Siegel mit Kurztext für den Fuß der Startseite aus data/audit/cyberlage.org.json; ohne Daten oder Score leer."""
-    import auditseiten
-    try:
-        d = json.loads((WURZEL / "data" / "audit" / "cyberlage.org.json").read_text(encoding="utf-8"))
-        regeln = json.loads((WURZEL / "audit" / "regeln.json").read_text(encoding="utf-8"))
-        jetzt = datetime.now(timezone.utc)
-        if d.get("score") is None:
-            return ""
-        de, e_ = auditseiten.fuss_text(d, regeln, "de", jetzt), auditseiten.fuss_text(d, regeln, "en", jetzt)
-    except (OSError, ValueError, KeyError):
-        return ""
-    q = lambda t: html.escape(t, quote=True)
-    web = ('<a class="fuss-siegel" id="fuss-siegel" href="%s" data-de="%s" data-en="%s"><img src="/audit/siegel/cyberlage.org.svg" width="72" height="72" alt="" loading="lazy">'
-           '<span class="mono dim">%s</span></a>') % ("/en/audit/" if en else "/audit/", q(de), q(e_), q(e_ if en else de))
-    return web + siegel_fuss_code(en)
+    """Fuß: das Dreier-Labs-360-Siegel. Geprüft wird nur noch zentral bei Dreier Labs (seit 01.12.2026, Entscheidung Steve);
+    das Siegelbild liegt als /dl360.svg hier und wird täglich per .github/workflows/dl360.yml abgeglichen."""
+    q = lambda t: html.escape(t, quote=True)  # noqa: E731
+    de, e_ = "Dreier-Labs-360-Siegel ↗", "Dreier Labs 360 Seal ↗"
+    return ('<a class="fuss-siegel" id="dl360-marke" href="%s" rel="noopener" data-de="%s" data-en="%s"><img src="/dl360.svg" width="72" height="72" alt="" loading="lazy">'
+            '<span class="mono dim">%s</span></a>') % (DL360_EN if en else DL360_DE, q(de), q(e_), q(e_ if en else de))
 
 
-def siegel_fuss_code(en=False):
-    """Zweites Siegel im Fuß: das Dreier-Code-Siegel aus data/codeaudit/cyberlage.org.json; ohne Daten oder Score leer."""
-    import auditseiten
-    import codeauditseiten
-    try:
-        d = codeauditseiten.lies(WURZEL)
-        regeln = codeauditseiten.regeln_lesen(WURZEL)
-        if d is None or d.get("score") is None:
-            return ""
-        jetzt = datetime.now(timezone.utc)
-        de, e_ = codeauditseiten.fuss_text(d, regeln, "de", jetzt), codeauditseiten.fuss_text(d, regeln, "en", jetzt)
-    except (OSError, ValueError, KeyError):
-        return ""
-    q = lambda t: html.escape(t, quote=True)
-    return ('<a class="fuss-siegel" id="fuss-siegel-code" href="%s#code-audit" data-de="%s" data-en="%s"><img src="/audit/siegel/%s.svg" width="72" height="72" alt="" loading="lazy">'
-            '<span class="mono dim">%s</span></a>') % ("/en/audit/" if en else "/audit/", q(de), q(e_), auditseiten.html.escape(codeauditseiten.SVG_NAME), q(e_ if en else de))
+DL360_DE = "https://dreierlabs.com/audit/#dl360-cyberlage.org"
+DL360_EN = "https://dreierlabs.com/en/audit/#dl360-cyberlage.org"
 
 
 def vorbelegen(s, lage):
@@ -177,7 +154,6 @@ def englisch(s, lage):
     # Was es nur auf Englisch gibt (Klasse nur-en), ist in der deutschen Seite verborgen und wird hier sichtbar; die Aufnahme lädt dann ihre Eckdaten vor
     s = re.sub(r'(<div class="[^"]*\bnur-en\b[^"]*") hidden>', r"\1>", s)
     s = s.replace('<audio controls preload="none" src="/guide-en.m4a"', '<audio controls preload="metadata" src="/guide-en.m4a"')
-    s = s.replace('<a href="/audit/"', '<a href="/en/audit/"')  # Menüpunkt Audit zeigt auf die englische Seite
     s = s.replace('<a href="/links/"', '<a href="/en/links/"')  # Menüpunkt Links zeigt auf die englische Seite
     s = re.sub(r"<!--sg-start-->.*?<!--sg-end-->", lambda m: "<!--sg-start-->" + siegel_fuss(True) + "<!--sg-end-->", s, count=1, flags=re.S)
     name = stufe_en(lage)
@@ -263,11 +239,6 @@ def main():
     except (OSError, ValueError, KeyError) as err:  # ohne Berichte bleibt die Startseite trotzdem aktuell
         print("Hinweis: Berichtsseiten nicht geschrieben:", err)
         bs = []
-    import auditseiten
-    try:
-        bs += auditseiten.schreibe(WURZEL)  # Audit-Seite mit Dreier-Web-Siegel aus data/audit/*.json
-    except (OSError, ValueError, KeyError) as err:
-        print("Hinweis: Audit-Seite nicht geschrieben:", err)
     import linkseiten
     try:
         bs += linkseiten.schreibe(WURZEL)  # Linkseite aus data/links.json

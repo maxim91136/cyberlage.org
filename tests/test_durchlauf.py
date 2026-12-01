@@ -22,7 +22,7 @@ class DurchlaufTest(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.kopie = Path(cls.tmp.name)
-        for n in ("data", "config", "site", "audit", "codeaudit"):
+        for n in ("data", "config", "site"):
             shutil.copytree(WURZEL / n, cls.kopie / n, ignore=shutil.ignore_patterns("__pycache__"))
         for n in ("RULES.md", "LICENSE"):
             shutil.copy(WURZEL / n, cls.kopie / n)
@@ -56,16 +56,20 @@ class DurchlaufTest(unittest.TestCase):
         en = (self.kopie / "site" / "en" / "index.html").read_text(encoding="utf-8")
         self.assertIn('lang="en"', en)
         self.assertTrue((self.kopie / "site" / "sitemap.xml").read_text(encoding="utf-8").startswith("<?xml"))
-        self.assertTrue((self.kopie / "site" / "audit" / "index.html").exists())
+        self.assertFalse((self.kopie / "site" / "audit").exists())  # Audit nur noch zentral bei Dreier Labs (01.12.2026)
 
     def test_prerender_ohne_lage_meldet_fehler(self):
         with tempfile.TemporaryDirectory() as leer, mock.patch.object(prerender, "WURZEL", Path(leer)), redirect_stdout(io.StringIO()) as aus:
             self.assertEqual(prerender.main(), 1)
         self.assertIn("FEHLER", aus.getvalue())
 
-    def test_siegel_fuss_ohne_daten_ist_leer(self):
-        with tempfile.TemporaryDirectory() as leer, mock.patch.object(prerender, "WURZEL", Path(leer)):
-            self.assertEqual(prerender.siegel_fuss(), "")
+    def test_siegel_fuss_ist_das_360_siegel(self):
+        """Seit 01.12.2026: im Fuß das Dreier-Labs-360-Siegel, Bild von dieser Seite, Link zur Zeile auf dreierlabs.com/audit."""
+        de, en = prerender.siegel_fuss(), prerender.siegel_fuss(True)
+        self.assertIn('src="/dl360.svg"', de)
+        self.assertIn("https://dreierlabs.com/audit/#dl360-cyberlage.org", de)
+        self.assertIn("https://dreierlabs.com/en/audit/#dl360-cyberlage.org", en)
+        self.assertIn("Dreier Labs 360 Seal", en)
 
 
 if __name__ == "__main__":

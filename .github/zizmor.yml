@@ -5,8 +5,7 @@
 rules:
   artipacked:
     ignore:
-      - audit.yml
-      - codeaudit.yml
       - daten.yml
+      - dl360.yml
       - klicktest.yml
       - quellen-test.yml

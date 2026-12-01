@@ -7,7 +7,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import sicher  # noqa: E402
-from audit import dateien  # noqa: E402
 
 
 class SicherTest(unittest.TestCase):
@@ -27,11 +26,6 @@ class SicherTest(unittest.TestCase):
             sicher.xml_lesen(bombe)
         with self.assertRaises(ET.ParseError):
             sicher.xml_lesen(b"<!DocType x><x/>")
-
-    def test_audit_sitemap_lehnt_doctype_ab(self):
-        adr, fehler = dateien.sitemap_adressen('<!DOCTYPE s [<!ENTITY a "b">]><urlset><url><loc>https://h.de/&a;</loc></url></urlset>', "h.de")
-        self.assertEqual(adr, [])
-        self.assertTrue(fehler)
 
 
 if __name__ == "__main__":

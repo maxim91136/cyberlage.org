@@ -191,10 +191,9 @@
     var name = hatStufe ? txt(String(d.stufe)) : null;
     $("stufe-wert").textContent = hatStufe ? name : "null";
     // Der Seitentitel bleibt fest (ohne Pegelwert): Suchmaschinen zeigen ihn oft tagelang, ein Wert dort wäre veraltet.
-    Array.prototype.forEach.call(document.querySelectorAll(".fuss-siegel"), function (fsg) {  // Web-Audit und Code-Audit im Fuß
-      fsg.href = pick("/audit/", "/en/audit/") + (fsg.id === "fuss-siegel-code" ? "#code-audit" : ""); fsg.querySelector("span").textContent = pick(fsg.getAttribute("data-de"), fsg.getAttribute("data-en"));
+    Array.prototype.forEach.call(document.querySelectorAll(".fuss-siegel"), function (fsg) {  // Dreier-Labs-360-Siegel im Fuß
+      fsg.href = pick("https://dreierlabs.com/audit/", "https://dreierlabs.com/en/audit/") + "#dl360-cyberlage.org"; fsg.querySelector("span").textContent = pick(fsg.getAttribute("data-de"), fsg.getAttribute("data-en"));
     });
-    var na = $("n-audit"); if (na) na.href = pick("/audit/", "/en/audit/");
     var nl = $("n-links"); if (nl) nl.href = pick("/links/", "/en/links/");
     var hk = $("hero-kurz");
     if (hk && d.pegel && typeof d.pegel.wert === "number" && d.kev) {

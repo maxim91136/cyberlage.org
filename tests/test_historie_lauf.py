@@ -1,4 +1,4 @@
-"""Tests für fetch_historie (mit Fake-Abruf und Temp-Ordner), codeaudit/lauf.py und quellen_test. Kein Netz."""
+"""Tests für fetch_historie (mit Fake-Abruf und Temp-Ordner), quellen_test. Kein Netz."""
 import io
 import json
 import sys
@@ -15,7 +15,6 @@ sys.path.insert(0, str(WURZEL))
 
 import fetch_historie as fh  # noqa: E402
 import quellen_test  # noqa: E402
-from codeaudit import lauf  # noqa: E402
 
 JETZT = datetime(2026, 11, 27, 12, 0, tzinfo=timezone.utc)
 
@@ -142,97 +141,6 @@ class DshieldRansomTest(HistorieBasis):
             self.assertEqual(rc, 1)
             self.assertIn("FEHLER ncsc: nein", ein.getvalue())
             self.assertIn("OK: ok", ein.getvalue())
-
-
-class LaufTest(unittest.TestCase):
-    def test_json_aus(self):
-        self.assertEqual(lauf.json_aus('{"a":1}'), {"a": 1})
-        self.assertIsNone(lauf.json_aus("kein json"))
-
-    def test_starte_fehlendes_werkzeug(self):
-        self.assertEqual(lauf.starte(["gibt-es-nicht-xyz"]), (None, ""))
-        rc, aus = lauf.starte([sys.executable, "-c", "print('hallo')"])
-        self.assertEqual((rc, aus.strip()), (0, "hallo"))
-
-    def test_starte_zeitueberschreitung(self):
-        with mock.patch.object(lauf, "ZEIT", 0.2):
-            self.assertEqual(lauf.starte([sys.executable, "-c", "import time; time.sleep(5)"]), (None, ""))
-
-    def test_gitleaks_ohne_werkzeug(self):
-        with mock.patch.object(lauf, "starte", return_value=(None, "")):
-            self.assertIsNone(lauf.gitleaks(True))
-
-    def test_gitleaks_mit_bericht(self):
-        def falsch(befehl, **kw):
-            Path(befehl[befehl.index("--report-path") + 1]).write_text("[]", encoding="utf-8")
-            return 0, ""
-        with mock.patch.object(lauf, "starte", falsch):
-            self.assertEqual(lauf.gitleaks(False), [])
-
-    def test_zusammenfassung(self):
-        erg = [("geheimnisse", "a", "bestanden", ""), ("tests", "b", "hinweis", "x"), ("workflows", "c", "nicht_geprueft", "")]
-        z = lauf.zusammenfassung(erg, JETZT)
-        self.assertEqual((z["stand"], z["regeln"], z["hinweise"], z["befunde"]), ("2026-11-27T12:00Z", "1.0", 1, 0))
-        self.assertEqual(z["nicht_geprueft"], 1)
-
-    def test_tests_ohne_coverage(self):
-        with mock.patch.object(lauf.shutil, "which", return_value=None), mock.patch.object(lauf, "starte", return_value=(0, "")):
-            self.assertTrue(lauf.tests())
-        with mock.patch.object(lauf.shutil, "which", return_value=None), mock.patch.object(lauf, "starte", return_value=(None, "")):
-            self.assertTrue(lauf.tests())
-
-    def test_tests_mit_coverage_ohne_lauf(self):
-        with mock.patch.object(lauf.shutil, "which", return_value="/x/coverage"), mock.patch.object(lauf, "starte", return_value=(None, "")):
-            self.assertTrue(lauf.tests())
-
-    def test_tests_mit_coverage_und_bericht(self):
-        quellen = lauf.abdeckung.quelldateien(lauf.WURZEL, lauf.AUSSER)
-        py = [q for q in quellen if q.endswith(".py")]
-        js = {q: (10, 10) for q in quellen if not q.endswith(".py")}
-
-        def fake(befehl, **kw):
-            if befehl[1] == "json":
-                daten = {"files": {q: {"summary": {"num_statements": 10, "covered_lines": 10}} for q in py}}
-                Path(befehl[befehl.index("-o") + 1]).write_text(json.dumps(daten), encoding="utf-8")
-            return 0, ""
-        with mock.patch.object(lauf.shutil, "which", return_value="/x/coverage"), mock.patch.object(lauf, "starte", fake), mock.patch.object(lauf, "_js_lcov", return_value=(0, js)):
-            erg = lauf.tests()
-        self.assertTrue(all(e[2] == "bestanden" for e in erg))
-
-    def test_ungetesteter_code_zieht_die_abdeckung_herunter(self):
-        """Seit 30.11.2026 zählt aller eigene Code: Fehlen Messwerte für Dateien, gehen sie mit 0 % ein."""
-        def fake(befehl, **kw):
-            if befehl[1] == "json":
-                Path(befehl[befehl.index("-o") + 1]).write_text(json.dumps({"files": {}}), encoding="utf-8")
-            return 0, ""
-        with mock.patch.object(lauf.shutil, "which", return_value="/x/coverage"), mock.patch.object(lauf, "starte", fake), mock.patch.object(lauf, "_js_lcov", return_value=(0, {})):
-            erg = dict((e[1], e) for e in lauf.tests())
-        self.assertEqual(erg["abdeckung"][2], "nicht_bestanden")
-
-    def test_main_schreibt_zusammenfassung_und_meldet_ohne_telegram(self):
-        erg = [("geheimnisse", "a", "bestanden", ""), ("tests", "b", "nicht_bestanden", "Test rot")]
-        ohne = {k: v for k, v in lauf.os.environ.items() if not k.startswith("TELEGRAM_")}  # CI setzt diese Variablen: nie echt senden
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(lauf, "sammle", return_value=erg), mock.patch.dict(lauf.os.environ, ohne, clear=True), mock.patch.object(lauf.notify, "sende", side_effect=AssertionError("darf nicht senden")):
-            ziel = Path(d) / "u" / "z.json"
-            aus = io.StringIO()
-            with redirect_stdout(aus):
-                self.assertEqual(lauf.main(["--zusammenfassung", str(ziel), "--details", "--telegram"]), 0)
-            self.assertIn("Test rot", aus.getvalue())
-            self.assertIn("Telegram nicht eingerichtet", aus.getvalue())
-            self.assertEqual(json.loads(ziel.read_text(encoding="utf-8"))["befunde"], 1)
-            aus = io.StringIO()
-            with redirect_stdout(aus):
-                lauf.main(["--zusammenfassung", str(ziel), "--telegram"])
-            self.assertIn("Keine Änderung", aus.getvalue())
-
-    def test_main_sendet_privat_bei_aenderung(self):
-        erg = [("tests", "b", "nicht_bestanden", "Test rot")]
-        gesendet = []
-        env = {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_AUDIT_CHAT_ID": "c"}
-        with mock.patch.object(lauf, "sammle", return_value=erg), mock.patch.dict(lauf.os.environ, env, clear=True), mock.patch.object(lauf.notify, "sende", lambda *a: gesendet.append(a)), redirect_stdout(io.StringIO()):
-            lauf.main(["--telegram"])
-        self.assertEqual(len(gesendet), 1)
-        self.assertIn("Test rot", gesendet[0][0])
 
 
 class QuellenTestTest(unittest.TestCase):

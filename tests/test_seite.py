@@ -94,26 +94,6 @@ class LinkMenue(unittest.TestCase):
             self.assertEqual(ziele[-1], "/en/links/" if datei.startswith("en") else "/links/")
 
 
-class BarrierefreiheitZeile(unittest.TestCase):
-    """Pilot: Zeile zur Barrierefreiheit auf der Audit-Seite, nur mit vollständigem Bericht."""
-
-    def test_zeile(self):
-        import auditseiten
-        bf = {"stand": "2026-11-29", "werkzeug": "axe-core", "version": "4.14.1", "massstab": "WCAG 2.2", "massstab_en": "WCAG 2.2", "ansichten": 19, "beanstandungen": 0}
-        de, en = auditseiten.barrierefreiheit("de", bf), auditseiten.barrierefreiheit("en", bf)
-        self.assertIn("Stand 29.11.2026: keine Beanstandung in 19 geprüften Ansichten.", de)
-        self.assertIn("zählt nicht in die beiden Siegel", de)
-        self.assertIn("As of 2026-11-29: no issues in 19 views checked.", en)
-        self.assertIn("3 Beanstandungen", auditseiten.barrierefreiheit("de", dict(bf, beanstandungen=3)))
-        self.assertIn("1 Beanstandung in", auditseiten.barrierefreiheit("de", dict(bf, beanstandungen=1)))
-
-    def test_ohne_bericht_keine_zeile(self):
-        import auditseiten
-        self.assertEqual(auditseiten.barrierefreiheit("de", None), "")
-        self.assertEqual(auditseiten.barrierefreiheit("de", {"stand": "2026-11-29", "ansichten": 19}), "")
-        self.assertEqual(auditseiten.barrierefreiheit("de", {"stand": "gestern", "ansichten": 19, "beanstandungen": 0}), "")
-
-
 class KeinVorabBild(unittest.TestCase):
     """Die Startseite wird erst gezeigt, wenn sie fertig gezeichnet ist; ohne JavaScript und bei Fehlern bleibt sie sichtbar."""
 
@@ -125,7 +105,7 @@ class KeinVorabBild(unittest.TestCase):
         self.assertIn("html.lade body{visibility:hidden}", (site / "style.css").read_text(encoding="utf-8"))
         app = (site / "app.js").read_text(encoding="utf-8")
         self.assertEqual(app.count("window.__bereit()"), 2)  # nach dem Zeichnen und im Fehlerfall
-        for seite in ("audit/index.html", "links/index.html", "hinweise.html", "404.html"):
+        for seite in ("links/index.html", "hinweise.html", "404.html"):
             self.assertNotIn("modus.js", (site / seite).read_text(encoding="utf-8"), seite)
 
 

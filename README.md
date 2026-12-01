@@ -18,7 +18,7 @@ Jede Zahl auf der Seite soll nachprüfbar sein: woher sie kommt, wie sie gerechn
 | --- | --- |
 | **Lage** | Der Dreier-Pegel mit Verlauf, die zehn Bausteine als Radar, Signale und Rückblick |
 | **Handeln** | Patches (was zuerst, womit), Windows-Patch-Level, Patch-Kalender, Lebenszyklen mit Support-Ende (Daten von endoflife.date), Neues zu ausgenutzten Schwachstellen, Hersteller und Linux-Distributionen |
-| **Belege** | Logbuch jeder Stufenänderung, Monats-, Quartals- und Jahresberichte, Web-Audit und Code-Audit mit eigenen Siegeln |
+| **Belege** | Logbuch jeder Stufenänderung, Monats-, Quartals- und Jahresberichte; im Fuß das Dreier-Labs-360-Siegel |
 | **Info** | Quellen, Begriffe, Methode, Hinweise, FAQ |
 
 ## Der Dreier-Pegel
@@ -40,27 +40,20 @@ Jeder Baustein folgt einer festen Regel mit Schwelle (abgeleitet aus 36 Monaten 
 - **Keine einzelnen Betroffenen.** Es wird nur gezeigt, was die Quellen veröffentlichen.
 - **Lizenzen zuerst.** Eine Quelle wird nur genutzt, wenn ihre Bedingungen es erlauben, sonst wird nur verlinkt. Siehe [data/sources.csv](data/sources.csv).
 
-## Audits
+## Prüfung von außen
 
-Die Seite prüft sich selbst und zeigt das Ergebnis mit jeweils eigenem Siegel unter [/audit](https://cyberlage.org/audit/):
-
-- **Web-Audit (Dreier-Web-Siegel):** prüft cyberlage.org, cyberlage.com und cyberplage.org täglich von außen (Kopfzeilen, TLS, DNS, Mail-Schutz, Weiterleitung). Code in `audit/`, Regeln in [audit/REGELN.md](audit/REGELN.md).
-- **Code-Audit (Dreier-Code-Siegel):** prüft den Code dieses Repos täglich (Geheimnisse, Workflows, Abhängigkeiten, Python, JavaScript, Tests, Wartbarkeit). Code in `codeaudit/`, Regeln als Entwurf in [codeaudit/REGELN.md](codeaudit/REGELN.md).
-
-Beide Siegel sind der Stand eines automatischen Laufs mit offenen Regeln, kein Zertifikat einer Prüfstelle.
+Cyberlage wird von Dreier Labs geprüft, zusammen mit den anderen Seiten von Dreier Labs. Das Ergebnis steht als **Dreier-Labs-360-Siegel** im Fuß der Startseite und unter [dreierlabs.com/audit](https://dreierlabs.com/audit/#dl360-cyberlage.org). Die Prüfung läuft nicht in diesem Repo; hier liegt nur das Siegelbild (`site/dl360.svg`), das `.github/workflows/dl360.yml` einmal täglich abgleicht.
 
 ## Aufbau
 
 | Pfad | Zweck |
 | --- | --- |
-| `data/` | Quellenregister (`sources.csv`), Rohdaten und Verläufe (KEV, BSI, EU, ENISA, Patches, Radar, Pegel), Ergebnisse der Audits |
+| `data/` | Quellenregister (`sources.csv`), Rohdaten und Verläufe (KEV, BSI, EU, ENISA, Patches, Radar, Pegel) |
 | `config/` | Regeln als Daten: `modell.json` (Dreier-Pegel), `regeln.json`, `bereiche.json`, `radar_stufen.json`, `telegram.json` |
-| `pipeline/` | Abruf und Auswertung (`fetch_*.py`), Bewertung (`score.py`, `modell.py`), Seiten und Feed (`prerender.py`, `feed.py`, `berichtseiten.py`, `auditseiten.py`), Telegram (`notify.py`), gemeinsame Schutzfunktionen (`sicher.py`) |
-| `audit/` | Web-Audit: Prüfungen, Auswertung, Regeln |
-| `codeaudit/` | Code-Audit: Prüfungen, Auswertung, Regeln |
+| `pipeline/` | Abruf und Auswertung (`fetch_*.py`), Bewertung (`score.py`, `modell.py`), Seiten und Feed (`prerender.py`, `feed.py`, `berichtseiten.py`), Telegram (`notify.py`), gemeinsame Schutzfunktionen (`sicher.py`) |
 | `tests/` | Unit-Tests und der Klicktest (`klicktest.py`, bedient die Seite im Browser) |
 | `site/` | Die Seite (Deutsch und Englisch), Ausgabedaten und Feed |
-| `.github/workflows/` | `daten.yml` (Datenlauf alle zwei Stunden), `audit.yml`, `codeaudit.yml`, `klicktest.yml`, `quellen-test.yml` |
+| `.github/workflows/` | `daten.yml` (Datenlauf alle zwei Stunden), `dl360.yml` (Siegel abgleichen), `klicktest.yml`, `quellen-test.yml` |
 | `RULES.md` | Alle Regeln: Schwellen, Stufen, Bausteine, Bewertung, Begründungen |
 
 Die Seite wird als statische Dateien über Cloudflare ausgeliefert (`wrangler.jsonc`). Die Daten schreibt der Datenlauf in GitHub Actions ins Repo; die Pipeline braucht nur Python 3 und die Standardbibliothek.

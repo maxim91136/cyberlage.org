@@ -292,3 +292,7 @@ Reine Anzeige, ohne Einfluss auf Modell, Schwellen oder Stufen (festgelegt). (1)
 
 ## Nachtrag: Barrierefreiheit als Pilot (29.11.2026)
 Die Seiten werden im Klicktest automatisch auf Barrieren geprüft (axe-core, feste Version in `werkzeuge/`, Maßstab WCAG 2.0, 2.1 und 2.2, Stufe A und AA, dazu Best Practices); jede Beanstandung ist ein Fehler. Die Audit-Seite zeigt das Ergebnis als eigene Zeile mit Stand, Werkzeug, Zahl der Ansichten und Zahl der Beanstandungen aus `data/barrierefreiheit.json`. Das ist ein Pilot (festgelegt): Er zählt weder ins Dreier-Web-Siegel noch ins Dreier-Code-Siegel und ändert deren Regeln nicht. Der Bericht entsteht nur aus einem vollständigen Lauf (`python tests/klicktest.py --bericht`); ohne Bericht fehlt die Zeile. Ob und wie Barrierefreiheit in die Audits einfließt, wird später einheitlich für alle Projekte entschieden. Die Zeile behauptet keine Barrierefreiheit nach BITV.
+
+## Nachtrag: Prüfung nur noch bei Dreier Labs (01.12.2026)
+
+Web-Audit und Code-Audit laufen nicht mehr in diesem Repo. Cyberlage wird wie alle Seiten von Dreier Labs zentral geprüft; das Ergebnis steht als **Dreier-Labs-360-Siegel** im Fuß der Startseite und unter dreierlabs.com/audit. Die Seite `/audit` leitet dorthin weiter. Die Regeln und Siegel der Abschnitte oben (Code-Audit, Dreier-Web-Siegel, Dreier-Code-Siegel) gelten damit für dieses Repo nicht mehr; sie bleiben als Verlauf stehen. Der Dreier-Pegel, seine Bausteine, Schwellen und Stufen ändern sich dadurch nicht. Die Barrierefreiheitsprüfung im Klicktest bleibt.
