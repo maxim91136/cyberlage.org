@@ -1223,7 +1223,5 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 .nav-row .dd-abo a:hover,.navin .dd-abo a:hover{color:var(--text)}
 /* Kleines Bild (Pegel zum Einbetten) im Fenster: mittig, nicht hochgezogen. */
 .blatt-dlg.blatt-klein img{width:min(640px,92vw);margin-top:12vh}
-/* Englische Aufnahme: eine Spalte, kein Schaubild daneben. */
-@media (min-width:900px){.guide-audio.nur-en{display:block}.guide-audio.nur-en audio{max-width:640px}}
 /* Verborgen heißt verborgen: die englische Aufnahme auf der deutschen Seite (die Gitter-Regel oben würde hidden sonst überstimmen). */
 .guide-audio[hidden],html[lang="de"] .nur-en{display:none!important}

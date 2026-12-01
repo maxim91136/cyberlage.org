@@ -150,6 +150,11 @@ class EinstiegZumAnhoeren(unittest.TestCase):
         self.assertIn('<div class="guide-audio nur-en">', en)
         self.assertIn('<audio controls preload="metadata" src="/guide-en.m4a"', en)
         self.assertIn("Generated with AI", en)
+        self.assertIn('src="/at-a-glance-small.webp"', en)
+        self.assertIn("exploitation four, warnings two, attack activity two, external assessments two", en)
+        self.assertNotIn("at-a-glance", en.split('class="guide-audio nur-en"')[0])
+        for datei in ("at-a-glance.webp", "at-a-glance-small.webp"):
+            self.assertTrue((site / datei).stat().st_size > 20000, datei)
         self.assertTrue((site / "guide-en.m4a").stat().st_size > 100000)
         css = (site / "style.css").read_text(encoding="utf-8")
         self.assertIn('.guide-audio[hidden],html[lang="de"] .nur-en{display:none!important}', css)
