@@ -3,10 +3,82 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-01T12:12:33+00:00",
-  "anzahl": 929
+  "abgerufen_am": "2026-12-01T14:12:45+00:00",
+  "anzahl": 938
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-4910",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "PJSIP: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-01",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4910"
+  },
+  {
+   "id": "WID-SEC-2026-4909",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Docker Sandboxes: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-01",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4909"
+  },
+  {
+   "id": "WID-SEC-2026-4908",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Joomla: Mehrere Schwachstellen ermöglichen Cross-Site Scripting",
+   "datum": "2026-12-01",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4908"
+  },
+  {
+   "id": "WID-SEC-2026-4907",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Apache OpenOffice: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-01",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4907"
+  },
+  {
+   "id": "WID-SEC-2026-4906",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Pega Platform: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-01",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4906"
+  },
+  {
+   "id": "WID-SEC-2026-4905",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Samba: Schwachstelle ermöglicht Manipulation von Dateien",
+   "datum": "2026-12-01",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4905"
+  },
+  {
+   "id": "WID-SEC-2026-4904",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Foxit PDF Reader und Foxit PDF Editor: Mehrere Schwachstellen",
+   "datum": "2026-12-01",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4904"
+  },
+  {
+   "id": "WID-SEC-2026-4903",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Shibboleth Service Provider: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-01",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4903"
+  },
+  {
+   "id": "WID-SEC-2026-4902",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "TYPO3 Extensions: Mehrere Schwachstellen",
+   "datum": "2026-12-01",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4902"
+  },
   {
    "id": "WID-SEC-2026-4901",
    "schwere": "mittel",
@@ -1774,6 +1846,14 @@
    "titel": "Splunk Splunk Enterprise: Mehrere Schwachstellen",
    "datum": "2026-12-01",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1618"
+  },
+  {
+   "id": "WID-SEC-2026-1514",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Apache Tomcat: Mehrere Schwachstellen",
+   "datum": "2026-12-01",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1514"
   },
   {
    "id": "WID-SEC-2026-1513",
@@ -6654,14 +6734,6 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-11-24",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1531"
-  },
-  {
-   "id": "WID-SEC-2026-1514",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Apache Tomcat: Mehrere Schwachstellen",
-   "datum": "2026-11-24",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1514"
   },
   {
    "id": "WID-SEC-2026-1385",
