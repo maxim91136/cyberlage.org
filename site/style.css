@@ -1026,8 +1026,11 @@ p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
   .kopfzeile .marke{padding:0}
   .kopfzeile .guide-wrap{padding:0;margin:0;max-width:none}
   .kopfzeile:has(.guide[open]) .guide-wrap{flex-basis:100%;max-width:1160px;padding:0 0 8px}
+  /* Eigene Regel ohne :has(): In einer gemeinsamen Liste würde ein alter Browser die ganze Regel verwerfen. */
+  .kopfzeile.guide-offen .guide-wrap{flex-basis:100%;max-width:1160px;padding:0 0 8px}
   /* Bei offenem Guide steht das Blue-Team-Zeichen mittig unter der Karte statt verloren daneben. */
   .kopfzeile:has(.guide[open]) p.blau.blau-k{margin:0 calc(50% - 66px) 4px}
+  .kopfzeile.guide-offen p.blau.blau-k{margin:0 calc(50% - 66px) 4px}
   .kopfzeile .brand{font-size:28px}.kopfzeile .brand img{width:42px;height:42px}
   section.wrap.hero{padding-top:21px;padding-bottom:0}
   .hero .lbl{margin-bottom:5px}

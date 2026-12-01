@@ -1473,3 +1473,14 @@
     bd.addEventListener("close", function () { blatt.focus(); });
   }
 })();
+
+/* Einstieg „Neu hier?“: Offen steht er unter dem Logo, nicht daneben. Das CSS nutzt :has(); ältere Browser (etwa Firefox ESR 115,
+   verbreitet in Firmen) kennen :has() nicht. Für sie setzt dieses Stück dieselbe Klasse am Kopf. */
+(function () {
+  "use strict";
+  var g = document.getElementById("guide"), k = g && g.closest(".kopfzeile");
+  if (!k) return;
+  function setzen() { k.classList.toggle("guide-offen", g.open); }
+  g.addEventListener("toggle", setzen);
+  setzen();
+})();
