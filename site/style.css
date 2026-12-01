@@ -1025,9 +1025,13 @@ p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
   .kopfzeile{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 21px;padding:13px 32px 0}
   .kopfzeile .marke{padding:0}
   .kopfzeile .guide-wrap{padding:0;margin:0;max-width:none}
-  .kopfzeile:has(.guide[open]) .guide-wrap{flex-basis:100%;max-width:1160px;padding:0 0 8px}
+  /* Offen: eigene volle Zeile unter dem Logo. Die Breitengrenze sitzt am Guide selbst, nicht an der Zeile; sonst passt er
+     ab etwa 1450 px neben das Logo (gesehen bei 1536 px, Notebook mit 125 % Skalierung). */
+  .kopfzeile:has(.guide[open]) .guide-wrap{flex-basis:100%;max-width:none;padding:0 0 8px}
+  .kopfzeile:has(.guide[open]) .guide{max-width:1160px;margin:0 auto}
   /* Eigene Regel ohne :has(): In einer gemeinsamen Liste würde ein alter Browser die ganze Regel verwerfen. */
-  .kopfzeile.guide-offen .guide-wrap{flex-basis:100%;max-width:1160px;padding:0 0 8px}
+  .kopfzeile.guide-offen .guide-wrap{flex-basis:100%;max-width:none;padding:0 0 8px}
+  .kopfzeile.guide-offen .guide{max-width:1160px;margin:0 auto}
   /* Bei offenem Guide steht das Blue-Team-Zeichen mittig unter der Karte statt verloren daneben. */
   .kopfzeile:has(.guide[open]) p.blau.blau-k{margin:0 calc(50% - 66px) 4px}
   .kopfzeile.guide-offen p.blau.blau-k{margin:0 calc(50% - 66px) 4px}
