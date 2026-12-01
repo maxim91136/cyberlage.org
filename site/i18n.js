@@ -37,7 +37,7 @@
     nm_k_alle: "All links ▸",
     eb_btn: "Embed the gauge: copy code", eb_txt: "a small image with level, value and date for an intranet or wiki. It is renewed with every data run.", eb_bild: "View image",
     rss_btn: "Copy the RSS feed address",
-    rss_txt: "paste it into your feed reader (Feedly, Inoreader, NetNewsWire), no account needed.", rss_roh: "raw file",
+    rss_txt: "paste it into your feed reader (Feedly, Inoreader, NetNewsWire), no account needed.",
     tg_txt: "one daily report; instant messages only for a level change or a ransomware alert.",
     h_lage: "Current situation",
     l_wie: "how the dreier gauge is calculated",

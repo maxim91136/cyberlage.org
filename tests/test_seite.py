@@ -172,6 +172,9 @@ class AboMenueLinks(unittest.TestCase):
         app = (Path(__file__).resolve().parent.parent / "site" / "app.js").read_text(encoding="utf-8")
         self.assertIn('if (!a.getAttribute("data-offen") && !/^#[\\w-]+$/.test(hr)) return;', app)
         self.assertIn('document.querySelectorAll(".guide-blatt a, #einbett-bild")', app)
+        de = (Path(__file__).resolve().parent.parent / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn('href="/feed.xml"', de)  # keine nackte XML-Datei im Menü (Web-App ohne Zurück); Adresse per Knopf und im Kopf der Seite
+        self.assertIn('type="application/rss+xml"', de)
 
 
 if __name__ == "__main__":
