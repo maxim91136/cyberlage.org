@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/style.css">
 <script src="/modus.js"></script>
 <!--matrix--><link rel="stylesheet" href="/matrix.css"><script src="/matrix.js" defer></script><!--/matrix-->
+<link rel="stylesheet" href="/drive.css"><script src="/skins.js" defer></script>
 </head>
 <body id="oben">
 <a class="skip" href="#lage" data-t="skip">Zum Inhalt</a>
@@ -78,7 +79,14 @@
       <a href="#info" data-offen="i-pruef" data-t="i_pruef">Prüfkalender</a>
       <a href="#info" data-offen="i-hinweise" data-t="i_hinweise">Hinweise</a>
     </div></details>
-      <span class="nav-br" aria-hidden="true"></span><span id="alarm-grp" class="mono sw-grp" role="group" aria-label="Alarm"><span>ALARM</span><button type="button" id="modus" class="mq" aria-pressed="false">□</button><button type="button" id="modus2" class="mq" aria-pressed="false">□</button></span>
+    <details class="dd" id="skins"><summary data-t="n_skins">/skins</summary><div class="dd-box dd-l dd-skin">
+      <div class="sk-z"><button type="button" class="sk" data-skin="klar" aria-pressed="true"><b data-t="sk_klar">Klar</b><small data-t="sk_klar_d">Die Seite, wie sie jeder bekommt.</small></button></div>
+      <div class="sk-z"><span class="sk-n"><b>Alarm</b><small data-t="sk_alarm_d">Rote Warnfarben.</small></span><button type="button" class="sk sk-v" data-skin="alarm1" ><span class="sr">Alarm </span><span data-t="sk_dezent">dezent</span></button><button type="button" class="sk sk-v" data-skin="alarm2" ><span class="sr">Alarm </span><span data-t="sk_kraeftig">kräftig</span></button></div>
+      <div class="sk-z"><span class="sk-n"><b>Matrix</b><small data-t="sk_matrix_d">Grüner Zeichenregen.</small></span><button type="button" class="sk sk-v" data-skin="matrix1" ><span class="sr">Matrix </span><span data-t="sk_dezent">dezent</span></button><button type="button" class="sk sk-v" data-skin="matrix2" ><span class="sr">Matrix </span><span data-t="sk_kraeftig">kräftig</span></button></div>
+      <div class="sk-z"><button type="button" class="sk" data-skin="drive" aria-pressed="false"><b>Drive</b><small data-t="sk_drive_d">Neon-Horizont mit Gitterboden.</small></button></div>
+      <p class="sk-fuss mono" data-t="sk_fuss">Nur Optik. Die Wahl merkt sich dein Browser.</p>
+    </div></details>
+      <span class="nav-br" aria-hidden="true"></span>
       <button type="button" id="sprache" class="spr mono" aria-label="EN: Switch to English" lang="en">EN</button>
     </div>
   </nav>

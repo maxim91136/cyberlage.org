@@ -2,7 +2,6 @@
 """Schreibt die wichtigsten Werte als echten Text in site/index.html (Bereich <noscript>),
 damit auch Crawler und Filter ohne JavaScript Inhalt sehen. Nur Standardbibliothek."""
 import html
-from datetime import datetime, timezone
 import json
 import re
 import sys

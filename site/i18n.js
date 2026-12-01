@@ -29,7 +29,7 @@
     beta: "",
     n_rueck: "/history", n_logbuch: "/log", n_berichte: "/reports", n_neu: "/new", n_radar: "/radar", n_signale: "/signals", n_abo: "/subscribe",
     tab_ausblick: "Forecast",
-    tab_kev: "KEV catalog", i_quellen: "Sources", i_begriffe: "Terms", i_methode: "Method", i_hinweise: "Notes",
+    tab_kev: "KEV catalog", i_quellen: "Sources", i_begriffe: "Terms", i_methode: "Method", i_hinweise: "Notes", n_skins: "/skins", sk_klar: "Clean", sk_klar_d: "The site as everyone gets it.", sk_alarm_d: "Red warning colours.", sk_matrix_d: "Green character rain.", sk_drive_d: "Neon horizon with a grid floor.", sk_dezent: "subtle", sk_kraeftig: "strong", sk_fuss: "Looks only. Your browser remembers the choice.",
     h_lbl: 'as of <span id="stand">…</span>',
     h_titel: "A cyber threat seismograph. <br>Worldwide, rule-based, openly sourced.",
     h_lead: "Worldwide, across all vendors: the Dreier Gauge combines ten components under open rules into one score from 0 to 100. Like a seismograph it shows the situation, it predicts nothing. A score of its own by Dreier Labs, no statement about any one country or sector. Made for everyone who protects systems, from the admin to the security team.",

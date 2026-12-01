@@ -1,7 +1,7 @@
-/* Matrix-Modus: reine Optik, standardmäßig aus. Schalter neben ALARM, gleich aufgebaut (Name und zwei Quadrate in einem Kasten):
-   erstes Quadrat = Stufe 1 (dezent: Überschrift entschlüsselt sich, blasser Regen im Kopf),
-   zweites Quadrat = Stufe 2 (kräftiger: zusätzlich blasser Regen über die ganze Seite, Flimmern auch auf Zwischenüberschriften).
-   Auf Unterseiten (Berichte, Audit, Links) gilt die gewählte Stufe ohne eigenen Schalter.
+/* Matrix-Modus: reine Optik, standardmäßig aus. Gewählt im Menü /skins (skins.js) mit zwei Stufen:
+   Stufe 1 (dezent: Überschrift entschlüsselt sich, blasser Regen im Kopf),
+   Stufe 2 (kräftiger: zusätzlich blasser Regen über die ganze Seite, Flimmern auch auf Zwischenüberschriften).
+   Auf Unterseiten (Berichte, Links) gilt die gewählte Stufe ohne eigenen Schalter.
    Modul: Zum Entfernen die Zeilen <!--matrix--> in site/index.html und pipeline/berichtseiten.py löschen (dann sind matrix.js und matrix.css ohne Wirkung).
    Hält sich an prefers-reduced-motion (dann keine Bewegung), pausiert bei verstecktem Reiter und außerhalb des Bildes.
    Keine Daten, keine Netzwerkzugriffe. Schreibt nur "matrix" in localStorage. ?matrix=0/1/2 gilt für den Aufruf. */
@@ -102,29 +102,7 @@
     stufe = neuStufe; an = neuStufe > 0; R.classList.toggle("matrix", an); R.classList.toggle("matrix2", neuStufe === 2);
     if (speichern) { try { localStorage.setItem("matrix", an ? String(neuStufe) : "aus"); } catch (e) { } }
     if (an) { regen(); glitchPlanen(); } else { stoppe(kopf); stoppe(voll); clearTimeout(flimmer); if (titel) zurueck(titel); }
-    var gr = document.getElementById("matrix-knopf");
-    if (gr) {
-      var de = (R.lang || "de") === "de", b = gr.querySelectorAll("button");
-      [1, 2].forEach(function (s, i) {
-        var ein = stufe >= s;
-        b[i].textContent = ein ? "■" : "□"; b[i].setAttribute("aria-pressed", ein ? "true" : "false");
-        b[i].setAttribute("aria-label", de ? (s === 1 ? "Matrix dezent" : "Matrix kräftiger, ganze Seite") : (s === 1 ? "Matrix subtle" : "Matrix stronger, whole page"));
-      });
-    }
   }
-  document.addEventListener("DOMContentLoaded", function () {
-    var m = document.getElementById("modus");
-    if (m) {   /* Schalter nur auf der Startseite */
-      var gr = document.createElement("span");
-      gr.id = "matrix-knopf"; gr.className = "mono sw-grp matrix-grp"; gr.setAttribute("role", "group"); gr.setAttribute("aria-label", "Matrix");
-      gr.appendChild(document.createTextNode("MATRIX "));
-      for (var i = 0; i < 2; i++) { var qb = document.createElement("button"); qb.type = "button"; qb.className = "mq"; gr.appendChild(qb); }
-      var m2 = document.getElementById("alarm-grp") || m;
-      m2.parentNode.insertBefore(gr, m2.nextSibling);
-      var b = gr.querySelectorAll("button");
-      b[0].addEventListener("click", function () { var n = stufe === 0 ? 1 : 0; setze(n, true); if (n === 1) entschluesseln(); });
-      b[1].addEventListener("click", function () { var n = stufe === 2 ? 1 : 2; setze(n, true); if (n === 2 && !titel) entschluesseln(); });
-    }
-    setze(stufe, false); if (an) entschluesseln();
-  });
+  window.__matrix = { stufe: function () { return stufe; }, setze: function (n) { var war = stufe; setze(n, true); if (n > 0 && (war === 0 || !titel)) entschluesseln(); } };
+  document.addEventListener("DOMContentLoaded", function () { setze(stufe, false); if (an) entschluesseln(); });
 })();

@@ -54,6 +54,8 @@ for sprache, pfad in (("de", "/"), ("en", "/en/")):
             ("%s-%s-guide" % (sprache, geraet), pfad, breite, hoehe, "document.querySelector('#guide > summary').click();", "#guide"),
             ("%s-%s-abo" % (sprache, geraet), pfad, breite, hoehe, menue + "document.querySelector('#abo > summary').click(); document.querySelector('#abo').scrollIntoView({block: 'start'});", None),
             ("%s-%s-matrix" % (sprache, geraet), pfad + "?matrix=2", breite, hoehe, "", None),
+            ("%s-%s-drive" % (sprache, geraet), pfad + "?skin=drive", breite, hoehe, "", None),
+            ("%s-%s-skins" % (sprache, geraet), pfad, breite, hoehe, menue + "document.querySelector('#skins > summary').click(); document.querySelector('#skins').scrollIntoView({block: 'start'});", None),
         ]
 
 

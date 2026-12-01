@@ -175,5 +175,22 @@ class AboMenueLinks(unittest.TestCase):
         self.assertIn('type="application/rss+xml"', de)
 
 
+class SkinsMenue(unittest.TestCase):
+    """Menü /skins: Klar, Alarm (2 Stufen), Matrix (2 Stufen), Drive; eigene Schalter für Alarm und Matrix gibt es nicht mehr."""
+
+    def test_menue_und_dateien(self):
+        site = Path(__file__).resolve().parent.parent / "site"
+        de = (site / "index.html").read_text(encoding="utf-8")
+        for k in ("klar", "alarm1", "alarm2", "matrix1", "matrix2", "drive"):
+            self.assertIn('data-skin="%s"' % k, de)
+        self.assertNotIn('id="alarm-grp"', de)
+        self.assertIn('<link rel="stylesheet" href="/drive.css"><script src="/skins.js" defer></script>', de)
+        self.assertNotIn("matrix-knopf", (site / "matrix.js").read_text(encoding="utf-8"))
+        self.assertIn("window.__skin", (site / "modus.js").read_text(encoding="utf-8"))
+        drive = (site / "drive.css").read_text(encoding="utf-8")
+        self.assertIn("html.drive main{overflow-x:clip}", drive)  # breiter Gitterboden darf keinen waagerechten Bildlauf erzeugen
+        self.assertNotIn("dv-sonne", drive)  # Entscheidung Steve: ohne Sonne
+
+
 if __name__ == "__main__":
     unittest.main()
