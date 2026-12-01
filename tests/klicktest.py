@@ -26,6 +26,8 @@ import threading
 
 from playwright.sync_api import sync_playwright
 
+import bedienung  # noqa: E402  (liegt neben dieser Datei)
+
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 BREITEN = ((390, 844, "Handy"), (1280, 900, "Desktop"))
 # Sprache hängt an der Adresse. Der Browser meldet absichtlich die jeweils andere Sprache: sie darf nichts entscheiden.
@@ -472,6 +474,12 @@ def main():
                     p.ok(False, "Seite nicht ladbar: %s" % str(e).splitlines()[0][:200])
                 p.ok(not skript, "Skriptfehler: %s" % skript[:3])
                 ctx.close()
+        cache = {}
+        for locale, sprache, pfad in SPRACHEN:  # jeden Link und Knopf auslösen (tests/bedienung.py)
+            for breite, hoehe, name in BREITEN:
+                p.wo = "Bedienung %s %s" % (name, sprache.upper())
+                bedienung.pruefe_bedienung(browser, basis, p, breite, hoehe, locale, pfad, cache)
+        bedienung.pruefe_unterseiten_links(browser, basis, p, UNTERSEITEN, cache)
         pruefe_unterseiten_barrieren(browser, basis, p)
         browser.close()
     server.shutdown()
