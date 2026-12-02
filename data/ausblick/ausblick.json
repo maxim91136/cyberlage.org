@@ -1,9 +1,9 @@
 {
-  "abgerufen_am": "2026-12-02T16:10:30+00:00",
+  "abgerufen_am": "2026-12-02T16:29:18+00:00",
   "fenster_tage": 14,
-  "geprueft": 8120,
+  "geprueft": 8040,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 13,
+  "hoch_wahrscheinlich": 8,
   "epss_datum": "2026-12-02",
   "liste": [
     {
@@ -27,16 +27,6 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129289"
     },
     {
-      "cve": "CVE-2026-123007",
-      "epss": 0.46134,
-      "perzentil": 0.98837,
-      "veroeffentlicht": "2026-11-18",
-      "cvss": 9.2,
-      "beschreibung": "This issue affects NGINX Plus or NGINX Open Source configurations that use HTTP/2.",
-      "produkt": "f5 dos",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123007"
-    },
-    {
       "cve": "CVE-2026-126714",
       "epss": 0.316,
       "perzentil": 0.98324,
@@ -55,16 +45,6 @@
       "beschreibung": "Use-after-free via repopulation of last_fatal_error_backtrace global after shutdown.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129182"
-    },
-    {
-      "cve": "CVE-2026-123633",
-      "epss": 0.22445,
-      "perzentil": 0.97751,
-      "veroeffentlicht": "2026-11-18",
-      "cvss": 9.2,
-      "beschreibung": "When NGINX Plus or NGINX Open Source is configured to use HTTP/2 for client connections and proxy client requests to a backend, a specially crafted request can result in…",
-      "produkt": "f5 dos",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123633"
     },
     {
       "cve": "CVE-2026-129474",
@@ -87,24 +67,44 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
     },
     {
-      "cve": "CVE-2026-123634",
-      "epss": 0.18333,
-      "perzentil": 0.97296,
-      "veroeffentlicht": "2026-11-18",
-      "cvss": 9.2,
-      "beschreibung": "This issue occurs when NGINX Plus or NGINX Open Source is configured as a proxy, the proxied server name includes variables, and a Server Side Includes (SSI) or mirror d…",
-      "produkt": "f5 dos",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123634"
+      "cve": "CVE-2026-129538",
+      "epss": 0.12818,
+      "perzentil": 0.96386,
+      "veroeffentlicht": "2026-11-19",
+      "cvss": 6.9,
+      "beschreibung": "PHP-CGI out-of-bounds read and write during PATH_INFO correction.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129538"
     },
     {
-      "cve": "CVE-2026-121810",
-      "epss": 0.1637,
-      "perzentil": 0.97046,
-      "veroeffentlicht": "2026-11-18",
+      "cve": "CVE-2026-129496",
+      "epss": 0.11073,
+      "perzentil": 0.96023,
+      "veroeffentlicht": "2026-11-19",
       "cvss": 9.2,
-      "beschreibung": "Description: This issue affects NGINX Plus and NGINX Open Source configurations that use HTTP/3.",
-      "produkt": "f5 dos",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121810"
+      "beschreibung": "Timezone cache use-after-free can lead to remote code execution.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129496"
+    },
+    {
+      "cve": "CVE-2026-129481",
+      "epss": 0.08638,
+      "perzentil": 0.95224,
+      "veroeffentlicht": "2026-11-19",
+      "cvss": 9.2,
+      "beschreibung": "Use-after-free after interrupted session shutdown.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129481"
+    },
+    {
+      "cve": "CVE-2026-127027",
+      "epss": 0.0756,
+      "perzentil": 0.94655,
+      "veroeffentlicht": "2026-11-20",
+      "cvss": 9.2,
+      "beschreibung": "Poste.io is vulnerable to remote code execution in DMARC report processing.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127027"
     }
   ],
   "kandidaten": [
@@ -119,11 +119,6 @@
       "veroeffentlicht": "2026-11-19"
     },
     {
-      "cve": "CVE-2026-123007",
-      "epss": 0.46134,
-      "veroeffentlicht": "2026-11-18"
-    },
-    {
       "cve": "CVE-2026-126714",
       "epss": 0.316,
       "veroeffentlicht": "2026-11-19"
@@ -134,11 +129,6 @@
       "veroeffentlicht": "2026-11-19"
     },
     {
-      "cve": "CVE-2026-123633",
-      "epss": 0.22445,
-      "veroeffentlicht": "2026-11-18"
-    },
-    {
       "cve": "CVE-2026-129474",
       "epss": 0.21169,
       "veroeffentlicht": "2026-11-19"
@@ -147,21 +137,6 @@
       "cve": "CVE-2026-123903",
       "epss": 0.20709,
       "veroeffentlicht": "2026-11-26"
-    },
-    {
-      "cve": "CVE-2026-123634",
-      "epss": 0.18333,
-      "veroeffentlicht": "2026-11-18"
-    },
-    {
-      "cve": "CVE-2026-121810",
-      "epss": 0.1637,
-      "veroeffentlicht": "2026-11-18"
-    },
-    {
-      "cve": "CVE-2026-113425",
-      "epss": 0.14872,
-      "veroeffentlicht": "2026-11-18"
     },
     {
       "cve": "CVE-2026-129538",
