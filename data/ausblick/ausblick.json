@@ -1,10 +1,10 @@
 {
-  "abgerufen_am": "2026-12-02T14:12:38+00:00",
+  "abgerufen_am": "2026-12-02T16:10:30+00:00",
   "fenster_tage": 14,
-  "geprueft": 7502,
+  "geprueft": 8120,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 13,
-  "epss_datum": "2026-12-01",
+  "epss_datum": "2026-12-02",
   "liste": [
     {
       "cve": "CVE-2026-115560",
@@ -17,19 +17,9 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115560"
     },
     {
-      "cve": "CVE-2026-123007",
-      "epss": 0.46134,
-      "perzentil": 0.98836,
-      "veroeffentlicht": "2026-11-18",
-      "cvss": 9.2,
-      "beschreibung": "This issue affects NGINX Plus or NGINX Open Source configurations that use HTTP/2.",
-      "produkt": "f5 dos",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123007"
-    },
-    {
       "cve": "CVE-2026-129289",
-      "epss": 0.44302,
-      "perzentil": 0.98784,
+      "epss": 0.51133,
+      "perzentil": 0.98955,
       "veroeffentlicht": "2026-11-19",
       "cvss": 9.2,
       "beschreibung": "PHP-FPM request smuggling through an unread HTTP request body.",
@@ -37,9 +27,19 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129289"
     },
     {
+      "cve": "CVE-2026-123007",
+      "epss": 0.46134,
+      "perzentil": 0.98837,
+      "veroeffentlicht": "2026-11-18",
+      "cvss": 9.2,
+      "beschreibung": "This issue affects NGINX Plus or NGINX Open Source configurations that use HTTP/2.",
+      "produkt": "f5 dos",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123007"
+    },
+    {
       "cve": "CVE-2026-126714",
       "epss": 0.316,
-      "perzentil": 0.98322,
+      "perzentil": 0.98324,
       "veroeffentlicht": "2026-11-19",
       "cvss": 9.2,
       "beschreibung": "Partially overwritten session files can lead to remote code execution.",
@@ -49,7 +49,7 @@
     {
       "cve": "CVE-2026-129182",
       "epss": 0.2398,
-      "perzentil": 0.9788,
+      "perzentil": 0.97882,
       "veroeffentlicht": "2026-11-19",
       "cvss": 9.2,
       "beschreibung": "Use-after-free via repopulation of last_fatal_error_backtrace global after shutdown.",
@@ -59,7 +59,7 @@
     {
       "cve": "CVE-2026-123633",
       "epss": 0.22445,
-      "perzentil": 0.97748,
+      "perzentil": 0.97751,
       "veroeffentlicht": "2026-11-18",
       "cvss": 9.2,
       "beschreibung": "When NGINX Plus or NGINX Open Source is configured to use HTTP/2 for client connections and proxy client requests to a backend, a specially crafted request can result in…",
@@ -69,7 +69,7 @@
     {
       "cve": "CVE-2026-129474",
       "epss": 0.21169,
-      "perzentil": 0.97639,
+      "perzentil": 0.97641,
       "veroeffentlicht": "2026-11-19",
       "cvss": 9.2,
       "beschreibung": "Use-after-free in magic method backtraces can lead to remote code execution.",
@@ -79,7 +79,7 @@
     {
       "cve": "CVE-2026-123903",
       "epss": 0.20709,
-      "perzentil": 0.97587,
+      "perzentil": 0.9759,
       "veroeffentlicht": "2026-11-26",
       "cvss": 9.8,
       "beschreibung": "VMware vCenter contains an authentication bypass vulnerability in the VMware Directory Service.",
@@ -89,7 +89,7 @@
     {
       "cve": "CVE-2026-123634",
       "epss": 0.18333,
-      "perzentil": 0.97292,
+      "perzentil": 0.97296,
       "veroeffentlicht": "2026-11-18",
       "cvss": 9.2,
       "beschreibung": "This issue occurs when NGINX Plus or NGINX Open Source is configured as a proxy, the proxied server name includes variables, and a Server Side Includes (SSI) or mirror d…",
@@ -99,7 +99,7 @@
     {
       "cve": "CVE-2026-121810",
       "epss": 0.1637,
-      "perzentil": 0.97042,
+      "perzentil": 0.97046,
       "veroeffentlicht": "2026-11-18",
       "cvss": 9.2,
       "beschreibung": "Description: This issue affects NGINX Plus and NGINX Open Source configurations that use HTTP/3.",
@@ -114,14 +114,14 @@
       "veroeffentlicht": "2026-11-19"
     },
     {
+      "cve": "CVE-2026-129289",
+      "epss": 0.51133,
+      "veroeffentlicht": "2026-11-19"
+    },
+    {
       "cve": "CVE-2026-123007",
       "epss": 0.46134,
       "veroeffentlicht": "2026-11-18"
-    },
-    {
-      "cve": "CVE-2026-129289",
-      "epss": 0.44302,
-      "veroeffentlicht": "2026-11-19"
     },
     {
       "cve": "CVE-2026-126714",
