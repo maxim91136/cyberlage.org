@@ -1,12 +1,11 @@
 {
- "stand": "2026-12-01",
+ "stand": "2026-12-02",
  "fristen_tage": {
   "jaehrlich": 330,
   "grund": 90,
   "schwellen": 183,
   "radar_stufen": 90,
-  "link": 180,
-  "audit_regeln": 92
+  "link": 180
  },
  "eintraege": [
   {
@@ -19,7 +18,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-02-22",
    "faellig": false,
    "link_tot": false
@@ -34,7 +33,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-02-22",
    "faellig": false,
    "link_tot": false
@@ -49,7 +48,7 @@
    "status": 403,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-02-22",
    "faellig": false,
    "link_tot": false
@@ -64,7 +63,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-02-22",
    "faellig": false,
    "link_tot": false
@@ -79,7 +78,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-10-21",
    "faellig": false,
    "link_tot": false
@@ -94,7 +93,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-10-20",
    "faellig": false,
    "link_tot": false
@@ -109,7 +108,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T22:19:29+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -124,7 +123,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T22:19:29+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-02-23",
    "faellig": false,
    "link_tot": false
@@ -139,23 +138,8 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T22:19:29+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-02-25",
-   "faellig": false,
-   "link_tot": false
-  },
-  {
-   "id": "audit_regeln",
-   "bereich": "audit_regeln",
-   "name": "Web-Audit: Regeln, Quellen und Prüfpunkte (Version 1.0)",
-   "link": "https://github.com/maxim91136/cyberlage.org/blob/main/audit/REGELN.md",
-   "geprueft_am": "2026-11-26",
-   "erreichbar": true,
-   "status": 200,
-   "fehler_in_folge": 0,
-   "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T18:30:33+00:00",
-   "faellig_am": "2027-02-26",
    "faellig": false,
    "link_tot": false
   },
@@ -169,7 +153,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -184,7 +168,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -199,7 +183,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -214,7 +198,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -229,7 +213,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -244,7 +228,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -259,7 +243,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -270,11 +254,11 @@
    "name": "Linkseite: Shadowserver Dashboard",
    "link": "https://dashboard.shadowserver.org/",
    "geprueft_am": "2026-11-26",
-   "erreichbar": true,
-   "status": 200,
-   "fehler_in_folge": 0,
-   "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-01T02:33:06+00:00",
+   "erreichbar": false,
+   "status": "URLError",
+   "fehler_in_folge": 1,
+   "erster_fehler_um": "2026-12-02T08:57:19+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -289,7 +273,7 @@
    "status": 403,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -304,7 +288,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -319,7 +303,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -334,7 +318,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -349,7 +333,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -364,7 +348,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -379,7 +363,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-11-30T14:30:10+00:00",
+   "link_geprueft_um": "2026-12-02T08:57:19+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
