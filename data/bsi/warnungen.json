@@ -3,8 +3,8 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-02T12:12:34+00:00",
-  "anzahl": 1061
+  "abgerufen_am": "2026-12-02T14:12:37+00:00",
+  "anzahl": 1063
  },
  "eintraege": [
   {
@@ -368,6 +368,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4842"
   },
   {
+   "id": "WID-SEC-2026-4834",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "FreeRDP: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-02",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4834"
+  },
+  {
    "id": "WID-SEC-2026-4830",
    "schwere": "hoch",
    "status": "update",
@@ -608,6 +616,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4511"
   },
   {
+   "id": "WID-SEC-2026-4478",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Microsoft Windows: Mehrere Schwachstellen",
+   "datum": "2026-12-02",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4478"
+  },
+  {
    "id": "WID-SEC-2026-4476",
    "schwere": "mittel",
    "status": "update",
@@ -760,6 +776,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4285"
   },
   {
+   "id": "WID-SEC-2026-4265",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "FreeRDP: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-02",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4265"
+  },
+  {
    "id": "WID-SEC-2026-4243",
    "schwere": "mittel",
    "status": "update",
@@ -872,6 +896,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4116"
   },
   {
+   "id": "WID-SEC-2026-4114",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "HAProxy: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-02",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4114"
+  },
+  {
    "id": "WID-SEC-2026-4111",
    "schwere": "hoch",
    "status": "update",
@@ -982,6 +1014,14 @@
    "titel": "Microsoft Entwicklerwerkzeuge: Mehrere Schwachstellen",
    "datum": "2026-12-02",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3893"
+  },
+  {
+   "id": "WID-SEC-2026-3892",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Microsoft Windows und Windows Server: Mehrere Schwachstellen",
+   "datum": "2026-12-02",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3892"
   },
   {
    "id": "WID-SEC-2026-3885",
@@ -2008,6 +2048,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-3336"
   },
   {
+   "id": "WID-SEC-2024-3047",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "TianoCore EDK2: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-02",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-3047"
+  },
+  {
    "id": "WID-SEC-2024-2151",
    "schwere": "mittel",
    "status": "update",
@@ -2518,14 +2566,6 @@
    "titel": "Microsoft Developer Tools: Mehrere Schwachstellen",
    "datum": "2026-12-01",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4481"
-  },
-  {
-   "id": "WID-SEC-2026-4478",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Microsoft Windows: Mehrere Schwachstellen",
-   "datum": "2026-12-01",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4478"
   },
   {
    "id": "WID-SEC-2026-4472",
@@ -3960,14 +4000,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4181"
   },
   {
-   "id": "WID-SEC-2026-4114",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "HAProxy: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-11-30",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4114"
-  },
-  {
    "id": "WID-SEC-2026-4064",
    "schwere": "hoch",
    "status": "update",
@@ -5048,14 +5080,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4835"
   },
   {
-   "id": "WID-SEC-2026-4834",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "FreeRDP: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-11-27",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4834"
-  },
-  {
    "id": "WID-SEC-2026-4833",
    "schwere": "mittel",
    "status": "neu",
@@ -5254,14 +5278,6 @@
    "titel": "Red Hat Enterprise Linux (cockpit-files): Mehrere Schwachstellen ermöglichen Manipulation von Dateien",
    "datum": "2026-11-27",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4376"
-  },
-  {
-   "id": "WID-SEC-2026-4265",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "FreeRDP: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
-   "datum": "2026-11-27",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4265"
   },
   {
    "id": "WID-SEC-2026-4250",
