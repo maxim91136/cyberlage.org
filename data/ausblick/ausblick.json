@@ -1,9 +1,9 @@
 {
-  "abgerufen_am": "2026-12-02T08:41:12+00:00",
+  "abgerufen_am": "2026-12-02T10:12:37+00:00",
   "fenster_tage": 14,
-  "geprueft": 7699,
+  "geprueft": 7687,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 15,
+  "hoch_wahrscheinlich": 13,
   "epss_datum": "2026-12-01",
   "liste": [
     {
@@ -47,26 +47,6 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126714"
     },
     {
-      "cve": "CVE-2026-95645",
-      "epss": 0.28818,
-      "perzentil": 0.98184,
-      "veroeffentlicht": "2026-11-18",
-      "cvss": 9.1,
-      "beschreibung": "Zohocorp Manageengine DDI Central build below 6500 are affected by a authenticated command injection vulnerability in the Windows DDI Agent's clear_blocked_domains funct…",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-95645"
-    },
-    {
-      "cve": "CVE-2026-95643",
-      "epss": 0.24378,
-      "perzentil": 0.97908,
-      "veroeffentlicht": "2026-11-18",
-      "cvss": 9.1,
-      "beschreibung": "Zohocorp Manageengine DDI Central build below 6500 are affected by a authenticated PowerShell command injection vulnerability in the Telnet connectivity feature, allowin…",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-95643"
-    },
-    {
       "cve": "CVE-2026-129182",
       "epss": 0.2398,
       "perzentil": 0.9788,
@@ -105,6 +85,26 @@
       "beschreibung": "VMware vCenter contains an authentication bypass vulnerability in the VMware Directory Service.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
+    },
+    {
+      "cve": "CVE-2026-123634",
+      "epss": 0.18333,
+      "perzentil": 0.97292,
+      "veroeffentlicht": "2026-11-18",
+      "cvss": 9.2,
+      "beschreibung": "This issue occurs when NGINX Plus or NGINX Open Source is configured as a proxy, the proxied server name includes variables, and a Server Side Includes (SSI) or mirror d…",
+      "produkt": "f5 dos",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123634"
+    },
+    {
+      "cve": "CVE-2026-121810",
+      "epss": 0.1637,
+      "perzentil": 0.97042,
+      "veroeffentlicht": "2026-11-18",
+      "cvss": 9.2,
+      "beschreibung": "Description: This issue affects NGINX Plus and NGINX Open Source configurations that use HTTP/3.",
+      "produkt": "f5 dos",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121810"
     }
   ],
   "kandidaten": [
@@ -127,16 +127,6 @@
       "cve": "CVE-2026-126714",
       "epss": 0.316,
       "veroeffentlicht": "2026-11-19"
-    },
-    {
-      "cve": "CVE-2026-95645",
-      "epss": 0.28818,
-      "veroeffentlicht": "2026-11-18"
-    },
-    {
-      "cve": "CVE-2026-95643",
-      "epss": 0.24378,
-      "veroeffentlicht": "2026-11-18"
     },
     {
       "cve": "CVE-2026-129182",
