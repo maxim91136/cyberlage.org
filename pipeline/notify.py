@@ -117,7 +117,7 @@ def patch_nachrichten(lage, alt, jetzt, leise=None):
     Gibt (nachrichten, neuer_stand) zurück. Ohne früheren Stand wird nur gemerkt (kein Rückblick-Spam), neue Monate nur bis 10 Tage nach Veröffentlichung gemeldet."""
     monate = ((((lage or {}).get("patches") or {}).get("microsoft") or {}).get("monate")) or {}
     # "cves": die Kennungen des Monatsdokuments in einer Zeile, damit ein Nachtrag mit Namen gemeldet werden kann
-    neu = {"ms": {k: {"aktuell": m.get("aktuell"), "nachtraege": len(m.get("nachtraege") or []), "cves": " ".join(sorted(str(c) for c in (m.get("cve_liste") or [])))} for k, m in monate.items()}}
+    neu = {"ms": {k: {"aktuell": m.get("aktuell"), "nachtraege": len(m.get("nachtraege") or []), "cves": " ".join(sorted(str(c) for c in (m.get("cve_liste") or [])))} for k, m in monate.items() if m.get("cves")}}
     if alt is None or "ms" not in alt:
         return [], neu
     nachrichten = []
@@ -128,6 +128,8 @@ def patch_nachrichten(lage, alt, jetzt, leise=None):
             tage = (jetzt.date() - datetime.fromisoformat(str(m.get("erste_veroeffentlichung")).replace("Z", "+00:00")).date()).days
         except (TypeError, ValueError):
             tage = 999
+        if not m.get("cves"):
+            continue  # vorab angelegtes Monatsdokument ohne gezählte Lücken: noch kein Patch Day
         if frueher is None and 0 <= tage <= 10:
             zeilen = [f"{zahl(m['cves'])} CVEs, davon {zahl(m['schwere'].get('Critical'))} kritisch",
                       f"ausgenutzt: <b>{zahl(m['ausgenutzt'])}</b>, öffentlich bekannt: {zahl(m['oeffentlich_bekannt'])}, im CISA-KEV: <b>{zahl(m['im_kev'])}</b>",

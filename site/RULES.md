@@ -296,3 +296,7 @@ Die Seiten werden im Klicktest automatisch auf Barrieren geprüft (axe-core, fes
 ## Nachtrag: Prüfung nur noch bei Dreier Labs (01.12.2026)
 
 Web-Audit und Code-Audit laufen nicht mehr in diesem Repo. Cyberlage wird wie alle Seiten von Dreier Labs zentral geprüft; das Ergebnis steht als **Dreier-Labs-360-Siegel** im Fuß der Startseite und unter dreierlabs.com/audit. Die Seite `/audit` leitet dorthin weiter. Die Regeln und Siegel der Abschnitte oben (Code-Audit, Dreier-Web-Siegel, Dreier-Code-Siegel) gelten damit für dieses Repo nicht mehr; sie bleiben als Verlauf stehen. Der Dreier-Pegel, seine Bausteine, Schwellen und Stufen ändern sich dadurch nicht. Die Barrierefreiheitsprüfung im Klicktest bleibt.
+
+## Nachtrag: Microsoft-Monat erst mit gezählten Lücken (03.12.2026)
+
+Ein Microsoft-Monatsdokument zählt erst als Patch Day, wenn es mindestens eine gezählte Lücke enthält. Microsoft legt das Dokument des nächsten Monats schon Tage vor dem Patch Day an, anfangs nur mit Paketlücken von Azure Linux, die hier nicht mitzählen. Am 02.12.2026 wurde ein solches Dezember-Dokument (0 gezählte Lücken) als Patch Day gemeldet und als „letzter Patch Day“ genommen; dadurch fiel der Baustein „Microsoft, ausgenutzt im letzten Patch Day“ am 03.12. für einen Lauf auf 0 und der Pegel um einen Punkt. Ab jetzt bleibt ein solches Dokument außen vor: keine Telegram-Meldung, keine Anzeige als aktueller Patch Day, kein Wert für den Baustein. Schwellen, Stufen und die Rechenregel des Pegels ändern sich nicht.

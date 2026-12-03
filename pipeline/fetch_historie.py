@@ -141,11 +141,11 @@ def hole_eu(jetzt, lade=lade, max_seiten=40, pause=0.5):
 def hole_ms(jetzt, lade=lade, monate=37, je_lauf=24):
     import fetch_patches
     alt = lese("microsoft.json")
-    mon = dict(alt.get("monate", {}))
+    mon = {k: m for k, m in (alt.get("monate") or {}).items() if fetch_patches.ist_patch_day(m)}  # vorab angelegte Monate ohne Lücken fallen heraus
     # Was der Patch-Lauf schon hat, wird übernommen (gleiche Zählweise).
     ms = fetch_patches.lese_datei(fetch_patches.MS_DATEI) or {}
     for mid, m in (ms.get("monate") or {}).items():
-        if m.get("erste_veroeffentlichung") and isinstance(m.get("ausgenutzt"), int):
+        if m.get("erste_veroeffentlichung") and isinstance(m.get("ausgenutzt"), int) and fetch_patches.ist_patch_day(m):
             mon[mid] = {"tag": m["erste_veroeffentlichung"][:10], "ausgenutzt": m["ausgenutzt"], "cves": m.get("cves")}
     liste = fetch_patches.lade_json(fetch_patches.MS_LISTE)
     fehlend = [e for e in fetch_patches.monatsliste(liste, monate) if e["ID"] not in mon]
@@ -155,7 +155,7 @@ def hole_ms(jetzt, lade=lade, monate=37, je_lauf=24):
             doc = fetch_patches.lade_json(e.get("CvrfUrl") or fetch_patches.MS_DOK % e["ID"])
             v = fetch_patches.verdichte_dokument(doc, ())
             tag = (v.get("erste_veroeffentlichung") or e.get("InitialReleaseDate") or "")[:10]
-            if tag:
+            if tag and fetch_patches.ist_patch_day(v):
                 mon[e["ID"]] = {"tag": tag, "ausgenutzt": v["ausgenutzt"], "cves": v.get("cves")}
         except Exception as ex:  # fail-soft je Monat
             fehler.append("%s: %s" % (e["ID"], ex))

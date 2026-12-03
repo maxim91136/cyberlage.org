@@ -405,6 +405,13 @@ def monatsliste(liste_json, anzahl):
     return [e for _, _, e in eintraege][-anzahl:]
 
 
+def ist_patch_day(m):
+    """Ein Monatsdokument zählt erst als Patch Day, wenn es gezählte Lücken enthält. Microsoft legt das Dokument des
+    nächsten Monats schon Tage vorher an, anfangs nur mit Paketlücken von Azure Linux (die nicht mitzählen); so geschehen
+    am 02.12.2026, sechs Tage vor dem Patch Day."""
+    return isinstance(m.get("cves"), int) and m["cves"] > 0
+
+
 def aktualisiere(alt, liste_json, hole_dok, kev_cves, jetzt):
     """Baut den neuen Stand. Nur Monate, deren Dokument sich seit dem letzten Abruf geändert hat (CurrentReleaseDate), werden neu geholt."""
     alt = alt or {}
@@ -437,6 +444,9 @@ def aktualisiere(alt, liste_json, hole_dok, kev_cves, jetzt):
             fehler.append(fehl)
             continue
         neu = verdichte_dokument(doc, kev_cves)
+        if not ist_patch_day(neu):
+            monate.pop(mid, None)  # Microsoft legt das Monatsdokument vor dem Patch Day an (nur Azure Linux): noch kein Patch Day
+            continue
         neu["id"] = mid
         neu["erste_veroeffentlichung"] = neu["erste_veroeffentlichung"] or e.get("InitialReleaseDate")
         neu["aktuell"] = neu["aktuell"] or e.get("CurrentReleaseDate")
