@@ -3,10 +3,42 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-03T12:12:36+00:00",
-  "anzahl": 1148
+  "abgerufen_am": "2026-12-03T14:12:35+00:00",
+  "anzahl": 1153
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-4984",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Shibboleth Identity Provider: Mehrere Schwachstellen",
+   "datum": "2026-12-03",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4984"
+  },
+  {
+   "id": "WID-SEC-2026-4983",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Coolify: Mehrere Schwachstellen",
+   "datum": "2026-12-03",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4983"
+  },
+  {
+   "id": "WID-SEC-2026-4982",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "TeamViewer: Mehrere Schwachstellen",
+   "datum": "2026-12-03",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4982"
+  },
+  {
+   "id": "WID-SEC-2026-4981",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "OpenProject: Mehrere Schwachstellen",
+   "datum": "2026-12-03",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4981"
+  },
   {
    "id": "WID-SEC-2026-4980",
    "schwere": "mittel",
@@ -576,6 +608,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4683"
   },
   {
+   "id": "WID-SEC-2026-4675",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "WebKitGTK: Mehrere Schwachstellen",
+   "datum": "2026-12-03",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4675"
+  },
+  {
    "id": "WID-SEC-2026-4668",
    "schwere": "hoch",
    "status": "update",
@@ -614,6 +654,14 @@
    "titel": "PostgreSQL: Mehrere Schwachstellen",
    "datum": "2026-12-03",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4571"
+  },
+  {
+   "id": "WID-SEC-2026-4570",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "FreeRADIUS: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-03",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4570"
   },
   {
    "id": "WID-SEC-2026-4542",
@@ -2182,14 +2230,6 @@
    "titel": "VMware Tanzu Spring Framework: Mehrere Schwachstellen",
    "datum": "2026-12-02",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4691"
-  },
-  {
-   "id": "WID-SEC-2026-4675",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "WebKitGTK: Mehrere Schwachstellen",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4675"
   },
   {
    "id": "WID-SEC-2026-4658",
