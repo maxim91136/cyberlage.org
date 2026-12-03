@@ -3,7 +3,7 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-03T05:13:33+00:00",
+  "abgerufen_am": "2026-12-03T05:31:50+00:00",
   "anzahl": 96
  },
  "eintraege": [
@@ -18,7 +18,7 @@
    "ausgenutzt_seit": "2026-11-30",
    "veroeffentlicht": "2026-07-13",
    "cvss": 9.3,
-   "epss": 5.98,
+   "epss": 6.45,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-43505"
   },
   {
@@ -32,7 +32,7 @@
    "ausgenutzt_seit": "2026-11-30",
    "veroeffentlicht": "2026-11-17",
    "cvss": 6.3,
-   "epss": 1.12,
+   "epss": 0.86,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-126977"
   },
   {
@@ -60,7 +60,7 @@
    "ausgenutzt_seit": "2026-11-27",
    "veroeffentlicht": "2026-11-30",
    "cvss": 8.6,
-   "epss": 21.24,
+   "epss": 22.74,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-139618"
   },
   {
@@ -173,7 +173,7 @@
    "ausgenutzt_seit": "2026-11-25",
    "veroeffentlicht": "2026-10-28",
    "cvss": 9.8,
-   "epss": 1.75,
+   "epss": 1.82,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-112215"
   },
   {
@@ -663,7 +663,7 @@
    "ausgenutzt_seit": "2026-11-03",
    "veroeffentlicht": "2026-10-31",
    "cvss": 8.1,
-   "epss": 8.05,
+   "epss": 57.07,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-114575"
   },
   {
