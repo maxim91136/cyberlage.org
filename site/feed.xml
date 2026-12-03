@@ -2,10 +2,11 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>Cyberlage</title>
 <link>https://cyberlage.org/</link>
-<description>Dreier-Pegel: hoch. Gesamtscore 66 von 100 aus 10 von 10 Bausteinen. Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>
+<description>Dreier-Pegel: hoch. Gesamtscore 67 von 100 aus 10 von 10 Bausteinen. Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>
 <language>de</language>
 <atom:link href="https://cyberlage.org/feed.xml" rel="self" type="application/rss+xml"/>
 <lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0000</lastBuildDate>
+<item><title>KEV: CVE-2026-87887 – Acronis Acronis Backup</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-87887</link><guid isPermaLink="false">kev-CVE-2026-87887</guid><pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-12-03). Frist für Bundesbehörden der USA: 2026-12-17. Quelle: CISA KEV.</description></item>
 <item><title>KEV: CVE-2026-61500 – Rejetto HTTP File Server (HFS)</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-61500</link><guid isPermaLink="false">kev-CVE-2026-61500</guid><pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-11-30). Frist für Bundesbehörden der USA: 2026-12-03. Quelle: CISA KEV.</description></item>
 <item><title>KEV: CVE-2026-125160 – TYPO3 TYPO3 CMS</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-125160</link><guid isPermaLink="false">kev-CVE-2026-125160</guid><pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-11-30). Frist für Bundesbehörden der USA: 2026-12-14. Quelle: CISA KEV.</description></item>
 <item><title>KEV: CVE-2026-136716 – Drupal Core</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-136716</link><guid isPermaLink="false">kev-CVE-2026-136716</guid><pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-11-27). Frist für Bundesbehörden der USA: 2026-11-30. Quelle: CISA KEV.</description></item>
