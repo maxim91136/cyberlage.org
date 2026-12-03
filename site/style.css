@@ -1247,3 +1247,5 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 #skins{position:static}
 @media (min-width:900px){#skins{position:relative}}
 @media (max-width:899px){.dd-box.dd-l.dd-skin{left:auto;right:8px;width:min(290px,calc(100vw - 16px));min-width:0}}
+
+.hero-laie{margin:10px auto 0;text-align:center;max-width:62ch;color:var(--text);font-size:15px;line-height:1.55}
