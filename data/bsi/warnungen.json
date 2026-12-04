@@ -3,8 +3,8 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-04T12:12:37+00:00",
-  "anzahl": 1215
+  "abgerufen_am": "2026-12-04T14:12:36+00:00",
+  "anzahl": 1218
  },
  "eintraege": [
   {
@@ -339,7 +339,7 @@
    "id": "WID-SEC-2026-4889",
    "schwere": "hoch",
    "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-04",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4889"
   },
@@ -904,6 +904,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3367"
   },
   {
+   "id": "WID-SEC-2026-3338",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "libTIFF: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-04",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3338"
+  },
+  {
    "id": "WID-SEC-2026-3321",
    "schwere": "hoch",
    "status": "update",
@@ -926,6 +934,14 @@
    "titel": "OpenSSL: Mehrere Schwachstellen",
    "datum": "2026-12-04",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3005"
+  },
+  {
+   "id": "WID-SEC-2026-3002",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "libTIFF: Mehrere Schwachstellen",
+   "datum": "2026-12-04",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3002"
   },
   {
    "id": "WID-SEC-2026-2967",
@@ -1046,6 +1062,14 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-04",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2208"
+  },
+  {
+   "id": "WID-SEC-2026-2122",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "libTIFF: Schwachstelle ermöglicht Codeausführung und Denial of Service",
+   "datum": "2026-12-04",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2122"
   },
   {
    "id": "WID-SEC-2026-2100",
@@ -1286,6 +1310,14 @@
    "titel": "ImageMagick: Mehrere Schwachstellen",
    "datum": "2026-12-04",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1813"
+  },
+  {
+   "id": "WID-SEC-2025-1700",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "libTIFF: Schwachstelle ermöglicht einen Denial of Service",
+   "datum": "2026-12-04",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1700"
   },
   {
    "id": "WID-SEC-2025-1433",
@@ -6910,14 +6942,6 @@
    "titel": "FreeType: Schwachstelle ermöglicht Offenlegung von Informationen",
    "datum": "2026-11-27",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2234"
-  },
-  {
-   "id": "WID-SEC-2026-2122",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "libTIFF: Schwachstelle ermöglicht Codeausführung und Denial of Service",
-   "datum": "2026-11-27",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2122"
   },
   {
    "id": "WID-SEC-2026-2119",
