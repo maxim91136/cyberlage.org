@@ -1,7 +1,7 @@
 {
-  "abgerufen_am": "2026-12-03T22:12:47+00:00",
+  "abgerufen_am": "2026-12-04T00:12:37+00:00",
   "fenster_tage": 14,
-  "geprueft": 8159,
+  "geprueft": 8128,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 2,
   "epss_datum": "2026-12-03",
@@ -97,14 +97,14 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138436"
     },
     {
-      "cve": "CVE-2026-114516",
-      "epss": 0.03882,
-      "perzentil": 0.90535,
-      "veroeffentlicht": "2026-11-19",
-      "cvss": 9.8,
-      "beschreibung": "Etherpad is a real-time collaborative editor.",
+      "cve": "CVE-2026-133493",
+      "epss": 0.03669,
+      "perzentil": 0.89985,
+      "veroeffentlicht": "2026-11-20",
+      "cvss": 9.3,
+      "beschreibung": "A vulnerability was identified in D-Link DIR-600L 2.17b02.",
       "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-114516"
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133493"
     }
   ],
   "kandidaten": [
