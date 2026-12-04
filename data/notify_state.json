@@ -3069,15 +3069,11 @@
   ]
  },
  "stufe": "hoch",
- "zusammenfassung": "2026-12-03",
+ "zusammenfassung": "2026-12-04",
  "offen": {
-  "kev": [
-   "• Acronis Acronis Backup – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-87887\">CVE-2026-87887</a>"
-  ],
+  "kev": [],
   "bsi": [],
-  "eu": [
-   "• Acronis – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-143373\">CVE-2026-87887</a>"
-  ],
+  "eu": [],
   "ms": []
  },
  "patches": {
