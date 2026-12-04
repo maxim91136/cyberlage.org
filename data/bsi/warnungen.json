@@ -3,10 +3,18 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-04T08:12:33+00:00",
-  "anzahl": 1153
+  "abgerufen_am": "2026-12-04T09:42:47+00:00",
+  "anzahl": 1154
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-4523",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Laravel: Mehrere Schwachstellen ermöglichen Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-04",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4523"
+  },
   {
    "id": "WID-SEC-2026-4984",
    "schwere": "hoch",
