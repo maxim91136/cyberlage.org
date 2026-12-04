@@ -1,5 +1,5 @@
 {
-"meta": {"katalog_version": "2026.12.03", "veroeffentlicht_am": "2026-12-03T17:50:29.3601Z", "anzahl": 1811, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-04T19:06:57+00:00"},
+"meta": {"katalog_version": "2026.12.04", "veroeffentlicht_am": "2026-12-04T18:49:17.5459Z", "anzahl": 1814, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-04T20:12:34+00:00"},
 "eintraege": [
 {"cve": "CVE-2010-5326", "hersteller": "SAP", "produkt": "NetWeaver", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": false},
 {"cve": "CVE-2012-0158", "hersteller": "Microsoft", "produkt": "MSCOMCTL.OCX", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": true},
@@ -1811,6 +1811,9 @@
 {"cve": "CVE-2026-136716", "hersteller": "Drupal", "produkt": "Core", "hinzugefuegt": "2026-11-27", "frist": "2026-11-30", "ransomware_bekannt": false},
 {"cve": "CVE-2026-125160", "hersteller": "TYPO3", "produkt": "TYPO3 CMS", "hinzugefuegt": "2026-11-30", "frist": "2026-12-14", "ransomware_bekannt": false},
 {"cve": "CVE-2026-61500", "hersteller": "Rejetto", "produkt": "HTTP File Server (HFS)", "hinzugefuegt": "2026-11-30", "frist": "2026-12-03", "ransomware_bekannt": false},
-{"cve": "CVE-2026-87887", "hersteller": "Acronis", "produkt": "Acronis Backup", "hinzugefuegt": "2026-12-03", "frist": "2026-12-17", "ransomware_bekannt": false}
+{"cve": "CVE-2026-87887", "hersteller": "Acronis", "produkt": "Acronis Backup", "hinzugefuegt": "2026-12-03", "frist": "2026-12-17", "ransomware_bekannt": false},
+{"cve": "CVE-2026-139934", "hersteller": "Microsoft", "produkt": "Azure API Management (APIM)", "hinzugefuegt": "2026-12-04", "frist": "2026-12-07", "ransomware_bekannt": false},
+{"cve": "CVE-2026-80325", "hersteller": "Ping Identity", "produkt": "PingIDM", "hinzugefuegt": "2026-12-04", "frist": "2026-12-07", "ransomware_bekannt": false},
+{"cve": "CVE-2026-80326", "hersteller": "Ping Identity", "produkt": "PingIDM", "hinzugefuegt": "2026-12-04", "frist": "2026-12-07", "ransomware_bekannt": false}
 ]
 }

@@ -1811,7 +1811,10 @@
    "CVE-2026-136716",
    "CVE-2026-125160",
    "CVE-2026-61500",
-   "CVE-2026-87887"
+   "CVE-2026-87887",
+   "CVE-2026-139934",
+   "CVE-2026-80325",
+   "CVE-2026-80326"
   ],
   "bsi": [
    "WID-SEC-2026-5014",
@@ -3034,6 +3037,9 @@
    "WID-SEC-2022-1243"
   ],
   "eu": [
+   "EUVD-2026-143799",
+   "EUVD-2026-141867",
+   "EUVD-2026-141864",
    "EUVD-2026-143373",
    "EUVD-2026-43505",
    "EUVD-2026-126977",
@@ -3136,12 +3142,20 @@
  "stufe": "hoch",
  "zusammenfassung": "2026-12-04",
  "offen": {
-  "kev": [],
+  "kev": [
+   "• Microsoft Azure API Management (APIM) – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-139934\">CVE-2026-139934</a>",
+   "• Ping Identity PingIDM – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-80325\">CVE-2026-80325</a>",
+   "• Ping Identity PingIDM – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-80326\">CVE-2026-80326</a>"
+  ],
   "bsi": [
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4990\">Mitel MiCollab: Schwachstelle ermöglicht nicht spezifizierten Angriff</a>",
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4985\">Synacor Zimbra Collaboration Suite: Mehrere Schwachstellen</a>"
   ],
-  "eu": [],
+  "eu": [
+   "• Microsoft – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-143799\">CVE-2026-139934</a>",
+   "• Ping Identity – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-141867\">CVE-2026-80326</a>",
+   "• Ping Identity – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-141864\">CVE-2026-80325</a>"
+  ],
   "ms": []
  },
  "patches": {
