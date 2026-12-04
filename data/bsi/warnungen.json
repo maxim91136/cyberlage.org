@@ -3,10 +3,26 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-04T09:42:47+00:00",
+  "abgerufen_am": "2026-12-04T10:12:34+00:00",
   "anzahl": 1154
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-4966",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Apache Camel: Mehrere Schwachstellen",
+   "datum": "2026-12-04",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4966"
+  },
+  {
+   "id": "WID-SEC-2026-4945",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "FreeBSD Project FreeBSD OS: Mehrere Schwachstellen",
+   "datum": "2026-12-04",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4945"
+  },
   {
    "id": "WID-SEC-2026-4523",
    "schwere": "mittel",
@@ -158,14 +174,6 @@
    "titel": "Red Hat Enterprise Linux: Mehrere Schwachstellen",
    "datum": "2026-12-03",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4967"
-  },
-  {
-   "id": "WID-SEC-2026-4966",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Apache Camel: Mehrere Schwachstellen",
-   "datum": "2026-12-03",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4966"
   },
   {
    "id": "WID-SEC-2026-4965",
@@ -326,14 +334,6 @@
    "titel": "Mattermost: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
    "datum": "2026-12-03",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4946"
-  },
-  {
-   "id": "WID-SEC-2026-4945",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "FreeBSD Project FreeBSD OS: Mehrere Schwachstellen",
-   "datum": "2026-12-03",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4945"
   },
   {
    "id": "WID-SEC-2026-4944",
