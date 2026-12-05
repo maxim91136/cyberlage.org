@@ -62,6 +62,17 @@
    "text_en": "Frozen as version 1.0: same components, calculation and thresholds as v1, so the gauge does not change. The level limits 35/50/64/80 stay provisional until confirmed after two weeks live (around 9 Dec 2026).",
    "belege": [],
    "belege_en": []
+  },
+  {
+   "datum": "2026-12-05",
+   "art": "ereignis",
+   "schluessel": "ausfall:SANS Infocon",
+   "titel": "Baustein ohne Wert: SANS Infocon",
+   "titel_en": "Component without a value: SANS Infocon",
+   "text": "Die Quelle lieferte keinen Wert. Der Baustein zählt so lange nicht mit, der Pegel wird aus den übrigen gerechnet.",
+   "text_en": "The source delivered no value. The component does not count until it does, the gauge is computed from the others.",
+   "belege": [],
+   "belege_en": []
   }
  ]
 }
