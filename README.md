@@ -50,10 +50,11 @@ Cyberlage wird von Dreier Labs geprüft, zusammen mit den anderen Seiten von Dre
 | --- | --- |
 | `data/` | Quellenregister (`sources.csv`), Rohdaten und Verläufe (KEV, BSI, EU, ENISA, Patches, Radar, Pegel) |
 | `config/` | Regeln als Daten: `modell.json` (Dreier-Pegel), `regeln.json`, `bereiche.json`, `radar_stufen.json`, `telegram.json` |
-| `pipeline/` | Abruf und Auswertung (`fetch_*.py`), Bewertung (`score.py`, `modell.py`), Seiten und Feed (`prerender.py`, `feed.py`, `berichtseiten.py`), Telegram (`notify.py`), gemeinsame Schutzfunktionen (`sicher.py`) |
+| `pipeline/` | Abruf und Auswertung (`fetch_*.py`, `pruefen.py`), Bewertung (`score.py`, `modell.py`), Seiten und Feed (`prerender.py`, `feed.py`, `berichtseiten.py`), Telegram (`notify.py`), gemeinsame Schutzfunktionen (`sicher.py`) |
 | `tests/` | Unit-Tests und der Klicktest (`klicktest.py`, bedient die Seite im Browser) |
 | `site/` | Die Seite (Deutsch und Englisch), Ausgabedaten und Feed |
-| `.github/workflows/` | `daten.yml` (Datenlauf alle zwei Stunden), `dl360.yml` (Siegel abgleichen), `klicktest.yml`, `quellen-test.yml` |
+| `werkzeuge/` | Feste Versionen von axe-core (Barrierefreiheit im Klicktest) und ESLint, per `npm ci` installiert |
+| `.github/workflows/` | `daten.yml` (Datenlauf alle zwei Stunden), `wache.yml` (meldet, wenn der Datenlauf ausfällt), `dl360.yml` (Siegel abgleichen), `klicktest.yml`, `quellen-test.yml` |
 | `RULES.md` | Alle Regeln: Schwellen, Stufen, Bausteine, Bewertung, Begründungen |
 
 Die Seite wird als statische Dateien über Cloudflare ausgeliefert (`wrangler.jsonc`). Die Daten schreibt der Datenlauf in GitHub Actions ins Repo; die Pipeline braucht nur Python 3 und die Standardbibliothek.
@@ -70,7 +71,7 @@ python3 pipeline/feed.py
 python3 pipeline/prerender.py
 ```
 
-Die übrigen Abrufe (`fetch_*.py`) brauchen Internetzugang zu den jeweiligen Quellen. Der Klicktest (`python3 tests/klicktest.py`) braucht zusätzlich Playwright mit Chromium. Zum Ansehen genügt jeder statische Webserver im Ordner `site/`.
+Die übrigen Abrufe (`fetch_*.py`) brauchen Internetzugang zu den jeweiligen Quellen. Der Klicktest (`python3 tests/klicktest.py`) braucht zusätzlich Playwright mit Chromium (`pip install playwright && playwright install chromium`) und für die Prüfung der Barrierefreiheit einmal `npm ci --prefix werkzeuge --ignore-scripts`. Zum Ansehen genügt jeder statische Webserver im Ordner `site/`.
 
 ## Hinweis
 
