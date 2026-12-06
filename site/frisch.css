@@ -1,0 +1,12 @@
+/* Herunterziehen zum Aktualisieren (nur Home-Bildschirm-App, siehe frisch.js) */
+.frisch{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:9999;display:flex;align-items:center;gap:8px;
+  padding:7px 14px 7px 9px;border-radius:999px;background:#0c1014;color:#dfe6ec;border:1px solid #dfe6ec33;
+  white-space:nowrap;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 6px 18px #0008;pointer-events:none;
+  opacity:0;transform:translate(-50%,calc(var(--zug,0px) - 64px))}
+.frisch.sichtbar{opacity:1}
+.frisch-ring{width:20px;height:20px;border-radius:50%;flex:none;
+  background:conic-gradient(#6fe0a0 var(--fuell,0deg),#dfe6ec33 0);
+  -webkit-mask:radial-gradient(circle,transparent 6px,#000 7px);mask:radial-gradient(circle,transparent 6px,#000 7px)}
+.frisch.laedt .frisch-ring{background:conic-gradient(#6fe0a0 90deg,#dfe6ec33 0);animation:frisch-dreh .7s linear infinite}
+@keyframes frisch-dreh{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.frisch.laedt .frisch-ring{animation:none}}
