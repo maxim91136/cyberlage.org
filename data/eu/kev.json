@@ -3,8 +3,8 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-05T22:12:32+00:00",
-  "anzahl": 100
+  "abgerufen_am": "2026-12-06T00:12:32+00:00",
+  "anzahl": 99
  },
  "eintraege": [
   {
@@ -1393,20 +1393,6 @@
    "cvss": 7.0,
    "epss": 6.35,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-56468"
-  },
-  {
-   "id": "EUVD-2026-34260",
-   "cve": [
-    "CVE-2026-8037"
-   ],
-   "hersteller": [
-    "Progress Software"
-   ],
-   "ausgenutzt_seit": "2026-08-07",
-   "veroeffentlicht": "2026-06-04",
-   "cvss": 9.6,
-   "epss": 70.02,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-34260"
   }
  ]
 }
