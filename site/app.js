@@ -789,7 +789,7 @@
       op.appendChild(ul);
     }
     box.appendChild(op);
-    box.appendChild(el("p", "mono dim fine", pick("Reihenfolge nach festen Regeln: 1. im CISA-KEV, 2. vom Hersteller als ausgenutzt gemeldet, 3. EPSS ab 10 %, 4. vom Hersteller als kritisch eingestuft. Berücksichtigt: Microsoft Patch Day der letzten 30 Tage, Linux-Meldungen und Cisco der letzten 14 Tage (Linux nur mit KEV-Bezug). Stand ", "Order by fixed rules: 1. in the CISA KEV, 2. reported as exploited by the vendor, 3. EPSS from 10%, 4. rated critical by the vendor. Considered: Microsoft patch day of the last 30 days, Linux advisories and Cisco of the last 14 days (Linux only with a KEV link). As of ") + datum(pr.stand) + pick(". Das ist keine Vorhersage und ersetzt keine Prüfung in Ihrem eigenen System.", ". This is no forecast and does not replace a check in your own system.")));
+    box.appendChild(el("p", "mono dim fine umbruch", pick("Reihenfolge nach festen Regeln:\n1. im CISA-KEV\n2. vom Hersteller als ausgenutzt gemeldet\n3. EPSS ab 10 %\n4. vom Hersteller als kritisch eingestuft\n\nBerücksichtigt: Microsoft Patch Day der letzten 30 Tage, Linux-Meldungen und Cisco der letzten 14 Tage (Linux nur mit KEV-Bezug). Stand ", "Order by fixed rules:\n1. in the CISA KEV\n2. reported as exploited by the vendor\n3. EPSS from 10%\n4. rated critical by the vendor\n\nConsidered: Microsoft patch day of the last 30 days, Linux advisories and Cisco of the last 14 days (Linux only with a KEV link). As of ") + datum(pr.stand) + pick(".\nDas ist keine Vorhersage und ersetzt keine Prüfung in deinem eigenen System.", ".\nThis is no forecast and does not replace a check in your own system.")));
     box.hidden = false;
     werkzeuge(pr);
   }
@@ -1031,7 +1031,7 @@
       });
     });
     sc.appendChild(tab); wrap.appendChild(sc);
-    wrap.appendChild(el("p", "mono dim fine", pick("Build und KB gelten für alle Editionen; Home ist nicht aufgeführt. Stand des Patch Day (zweiter Dienstag); optionale Vorschau-Updates zwischendurch haben eine höhere Build. Ein Client mit niedrigerer Build hat den Patch nicht. Rot: Support schon beendet. Alle Support-Enden und Quellen unter /lebenszyklen.", "Build and KB apply to all editions; Home is not listed. Patch-day level (second Tuesday); optional preview updates in between have a higher build. A client with a lower build is missing the patch. Red: support already ended. All support dates and sources under /lifecycles.")));
+    wrap.appendChild(el("p", "mono dim fine umbruch", pick("Build und KB gelten für alle Editionen; Home ist nicht aufgeführt.\nStand des Patch Day (zweiter Dienstag); optionale Vorschau-Updates zwischendurch haben eine höhere Build. Ein Client mit niedrigerer Build hat den Patch nicht.\nRot: Support schon beendet. Alle Support-Enden und Quellen unter /lebenszyklen.", "Build and KB apply to all editions; Home is not listed.\nPatch-day level (second Tuesday); optional preview updates in between have a higher build. A client with a lower build is missing the patch.\nRed: support already ended. All support dates and sources under /lifecycles.")));
     var qq = el("p", "mono dim fine", pick("Quellen: ", "Sources: ")); qq.appendChild(link("https://msrc.microsoft.com/update-guide", "Microsoft Security Response Center")); qq.appendChild(document.createTextNode(" · ")); qq.appendChild(link("https://endoflife.date", "endoflife.date") ); qq.appendChild(document.createTextNode(life && life.meta ? pick(" (Stand ", " (as of ") + datum(String(life.meta.abgerufen_am).slice(0, 10)) + ")" : "")); wrap.appendChild(qq);
   }
   function zeigeSysteme(box, m, vorm, life) {
@@ -1174,7 +1174,7 @@
     else box.appendChild(el("p", "", pick("Microsoft führt derzeit kein offenes bekanntes Problem für die geprüften Versionen.", "Microsoft currently lists no open known issue for the versions checked.")));
     if (zu.length) { var d = el("details", "kp-zu"); d.appendChild(el("summary", "mono", pick("Behoben (" + zu.length + ")", "Resolved (" + zu.length + ")"))); d.appendChild(liste(zu)); box.appendChild(d); }
     var fe = (bk.meta.fehler || []).length;
-    box.appendChild(el("p", "mono dim fine", pick("Geprüft: ", "Checked: ") + (bk.meta.seiten || []).join(", ") + (fe ? pick(". Nicht abrufbar: ", ". Not retrievable: ") + bk.meta.fehler.map(function (f) { return f.split(":")[0]; }).join(", ") : "") + pick(". Quelle: Microsoft, Windows release health. Titel im Wortlaut von Microsoft; es fehlen Probleme, die Microsoft nicht veröffentlicht.", ". Source: Microsoft, Windows release health. Titles in Microsoft's wording; issues Microsoft does not publish are missing.")));
+    box.appendChild(el("p", "mono dim fine umbruch", pick("Geprüft: ", "Checked: ") + (bk.meta.seiten || []).join(", ") + (fe ? pick(". Nicht abrufbar: ", ". Not retrievable: ") + bk.meta.fehler.map(function (f) { return f.split(":")[0]; }).join(", ") : "") + pick(".\nQuelle: Microsoft, Windows release health. Titel im Wortlaut von Microsoft; es fehlen Probleme, die Microsoft nicht veröffentlicht.", ".\nSource: Microsoft, Windows release health. Titles in Microsoft's wording; issues Microsoft does not publish are missing.")));
   }
   /* Weitere Browser neben Chromium: nur Firmenversionen (Firefox ESR); wo keine offene Quelle angebunden ist, steht „keine Daten“ */
   function zeigeBrowser(hs) {

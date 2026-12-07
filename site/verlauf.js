@@ -122,8 +122,8 @@
     var heute_en = tage <= 1 ? "The dot at the end is today's gauge (" + hz + "). The data for it is brand new: one dot is added every day until it becomes a line."
       : tage < 30 ? "The bright stretch at the end is today's gauge (" + hz + "), stored since " + seit + " (" + tage + " days). It grows longer every day."
       : "The bright line at the end is today's gauge (" + hz + "), stored since " + seit + ".";
-    leg.textContent = pick("Die Linie zeigt, wie der Pegel in den letzten 3 Jahren gewesen wäre, nach den heutigen Regeln aus echten Meldungen berechnet. " + heute_de + (abw ? " Der heutige Pegel weicht von der Linie (" + ak + ") ab, weil er auch die Einschätzungen von BSI und SANS enthält; die gibt es nur für heute." : ""),
-      "The line shows what the gauge would have been over the last 3 years, calculated from real advisories using today's rules. " + heute_en + (abw ? " Today's gauge differs from the line (" + ak + ") because it also includes the assessments of BSI and SANS, which exist only for today." : ""));
+    leg.textContent = pick("Die Linie zeigt, wie der Pegel in den letzten 3 Jahren gewesen wäre, nach den heutigen Regeln aus echten Meldungen berechnet.\n" + heute_de + (abw ? "\nDer heutige Pegel weicht von der Linie (" + ak + ") ab, weil er auch die Einschätzungen von BSI und SANS enthält; die gibt es nur für heute." : ""),
+      "The line shows what the gauge would have been over the last 3 years, calculated from real advisories using today's rules.\n" + heute_en + (abw ? "\nToday's gauge differs from the line (" + ak + ") because it also includes the assessments of BSI and SANS, which exist only for today." : ""));
   }
 
   function zeichneScope(sig) {
