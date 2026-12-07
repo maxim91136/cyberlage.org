@@ -72,6 +72,29 @@ def beobachtung_heute(stand, cert_bund, eu_kev, microsoft, ncsc):
     return out
 
 
+AUSFALL_TAGE = 3  # so lange gilt bei einem Ausfall der letzte gültige Wert eines Bausteins (RULES.md, Nachtrag 07.12.2026)
+
+
+def uebernimm_ausfall(einzel, alt, stand, max_tage=AUSFALL_TAGE):
+    """Fehlt heute der Wert eines Bausteins, gilt sein letzter gültiger Wert aus den gespeicherten Tageswerten,
+    höchstens max_tage alt. Gibt (Werte für die Rechnung, {baustein: Stand des übernommenen Werts}) zurück.
+    Gespeichert wird weiter der echte Tageswert (None), damit ein Ausfall nicht über die Frist hinaus weitergetragen wird."""
+    from datetime import date, timedelta
+    s = stand if isinstance(stand, date) else date.fromisoformat(str(stand)[:10])
+    grenze = (s - timedelta(days=max_tage)).isoformat()
+    reihe = sorted((p for p in (alt or {}).get("reihe", []) if grenze <= p["stand"] < s.isoformat()), key=lambda p: p["stand"], reverse=True)
+    werte, uebernommen = dict(einzel), {}
+    for k, v in einzel.items():
+        if v is not None:
+            continue
+        for p in reihe:
+            w = (p.get("aktiv") or {}).get(k)
+            if isinstance(w, (int, float)):
+                werte[k], uebernommen[k] = w, p["stand"]
+                break
+    return werte, uebernommen
+
+
 def speichern(alt, stand, version, aktiv, beobachtung):
     """Tageswerte fortschreiben (ein Eintrag je Tag, der Stichtag wird ersetzt)."""
     reihe = [p for p in (alt or {}).get("reihe", []) if p["stand"] != stand.isoformat()]
@@ -227,8 +250,8 @@ def logbuch_ausfall(logbuch, stand, fehlend):
             continue
         neu.append({"datum": stand, "art": "ereignis", "schluessel": "ausfall:" + name,
                     "titel": "Baustein ohne Wert: %s" % name, "titel_en": "Component without a value: %s" % name,
-                    "text": "Die Quelle lieferte keinen Wert. Der Baustein zählt so lange nicht mit, der Pegel wird aus den übrigen gerechnet.",
-                    "text_en": "The source delivered no value. The component does not count until it does, the gauge is computed from the others.",
+                    "text": "Die Quelle lieferte keinen Wert. Bis zu %d Tage gilt der letzte gültige Wert des Bausteins; fehlt er länger, zählt er nicht mit, und der Pegel wird aus den übrigen gerechnet." % AUSFALL_TAGE,
+                    "text_en": "The source delivered no value. For up to %d days the component's last valid value applies; if it is missing longer, it does not count and the gauge is computed from the others." % AUSFALL_TAGE,
                     "belege": [], "belege_en": []})
     logbuch.setdefault("eintraege", []).extend(neu)
     return neu

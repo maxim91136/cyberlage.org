@@ -195,10 +195,15 @@
       fsg.href = pick("https://dreierlabs.com/audit/", "https://dreierlabs.com/en/audit/") + "#dl360-cyberlage.org"; fsg.querySelector("span").textContent = pick(fsg.getAttribute("data-de"), fsg.getAttribute("data-en"));
     });
     var nl = $("n-links"); if (nl) nl.href = pick("/links/", "/en/links/");
+    var ausfallHinweis = function (d) {  // fällt ein Baustein kurz aus, gilt sein letzter gültiger Wert (RULES.md, Nachtrag 07.12.2026)
+      var u = (d.pegel && d.pegel.uebernommen) || {}, namen = {};
+      (((d.radar || {}).konsens || {}).score || {}).modell_gruppen && d.radar.konsens.score.modell_gruppen.forEach(function (g) { g.bausteine.forEach(function (b) { namen[b.id] = b.name; }); });
+      return Object.keys(u).map(function (k) { return pick(" Für " + (namen[k] || k) + " gilt der Wert vom " + datum(u[k]) + " (Quelle zuletzt nicht erreichbar).", " For " + (namen[k] || k) + " the value from " + datum(u[k]) + " applies (source last unreachable)."); }).join("");
+    };
     var hk = $("hero-kurz");
     if (hk && d.pegel && typeof d.pegel.wert === "number" && d.kev) {
       hk.textContent = pick("Gesamtscore " + d.pegel.wert + " von 100 aus " + d.pegel.signale + " von " + d.pegel.von + " Bausteinen. Neu im CISA-Katalog ausgenutzter Schwachstellen: " + d.kev.neu_7_tage + " in 7 Tagen, " + d.kev.neu_30_tage + " in 30 Tagen.",
-        "Score " + d.pegel.wert + " out of 100, from " + d.pegel.signale + " of " + d.pegel.von + " components. Newly added to the CISA catalogue of exploited vulnerabilities: " + d.kev.neu_7_tage + " in 7 days, " + d.kev.neu_30_tage + " in 30 days.");
+        "Score " + d.pegel.wert + " out of 100, from " + d.pegel.signale + " of " + d.pegel.von + " components. Newly added to the CISA catalogue of exploited vulnerabilities: " + d.kev.neu_7_tage + " in 7 days, " + d.kev.neu_30_tage + " in 30 days.") + ausfallHinweis(d);
     }
     var ls = document.querySelector('[data-t="l_stufe"]');
     if (ls && d.pegel && d.pegel.modell) ls.textContent = pick("dreier-pegel " + d.pegel.modell + " · von dreier labs · weltweit", "dreier gauge " + d.pegel.modell + " · by dreier labs · worldwide");

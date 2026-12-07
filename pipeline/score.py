@@ -371,41 +371,34 @@ def _archiv_signale(ergebnis, mcfg, stand):
     return einzel, arch_aus
 
 
-def _modell_gruppen(ergebnis, mcfg, stand, einzel):
-    """Modell-Score, Beobachtungs-Bausteine und Gruppen in den Radar-Score eintragen."""
+def _modell_gruppen(ergebnis, mcfg, stand, roh):
+    """Modell-Score, Beobachtungs-Bausteine und Gruppen in den Radar-Score eintragen. Fehlt ein Baustein, gilt sein
+    letzter gültiger Wert (höchstens modell.AUSFALL_TAGE alt); gespeichert wird der echte Tageswert."""
     import modell
     rs = ergebnis["radar"]["konsens"]["score"]
+    bp = WURZEL / "data" / "radar" / "bausteine.json"
+    einzel, uebernommen = modell.uebernimm_ausfall(roh, lese_optional(bp), stand)
+    rs["uebernommen"] = uebernommen
     ms = modell.score(einzel, mcfg)
     if ms:
         rs.update(wert=ms["wert"], signale=ms["signale"], von=ms["von"], gruppen=ms["gruppen"], modell=mcfg["version"])
     beob = modell.beobachtung_heute(stand, lese_optional(WURZEL / "data" / "bsi" / "warnungen.json"), lese_optional(WURZEL / "data" / "eu" / "kev.json"),
                                     lese_optional(WURZEL / "data" / "patches" / "microsoft.json"), ergebnis["radar"].get("ncsc"))
     beob = {b["id"]: beob.get(b["id"]) for b in mcfg["bausteine"] if b["status"] == "beobachtung"}
-    bp = WURZEL / "data" / "radar" / "bausteine.json"
-    bp.write_text(json.dumps(modell.speichern(lese_optional(bp), stand, mcfg["version"], einzel, beob), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    bp.write_text(json.dumps(modell.speichern(lese_optional(bp), stand, mcfg["version"], roh, beob), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     rs["beobachtung"] = [dict(b, wert=beob.get(b["id"])) for b in mcfg["bausteine"] if b["status"] == "beobachtung"]
     rs["modell_gruppen"] = [dict(g, bausteine=[{"id": b["id"], "signal": b.get("signal") or b.get("kurz"), "name": b.get("kurz") or b["name"], "name_en": b.get("kurz") or b["name_en"], "status": b["status"], "historie": b.get("historie"),
-                                                "ausschlag": None if einzel.get(b["id"]) is None else round(einzel[b["id"]], 2)}
+                                                "ausschlag": None if einzel.get(b["id"]) is None else round(einzel[b["id"]], 2), "uebernommen_von": uebernommen.get(b["id"])}
                                                for b in mcfg["bausteine"] if b["gruppe"] == g["id"] and b["status"] == "aktiv"]) for g in mcfg["gruppen"]]
 
 
 def _live_reihe(ergebnis, mcfg, stand, arch_aus):
-    """Live-Reihe des Pegels fortschreiben und mit dem heutigen Modell neu rechnen; liefert sie."""
-    import modell
+    """Live-Reihe des Pegels fortschreiben; liefert sie. Abgelaufene Tage sind endgültig (RULES.md, Nachtrag 07.12.2026):
+    nur der heutige Tag wird bei jedem Lauf neu gesetzt, frühere Werte werden nicht neu gerechnet, auch nicht nach
+    Nachträgen in den Archivdaten oder bei einer Modelländerung."""
     sp = WURZEL / "data" / "radar" / "score.json"
-    bp = WURZEL / "data" / "radar" / "bausteine.json"
     rs = ergebnis["radar"]["konsens"]["score"]
-    sr = [p for p in (lese_optional(sp) or {}).get("reihe", []) if p["stand"] != stand.isoformat()]
-    # Ein Modell: frühere Live-Tage werden aus den gespeicherten Einzelwerten und den Archivdaten mit dem heutigen Modell neu gerechnet.
-    gesp = {x["stand"]: x.get("aktiv") or {} for x in (lese_optional(bp) or {}).get("reihe", [])}
-    sr = [x for x in sr if x["stand"] in gesp]  # Tage ohne gespeicherte Einzelwerte lassen sich nicht nach dem heutigen Modell rechnen
-    for x in sr:
-        if x["stand"] in gesp:
-            e_d = dict(gesp[x["stand"]])
-            e_d.update({k: v[x["stand"]] for k, v in arch_aus.items() if x["stand"] in v})
-            neu_sc = modell.score(e_d, mcfg)
-            if neu_sc:
-                x.update(wert=neu_sc["wert"], signale=neu_sc["signale"], von=neu_sc["von"], modell=mcfg["version"])
+    sr = [p for p in (lese_optional(sp) or {}).get("reihe", []) if p["stand"] < stand.isoformat()]
     sr.append({"stand": stand.isoformat(), "wert": rs["wert"], "signale": rs["signale"], "von": rs["von"], "modell": rs.get("modell")})
     sp.write_text(json.dumps({"meta": {"name": "Dreier-Pegel (Gesamtscore)", "hinweis": "Tagesstand des vollen Pegels, live gespeichert; die Rückrechnung aus den Archivdaten steht in lage.json"},
                               "reihe": sr}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
@@ -540,7 +533,7 @@ def _gesamtscore(ergebnis, regeln, reihe, rsc, stufen_cfg):
         ergebnis["stufe"] = next((x["ampel"] for x in stufen_cfg["stufen"] if x["name"] == rsc["stufe"]["name"]), None)
         ergebnis["stufe_begruendung"] = "Gesamtscore %s von 100 aus %s von %s Bausteinen." % (rsc["wert"], rsc["signale"], rsc["von"])
         ergebnis["stufe_begruendung_en"] = "Overall score %s of 100 from %s of %s components." % (rsc["wert"], rsc["signale"], rsc["von"])
-        ergebnis["pegel"] = {"wert": rsc["wert"], "signale": rsc["signale"], "von": rsc["von"], "stufe": rsc["stufe"], "status": stufen_cfg.get("status"),
+        ergebnis["pegel"] = {"wert": rsc["wert"], "signale": rsc["signale"], "von": rsc["von"], "uebernommen": rsc.get("uebernommen") or {}, "stufe": rsc["stufe"], "status": stufen_cfg.get("status"),
                              "live_seit": rsc.get("live_seit"), "modell": rsc.get("modell"), "von_bausteine": rsc.get("von"), "reihe": rsc.pop("reihe_voll", rsc.get("reihe", [])),
                              "modell_pruefsumme": modell.pruefsumme(WURZEL / "config")[:12], "modell_aenderungen": (lese_optional(WURZEL / "config" / "modell.json") or {}).get("aenderungen", [])}
     else:

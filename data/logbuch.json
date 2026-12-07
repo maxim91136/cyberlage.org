@@ -73,6 +73,24 @@
    "text_en": "The source delivered no value. The component does not count until it does, the gauge is computed from the others.",
    "belege": [],
    "belege_en": []
+  },
+  {
+   "datum": "2026-12-07",
+   "art": "erkenntnis",
+   "titel": "Speicherung korrigiert: kurzer Ausfall verfälscht den Pegel nicht mehr, abgelaufene Tage bleiben",
+   "titel_en": "Storage corrected: a brief outage no longer distorts the gauge, past days stay as they are",
+   "text": "Fällt ein Baustein kurz aus, gilt bis zu 3 Tage sein letzter gültiger Wert; das steht dann auf der Seite. Abgelaufene Tageswerte werden nicht mehr neu gerechnet. Die Rechnung des Pegels und seine Schwellen sind unverändert (Modell 1.0).",
+   "text_en": "If a component drops out briefly, its last valid value applies for up to 3 days; the site says so. Past daily values are no longer recalculated. The gauge's calculation and thresholds are unchanged (model 1.0).",
+   "belege": [
+    "05.12.2026: SANS Infocon lieferte für einen Lauf keinen Wert, der Pegel stand dadurch kurz bei 73 statt 67",
+    "Gespeicherte Tageswerte hatten sich seit dem 27.11.2026 neunmal nachträglich geändert, entgegen RULES.md",
+    "Gefunden bei einer Prüfung des Modells mit Gemini Notebook, im Code nachgeprüft"
+   ],
+   "belege_en": [
+    "5 Dec 2026: SANS Infocon delivered no value for one run, so the gauge briefly stood at 73 instead of 67",
+    "Stored daily values had changed afterwards nine times since 27 Nov 2026, contrary to RULES.md",
+    "Found in a review of the model with Gemini Notebook, checked against the code"
+   ]
   }
  ]
 }

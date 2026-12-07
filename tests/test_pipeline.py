@@ -1483,3 +1483,4 @@ class VorabMonatOhneLuecken(unittest.TestCase):
         n, z = notify.patch_nachrichten(lage, {"ms": {}}, datetime(2026, 12, 3, 9, 0, tzinfo=timezone.utc))
         self.assertEqual(n, [])
         self.assertNotIn("2026-Dec", z["ms"])  # sonst käme am echten Patch Day keine Meldung
+
