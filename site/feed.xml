@@ -5,7 +5,7 @@
 <description>Dreier-Pegel: hoch. Gesamtscore 66 von 100 aus 10 von 10 Bausteinen. Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>
 <language>de</language>
 <atom:link href="https://cyberlage.org/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 12:00:00 +0000</lastBuildDate>
 <item><title>KEV: CVE-2026-80326 – Ping Identity PingIDM</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-80326</link><guid isPermaLink="false">kev-CVE-2026-80326</guid><pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-12-04). Frist für Bundesbehörden der USA: 2026-12-07. Quelle: CISA KEV.</description></item>
 <item><title>KEV: CVE-2026-80325 – Ping Identity PingIDM</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-80325</link><guid isPermaLink="false">kev-CVE-2026-80325</guid><pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-12-04). Frist für Bundesbehörden der USA: 2026-12-07. Quelle: CISA KEV.</description></item>
 <item><title>KEV: CVE-2026-139934 – Microsoft Azure API Management (APIM)</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-139934</link><guid isPermaLink="false">kev-CVE-2026-139934</guid><pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-12-04). Frist für Bundesbehörden der USA: 2026-12-07. Quelle: CISA KEV.</description></item>
