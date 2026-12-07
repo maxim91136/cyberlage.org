@@ -587,8 +587,8 @@
     if (!bl || !bl.length) { box.hidden = true; return; }
     box.hidden = false; box.textContent = "";
     box.appendChild(el("h3", "mono rd-t", pick("Was betreue ich?", "What do I look after?")));
-    box.appendChild(el("p", "dim", pick("Einen oder mehrere Bereiche antippen: Die Seite zeigt die Hersteller dazu mit Zahlen und Patch-Tag und darunter, was dort gerade angegriffen wird. Gezeigt werden Lücken, die in den letzten " + (d.fenster_tage || 30) + " Tagen als nachweislich angegriffen in den CISA-KEV kamen, zugeordnet nach Hersteller und Produkt.",
-      "Tap one or more areas: the site shows their vendors with figures and patch day and, below, what is being attacked there. Shown are flaws added to the CISA KEV as proven attacked in the last " + (d.fenster_tage || 30) + " days, assigned by vendor and product.")));
+    box.appendChild(el("p", "dim umbruch", pick("Einen oder mehrere Bereiche antippen: Die Seite zeigt die Hersteller dazu mit Zahlen und Patch-Tag und darunter, was dort gerade angegriffen wird.\nGezeigt werden Lücken, die in den letzten " + (d.fenster_tage || 30) + " Tagen als nachweislich angegriffen in den CISA-KEV kamen, zugeordnet nach Hersteller und Produkt.",
+      "Tap one or more areas: the site shows their vendors with figures and patch day and, below, what is being attacked there.\nShown are flaws added to the CISA KEV as proven attacked in the last " + (d.fenster_tage || 30) + " days, assigned by vendor and product.")));
     /* Mehrere Bereiche lassen sich kombinieren; leer heißt alle */
     var gew = String(lsGet("cl_bereich") || "").split(",").filter(function (x) { return bl.some(function (b) { return b.id === x; }); });
     function alleB() { return !gew.length; }
@@ -773,7 +773,7 @@
       }
     }
     var op = el("div", "p-op"); op.appendChild(el("h4", "mono rd-t", pick("Angegriffen, aber noch kein Patch", "Attacked, but no patch yet")));
-    op.appendChild(el("p", "mono dim fine", pick("Lücken, für die der Hersteller selbst nur eine Umgehung oder Abmilderung meldet. Hier hilft kein Update, sondern die Gegenmaßnahme im Hinweis. Belegen können wir das nur dort, wo der Hersteller es angibt (derzeit Microsoft). Der CISA-KEV nennt keinen Patch-Stand, und viele Lücken ohne öffentlichen Patch bleiben deshalb unsichtbar.", "Flaws for which the vendor itself lists only a workaround or mitigation. No update helps here, the countermeasure in the notice does. We can only show this where the vendor states it (currently Microsoft). The CISA KEV gives no patch status, so many flaws without a public patch remain invisible here.")));
+    op.appendChild(el("p", "mono dim fine umbruch", pick("Lücken, für die der Hersteller selbst nur eine Umgehung oder Abmilderung meldet. Hier hilft kein Update, sondern die Gegenmaßnahme im Hinweis.\nBelegen können wir das nur dort, wo der Hersteller es angibt (derzeit Microsoft). Der CISA-KEV nennt keinen Patch-Stand, und viele Lücken ohne öffentlichen Patch bleiben deshalb unsichtbar.", "Flaws for which the vendor itself lists only a workaround or mitigation. No update helps here, the countermeasure in the notice does.\nWe can only show this where the vendor states it (currently Microsoft). The CISA KEV gives no patch status, so many flaws without a public patch remain invisible here.")));
     var opl = (pr.ohne_patch || []).map(function (k) { return { cve: k.cves[0], wer: k.quelle, was: k.titel, datum: k.datum, aktion: pick("Microsoft nennt nur Umgehung oder Abmilderung.", "Microsoft lists only a workaround or mitigation."), link: k.link }; })
       ;
     if (!opl.length) op.appendChild(el("p", "", pick("Aktuell meldet Microsoft keine ausgenutzte oder kritische Lücke ohne Patch.", "Currently Microsoft reports no exploited or critical flaw without a patch.")));
@@ -1236,7 +1236,7 @@
       [zahl(q.neu_7), zahl(q.neu_30), q.schwere_bekannt ? zahl(q.kritisch_30) : "–", zahl(q.cves_30), datum(q.abgerufen_am)].forEach(function (x) { tr.appendChild(el("td", "mono", x)); });
     });
     tw.appendChild(t); box.appendChild(tw);
-    box.appendChild(el("p", "mono dim fine", pick("Meldungen und CVEs zählen Verschiedenes: Eine Meldung kann mehrere CVEs schließen, mehrere Meldungen können dieselbe CVE betreffen, und manche nennen keine. Die Hersteller schneiden ihre Meldungen unterschiedlich zu, die Zahlen sind deshalb nicht direkt vergleichbar.", "Advisories and CVEs count different things: one advisory can fix several CVEs, several advisories can cover the same CVE, and some name none. Vendors slice their advisories differently, so the numbers are not directly comparable.")));
+    box.appendChild(el("p", "mono dim fine umbruch", pick("Meldungen und CVEs zählen Verschiedenes: Eine Meldung kann mehrere CVEs schließen, mehrere Meldungen können dieselbe CVE betreffen, und manche nennen keine.\nDie Hersteller schneiden ihre Meldungen unterschiedlich zu, die Zahlen sind deshalb nicht direkt vergleichbar.", "Advisories and CVEs count different things: one advisory can fix several CVEs, several advisories can cover the same CVE, and some name none.\nVendors slice their advisories differently, so the numbers are not directly comparable.")));
     qs.forEach(function (q) {
       if (!q.letzte || !q.letzte.length) return;
       var d = el("details", "rd-det"); d.appendChild(el("summary", "mono", q.name + pick(": letzte Meldungen", ": latest advisories")));

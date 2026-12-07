@@ -1257,3 +1257,4 @@ div.fine.absatz{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 .an-liste li>.absatz{margin-top:4px}
 .umbruch,#rs-legende,#ab-info{white-space:pre-line}
 .absatz+.absatz{margin-top:8px}
+#rd-zeit-fine,#rd-eu,#rd-treffer{white-space:pre-line}
