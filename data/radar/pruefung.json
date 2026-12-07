@@ -256,9 +256,9 @@
    "geprueft_am": "2026-11-26",
    "erreichbar": false,
    "status": "URLError",
-   "fehler_in_folge": 12,
+   "fehler_in_folge": 13,
    "erster_fehler_um": "2026-12-06T22:18:33+00:00",
-   "link_geprueft_um": "2026-12-07T14:19:30+00:00",
+   "link_geprueft_um": "2026-12-07T15:31:34+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false

@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2026-12-07T14:12:37+00:00",
+  "abgerufen_am": "2026-12-07T15:27:01+00:00",
   "fenster_tage": 14,
-  "geprueft": 8463,
+  "geprueft": 9014,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 2,
-  "epss_datum": "2026-12-06",
+  "epss_datum": "2026-12-07",
   "liste": [
     {
       "cve": "CVE-2026-125682",
       "epss": 0.23529,
-      "perzentil": 0.97859,
+      "perzentil": 0.97862,
       "veroeffentlicht": "2026-12-02",
       "cvss": 8.8,
       "beschreibung": "Zohocorp ManageEngine ADManager Plus version below 8043 was affected by an authenticated PowerShell command injection vulnerability in the GPO Management module, allowin…",
@@ -19,7 +19,7 @@
     {
       "cve": "CVE-2026-123903",
       "epss": 0.20709,
-      "perzentil": 0.97604,
+      "perzentil": 0.97608,
       "veroeffentlicht": "2026-11-26",
       "cvss": 9.8,
       "beschreibung": "VMware vCenter contains an authentication bypass vulnerability in the VMware Directory Service.",
@@ -29,7 +29,7 @@
     {
       "cve": "CVE-2026-121827",
       "epss": 0.0944,
-      "perzentil": 0.95564,
+      "perzentil": 0.95568,
       "veroeffentlicht": "2026-12-04",
       "cvss": 9.8,
       "beschreibung": "ZohoCorp ManageEngine Applications Manager versions 182800 and below were affected by an remote command execution vulnerability in the management socket.",
@@ -39,7 +39,7 @@
     {
       "cve": "CVE-2026-125812",
       "epss": 0.07323,
-      "perzentil": 0.94557,
+      "perzentil": 0.94562,
       "veroeffentlicht": "2026-11-25",
       "cvss": 9.8,
       "beschreibung": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP…",
@@ -49,7 +49,7 @@
     {
       "cve": "CVE-2026-105101",
       "epss": 0.069,
-      "perzentil": 0.94258,
+      "perzentil": 0.94263,
       "veroeffentlicht": "2026-12-04",
       "cvss": 8.8,
       "beschreibung": "An OS command injection vulnerability in the ping diagnostic function (InternetState.java) in Elinktek UZ801 4G LTE USB Dongle firmware UFI003S_V03_ZX_DD_250226 and earl…",
@@ -59,7 +59,7 @@
     {
       "cve": "CVE-2026-125615",
       "epss": 0.05295,
-      "perzentil": 0.92815,
+      "perzentil": 0.92821,
       "veroeffentlicht": "2026-12-01",
       "cvss": 9.3,
       "beschreibung": "Movable Type contains an OS command injection vulnerability.",
@@ -69,7 +69,7 @@
     {
       "cve": "CVE-2026-124283",
       "epss": 0.04937,
-      "perzentil": 0.92398,
+      "perzentil": 0.92405,
       "veroeffentlicht": "2026-11-24",
       "cvss": 8.9,
       "beschreibung": "Deserialization of Untrusted Data vulnerability in ash-project ash allows an unauthenticated attacker to execute arbitrary code or inject SQL through a forged keyset pag…",
@@ -79,7 +79,7 @@
     {
       "cve": "CVE-2026-129975",
       "epss": 0.04764,
-      "perzentil": 0.92159,
+      "perzentil": 0.92166,
       "veroeffentlicht": "2026-11-23",
       "cvss": 8.1,
       "beschreibung": "A flaw was found in gpgme.",
@@ -89,7 +89,7 @@
     {
       "cve": "CVE-2026-125736",
       "epss": 0.04575,
-      "perzentil": 0.91889,
+      "perzentil": 0.91897,
       "veroeffentlicht": "2026-12-04",
       "cvss": 7.5,
       "beschreibung": "ZohoCorp ManageEngine Applications Manager versions 182000 and below were affected by an denial-of-service vulnerability in the management shutdown socket, allowing user…",
@@ -99,7 +99,7 @@
     {
       "cve": "CVE-2026-18764",
       "epss": 0.04016,
-      "perzentil": 0.90892,
+      "perzentil": 0.909,
       "veroeffentlicht": "2026-12-02",
       "cvss": 8.2,
       "beschreibung": "Zohocorp ManageEngine ADManager Plus version below 8042 was affected by an authenticated command injection vulnerability, allowing users with Custom Functions privileges…",
