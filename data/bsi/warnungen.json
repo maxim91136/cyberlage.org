@@ -3,10 +3,18 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-07T08:12:41+00:00",
+  "abgerufen_am": "2026-12-07T10:12:33+00:00",
   "anzahl": 1218
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-4792",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Laravel: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-07",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4792"
+  },
   {
    "id": "WID-SEC-2026-5014",
    "schwere": "hoch",
@@ -1822,14 +1830,6 @@
    "titel": "IBM DB2: Mehrere Schwachstellen",
    "datum": "2026-12-03",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4811"
-  },
-  {
-   "id": "WID-SEC-2026-4792",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Laravel: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-03",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4792"
   },
   {
    "id": "WID-SEC-2026-4781",
