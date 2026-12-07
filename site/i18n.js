@@ -42,7 +42,7 @@
     tg_txt: "one daily report; instant messages only for a level change or a ransomware alert.",
     h_lage: "Current situation",
     l_wie: "how the dreier gauge is calculated",
-    l_stufe: "dreier gauge · by dreier labs · worldwide", l_lade: "Loading data",
+    l_stufe: "dreier gauge · worldwide", l_lade: "Loading data",
     l_7: "KEV new · 7 days", l_30: "KEV new · 30 days", l_ges: "KEV catalog total",
     l_kev: "<strong>KEV</strong> stands for <em>Known Exploited Vulnerabilities</em>: a list by the US cybersecurity agency <strong>CISA</strong> of flaws that are proven to be exploited by attackers. The KEV count is one component of the gauge.",
     r_h: "## history", i_faq: "faq", l_verk2: "The conclusion drawn from it", l_tempo: "For comparison: the pace", l_tempo2: "· own signal in the radar, not part of the gauge", n_patches: "/patches", p_h: "## patches: what first, with what", p_intro: "What vendors patched recently, with figures and a rating by fixed rules. We do not manage patches and do not rate severity ourselves: severity and exploitation come from the vendors.", n_intro: "<p>What became known in the last days:</p><ul class='txt-liste'><li>exploited vulnerabilities (KEV = Known Exploited Vulnerabilities, at CISA and the EU)</li><li>warnings of the BSI (CERT-Bund)</li><li>a forecast for new flaws</li></ul><p>Each tab names its source, period and date.</p>", l_faq: "▸ New here? Questions and answers (FAQ)",

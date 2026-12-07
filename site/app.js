@@ -206,7 +206,7 @@
         "Score " + d.pegel.wert + " out of 100, from " + d.pegel.signale + " of " + d.pegel.von + " components. Newly added to the CISA catalogue of exploited vulnerabilities: " + d.kev.neu_7_tage + " in 7 days, " + d.kev.neu_30_tage + " in 30 days.") + ausfallHinweis(d);
     }
     var ls = document.querySelector('[data-t="l_stufe"]');
-    if (ls && d.pegel && d.pegel.modell) ls.textContent = pick("dreier-pegel " + d.pegel.modell + " · von dreier labs · weltweit", "dreier gauge " + d.pegel.modell + " · by dreier labs · worldwide");
+    if (ls && d.pegel && d.pegel.modell) ls.textContent = pick("dreier-pegel " + d.pegel.modell + " · weltweit", "dreier gauge " + d.pegel.modell + " · worldwide");
     var rkh = document.querySelector('[data-t="rd_kon_h"]');  // die Überschrift der Bausteine nennt dieselbe Modellversion wie die Pegel-Karte
     if (rkh && d.pegel && d.pegel.modell) rkh.textContent = pick("Bausteine des Dreier-Pegels " + d.pegel.modell, "Components of the Dreier Gauge " + d.pegel.modell);
     var rv = document.querySelector('[data-t="r_rscore"]');
