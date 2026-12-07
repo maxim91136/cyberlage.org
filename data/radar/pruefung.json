@@ -18,7 +18,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-02-22",
    "faellig": false,
    "link_tot": false
@@ -33,7 +33,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-02-22",
    "faellig": false,
    "link_tot": false
@@ -45,10 +45,10 @@
    "link": "https://www.darkreading.com/threat-intelligence/ai-assisted-exploit-development-scanner-detection",
    "geprueft_am": "2026-11-24",
    "erreichbar": true,
-   "status": 403,
+   "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-02-22",
    "faellig": false,
    "link_tot": false
@@ -63,7 +63,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-02-22",
    "faellig": false,
    "link_tot": false
@@ -78,7 +78,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-10-21",
    "faellig": false,
    "link_tot": false
@@ -93,7 +93,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-10-20",
    "faellig": false,
    "link_tot": false
@@ -108,7 +108,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -123,7 +123,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-02-23",
    "faellig": false,
    "link_tot": false
@@ -138,7 +138,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-02-25",
    "faellig": false,
    "link_tot": false
@@ -153,7 +153,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -168,7 +168,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -183,7 +183,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T12:30:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -198,7 +198,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -213,7 +213,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -228,7 +228,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -243,7 +243,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -256,9 +256,9 @@
    "geprueft_am": "2026-11-26",
    "erreichbar": false,
    "status": "URLError",
-   "fehler_in_folge": 10,
+   "fehler_in_folge": 11,
    "erster_fehler_um": "2026-12-06T22:18:33+00:00",
-   "link_geprueft_um": "2026-12-07T10:23:06+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -273,7 +273,7 @@
    "status": 403,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -288,7 +288,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -303,7 +303,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -318,7 +318,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -333,7 +333,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -348,7 +348,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
@@ -363,7 +363,7 @@
    "status": 200,
    "fehler_in_folge": 0,
    "erster_fehler_um": null,
-   "link_geprueft_um": "2026-12-06T10:31:19+00:00",
+   "link_geprueft_um": "2026-12-07T12:30:53+00:00",
    "faellig_am": "2027-05-25",
    "faellig": false,
    "link_tot": false
