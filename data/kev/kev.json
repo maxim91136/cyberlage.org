@@ -1,5 +1,5 @@
 {
-"meta": {"katalog_version": "2026.12.04", "veroeffentlicht_am": "2026-12-04T18:49:17.5459Z", "anzahl": 1814, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-07T18:12:35+00:00"},
+"meta": {"katalog_version": "2026.12.07", "veroeffentlicht_am": "2026-12-07T17:52:49.0146Z", "anzahl": 1815, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-07T20:12:44+00:00"},
 "eintraege": [
 {"cve": "CVE-2010-5326", "hersteller": "SAP", "produkt": "NetWeaver", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": false},
 {"cve": "CVE-2012-0158", "hersteller": "Microsoft", "produkt": "MSCOMCTL.OCX", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": true},
@@ -1814,6 +1814,7 @@
 {"cve": "CVE-2026-87887", "hersteller": "Acronis", "produkt": "Acronis Backup", "hinzugefuegt": "2026-12-03", "frist": "2026-12-17", "ransomware_bekannt": false},
 {"cve": "CVE-2026-139934", "hersteller": "Microsoft", "produkt": "Azure API Management (APIM)", "hinzugefuegt": "2026-12-04", "frist": "2026-12-07", "ransomware_bekannt": false},
 {"cve": "CVE-2026-80325", "hersteller": "Ping Identity", "produkt": "PingIDM", "hinzugefuegt": "2026-12-04", "frist": "2026-12-07", "ransomware_bekannt": false},
-{"cve": "CVE-2026-80326", "hersteller": "Ping Identity", "produkt": "PingIDM", "hinzugefuegt": "2026-12-04", "frist": "2026-12-07", "ransomware_bekannt": false}
+{"cve": "CVE-2026-80326", "hersteller": "Ping Identity", "produkt": "PingIDM", "hinzugefuegt": "2026-12-04", "frist": "2026-12-07", "ransomware_bekannt": false},
+{"cve": "CVE-2026-145693", "hersteller": "Microsoft", "produkt": "Exchange Server", "hinzugefuegt": "2026-12-07", "frist": "2026-12-10", "ransomware_bekannt": false}
 ]
 }

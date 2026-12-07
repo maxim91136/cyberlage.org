@@ -1814,7 +1814,8 @@
    "CVE-2026-87887",
    "CVE-2026-139934",
    "CVE-2026-80325",
-   "CVE-2026-80326"
+   "CVE-2026-80326",
+   "CVE-2026-145693"
   ],
   "bsi": [
    "WID-SEC-2026-5042",
@@ -3232,7 +3233,9 @@
  "stufe": "hoch",
  "zusammenfassung": "2026-12-07",
  "offen": {
-  "kev": [],
+  "kev": [
+   "• Microsoft Exchange Server – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145693\">CVE-2026-145693</a>"
+  ],
   "bsi": [
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5024\">UPnP: Schwachstelle ermöglicht Denial of Service und Offenlegung von Informationen</a>"
   ],
