@@ -1,7 +1,7 @@
 {
-  "abgerufen_am": "2026-12-07T16:12:38+00:00",
+  "abgerufen_am": "2026-12-07T16:22:35+00:00",
   "fenster_tage": 14,
-  "geprueft": 9014,
+  "geprueft": 8966,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 2,
   "epss_datum": "2026-12-07",
@@ -77,16 +77,6 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124283"
     },
     {
-      "cve": "CVE-2026-129975",
-      "epss": 0.04764,
-      "perzentil": 0.92166,
-      "veroeffentlicht": "2026-11-23",
-      "cvss": 8.1,
-      "beschreibung": "A flaw was found in gpgme.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129975"
-    },
-    {
       "cve": "CVE-2026-125736",
       "epss": 0.04575,
       "perzentil": 0.91897,
@@ -105,6 +95,16 @@
       "beschreibung": "Zohocorp ManageEngine ADManager Plus version below 8042 was affected by an authenticated command injection vulnerability, allowing users with Custom Functions privileges…",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-18764"
+    },
+    {
+      "cve": "CVE-2026-138436",
+      "epss": 0.03949,
+      "perzentil": 0.90759,
+      "veroeffentlicht": "2026-11-30",
+      "cvss": 8.5,
+      "beschreibung": "A vulnerability was identified in TRENDnet TEW-824DRU 1.00b18.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138436"
     }
   ],
   "kandidaten": [
