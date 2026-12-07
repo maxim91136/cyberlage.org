@@ -3139,14 +3139,12 @@
   ]
  },
  "stufe": "hoch",
- "zusammenfassung": "2026-12-06",
+ "zusammenfassung": "2026-12-07",
  "offen": {
   "kev": [],
   "bsi": [],
   "eu": [],
-  "ms": [
-   "• April 2026: 1 Lücke nachträglich ergänzt (<a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21413\">CVE-2026-21413</a>), keine als ausgenutzt gekennzeichnet"
-  ]
+  "ms": []
  },
  "patches": {
   "ms": {
