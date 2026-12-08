@@ -3,7 +3,7 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-08T14:12:35+00:00",
+  "abgerufen_am": "2026-12-08T15:58:42+00:00",
   "anzahl": 100
  },
  "eintraege": [
@@ -175,48 +175,6 @@
    "cvss": 5.3,
    "epss": 0.97,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-130384"
-  },
-  {
-   "id": "EUVD-2026-130382",
-   "cve": [
-    "CVE-2026-133323"
-   ],
-   "hersteller": [
-    "Mitel"
-   ],
-   "ausgenutzt_seit": "2026-11-25",
-   "veroeffentlicht": "2026-11-19",
-   "cvss": 10.0,
-   "epss": 12.42,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-130382"
-  },
-  {
-   "id": "EUVD-2026-130381",
-   "cve": [
-    "CVE-2026-133311"
-   ],
-   "hersteller": [
-    "Mitel"
-   ],
-   "ausgenutzt_seit": "2026-11-25",
-   "veroeffentlicht": "2026-11-19",
-   "cvss": 5.9,
-   "epss": 1.13,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-130381"
-  },
-  {
-   "id": "EUVD-2026-130376",
-   "cve": [
-    "CVE-2026-133303"
-   ],
-   "hersteller": [
-    "Mitel"
-   ],
-   "ausgenutzt_seit": "2026-11-25",
-   "veroeffentlicht": "2026-11-19",
-   "cvss": 9.0,
-   "epss": 1.55,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-130376"
   },
   {
    "id": "EUVD-2026-130372",
@@ -567,6 +525,48 @@
    "cvss": 7.5,
    "epss": 2.68,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-62586"
+  },
+  {
+   "id": "EUVD-2026-130382",
+   "cve": [
+    "CVE-2026-133323"
+   ],
+   "hersteller": [
+    "Mitel"
+   ],
+   "ausgenutzt_seit": "2026-11-10",
+   "veroeffentlicht": "2026-11-19",
+   "cvss": 10.0,
+   "epss": 12.42,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-130382"
+  },
+  {
+   "id": "EUVD-2026-130381",
+   "cve": [
+    "CVE-2026-133311"
+   ],
+   "hersteller": [
+    "Mitel"
+   ],
+   "ausgenutzt_seit": "2026-11-10",
+   "veroeffentlicht": "2026-11-19",
+   "cvss": 5.9,
+   "epss": 1.13,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-130381"
+  },
+  {
+   "id": "EUVD-2026-130376",
+   "cve": [
+    "CVE-2026-133303"
+   ],
+   "hersteller": [
+    "Mitel"
+   ],
+   "ausgenutzt_seit": "2026-11-10",
+   "veroeffentlicht": "2026-11-19",
+   "cvss": 9.0,
+   "epss": 1.55,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-130376"
   },
   {
    "id": "EUVD-2026-122310",

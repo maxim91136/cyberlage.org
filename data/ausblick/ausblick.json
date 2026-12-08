@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2026-12-08T14:12:37+00:00",
+  "abgerufen_am": "2026-12-08T15:58:44+00:00",
   "fenster_tage": 14,
-  "geprueft": 8483,
+  "geprueft": 8847,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 2,
-  "epss_datum": "2026-12-07",
+  "hoch_wahrscheinlich": 4,
+  "epss_datum": "2026-12-08",
   "liste": [
     {
       "cve": "CVE-2026-125682",
       "epss": 0.23529,
-      "perzentil": 0.97862,
+      "perzentil": 0.97864,
       "veroeffentlicht": "2026-12-02",
       "cvss": 8.8,
       "beschreibung": "Zohocorp ManageEngine ADManager Plus version below 8043 was affected by an authenticated PowerShell command injection vulnerability in the GPO Management module, allowin…",
@@ -17,9 +17,19 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125682"
     },
     {
+      "cve": "CVE-2026-125812",
+      "epss": 0.21548,
+      "perzentil": 0.97695,
+      "veroeffentlicht": "2026-11-25",
+      "cvss": 9.8,
+      "beschreibung": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP…",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812"
+    },
+    {
       "cve": "CVE-2026-123903",
       "epss": 0.20709,
-      "perzentil": 0.97608,
+      "perzentil": 0.9761,
       "veroeffentlicht": "2026-11-26",
       "cvss": 9.8,
       "beschreibung": "VMware vCenter contains an authentication bypass vulnerability in the VMware Directory Service.",
@@ -28,8 +38,8 @@
     },
     {
       "cve": "CVE-2026-121827",
-      "epss": 0.0944,
-      "perzentil": 0.95568,
+      "epss": 0.13015,
+      "perzentil": 0.9646,
       "veroeffentlicht": "2026-12-04",
       "cvss": 9.8,
       "beschreibung": "ZohoCorp ManageEngine Applications Manager versions 182800 and below were affected by an remote command execution vulnerability in the management socket.",
@@ -37,19 +47,9 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121827"
     },
     {
-      "cve": "CVE-2026-125812",
-      "epss": 0.07323,
-      "perzentil": 0.94562,
-      "veroeffentlicht": "2026-11-25",
-      "cvss": 9.8,
-      "beschreibung": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP…",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812"
-    },
-    {
       "cve": "CVE-2026-105101",
       "epss": 0.069,
-      "perzentil": 0.94263,
+      "perzentil": 0.94269,
       "veroeffentlicht": "2026-12-04",
       "cvss": 8.8,
       "beschreibung": "An OS command injection vulnerability in the ping diagnostic function (InternetState.java) in Elinktek UZ801 4G LTE USB Dongle firmware UFI003S_V03_ZX_DD_250226 and earl…",
@@ -59,7 +59,7 @@
     {
       "cve": "CVE-2026-125615",
       "epss": 0.05295,
-      "perzentil": 0.92821,
+      "perzentil": 0.92828,
       "veroeffentlicht": "2026-12-01",
       "cvss": 9.3,
       "beschreibung": "Movable Type contains an OS command injection vulnerability.",
@@ -69,7 +69,7 @@
     {
       "cve": "CVE-2026-125736",
       "epss": 0.04575,
-      "perzentil": 0.91897,
+      "perzentil": 0.91905,
       "veroeffentlicht": "2026-12-04",
       "cvss": 7.5,
       "beschreibung": "ZohoCorp ManageEngine Applications Manager versions 182000 and below were affected by an denial-of-service vulnerability in the management shutdown socket, allowing user…",
@@ -79,7 +79,7 @@
     {
       "cve": "CVE-2026-18764",
       "epss": 0.04016,
-      "perzentil": 0.909,
+      "perzentil": 0.90909,
       "veroeffentlicht": "2026-12-02",
       "cvss": 8.2,
       "beschreibung": "Zohocorp ManageEngine ADManager Plus version below 8042 was affected by an authenticated command injection vulnerability, allowing users with Custom Functions privileges…",
@@ -89,7 +89,7 @@
     {
       "cve": "CVE-2026-138436",
       "epss": 0.03949,
-      "perzentil": 0.90759,
+      "perzentil": 0.90769,
       "veroeffentlicht": "2026-11-30",
       "cvss": 8.5,
       "beschreibung": "A vulnerability was identified in TRENDnet TEW-824DRU 1.00b18.",
@@ -99,7 +99,7 @@
     {
       "cve": "CVE-2026-142708",
       "epss": 0.03949,
-      "perzentil": 0.90759,
+      "perzentil": 0.90769,
       "veroeffentlicht": "2026-12-03",
       "cvss": 8.5,
       "beschreibung": "A flaw has been found in TRENDnet TEW-821DAP 1.12B01.",
@@ -114,9 +114,19 @@
       "veroeffentlicht": "2026-12-02"
     },
     {
+      "cve": "CVE-2026-125812",
+      "epss": 0.21548,
+      "veroeffentlicht": "2026-11-25"
+    },
+    {
       "cve": "CVE-2026-123903",
       "epss": 0.20709,
       "veroeffentlicht": "2026-11-26"
+    },
+    {
+      "cve": "CVE-2026-121827",
+      "epss": 0.13015,
+      "veroeffentlicht": "2026-12-04"
     }
   ]
 }
