@@ -1,5 +1,5 @@
 {
-"meta": {"katalog_version": "2026.12.08", "veroeffentlicht_am": "2026-12-08T17:37:16.9325Z", "anzahl": 1815, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-08T18:06:06+00:00"},
+"meta": {"katalog_version": "2026.12.07", "veroeffentlicht_am": "2026-12-07T17:52:49.0146Z", "anzahl": 1815, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-08T18:12:16+00:00"},
 "eintraege": [
 {"cve": "CVE-2010-5326", "hersteller": "SAP", "produkt": "NetWeaver", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": false},
 {"cve": "CVE-2012-0158", "hersteller": "Microsoft", "produkt": "MSCOMCTL.OCX", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": true},
@@ -1665,7 +1665,7 @@
 {"cve": "CVE-2026-8037", "hersteller": "Progress", "produkt": "LoadMaster", "hinzugefuegt": "2026-08-07", "frist": "2026-08-10", "ransomware_bekannt": false},
 {"cve": "CVE-2026-20349", "hersteller": "Cisco", "produkt": "Secure Firewall Adaptive Security Appliance (ASA) and Secure Firewall Threat Defense (FTD)", "hinzugefuegt": "2026-08-11", "frist": "2026-08-14", "ransomware_bekannt": false},
 {"cve": "CVE-2026-68820", "hersteller": "Microsoft", "produkt": "Windows Ancillary Function Driver for WinSock", "hinzugefuegt": "2026-08-11", "frist": "2026-08-25", "ransomware_bekannt": false},
-{"cve": "CVE-2026-72898", "hersteller": "Metabase", "produkt": "Metabase", "hinzugefuegt": "2026-08-11", "frist": "2026-08-14", "ransomware_bekannt": true},
+{"cve": "CVE-2026-72898", "hersteller": "Metabase", "produkt": "Metabase", "hinzugefuegt": "2026-08-11", "frist": "2026-08-14", "ransomware_bekannt": false},
 {"cve": "CVE-2025-62593", "hersteller": "Ray-Project", "produkt": "Ray", "hinzugefuegt": "2026-08-17", "frist": "2026-08-20", "ransomware_bekannt": false},
 {"cve": "CVE-2026-33824", "hersteller": "Microsoft", "produkt": "Internet Key Exchange (IKE) Service Extensions", "hinzugefuegt": "2026-08-18", "frist": "2026-08-21", "ransomware_bekannt": false},
 {"cve": "CVE-2026-55040", "hersteller": "Microsoft", "produkt": "SharePoint", "hinzugefuegt": "2026-08-18", "frist": "2026-08-21", "ransomware_bekannt": false},
