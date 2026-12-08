@@ -429,22 +429,28 @@ def ist_patch_day(m):
     return isinstance(m.get("cves"), int) and m["cves"] > 0
 
 
+MIN_CVES_PATCH_DAY = 20  # ein Patch-Day-Dokument hat nach der Veröffentlichung weit mehr Lücken (seit 2025 mindestens 64); Vorabinfos nennen einzelne
+
+
 def patch_day_zeit(mid):
-    """Der Patch Day eines Monats („2026-Dec“) als UTC-Zeit: zweiter Dienstag, 10 Uhr Pazifikzeit (Sommer- und Winterzeit der USA gerechnet), dazu
-    30 Minuten Puffer, damit die Meldung nicht vor dem vollständigen Dokument kommt. Im Winter also 18:30 UTC, im Sommer 17:30 UTC."""
+    """Die Veröffentlichung eines Monats („2026-Dec“) als UTC-Zeit: zweiter Dienstag, 10 Uhr Pazifikzeit (Sommer- und Winterzeit der USA gerechnet),
+    im Winter also 18:00 UTC, im Sommer 17:00 UTC."""
     t = MONAT_ID.match(str(mid))
     if not t:
         return None
     jahr, mon = int(t.group(1)), MONATE.index(t.group(2)) + 1
     zweiter_dienstag = 1 + (1 - datetime(jahr, mon, 1).weekday()) % 7 + 7
-    return (datetime(jahr, mon, zweiter_dienstag, 10, tzinfo=ZoneInfo("America/Los_Angeles")) + timedelta(minutes=30)).astimezone(timezone.utc)
+    return datetime(jahr, mon, zweiter_dienstag, 10, tzinfo=ZoneInfo("America/Los_Angeles")).astimezone(timezone.utc)
 
 
-def ist_vorab(mid, jetzt):
+def ist_vorab(mid, jetzt, cves=None):
     """Wahr, solange der Patch Day des Monats noch nicht erreicht ist: Microsoft nennt einzelne Lücken schon Tage vorher, die Patches gibt es erst am Patch Day.
+    Nach der Veröffentlichung endet die Vorabinfo, sobald das Dokument voll ist (mindestens MIN_CVES_PATCH_DAY Lücken), spätestens nach 30 Minuten.
     Die Zeitangaben im Monatsdokument sind nur tagesgenau und taugen dafür nicht; es zählt die Uhrzeit des Abrufs."""
     tag = patch_day_zeit(mid)
-    return bool(tag and jetzt < tag)
+    if not tag or jetzt < tag:
+        return bool(tag)
+    return jetzt < tag + timedelta(minutes=30) and not (isinstance(cves, int) and cves >= MIN_CVES_PATCH_DAY)
 
 
 def aktualisiere(alt, liste_json, hole_dok, kev_cves, jetzt):
@@ -496,7 +502,7 @@ def aktualisiere(alt, liste_json, hole_dok, kev_cves, jetzt):
         monate[mid] = neu
     reihe = sorted(monate.values(), key=lambda m: m.get("erste_veroeffentlichung") or "")
     for i, m in enumerate(reihe):
-        m["vorab"] = ist_vorab(m.get("id"), jetzt)
+        m["vorab"] = ist_vorab(m.get("id"), jetzt, m.get("cves"))
         m["bewertung"] = bewerte(m, reihe[:i])
     reihe = reihe[-BEHALTEN_MONATE:]
     for m in reihe[:-2]:

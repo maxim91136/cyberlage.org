@@ -18,17 +18,22 @@ class PatchVorabInfoTests(unittest.TestCase):
     """Microsoft nennt schon vor dem Patch Day einzelne Lücken. Die Meldung vom 08.12.2026 empfahl da, „Patches einzuspielen“, die es noch nicht gab."""
 
     def test_patch_day_ist_zweiter_dienstag_zehn_uhr_pazifik(self):
-        self.assertEqual(fetch_patches.patch_day_zeit("2026-Dec"), utc(2026, 12, 8, 18, 30))  # Winter: 10 Uhr PST = 18 Uhr UTC, dazu 30 Minuten
-        self.assertEqual(fetch_patches.patch_day_zeit("2026-Nov"), utc(2026, 11, 10, 18, 30))
-        self.assertEqual(fetch_patches.patch_day_zeit("2026-Sep"), utc(2026, 9, 8, 17, 30))  # Sommer: 10 Uhr PDT = 17 Uhr UTC
-        self.assertEqual(fetch_patches.patch_day_zeit("2027-Jan"), utc(2027, 1, 12, 18, 30))
+        self.assertEqual(fetch_patches.patch_day_zeit("2026-Dec"), utc(2026, 12, 8, 18, 0))  # Winter: 10 Uhr PST = 18 Uhr UTC
+        self.assertEqual(fetch_patches.patch_day_zeit("2026-Nov"), utc(2026, 11, 10, 18, 0))
+        self.assertEqual(fetch_patches.patch_day_zeit("2026-Sep"), utc(2026, 9, 8, 17, 0))  # Sommer: 10 Uhr PDT = 17 Uhr UTC
+        self.assertEqual(fetch_patches.patch_day_zeit("2027-Jan"), utc(2027, 1, 12, 18, 0))
         self.assertIsNone(fetch_patches.patch_day_zeit("kein Monat"))
 
-    def test_vorab_bis_nach_veroeffentlichung(self):
-        self.assertTrue(fetch_patches.ist_vorab("2026-Dec", utc(2026, 12, 8, 11, 0)))
-        self.assertTrue(fetch_patches.ist_vorab("2026-Dec", utc(2026, 12, 8, 18, 29)))  # Puffer: erst danach gilt das Dokument als vollständig
-        self.assertFalse(fetch_patches.ist_vorab("2026-Dec", utc(2026, 12, 8, 18, 30)))
-        self.assertFalse(fetch_patches.ist_vorab("2026-Nov", utc(2026, 12, 8, 11, 0)))
+    def test_vorab_bis_die_veroeffentlichung_voll_ist(self):
+        self.assertTrue(fetch_patches.ist_vorab("2026-Dec", utc(2026, 12, 8, 11, 0), 4))
+        self.assertTrue(fetch_patches.ist_vorab("2026-Dec", utc(2026, 12, 8, 17, 59), 1329))  # vor 10 Uhr Pazifik nie
+        # nach der Veröffentlichung endet die Vorabinfo, sobald das Dokument voll ist
+        self.assertFalse(fetch_patches.ist_vorab("2026-Dec", utc(2026, 12, 8, 18, 5), 1329))
+        # ist es nach der Veröffentlichung noch klein (Microsoft noch nicht fertig), bleibt es bis 30 Minuten danach Vorabinfo
+        self.assertTrue(fetch_patches.ist_vorab("2026-Dec", utc(2026, 12, 8, 18, 5), 4))
+        self.assertTrue(fetch_patches.ist_vorab("2026-Dec", utc(2026, 12, 8, 18, 29), 4))
+        self.assertFalse(fetch_patches.ist_vorab("2026-Dec", utc(2026, 12, 8, 18, 30), 4))
+        self.assertFalse(fetch_patches.ist_vorab("2026-Nov", utc(2026, 12, 8, 11, 0), 4))
 
     def test_bewertung_vorab_empfiehlt_nichts_einzuspielen(self):
         monat = {"id": "2026-Dec", "vorab": True, "cves": 4, "ausgenutzt": 2, "schwere": {"Critical": 4},
