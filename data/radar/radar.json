@@ -1,5 +1,5 @@
 {
- "abgerufen_am": "2026-12-08T04:48:09+00:00",
+ "abgerufen_am": "2026-12-08T05:06:39+00:00",
  "zeit_bis_kev": {
   "verlauf": [
    {
@@ -5973,10 +5973,7 @@
   "median_abstand_tage": 0.0,
   "eu_datum_frueher": 5
  },
- "sans": {
-  "status": "green",
-  "abgerufen_am": "2026-12-08T04:48:08+00:00"
- },
+ "sans": null,
  "ncsc": {
   "advisories_30": 25,
   "hoch_hoch_30": 0
