@@ -3,17 +3,41 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-08T08:12:33+00:00",
-  "anzahl": 1309
+  "abgerufen_am": "2026-12-08T10:12:46+00:00",
+  "anzahl": 1310
  },
  "eintraege": [
   {
    "id": "WID-SEC-2026-5042",
    "schwere": "hoch",
-   "status": "neu",
+   "status": "update",
    "titel": "TeamViewer: Schwachstelle ermöglicht Codeausführung",
-   "datum": "2026-12-07",
+   "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5042"
+  },
+  {
+   "id": "WID-SEC-2026-5039",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Microsoft Exchange Server SE: Schwachstelle ermöglicht Cross-Site Scripting",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5039"
+  },
+  {
+   "id": "WID-SEC-2026-5037",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "QT: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5037"
+  },
+  {
+   "id": "WID-SEC-2026-2612",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Gitea: Schwachstelle ermöglicht Offenlegung von Informationen und Codeausführung",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2612"
   },
   {
    "id": "WID-SEC-2026-5041",
@@ -32,28 +56,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5040"
   },
   {
-   "id": "WID-SEC-2026-5039",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Microsoft Exchange Server SE: Schwachstelle ermöglicht Cross-Site Scripting",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5039"
-  },
-  {
    "id": "WID-SEC-2026-5038",
    "schwere": "hoch",
    "status": "neu",
    "titel": "xz: Mehrere Schwachstellen ermöglichen Manipulation von Dateien und DoS",
    "datum": "2026-12-07",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5038"
-  },
-  {
-   "id": "WID-SEC-2026-5037",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "QT: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5037"
   },
   {
    "id": "WID-SEC-2026-5036",

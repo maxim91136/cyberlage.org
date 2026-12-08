@@ -1819,11 +1819,12 @@
   ],
   "bsi": [
    "WID-SEC-2026-5042",
+   "WID-SEC-2026-5039",
+   "WID-SEC-2026-5037",
+   "WID-SEC-2026-2612",
    "WID-SEC-2026-5041",
    "WID-SEC-2026-5040",
-   "WID-SEC-2026-5039",
    "WID-SEC-2026-5038",
-   "WID-SEC-2026-5037",
    "WID-SEC-2026-5036",
    "WID-SEC-2026-5035",
    "WID-SEC-2026-5034",
@@ -3235,7 +3236,9 @@
  "zusammenfassung": "2026-12-08",
  "offen": {
   "kev": [],
-  "bsi": [],
+  "bsi": [
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2612\">Gitea: Schwachstelle ermöglicht Offenlegung von Informationen und Codeausführung</a>"
+  ],
   "eu": [],
   "ms": []
  },
