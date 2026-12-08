@@ -3,7 +3,7 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-08T18:32:13+00:00",
+  "abgerufen_am": "2026-12-08T20:12:37+00:00",
   "anzahl": 1421
  },
  "eintraege": [
@@ -345,9 +345,9 @@
   },
   {
    "id": "WID-SEC-2026-5040",
-   "schwere": "mittel",
+   "schwere": "hoch",
    "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5040"
   },
@@ -550,6 +550,14 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4655"
+  },
+  {
+   "id": "WID-SEC-2026-4634",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Atlassian Produkte (Bamboo, Bitbucket, Confluence, Crucible, Fisheye und Jira): Mehrere Schwachstellen",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4634"
   },
   {
    "id": "WID-SEC-2026-4623",
@@ -2574,14 +2582,6 @@
    "titel": "Google Chrome und Microsoft Edge: Mehrere Schwachstellen",
    "datum": "2026-12-07",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4636"
-  },
-  {
-   "id": "WID-SEC-2026-4634",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Atlassian Produkte (Bamboo, Bitbucket, Confluence, Crucible, Fisheye und Jira): Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4634"
   },
   {
    "id": "WID-SEC-2026-4624",
