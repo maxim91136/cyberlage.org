@@ -1818,6 +1818,15 @@
    "CVE-2026-145693"
   ],
   "bsi": [
+   "WID-SEC-2026-5083",
+   "WID-SEC-2026-5082",
+   "WID-SEC-2026-5081",
+   "WID-SEC-2026-5080",
+   "WID-SEC-2026-5079",
+   "WID-SEC-2026-5078",
+   "WID-SEC-2026-5077",
+   "WID-SEC-2026-5076",
+   "WID-SEC-2026-5075",
    "WID-SEC-2026-5074",
    "WID-SEC-2026-5073",
    "WID-SEC-2026-5072",
@@ -1873,6 +1882,7 @@
    "WID-SEC-2026-4781",
    "WID-SEC-2026-4774",
    "WID-SEC-2026-4738",
+   "WID-SEC-2026-4731",
    "WID-SEC-2026-4695",
    "WID-SEC-2026-4689",
    "WID-SEC-2026-4655",
@@ -2540,7 +2550,6 @@
    "WID-SEC-2026-4830",
    "WID-SEC-2026-4794",
    "WID-SEC-2026-4788",
-   "WID-SEC-2026-4731",
    "WID-SEC-2026-4708",
    "WID-SEC-2026-4697",
    "WID-SEC-2026-4693",
@@ -3339,7 +3348,8 @@
  "offen": {
   "kev": [],
   "bsi": [
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2612\">Gitea: Schwachstelle ermöglicht Offenlegung von Informationen und Codeausführung</a>"
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2612\">Gitea: Schwachstelle ermöglicht Offenlegung von Informationen und Codeausführung</a>",
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5076\">Siemens SICAM FCM Configurator: Schwachstelle ermöglicht Codeausführung</a>"
   ],
   "eu": [],
   "ms": []

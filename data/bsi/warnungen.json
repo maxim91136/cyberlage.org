@@ -3,10 +3,82 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-08T12:12:33+00:00",
-  "anzahl": 1412
+  "abgerufen_am": "2026-12-08T14:12:35+00:00",
+  "anzahl": 1421
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5083",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "OpenBSD: Mehrere Schwachstellen",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5083"
+  },
+  {
+   "id": "WID-SEC-2026-5082",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Siemens Polarion: Mehrere Schwachstellen",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5082"
+  },
+  {
+   "id": "WID-SEC-2026-5081",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Siemens Tecnomatix Plant Simulation: Mehrere Schwachstellen ermöglichen Codeausführung",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5081"
+  },
+  {
+   "id": "WID-SEC-2026-5080",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Budibase: Mehrere Schwachstellen",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5080"
+  },
+  {
+   "id": "WID-SEC-2026-5079",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Siemens SCALANCE LPE9403 und LPE9423: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5079"
+  },
+  {
+   "id": "WID-SEC-2026-5078",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Siemens SIMATIC und SIMATIC S7: Mehrere Schwachstellen",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5078"
+  },
+  {
+   "id": "WID-SEC-2026-5077",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "xwiki: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5077"
+  },
+  {
+   "id": "WID-SEC-2026-5076",
+   "schwere": "kritisch",
+   "status": "neu",
+   "titel": "Siemens SICAM FCM Configurator: Schwachstelle ermöglicht Codeausführung",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5076"
+  },
+  {
+   "id": "WID-SEC-2026-5075",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Siemens SIMATIC S7: Mehrere Schwachstellen",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5075"
+  },
   {
    "id": "WID-SEC-2026-5074",
    "schwere": "mittel",
@@ -73,7 +145,7 @@
   },
   {
    "id": "WID-SEC-2026-5066",
-   "schwere": "mittel",
+   "schwere": "hoch",
    "status": "neu",
    "titel": "MISP: Mehrere Schwachstellen",
    "datum": "2026-12-08",
@@ -446,6 +518,14 @@
    "titel": "IBM Concert: Mehrere Schwachstellen",
    "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4738"
+  },
+  {
+   "id": "WID-SEC-2026-4731",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (lerc, librabbitmq, libgsf, xdg-desktop-portal, rapidjson): Mehrere Schwachstellen",
+   "datum": "2026-12-08",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4731"
   },
   {
    "id": "WID-SEC-2026-4695",
@@ -5782,14 +5862,6 @@
    "titel": "MediaWiki und MediaWiki Extensions: Mehrere Schwachstellen",
    "datum": "2026-12-02",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4788"
-  },
-  {
-   "id": "WID-SEC-2026-4731",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (lerc, librabbitmq, libgsf, xdg-desktop-portal, rapidjson): Mehrere Schwachstellen",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4731"
   },
   {
    "id": "WID-SEC-2026-4708",
