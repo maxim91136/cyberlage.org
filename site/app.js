@@ -558,7 +558,7 @@
     var ms = d.patches && d.patches.microsoft && d.patches.microsoft.monate, mon = ms ? Object.keys(ms).map(function (k) { return ms[k]; }) : [], m = mon[mon.length - 1];
     if (m) {
       var alt = (t0 - Date.parse(String(m.erste_veroeffentlichung).slice(0, 10))) / TAG;
-      if (alt >= 0 && alt <= 10) add(pick("Microsoft Patch Day " + monatName(m.id) + ": ", "Microsoft Patch Day " + monatName(m.id) + ": ") + zahl(m.cves) + " CVEs, " + zahl(m.ausgenutzt) + pick(" ausgenutzt", " exploited") + (m.bewertung ? " · " + pick(m.bewertung.dringlichkeit, { dringend: "urgent", zeitnah: "prompt", normal: "normal" }[m.bewertung.dringlichkeit]) : ""), "#patches", m.ausgenutzt > 0 ? "warn" : "");
+      if (alt >= 0 && alt <= 10) add(pick("Microsoft Patch Day " + monatName(m.id) + ": ", "Microsoft Patch Day " + monatName(m.id) + ": ") + zahl(m.cves) + " CVEs, " + zahl(m.ausgenutzt) + pick(" ausgenutzt", " exploited") + (m.bewertung ? " · " + pick(m.bewertung.dringlichkeit === "vorab" ? "Vorabinfo, noch keine Patches" : m.bewertung.dringlichkeit, { dringend: "urgent", zeitnah: "prompt", normal: "normal", vorab: "early notice, no patches yet" }[m.bewertung.dringlichkeit]) : ""), "#patches", m.ausgenutzt > 0 ? "warn" : "");
       (m.nachtraege || []).forEach(function (x) { var a2 = (t0 - Date.parse(String(x.am).slice(0, 10))) / TAG; if (a2 >= 0 && a2 <= 7) add(pick("Out-of-Band-Update (Microsoft) ", "Out-of-band update (Microsoft) ") + datum(x.am) + ": " + x.neue_cves + pick(" neue Lücken", " new flaws") + (x.ausgenutzt_neu ? ", " + x.ausgenutzt_neu + pick(" ausgenutzt", " exploited") : ""), "#patches", x.ausgenutzt_neu ? "alarm" : "warn"); });
     }
     var pr = d.patches && d.patches.prioritaet && d.patches.prioritaet.liste && d.patches.prioritaet.liste[0];
@@ -1095,8 +1095,8 @@
     var kopf = el("h3", "mono rd-t", pick("Microsoft Patch Day · ", "Microsoft patch day · ") + monatName(m.id)); box.appendChild(kopf);
     var sub = el("p", "mono dim fine", pick("veröffentlicht ", "released ") + datum(String(m.erste_veroeffentlichung).slice(0, 10)) + pick(" · Stand der Daten ", " · data as of ") + datum(m.aktuell) + pick(" · abgerufen ", " · retrieved ") + datum(ms.meta && ms.meta.abgerufen_am) + pick(" · Quelle: ", " · source: "));
     sub.appendChild(link((ms.meta && ms.meta.quelle_url) || "https://msrc.microsoft.com/update-guide", "Microsoft Security Response Center")); box.appendChild(sub);
-    var dr = { dringend: ["pr-rot", pick("dringend", "urgent")], zeitnah: ["pr-gelb", pick("zeitnah", "prompt")], normal: ["pr-gruen", pick("normal", "normal")] }[b.dringlichkeit] || ["", ""];
-    var bw = el("div", "p-bew"); bw.appendChild(el("span", "p-badge " + dr[0], dr[1] + (b.dringlichkeit === "dringend" && m.ausgenutzt ? pick(" · " + m.ausgenutzt + " bereits ausgenutzt", " · " + m.ausgenutzt + " already exploited") : "")));
+    var dr = { dringend: ["pr-rot", pick("dringend", "urgent")], zeitnah: ["pr-gelb", pick("zeitnah", "prompt")], normal: ["pr-gruen", pick("normal", "normal")], vorab: ["pr-gelb", pick("Vorabinfo, noch keine Patches", "early notice, no patches yet")] }[b.dringlichkeit] || ["", ""];
+    var bw = el("div", "p-bew"); bw.appendChild(el("span", "p-badge " + dr[0], dr[1] + ((b.dringlichkeit === "dringend" || b.dringlichkeit === "vorab") && m.ausgenutzt ? pick(" · " + m.ausgenutzt + " bereits ausgenutzt", " · " + m.ausgenutzt + " already exploited") : "")));
     bw.appendChild(el("span", "", pick(b.groesse, b.groesse_en) + (b.verhaeltnis_median ? " · " + (window.I18N.lang === "en" ? "" : "das ") + b.verhaeltnis_median.toLocaleString(window.I18N.locale) + pick("-Fache des Medians der Vormonate (", "x the median of earlier months (") + zahl(b.median_vormonate) + ")" : "")));
     box.appendChild(bw);
     var g = el("div", "p-kpis");

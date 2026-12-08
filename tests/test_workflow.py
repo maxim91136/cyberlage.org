@@ -19,6 +19,15 @@ class DatenLaufTests(unittest.TestCase):
             self.assertNotIn("upload-artifact", text, f.name)
             self.assertNotIn("actions/cache", text, f.name)
 
+    def test_patchday_stoesst_datenlauf_an(self):
+        """Am Patch Day (zweiter Dienstag, die Tagesangabe 8 bis 14 trifft ihn) läuft rund um 10 Uhr Pazifikzeit alle 15 Minuten ein Datenlauf, am Folgetag mittags einer für die Review."""
+        text = (WF / "patchday.yml").read_text(encoding="utf-8")
+        self.assertIn('cron: "*/15 17-20 8-14 * *"', text)
+        self.assertIn('cron: "35 12 9-15 * *"', text)
+        self.assertIn("gh workflow run daten.yml", text)
+        self.assertIn("actions: write", text)
+        self.assertNotIn("contents: write", text)
+
 
 if __name__ == "__main__":
     unittest.main()

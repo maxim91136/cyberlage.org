@@ -1,0 +1,30 @@
+name: patchday
+
+# Microsoft veröffentlicht am Patch Day (zweiter Dienstag) um 10 Uhr Pazifikzeit, das sind 18 Uhr UTC im Winter und 17 Uhr UTC im Sommer.
+# Rund um diese Zeit stößt dieser Lauf alle 15 Minuten einen Datenlauf an (nur dienstags, die Tagesangabe 8 bis 14 trifft den zweiten Dienstag),
+# damit die Meldung kurz nach der Veröffentlichung rausgeht. Am Tag danach ein Lauf mittags für die Review (Microsoft ändert Einträge gern noch am Folgetag).
+# Der Datenlauf holt bei Handstart immer die Patch-Berichte; er hat eine eigene Warteschlange, mehrere Anstöße laufen nacheinander.
+on:
+  schedule:
+    - cron: "*/15 17-20 8-14 * *"
+    - cron: "35 12 9-15 * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  anstossen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Datenlauf anstoßen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          tag=$(date -u +%u); stunde=$(date -u +%H)
+          if { [ "$tag" = "2" ] && [ "$stunde" -ge 17 ] && [ "$stunde" -le 20 ]; } || { [ "$tag" = "3" ] && [ "$stunde" = "12" ]; } || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            gh workflow run daten.yml --repo "$REPO" --ref main
+          else
+            echo "Kein Patch-Day-Fenster, nichts anzustoßen."
+          fi

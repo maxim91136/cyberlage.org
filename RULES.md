@@ -309,3 +309,14 @@ Zwei Korrekturen an der Speicherung, die Rechnung des Pegels (Bausteine, Schwell
 - **Abgelaufene Tage sind endgültig:** Der gespeicherte Tageswert (`data/radar/score.json`) wird nur am laufenden Tag bei jedem Lauf neu gesetzt. Frühere Tage werden nicht mehr neu gerechnet, auch nicht nach Nachträgen in den Archivdaten oder bei einer Modelländerung. Bisher rechnete der Code sie bei jedem Lauf neu; seit dem 27.11.2026 hatten sich gespeicherte Werte dadurch neunmal nachträglich geändert, entgegen dem Abschnitt „Fortschreibung“ und dem Nachtrag zur Versionierung. Die Werte bis zum 06.12.2026 bleiben so, wie sie am 07.12.2026 gespeichert waren. Die rückgerechnete Kurve aus den Archivdaten wird weiter bei jedem Lauf neu berechnet.
 
 Gefunden bei einer Prüfung des Modells mit Gemini Notebook, im Code und in der Historie des Repos nachgeprüft.
+
+## Nachtrag: Microsoft-Vorabinfo vor dem Patch Day (08.12.2026)
+
+Microsoft nennt einzelne Lücken schon Tage vor dem Patch Day, etwa Cloud-Dienste, die serverseitig behoben werden, oder bereits ausgenutzte Fälle. Die Patches für Windows, Office und Exchange gibt es erst am Patch Day (zweiter Dienstag, 10 Uhr Pazifikzeit). Am 08.12.2026 kam trotzdem die Empfehlung, „zuerst die Patches einzuspielen“, obwohl keine vorlagen.
+
+- **Vorabinfo:** Bis 30 Minuten nach der Veröffentlichung (10 Uhr Pazifikzeit am zweiten Dienstag, im Winter 18:30 UTC, im Sommer 17:30 UTC; die Sommerzeit der USA ist gerechnet) gilt der Monat als Vorabinfo. Die Dringlichkeit heißt dann „Vorabinfo, noch keine Patches“, die Empfehlung lautet, nur zu prüfen, ob die gemeldeten Lücken die eigenen Systeme betreffen. Der Umfang wird nicht mit den Vormonaten verglichen, weil der Monat unvollständig ist. Maßgeblich ist die Uhrzeit des Abrufs, nicht die Zeitangabe im Monatsdokument (die ist nur tagesgenau).
+- **Prüfung zur Veröffentlichung:** Am Patch Day stößt ein eigener Lauf (`patchday.yml`) von 17 bis 21 Uhr UTC alle 15 Minuten einen Datenlauf an, damit die Meldung kurz nach der Veröffentlichung rausgeht (GitHub kann Läufe verzögern).
+- **Telegram:** Die Vorabmeldung sagt schon in der Überschrift, dass es noch keine Patches gibt, und kommt einmal. Nach der Veröffentlichung folgt die eigentliche Patch-Day-Meldung, ebenfalls einmal.
+- **Review am Folgetag:** Am Tag nach dem Patch Day (mittags UTC, einmal) kommt eine Review-Meldung: aktueller Stand und was sich gegenüber der Patch-Day-Meldung geändert hat (Anzahl, kritisch, ausgenutzt, öffentlich bekannt, KEV, neu als ausgenutzt). Microsoft ändert Einträge gern noch am Folgetag.
+- **Kein Nachtrag:** Lücken, die am Patch Day zur Vorabinfo dazukommen, zählen nicht als „nachträglich ergänzt“.
+- Der Baustein „Microsoft, ausgenutzt im letzten Patch Day“ rechnet unverändert mit dem jeweils letzten Monatsdokument, auch vor dem Patch Day. Schwellen, Stufen und die Rechenregel des Pegels ändern sich nicht.

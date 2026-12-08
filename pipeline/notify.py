@@ -18,9 +18,12 @@ import os
 import sys
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fetch_patches  # noqa: E402
 
 WURZEL = Path(__file__).resolve().parent.parent
 ZUSTAND = WURZEL / "data" / "notify_state.json"
@@ -112,12 +115,40 @@ def _nachtrag_text(k, m, frueher):
     return "\n".join(zeilen)
 
 
+def _melde_stand(m):
+    """Die Zahlen, mit denen die Patch-Day-Meldung rausging."""
+    return {"cves": m.get("cves"), "kritisch": (m.get("schwere") or {}).get("Critical"), "ausgenutzt": m.get("ausgenutzt"),
+            "oeffentlich_bekannt": m.get("oeffentlich_bekannt"), "im_kev": m.get("im_kev"), "ausgenutzt_cves": sorted(m.get("ausgenutzt_cves") or [])}
+
+
+def _review_text(k, m, zust, jetzt):
+    """Review am Tag nach dem Patch Day (ab 12 Uhr UTC, bis 3 Tage danach, einmal): Microsoft ändert Einträge gern noch am Folgetag. Nennt, was sich gegenüber der Patch-Day-Meldung geändert hat."""
+    melde = zust.get("melde")
+    tag = fetch_patches.patch_day_zeit(k)
+    if not melde or zust.get("review") or m.get("vorab") or not tag:
+        return None
+    if not (tag.replace(hour=12, minute=0) + timedelta(days=1) <= jetzt <= tag + timedelta(days=3)):
+        return None
+    jetzt_stand = _melde_stand(m)
+    aend = [f"{name} {zahl(melde.get(f))} → <b>{zahl(jetzt_stand.get(f))}</b>"
+            for f, name in (("cves", "CVEs"), ("kritisch", "kritisch"), ("ausgenutzt", "ausgenutzt"), ("oeffentlich_bekannt", "öffentlich bekannt"), ("im_kev", "im CISA-KEV"))
+            if melde.get(f) != jetzt_stand.get(f)]
+    neu_aus = [c for c in jetzt_stand["ausgenutzt_cves"] if c not in set(melde.get("ausgenutzt_cves") or [])]
+    zeilen = [f"<b>Microsoft Patch Day {e(k)}: Review nach einem Tag</b>",
+              f"Stand jetzt: {zahl(jetzt_stand['cves'])} CVEs, davon {zahl(jetzt_stand['kritisch'])} kritisch; ausgenutzt: <b>{zahl(jetzt_stand['ausgenutzt'])}</b>, öffentlich bekannt: {zahl(jetzt_stand['oeffentlich_bekannt'])}, im CISA-KEV: <b>{zahl(jetzt_stand['im_kev'])}</b>.",
+              ("Geändert seit der Patch-Day-Meldung: " + ", ".join(aend) + ".") if aend else "Seit der Patch-Day-Meldung hat sich an diesen Zahlen nichts geändert."]
+    if neu_aus:
+        zeilen.append("Neu als ausgenutzt: " + ", ".join(verweis("https://msrc.microsoft.com/update-guide/vulnerability/" + c, c) for c in neu_aus[:6]))
+    zeilen.append(f"Empfehlung: {e((m.get('bewertung') or {}).get('empfehlung', ''))}\n{SEITE}/#patches")
+    return "\n".join(zeilen)
+
+
 def patch_nachrichten(lage, alt, jetzt, leise=None):
     """Meldungen zu Microsoft-Patch-Days und späteren Nachträgen (Microsoft ergänzt ein älteres Monatsdokument; kein Notfall-Patch). alt = {"ms": {id: {"aktuell", "nachtraege"}}} oder None.
     Gibt (nachrichten, neuer_stand) zurück. Ohne früheren Stand wird nur gemerkt (kein Rückblick-Spam), neue Monate nur bis 10 Tage nach Veröffentlichung gemeldet."""
     monate = ((((lage or {}).get("patches") or {}).get("microsoft") or {}).get("monate")) or {}
     # "cves": die Kennungen des Monatsdokuments in einer Zeile, damit ein Nachtrag mit Namen gemeldet werden kann
-    neu = {"ms": {k: {"aktuell": m.get("aktuell"), "nachtraege": len(m.get("nachtraege") or []), "cves": " ".join(sorted(str(c) for c in (m.get("cve_liste") or [])))} for k, m in monate.items() if m.get("cves")}}
+    neu = {"ms": {k: {"aktuell": m.get("aktuell"), "nachtraege": len(m.get("nachtraege") or []), "cves": " ".join(sorted(str(c) for c in (m.get("cve_liste") or []))), "vorab": bool(m.get("vorab"))} for k, m in monate.items() if m.get("cves")}}
     if alt is None or "ms" not in alt:
         return [], neu
     nachrichten = []
@@ -130,19 +161,31 @@ def patch_nachrichten(lage, alt, jetzt, leise=None):
             tage = 999
         if not m.get("cves"):
             continue  # vorab angelegtes Monatsdokument ohne gezählte Lücken: noch kein Patch Day
-        if frueher is None and 0 <= tage <= 10:
-            zeilen = [f"{zahl(m['cves'])} CVEs, davon {zahl(m['schwere'].get('Critical'))} kritisch",
-                      f"ausgenutzt: <b>{zahl(m['ausgenutzt'])}</b>, öffentlich bekannt: {zahl(m['oeffentlich_bekannt'])}, im CISA-KEV: <b>{zahl(m['im_kev'])}</b>",
-                      f"Umfang: {e(b.get('groesse', '–'))}, Dringlichkeit: <b>{e(b.get('dringlichkeit', '–'))}</b>",
-                      f"Empfehlung: {e(b.get('empfehlung', ''))}"]
+        if frueher:
+            neu["ms"][k].update({x: frueher[x] for x in ("melde", "review") if frueher.get(x)})
+        if (frueher is None or (frueher.get("vorab") and not m.get("vorab"))) and 0 <= tage <= 10:
+            # Vorabinfo (vor dem Patch Day) und die eigentliche Patch-Day-Meldung sind zwei Meldungen; die erste sagt ausdrücklich, dass es noch keine Patches gibt
+            vorab = bool(m.get("vorab"))
+            zeilen = [f"{'Bisher bekannt: ' if vorab else ''}{zahl(m['cves'])} CVEs, davon {zahl(m['schwere'].get('Critical'))} kritisch",
+                      f"ausgenutzt: <b>{zahl(m['ausgenutzt'])}</b>, öffentlich bekannt: {zahl(m['oeffentlich_bekannt'])}, im CISA-KEV: <b>{zahl(m['im_kev'])}</b>"]
+            if not vorab:
+                zeilen.append(f"Umfang: {e(b.get('groesse', '–'))}, Dringlichkeit: <b>{e(b.get('dringlichkeit', '–'))}</b>")
+            zeilen.append(f"Empfehlung: {e(b.get('empfehlung', ''))}")
             if m.get("ausgenutzt_cves"):
                 zeilen.append("Ausgenutzt: " + ", ".join(verweis("https://msrc.microsoft.com/update-guide/vulnerability/" + str(c), c) for c in m["ausgenutzt_cves"][:6]))
-            nachrichten.append(f"<b>Microsoft Patch Day {e(k)}</b>\n" + "\n".join(zeilen) + f"\nNicht mitgezählt: Chromium (Edge) und Azure-Linux-Paketlücken.\n{SEITE}/#patches")
+            kopf = f"<b>Microsoft Patch Day {e(k)}: Vorabinfo, noch keine Patches</b>" if vorab else f"<b>Microsoft Patch Day {e(k)}</b>"
+            nachrichten.append(kopf + "\n" + "\n".join(zeilen) + f"\nNicht mitgezählt: Chromium (Edge) und Azure-Linux-Paketlücken.\n{SEITE}/#patches")
+            if not vorab:
+                neu["ms"][k]["melde"] = _melde_stand(m)  # Zahlen der Patch-Day-Meldung, für die Review am Folgetag
         elif frueher is not None and len(m.get("nachtraege") or []) > frueher.get("nachtraege", 0):
             if leise is not None and not (m["nachtraege"][-1].get("ausgenutzt_neu") or 0):
                 leise.append(_nachtrag_zeile(k, m, frueher))  # nichts Ausgenutztes: kein Alarm, nur Zeile in der Tageslage
             else:
                 nachrichten.append(_nachtrag_text(k, m, frueher))
+        review = _review_text(k, m, neu["ms"][k], jetzt)
+        if review:
+            nachrichten.append(review)
+            neu["ms"][k]["review"] = True
     return nachrichten, neu
 
 

@@ -23,6 +23,7 @@ from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import median
+from zoneinfo import ZoneInfo
 import sicher
 
 WURZEL = Path(__file__).resolve().parent.parent
@@ -350,10 +351,26 @@ def _krit_en(n):
     return "the flaw rated critical" if n == 1 else "the %d flaws rated critical" % n
 
 
+def _bewerte_vorab(monat, med):
+    """Vor dem Patch Day: nur Vorabinfo. Es gibt noch keine Patches zum Einspielen, und die Zahl der Lücken ist unvollständig (kein Vergleich mit den Vormonaten)."""
+    tag = patch_day_zeit(monat.get("id"))
+    fam = sorted({f for k in monat.get("kandidaten", []) for f in k.get("familien", [])})[:3]
+    wo = " (%s)" % ", ".join(fam) if fam else ""
+    aktionen = [{"cve": k["cve"], "titel": k.get("titel", ""), "betrifft": ", ".join(k.get("familien", [])), "fixe": [], "patch": "unbekannt"}
+                for k in monat.get("kandidaten", []) if k.get("ausgenutzt")][:3]
+    return {"aktionen": aktionen, "vorab": True, "patch_day": tag.date().isoformat() if tag else None,
+            "groesse": "noch unvollständig, der Patch Day steht aus", "groesse_en": "still incomplete, patch day is ahead",
+            "verhaeltnis_median": None, "median_vormonate": med, "dringlichkeit": "vorab",
+            "empfehlung": "Noch keine Patches zum Einspielen: Microsoft veröffentlicht sie erst am Patch Day (%s). Bis dahin nur prüfen, ob die gemeldeten Lücken eure Systeme betreffen%s. Die Zahlen sind unvollständig und ändern sich am Patch Day." % (tag.strftime("%d.%m.%Y") if tag else "–", wo),
+            "empfehlung_en": "No patches to apply yet: Microsoft releases them on patch day (%s). Until then, only check whether the reported flaws affect your systems%s. The numbers are incomplete and change on patch day." % (tag.strftime("%Y-%m-%d") if tag else "–", wo)}
+
+
 def bewerte(monat, vorherige):
     """Feste Regeln, keine Vorhersage: Größe gegen den Median der bis zu 12 Vormonate, dazu Dringlichkeit nach Ausnutzung."""
     zahlen = [m["cves"] for m in vorherige[-HISTORIE_MONATE:] if isinstance(m.get("cves"), int)]
     med = median(zahlen) if len(zahlen) >= 3 else None
+    if monat.get("vorab"):
+        return _bewerte_vorab(monat, med)
     if med:
         verh = monat["cves"] / med
         groesse = "größer als üblich" if verh >= 1.25 else ("kleiner als üblich" if verh <= 0.8 else "üblicher Umfang")
@@ -412,6 +429,24 @@ def ist_patch_day(m):
     return isinstance(m.get("cves"), int) and m["cves"] > 0
 
 
+def patch_day_zeit(mid):
+    """Der Patch Day eines Monats („2026-Dec“) als UTC-Zeit: zweiter Dienstag, 10 Uhr Pazifikzeit (Sommer- und Winterzeit der USA gerechnet), dazu
+    30 Minuten Puffer, damit die Meldung nicht vor dem vollständigen Dokument kommt. Im Winter also 18:30 UTC, im Sommer 17:30 UTC."""
+    t = MONAT_ID.match(str(mid))
+    if not t:
+        return None
+    jahr, mon = int(t.group(1)), MONATE.index(t.group(2)) + 1
+    zweiter_dienstag = 1 + (1 - datetime(jahr, mon, 1).weekday()) % 7 + 7
+    return (datetime(jahr, mon, zweiter_dienstag, 10, tzinfo=ZoneInfo("America/Los_Angeles")) + timedelta(minutes=30)).astimezone(timezone.utc)
+
+
+def ist_vorab(mid, jetzt):
+    """Wahr, solange der Patch Day des Monats noch nicht erreicht ist: Microsoft nennt einzelne Lücken schon Tage vorher, die Patches gibt es erst am Patch Day.
+    Die Zeitangaben im Monatsdokument sind nur tagesgenau und taugen dafür nicht; es zählt die Uhrzeit des Abrufs."""
+    tag = patch_day_zeit(mid)
+    return bool(tag and jetzt < tag)
+
+
 def aktualisiere(alt, liste_json, hole_dok, kev_cves, jetzt):
     """Baut den neuen Stand. Nur Monate, deren Dokument sich seit dem letzten Abruf geändert hat (CurrentReleaseDate), werden neu geholt."""
     alt = alt or {}
@@ -451,7 +486,7 @@ def aktualisiere(alt, liste_json, hole_dok, kev_cves, jetzt):
         neu["erste_veroeffentlichung"] = neu["erste_veroeffentlichung"] or e.get("InitialReleaseDate")
         neu["aktuell"] = neu["aktuell"] or e.get("CurrentReleaseDate")
         nachtraege = list((vorher or {}).get("nachtraege", []))
-        if vorher:
+        if vorher and not vorher.get("vorab"):  # Lücken, die am Patch Day zur Vorabinfo dazukommen, sind kein Nachtrag
             vorhanden = set(vorher.get("cve_liste", []))
             zusaetzlich = [c for c in neu["cve_liste"] if c not in vorhanden]
             if zusaetzlich:
@@ -461,6 +496,7 @@ def aktualisiere(alt, liste_json, hole_dok, kev_cves, jetzt):
         monate[mid] = neu
     reihe = sorted(monate.values(), key=lambda m: m.get("erste_veroeffentlichung") or "")
     for i, m in enumerate(reihe):
+        m["vorab"] = ist_vorab(m.get("id"), jetzt)
         m["bewertung"] = bewerte(m, reihe[:i])
     reihe = reihe[-BEHALTEN_MONATE:]
     for m in reihe[:-2]:

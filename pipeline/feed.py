@@ -50,8 +50,8 @@ def eintraege(lage):
             continue
         liste.append({
             "id": "ms-" + k,
-            "titel": f"Microsoft Patch Day {k}: {m['cves']} CVEs, {m['ausgenutzt']} ausgenutzt, {m['im_kev']} im KEV",
-            "text": f"Dringlichkeit: {b.get('dringlichkeit', '–')}. Umfang: {b.get('groesse', '–')}. {b.get('empfehlung', '')} Ohne Chromium (Edge) und Azure-Linux-Paketlücken. Quelle: Microsoft Security Response Center.",
+            "titel": f"Microsoft Patch Day {k}{' (Vorabinfo, noch keine Patches)' if m.get('vorab') else ''}: {m['cves']} CVEs, {m['ausgenutzt']} ausgenutzt, {m['im_kev']} im KEV",
+            "text": ("Vorabinfo. " if m.get("vorab") else f"Dringlichkeit: {b.get('dringlichkeit', '–')}. ") + f"Umfang: {b.get('groesse', '–')}. {b.get('empfehlung', '')} Ohne Chromium (Edge) und Azure-Linux-Paketlücken. Quelle: Microsoft Security Response Center.",
             "link": SEITE + "/#patches",
             "datum": datum,
         })
