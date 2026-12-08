@@ -1,7 +1,7 @@
 {
-  "abgerufen_am": "2026-12-08T02:12:37+00:00",
+  "abgerufen_am": "2026-12-08T04:12:34+00:00",
   "fenster_tage": 14,
-  "geprueft": 8707,
+  "geprueft": 8696,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 2,
   "epss_datum": "2026-12-07",
@@ -67,16 +67,6 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
     },
     {
-      "cve": "CVE-2026-124283",
-      "epss": 0.04937,
-      "perzentil": 0.92405,
-      "veroeffentlicht": "2026-11-24",
-      "cvss": 8.9,
-      "beschreibung": "Deserialization of Untrusted Data vulnerability in ash-project ash allows an unauthenticated attacker to execute arbitrary code or inject SQL through a forged keyset pag…",
-      "produkt": "ash-hq ash framework",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124283"
-    },
-    {
       "cve": "CVE-2026-125736",
       "epss": 0.04575,
       "perzentil": 0.91897,
@@ -105,6 +95,16 @@
       "beschreibung": "A vulnerability was identified in TRENDnet TEW-824DRU 1.00b18.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138436"
+    },
+    {
+      "cve": "CVE-2026-142708",
+      "epss": 0.03949,
+      "perzentil": 0.90759,
+      "veroeffentlicht": "2026-12-03",
+      "cvss": 8.5,
+      "beschreibung": "A flaw has been found in TRENDnet TEW-821DAP 1.12B01.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142708"
     }
   ],
   "kandidaten": [
