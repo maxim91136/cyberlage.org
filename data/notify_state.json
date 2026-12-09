@@ -3344,13 +3344,10 @@
   ]
  },
  "stufe": "hoch",
- "zusammenfassung": "2026-12-08",
+ "zusammenfassung": "2026-12-09",
  "offen": {
   "kev": [],
-  "bsi": [
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2612\">Gitea: Schwachstelle ermöglicht Offenlegung von Informationen und Codeausführung</a>",
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5076\">Siemens SICAM FCM Configurator: Schwachstelle ermöglicht Codeausführung</a>"
-  ],
+  "bsi": [],
   "eu": [],
   "ms": []
  },
