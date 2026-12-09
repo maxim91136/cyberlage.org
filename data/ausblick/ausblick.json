@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2026-12-09T14:12:36+00:00",
+  "abgerufen_am": "2026-12-09T16:12:38+00:00",
   "fenster_tage": 14,
-  "geprueft": 8099,
+  "geprueft": 10227,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 3,
-  "epss_datum": "2026-12-08",
+  "hoch_wahrscheinlich": 6,
+  "epss_datum": "2026-12-09",
   "liste": [
     {
       "cve": "CVE-2026-125682",
       "epss": 0.23529,
-      "perzentil": 0.97864,
+      "perzentil": 0.97878,
       "veroeffentlicht": "2026-12-02",
       "cvss": 8.8,
       "beschreibung": "Zohocorp ManageEngine ADManager Plus version below 8043 was affected by an authenticated PowerShell command injection vulnerability in the GPO Management module, allowin…",
@@ -17,9 +17,19 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125682"
     },
     {
+      "cve": "CVE-2026-129245",
+      "epss": 0.21634,
+      "perzentil": 0.97717,
+      "veroeffentlicht": "2026-12-08",
+      "cvss": 9.2,
+      "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129245"
+    },
+    {
       "cve": "CVE-2026-123903",
       "epss": 0.20709,
-      "perzentil": 0.9761,
+      "perzentil": 0.97626,
       "veroeffentlicht": "2026-11-26",
       "cvss": 9.8,
       "beschreibung": "VMware vCenter contains an authentication bypass vulnerability in the VMware Directory Service.",
@@ -29,7 +39,7 @@
     {
       "cve": "CVE-2026-121827",
       "epss": 0.13015,
-      "perzentil": 0.9646,
+      "perzentil": 0.96484,
       "veroeffentlicht": "2026-12-04",
       "cvss": 9.8,
       "beschreibung": "ZohoCorp ManageEngine Applications Manager versions 182800 and below were affected by an remote command execution vulnerability in the management socket.",
@@ -37,19 +47,19 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121827"
     },
     {
-      "cve": "CVE-2026-105101",
-      "epss": 0.069,
-      "perzentil": 0.94269,
-      "veroeffentlicht": "2026-12-04",
-      "cvss": 8.8,
-      "beschreibung": "An OS command injection vulnerability in the ping diagnostic function (InternetState.java) in Elinktek UZ801 4G LTE USB Dongle firmware UFI003S_V03_ZX_DD_250226 and earl…",
+      "cve": "CVE-2026-130196",
+      "epss": 0.10783,
+      "perzentil": 0.96008,
+      "veroeffentlicht": "2026-12-08",
+      "cvss": 9.8,
+      "beschreibung": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
       "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105101"
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130196"
     },
     {
       "cve": "CVE-2026-125615",
-      "epss": 0.05295,
-      "perzentil": 0.92828,
+      "epss": 0.1016,
+      "perzentil": 0.95832,
       "veroeffentlicht": "2026-12-01",
       "cvss": 9.3,
       "beschreibung": "Movable Type contains an OS command injection vulnerability.",
@@ -57,54 +67,44 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
     },
     {
-      "cve": "CVE-2026-125736",
-      "epss": 0.04575,
-      "perzentil": 0.91905,
+      "cve": "CVE-2026-142748",
+      "epss": 0.09176,
+      "perzentil": 0.95507,
+      "veroeffentlicht": "2026-12-08",
+      "cvss": 9.8,
+      "beschreibung": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
+    },
+    {
+      "cve": "CVE-2026-125690",
+      "epss": 0.0742,
+      "perzentil": 0.94654,
+      "veroeffentlicht": "2026-12-07",
+      "cvss": 10.0,
+      "beschreibung": "A chain of vulnerabilities in TeamViewer Remote, Tensor and ONE clients could allow an unauthenticated attacker to achieve remote code execution (RCE).",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125690"
+    },
+    {
+      "cve": "CVE-2026-105101",
+      "epss": 0.069,
+      "perzentil": 0.94304,
       "veroeffentlicht": "2026-12-04",
-      "cvss": 7.5,
-      "beschreibung": "ZohoCorp ManageEngine Applications Manager versions 182000 and below were affected by an denial-of-service vulnerability in the management shutdown socket, allowing user…",
+      "cvss": 8.8,
+      "beschreibung": "An OS command injection vulnerability in the ping diagnostic function (InternetState.java) in Elinktek UZ801 4G LTE USB Dongle firmware UFI003S_V03_ZX_DD_250226 and earl…",
       "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125736"
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105101"
     },
     {
-      "cve": "CVE-2026-18764",
-      "epss": 0.04016,
-      "perzentil": 0.90909,
-      "veroeffentlicht": "2026-12-02",
-      "cvss": 8.2,
-      "beschreibung": "Zohocorp ManageEngine ADManager Plus version below 8042 was affected by an authenticated command injection vulnerability, allowing users with Custom Functions privileges…",
+      "cve": "CVE-2026-129244",
+      "epss": 0.05621,
+      "perzentil": 0.93222,
+      "veroeffentlicht": "2026-12-08",
+      "cvss": 6.9,
+      "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
       "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-18764"
-    },
-    {
-      "cve": "CVE-2026-138436",
-      "epss": 0.03949,
-      "perzentil": 0.90769,
-      "veroeffentlicht": "2026-11-30",
-      "cvss": 8.5,
-      "beschreibung": "A vulnerability was identified in TRENDnet TEW-824DRU 1.00b18.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138436"
-    },
-    {
-      "cve": "CVE-2026-142708",
-      "epss": 0.03949,
-      "perzentil": 0.90769,
-      "veroeffentlicht": "2026-12-03",
-      "cvss": 8.5,
-      "beschreibung": "A flaw has been found in TRENDnet TEW-821DAP 1.12B01.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142708"
-    },
-    {
-      "cve": "CVE-2026-143935",
-      "epss": 0.0382,
-      "perzentil": 0.9043,
-      "veroeffentlicht": "2026-12-03",
-      "cvss": 8.5,
-      "beschreibung": "A vulnerability has been found in Edimax BR-6208AC 1.03.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143935"
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129244"
     }
   ],
   "kandidaten": [
@@ -112,6 +112,11 @@
       "cve": "CVE-2026-125682",
       "epss": 0.23529,
       "veroeffentlicht": "2026-12-02"
+    },
+    {
+      "cve": "CVE-2026-129245",
+      "epss": 0.21634,
+      "veroeffentlicht": "2026-12-08"
     },
     {
       "cve": "CVE-2026-123903",
@@ -122,6 +127,16 @@
       "cve": "CVE-2026-121827",
       "epss": 0.13015,
       "veroeffentlicht": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-130196",
+      "epss": 0.10783,
+      "veroeffentlicht": "2026-12-08"
+    },
+    {
+      "cve": "CVE-2026-125615",
+      "epss": 0.1016,
+      "veroeffentlicht": "2026-12-01"
     }
   ]
 }

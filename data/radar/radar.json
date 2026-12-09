@@ -1,5 +1,5 @@
 {
- "abgerufen_am": "2026-12-09T14:15:17+00:00",
+ "abgerufen_am": "2026-12-09T16:15:13+00:00",
  "zeit_bis_kev": {
   "verlauf": [
    {
@@ -5955,9 +5955,9 @@
   ]
  },
  "trefferquote": {
-  "prognosen": 23,
+  "prognosen": 26,
   "eingetreten": 0,
-  "offen": 23,
+  "offen": 26,
   "reif": 0,
   "reif_eingetreten": 0,
   "quote_reif": null,
@@ -5974,8 +5974,8 @@
   "eu_datum_frueher": 8
  },
  "sans": {
-  "status": "green",
-  "abgerufen_am": "2026-12-09T14:15:16+00:00"
+  "status": "yellow",
+  "abgerufen_am": "2026-12-09T16:15:11+00:00"
  },
  "ncsc": {
   "advisories_30": 25,
