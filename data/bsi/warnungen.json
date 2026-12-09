@@ -3,10 +3,106 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-09T06:12:45+00:00",
-  "anzahl": 1421
+  "abgerufen_am": "2026-12-09T08:12:35+00:00",
+  "anzahl": 1432
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5093",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Microsoft Windows: Mehrere Schwachstellen",
+   "datum": "2026-12-09",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5093"
+  },
+  {
+   "id": "WID-SEC-2026-5092",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Microsoft Office: Mehrere Schwachstellen",
+   "datum": "2026-12-09",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5092"
+  },
+  {
+   "id": "WID-SEC-2026-5091",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Microsoft SQL Server: Mehrere Schwachstellen",
+   "datum": "2026-12-09",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5091"
+  },
+  {
+   "id": "WID-SEC-2026-5090",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Microsoft Developer Tools: Mehrere Schwachstellen",
+   "datum": "2026-12-09",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5090"
+  },
+  {
+   "id": "WID-SEC-2026-5089",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Microsoft Exchange Server: Mehrere Schwachstellen",
+   "datum": "2026-12-09",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5089"
+  },
+  {
+   "id": "WID-SEC-2026-5088",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Microsoft Defender: Mehrere Schwachstellen",
+   "datum": "2026-12-09",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5088"
+  },
+  {
+   "id": "WID-SEC-2026-5087",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Microsoft Exchange Online: Mehrere Schwachstellen ermöglichen Codeausführung",
+   "datum": "2026-12-09",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5087"
+  },
+  {
+   "id": "WID-SEC-2026-5086",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Microsoft Dynamics: Mehrere Schwachstellen ermöglichen Ausführen von beliebigem Programmcode",
+   "datum": "2026-12-09",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5086"
+  },
+  {
+   "id": "WID-SEC-2026-5085",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Microsoft Azure: Mehrere Schwachstellen",
+   "datum": "2026-12-09",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5085"
+  },
+  {
+   "id": "WID-SEC-2026-5084",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Microsoft Apps: Mehrere Schwachstellen",
+   "datum": "2026-12-09",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5084"
+  },
+  {
+   "id": "WID-SEC-2026-5066",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "MISP: Mehrere Schwachstellen",
+   "datum": "2026-12-09",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5066"
+  },
+  {
+   "id": "WID-SEC-2026-1585",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "TYPO3 Extensions: Mehrere Schwachstellen",
+   "datum": "2026-12-09",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1585"
+  },
   {
    "id": "WID-SEC-2026-5083",
    "schwere": "hoch",
@@ -142,14 +238,6 @@
    "titel": "7-Zip: Mehrere Schwachstellen",
    "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5067"
-  },
-  {
-   "id": "WID-SEC-2026-5066",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "MISP: Mehrere Schwachstellen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5066"
   },
   {
    "id": "WID-SEC-2026-5065",
