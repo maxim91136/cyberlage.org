@@ -1,7 +1,7 @@
 {
-  "abgerufen_am": "2026-12-09T18:29:41+00:00",
+  "abgerufen_am": "2026-12-09T19:05:38+00:00",
   "fenster_tage": 14,
-  "geprueft": 10142,
+  "geprueft": 10890,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 6,
   "epss_datum": "2026-12-09",
@@ -62,7 +62,7 @@
       "perzentil": 0.95832,
       "veroeffentlicht": "2026-12-01",
       "cvss": 9.3,
-      "beschreibung": "Movable Type contains an OS command injection vulnerability.",
+      "beschreibung": "Movable Type and PowerCMS contain an OS command injection vulnerability.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
     },

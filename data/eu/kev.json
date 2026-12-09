@@ -3,10 +3,66 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-09T18:29:39+00:00",
-  "anzahl": 101
+  "abgerufen_am": "2026-12-09T19:05:35+00:00",
+  "anzahl": 105
  },
  "eintraege": [
+  {
+   "id": "EUVD-2026-151655",
+   "cve": [
+    "CVE-2026-131530"
+   ],
+   "hersteller": [
+    "Cisco"
+   ],
+   "ausgenutzt_seit": "2026-12-09",
+   "veroeffentlicht": "2026-12-09",
+   "cvss": 6.5,
+   "epss": 0.0,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-151655"
+  },
+  {
+   "id": "EUVD-2026-151552",
+   "cve": [
+    "CVE-2026-144435"
+   ],
+   "hersteller": [
+    "F5"
+   ],
+   "ausgenutzt_seit": "2026-12-09",
+   "veroeffentlicht": "2026-12-09",
+   "cvss": 8.5,
+   "epss": 0.0,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-151552"
+  },
+  {
+   "id": "EUVD-2026-151540",
+   "cve": [
+    "CVE-2026-145717"
+   ],
+   "hersteller": [
+    "F5"
+   ],
+   "ausgenutzt_seit": "2026-12-09",
+   "veroeffentlicht": "2026-12-09",
+   "cvss": 9.3,
+   "epss": 0.0,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-151540"
+  },
+  {
+   "id": "EUVD-2026-149816",
+   "cve": [
+    "CVE-2026-142748"
+   ],
+   "hersteller": [
+    "Microsoft"
+   ],
+   "ausgenutzt_seit": "2026-12-09",
+   "veroeffentlicht": "2026-12-08",
+   "cvss": 9.8,
+   "epss": 0.0,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-149816"
+  },
   {
    "id": "EUVD-2026-146968",
    "cve": [
