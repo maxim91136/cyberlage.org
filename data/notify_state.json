@@ -3340,7 +3340,8 @@
    "EUVD-2026-54216",
    "EUVD-2026-44211",
    "EUVD-2026-22641",
-   "EUVD-2026-56468"
+   "EUVD-2026-56468",
+   "EUVD-2026-55690"
   ]
  },
  "stufe": "hoch",
@@ -3348,7 +3349,9 @@
  "offen": {
   "kev": [],
   "bsi": [],
-  "eu": [],
+  "eu": [
+   "• metabase – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-55690\">CVE-2026-72898</a>"
+  ],
   "ms": []
  },
  "patches": {

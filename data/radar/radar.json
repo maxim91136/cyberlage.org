@@ -1,5 +1,5 @@
 {
- "abgerufen_am": "2026-12-09T05:18:24+00:00",
+ "abgerufen_am": "2026-12-09T06:15:28+00:00",
  "zeit_bis_kev": {
   "verlauf": [
    {
@@ -5967,15 +5967,15 @@
   "reif_nach_tagen": 30
  },
  "europa": {
-  "eu_eintraege": 100,
-  "auch_im_cisa": 96,
+  "eu_eintraege": 101,
+  "auch_im_cisa": 97,
   "nur_eu": 4,
-  "median_abstand_tage": 0.0,
+  "median_abstand_tage": 0,
   "eu_datum_frueher": 8
  },
  "sans": {
   "status": "green",
-  "abgerufen_am": "2026-12-09T05:18:23+00:00"
+  "abgerufen_am": "2026-12-09T06:15:27+00:00"
  },
  "ncsc": {
   "advisories_30": 25,
