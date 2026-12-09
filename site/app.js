@@ -737,7 +737,7 @@
     box.appendChild(el("h3", "mono rd-t", pick("Diese Woche zuerst", "This week first")));
     box.appendChild(el("p", "mono dim fine", pick("KEV: nachweislich ausgenutzt (CISA) · EPSS: Wahrscheinlichkeit einer Ausnutzung in 30 Tagen · CVSS: Schwere von 0 bis 10", "KEV: proven to be exploited (CISA) · EPSS: probability of exploitation within 30 days · CVSS: severity from 0 to 10")));
     if (!pr.liste.length) {
-      box.appendChild(el("p", "", pick("Aktuell nichts, was nach unseren Regeln vorgezogen werden muss: keine Lücke aus den Patches der letzten Wochen steht im CISA-KEV, wird vom Hersteller als ausgenutzt gemeldet oder hat eine hohe Ausnutzungswahrscheinlichkeit. Der normale Patchzyklus genügt.", "Currently nothing that needs to be moved up by our rules: no flaw from the recent patches is in the CISA KEV, reported as exploited by the vendor or has a high likelihood of exploitation. The normal patch cycle is enough.")));
+      box.appendChild(el("p", "", pick("Aktuell nichts, was nach den festen Regeln vorgezogen werden muss: keine Lücke aus den Patches der letzten Wochen steht im CISA-KEV, wird vom Hersteller als ausgenutzt gemeldet oder hat eine hohe Ausnutzungswahrscheinlichkeit. Der normale Patchzyklus genügt.", "Currently nothing that needs to be moved up by the fixed rules: no flaw from the recent patches is in the CISA KEV, reported as exploited by the vendor or has a high likelihood of exploitation. The normal patch cycle is enough.")));
     } else {
       var ol = el("ol", "p-rang"), olRest = el("ol", "p-rang"); olRest.start = 6;
       pr.liste.forEach(function (k, idx) {
@@ -778,7 +778,7 @@
       }
     }
     var op = el("div", "p-op"); op.appendChild(el("h4", "mono rd-t", pick("Angegriffen, aber noch kein Patch", "Attacked, but no patch yet")));
-    op.appendChild(el("p", "mono dim fine umbruch", pick("Lücken, für die der Hersteller selbst nur eine Umgehung oder Abmilderung meldet. Hier hilft kein Update, sondern die Gegenmaßnahme im Hinweis.\nBelegen können wir das nur dort, wo der Hersteller es angibt (derzeit Microsoft). Der CISA-KEV nennt keinen Patch-Stand, und viele Lücken ohne öffentlichen Patch bleiben deshalb unsichtbar.", "Flaws for which the vendor itself lists only a workaround or mitigation. No update helps here, the countermeasure in the notice does.\nWe can only show this where the vendor states it (currently Microsoft). The CISA KEV gives no patch status, so many flaws without a public patch remain invisible here.")));
+    op.appendChild(el("p", "mono dim fine umbruch", pick("Lücken, für die der Hersteller selbst nur eine Umgehung oder Abmilderung meldet. Hier hilft kein Update, sondern die Gegenmaßnahme im Hinweis.\nBelegen lässt sich das nur dort, wo der Hersteller es angibt (derzeit Microsoft). Der CISA-KEV nennt keinen Patch-Stand, und viele Lücken ohne öffentlichen Patch bleiben deshalb unsichtbar.", "Flaws for which the vendor itself lists only a workaround or mitigation. No update helps here, the countermeasure in the notice does.\nThis can only be shown where the vendor states it (currently Microsoft). The CISA KEV gives no patch status, so many flaws without a public patch remain invisible here.")));
     var opl = (pr.ohne_patch || []).map(function (k) { return { cve: k.cves[0], wer: k.quelle, was: k.titel, datum: k.datum, aktion: pick("Microsoft nennt nur Umgehung oder Abmilderung.", "Microsoft lists only a workaround or mitigation."), link: k.link }; })
       ;
     if (!opl.length) op.appendChild(el("p", "", pick("Aktuell meldet Microsoft keine ausgenutzte oder kritische Lücke ohne Patch.", "Currently Microsoft reports no exploited or critical flaw without a patch.")));
@@ -1210,7 +1210,7 @@
     });
     zeile(pick("Safari (Apple)", "Safari (Apple)"), function (p) {
       if (saf) { p.appendChild(link(saf.link, saf.titel)); p.appendChild(document.createTextNode(" (" + datum(saf.datum) + pick("). Kommt mit Apples System-Updates.", "). Comes with Apple's system updates."))); return; }
-      p.appendChild(document.createTextNode(pick("Kommt mit Apples System-Updates. In der Apple-Liste, die wir abrufen, steht kein Safari-Eintrag: keine Daten. ", "Comes with Apple's system updates. The Apple list we fetch holds no Safari entry: no data. ")));
+      p.appendChild(document.createTextNode(pick("Kommt mit Apples System-Updates. In der abgerufenen Apple-Liste steht kein Safari-Eintrag: keine Daten. ", "Comes with Apple's system updates. The Apple list retrieved holds no Safari entry: no data. ")));
       p.appendChild(link("https://support.apple.com/en-us/100100", pick("Apple Security Releases", "Apple Security Releases")));
     });
     box.appendChild(el("p", "mono dim fine", pick("Quellen: Chrome-Releases-Blog (Google), Mozilla Security Advisories, Apple Security Releases, Opera. Nichts ist geschätzt.", "Sources: Chrome Releases blog (Google), Mozilla Security Advisories, Apple Security Releases, Opera. Nothing is estimated.")));
@@ -1438,7 +1438,7 @@
         u2.appendChild(el("li", "", pick(b.name, b.name_en) + ": " + (b.wert === null || b.wert === undefined ? "–" : zahl(b.wert)) + " · " + pick("Historie: ", "history: ") + b.historie));
       });
       d.appendChild(u2);
-      d.appendChild(el("p", "mono dim fine", pick("Diese Bausteine werden täglich gespeichert. Nach etwa 90 Tagen entscheiden wir, ob sie mit eigener Schwelle in das Modell aufgenommen werden (neue Version, Verlauf wird rückwirkend neu gerechnet, soweit Historie da ist).", "These components are stored daily. After about 90 days we decide whether to add them with their own threshold to the model (new version, history recomputed where data exists).")));
+      d.appendChild(el("p", "mono dim fine", pick("Diese Bausteine werden täglich gespeichert. Nach etwa 90 Tagen wird entschieden, ob sie mit eigener Schwelle in das Modell aufgenommen werden (neue Version, Verlauf wird rückwirkend neu gerechnet, soweit Historie da ist).", "These components are stored daily. After about 90 days it is decided whether to add them with their own threshold to the model (new version, history recomputed where data exists).")));
       box.appendChild(d);
     }
   }
