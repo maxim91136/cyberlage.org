@@ -1,9 +1,9 @@
 {
-  "abgerufen_am": "2026-12-09T12:12:36+00:00",
+  "abgerufen_am": "2026-12-09T14:12:36+00:00",
   "fenster_tage": 14,
-  "geprueft": 8122,
+  "geprueft": 8099,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 4,
+  "hoch_wahrscheinlich": 3,
   "epss_datum": "2026-12-08",
   "liste": [
     {
@@ -15,16 +15,6 @@
       "beschreibung": "Zohocorp ManageEngine ADManager Plus version below 8043 was affected by an authenticated PowerShell command injection vulnerability in the GPO Management module, allowin…",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125682"
-    },
-    {
-      "cve": "CVE-2026-125812",
-      "epss": 0.21548,
-      "perzentil": 0.97695,
-      "veroeffentlicht": "2026-11-25",
-      "cvss": 9.8,
-      "beschreibung": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP…",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812"
     },
     {
       "cve": "CVE-2026-123903",
@@ -105,6 +95,16 @@
       "beschreibung": "A flaw has been found in TRENDnet TEW-821DAP 1.12B01.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142708"
+    },
+    {
+      "cve": "CVE-2026-143935",
+      "epss": 0.0382,
+      "perzentil": 0.9043,
+      "veroeffentlicht": "2026-12-03",
+      "cvss": 8.5,
+      "beschreibung": "A vulnerability has been found in Edimax BR-6208AC 1.03.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143935"
     }
   ],
   "kandidaten": [
@@ -112,11 +112,6 @@
       "cve": "CVE-2026-125682",
       "epss": 0.23529,
       "veroeffentlicht": "2026-12-02"
-    },
-    {
-      "cve": "CVE-2026-125812",
-      "epss": 0.21548,
-      "veroeffentlicht": "2026-11-25"
     },
     {
       "cve": "CVE-2026-123903",
