@@ -129,6 +129,7 @@
       '<div class="panel pad"><strong>Better blank than a guess</strong><p class="dim">If a sourced value is missing, it says “no data”.</p></div>' +
       '<div class="panel pad"><strong>Open rules</strong><p class="dim">Window, thresholds and derivation are in the <a href="/RULES.md">rules</a>.</p></div>',
     f_fuss: 'A project by <a href="https://dreierlabs.com">Dreier Labs™</a>. Private project, not an official body. It is made without commission from and without involvement of the BSI or any other authority. No warranty.',
+    f_abo: 'Read daily: <a href="https://t.me/cyberlage_org" rel="noopener">Telegram channel</a> · RSS feed in the /abo menu · <a href="/en/patchen/">What to patch first?</a> · <a href="/en/patch-day/">Patch Day review</a>',
     f_links: '<a href="/impressum.html">legal notice</a> · <a href="/hinweise.html">notes &amp; privacy</a> · <a href="/LICENSE">licence</a>',
     top: "Back to top",
     // hinweise.html
