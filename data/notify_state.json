@@ -1824,8 +1824,10 @@
    "CVE-2026-52910"
   ],
   "bsi": [
+   "WID-SEC-2026-5160",
    "WID-SEC-2026-5093",
    "WID-SEC-2026-5090",
+   "WID-SEC-2026-4634",
    "WID-SEC-2026-5159",
    "WID-SEC-2026-5158",
    "WID-SEC-2026-5157",
@@ -2155,7 +2157,6 @@
    "WID-SEC-2026-4781",
    "WID-SEC-2026-4738",
    "WID-SEC-2026-4731",
-   "WID-SEC-2026-4634",
    "WID-SEC-2026-4623",
    "WID-SEC-2026-4591",
    "WID-SEC-2026-4570",
@@ -3481,7 +3482,9 @@
  "zusammenfassung": "2026-12-10",
  "offen": {
   "kev": [],
-  "bsi": [],
+  "bsi": [
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5160\">F5 BIG-IP: Mehrere Schwachstellen</a>"
+  ],
   "eu": [],
   "ms": []
  },

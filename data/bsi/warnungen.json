@@ -3,10 +3,18 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-10T09:17:21+00:00",
-  "anzahl": 1544
+  "abgerufen_am": "2026-12-10T10:12:33+00:00",
+  "anzahl": 1545
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5160",
+   "schwere": "kritisch",
+   "status": "neu",
+   "titel": "F5 BIG-IP: Mehrere Schwachstellen",
+   "datum": "2026-12-10",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5160"
+  },
   {
    "id": "WID-SEC-2026-5093",
    "schwere": "hoch",
@@ -22,6 +30,14 @@
    "titel": "Microsoft Developer Tools: Mehrere Schwachstellen",
    "datum": "2026-12-10",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5090"
+  },
+  {
+   "id": "WID-SEC-2026-4634",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Atlassian Produkte (Bamboo, Bitbucket, Confluence, Crucible, Fisheye und Jira): Mehrere Schwachstellen",
+   "datum": "2026-12-10",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4634"
   },
   {
    "id": "WID-SEC-2026-5159",
@@ -2654,14 +2670,6 @@
    "titel": "Red Hat Enterprise Linux (lerc, librabbitmq, libgsf, xdg-desktop-portal, rapidjson): Mehrere Schwachstellen",
    "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4731"
-  },
-  {
-   "id": "WID-SEC-2026-4634",
-   "schwere": "kritisch",
-   "status": "update",
-   "titel": "Atlassian Produkte (Bamboo, Bitbucket, Confluence, Crucible, Fisheye und Jira): Mehrere Schwachstellen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4634"
   },
   {
    "id": "WID-SEC-2026-4623",
