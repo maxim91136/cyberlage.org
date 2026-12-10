@@ -1170,7 +1170,7 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
 .spark line,.spark rect{stroke-width:1;vector-effect:non-scaling-stroke;stroke:var(--kz)}
 .spark .kz-h{fill:var(--kz)}
 .spark .kz-r{fill:var(--panel)}
-.kz-ruhig{--kz:var(--ra-ruhig)}.kz-unauffaellig{--kz:var(--ra-unauffaellig)}.kz-angespannt{--kz:var(--ra-angespannt)}.kz-hoch{--kz:var(--ra-hoch)}.kz-ausserordentlich{--kz:var(--ra-ausserordentlich)}
+.kz-neutral{--kz:var(--dim)}.spark .kz-pt{fill:var(--kz);stroke:var(--panel);stroke-width:1;vector-effect:non-scaling-stroke}.kz-ruhig{--kz:var(--ra-ruhig)}.kz-unauffaellig{--kz:var(--ra-unauffaellig)}.kz-angespannt{--kz:var(--ra-angespannt)}.kz-hoch{--kz:var(--ra-hoch)}.kz-ausserordentlich{--kz:var(--ra-ausserordentlich)}
 .spark-t{display:flex;flex-direction:column;gap:2px}
 .spark-t b{font-weight:600;color:var(--text)}
 /* Desktop: Kerzen mittig, 61,8 % der Kartenbreite (Goldener Schnitt), Beschriftung mittig darunter. */
