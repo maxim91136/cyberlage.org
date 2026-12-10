@@ -1,9 +1,9 @@
 {
-  "abgerufen_am": "2026-12-10T10:27:04+00:00",
+  "abgerufen_am": "2026-12-10T12:12:35+00:00",
   "fenster_tage": 14,
-  "geprueft": 10610,
+  "geprueft": 10585,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 6,
+  "hoch_wahrscheinlich": 5,
   "epss_datum": "2026-12-09",
   "liste": [
     {
@@ -25,16 +25,6 @@
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129245"
-    },
-    {
-      "cve": "CVE-2026-123903",
-      "epss": 0.20709,
-      "perzentil": 0.97626,
-      "veroeffentlicht": "2026-11-26",
-      "cvss": 9.8,
-      "beschreibung": "VMware vCenter contains an authentication bypass vulnerability in the VMware Directory Service.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
     },
     {
       "cve": "CVE-2026-121827",
@@ -105,6 +95,16 @@
       "beschreibung": "Out-of-bounds write in Windows OLE allows an unauthorized attacker to execute code over a network.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135353"
+    },
+    {
+      "cve": "CVE-2026-118158",
+      "epss": 0.0554,
+      "perzentil": 0.93119,
+      "veroeffentlicht": "2026-12-08",
+      "cvss": 9.8,
+      "beschreibung": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158"
     }
   ],
   "kandidaten": [
@@ -117,11 +117,6 @@
       "cve": "CVE-2026-129245",
       "epss": 0.21634,
       "veroeffentlicht": "2026-12-08"
-    },
-    {
-      "cve": "CVE-2026-123903",
-      "epss": 0.20709,
-      "veroeffentlicht": "2026-11-26"
     },
     {
       "cve": "CVE-2026-121827",
