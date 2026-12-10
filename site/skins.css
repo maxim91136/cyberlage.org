@@ -122,3 +122,6 @@ html.skin-drive .brand>span,html.skin-drive .brand>span .dim,html.skin-drive .br
   filter:drop-shadow(0 0 6px rgba(255,90,200,.45))}
 html.skin-drive .brand>span .pl::before{-webkit-text-fill-color:var(--green)}
 @media (forced-colors:active){html.skin-drive .hero::before,html.skin-drive .hero::after{display:none}html.skin-drive .brand>span,html.skin-drive .brand>span .dim,html.skin-drive .brand>span .pl{color:CanvasText;background:none;filter:none}}
+/* Ticker-Alarm (dringende Meldung): eigene Farbe je Skin, sonst zu wenig Kontrast (WCAG AA, 4,5:1); 10.12.2026 */
+html.skin-papier .tk-i.alarm,html.skin-seismograph .tk-i.alarm{color:#b3122a}
+html.skin-bauplan .tk-i.alarm{color:#ffd6da}
