@@ -1,5 +1,5 @@
 {
-"meta": {"katalog_version": "2026.12.10", "veroeffentlicht_am": "2026-12-10T19:06:23.3942Z", "anzahl": 1824, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-10T20:18:48+00:00"},
+"meta": {"katalog_version": "2026.12.10", "veroeffentlicht_am": "2026-12-10T20:24:02.0711Z", "anzahl": 1825, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-10T20:59:15+00:00"},
 "eintraege": [
 {"cve": "CVE-2010-5326", "hersteller": "SAP", "produkt": "NetWeaver", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": false},
 {"cve": "CVE-2012-0158", "hersteller": "Microsoft", "produkt": "MSCOMCTL.OCX", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": true},
@@ -1823,6 +1823,7 @@
 {"cve": "CVE-2026-23871", "hersteller": "Meta Platforms", "produkt": "WhatsApp", "hinzugefuegt": "2026-12-09", "frist": "2026-12-23", "ransomware_bekannt": false},
 {"cve": "CVE-2026-52910", "hersteller": "Linux", "produkt": "Kernel", "hinzugefuegt": "2026-12-09", "frist": "2026-12-12", "ransomware_bekannt": false},
 {"cve": "CVE-2026-0342", "hersteller": "Palo Alto Networks", "produkt": "PAN-OS", "hinzugefuegt": "2026-12-10", "frist": "2026-12-24", "ransomware_bekannt": false},
+{"cve": "CVE-2026-105519", "hersteller": "Microsoft", "produkt": "Windows", "hinzugefuegt": "2026-12-10", "frist": "2026-12-13", "ransomware_bekannt": false},
 {"cve": "CVE-2026-136858", "hersteller": "JetBrains", "produkt": "TeamCity", "hinzugefuegt": "2026-12-10", "frist": "2026-12-13", "ransomware_bekannt": false},
 {"cve": "CVE-2026-147577", "hersteller": "Fortinet", "produkt": "FortiAnalyzer and FortiManager", "hinzugefuegt": "2026-12-10", "frist": "2026-12-13", "ransomware_bekannt": false}
 ]
