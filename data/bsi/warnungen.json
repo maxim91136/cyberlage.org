@@ -3,10 +3,26 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-10T06:12:36+00:00",
+  "abgerufen_am": "2026-12-10T08:12:32+00:00",
   "anzahl": 1544
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5093",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Microsoft Windows: Mehrere Schwachstellen",
+   "datum": "2026-12-10",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5093"
+  },
+  {
+   "id": "WID-SEC-2026-5090",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Microsoft Developer Tools: Mehrere Schwachstellen",
+   "datum": "2026-12-10",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5090"
+  },
   {
    "id": "WID-SEC-2026-5159",
    "schwere": "hoch",
@@ -536,14 +552,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5094"
   },
   {
-   "id": "WID-SEC-2026-5093",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Microsoft Windows: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5093"
-  },
-  {
    "id": "WID-SEC-2026-5092",
    "schwere": "hoch",
    "status": "neu",
@@ -558,14 +566,6 @@
    "titel": "Microsoft SQL Server: Mehrere Schwachstellen",
    "datum": "2026-12-09",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5091"
-  },
-  {
-   "id": "WID-SEC-2026-5090",
-   "schwere": "kritisch",
-   "status": "neu",
-   "titel": "Microsoft Developer Tools: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5090"
   },
   {
    "id": "WID-SEC-2026-5089",
