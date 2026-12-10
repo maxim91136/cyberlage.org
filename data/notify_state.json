@@ -1821,7 +1821,10 @@
    "CVE-2026-144435",
    "CVE-2026-145717",
    "CVE-2026-23871",
-   "CVE-2026-52910"
+   "CVE-2026-52910",
+   "CVE-2026-0342",
+   "CVE-2026-136858",
+   "CVE-2026-147577"
   ],
   "bsi": [
    "WID-SEC-2026-5195",
@@ -3438,10 +3441,12 @@
    "WID-SEC-2022-1243"
   ],
   "eu": [
+   "EUVD-2026-152142",
+   "EUVD-2026-141890",
    "EUVD-2026-38034",
+   "EUVD-2026-152089",
    "EUVD-2026-151655",
    "EUVD-2026-151552",
-   "EUVD-2026-151540",
    "EUVD-2026-149816",
    "EUVD-2026-131648",
    "EUVD-2026-146968",
@@ -3548,13 +3553,21 @@
  "stufe": "hoch",
  "zusammenfassung": "2026-12-10",
  "offen": {
-  "kev": [],
+  "kev": [
+   "• Fortinet FortiAnalyzer and FortiManager – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-147577\">CVE-2026-147577</a>",
+   "• JetBrains TeamCity – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-136858\">CVE-2026-136858</a>",
+   "• Palo Alto Networks PAN-OS – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-0342\">CVE-2026-0342</a>"
+  ],
   "bsi": [
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5160\">F5 BIG-IP: Mehrere Schwachstellen</a>",
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5183\">Fortinet Produkte: Mehrere Schwachstellen</a>",
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5181\">Cisco Secure Email Gateway: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Administratorrechten</a>"
   ],
-  "eu": [],
+  "eu": [
+   "• Palo Alto Networks – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-152142\">CVE-2026-0342</a>",
+   "• JetBrains – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-141890\">CVE-2026-136858</a>",
+   "• Fortinet – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-152089\">CVE-2026-147577</a>"
+  ],
   "ms": []
  },
  "patches": {
