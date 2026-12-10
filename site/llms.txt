@@ -5,6 +5,8 @@
 - [Startseite (Deutsch)](https://cyberlage.org/): aktuelle Lage, Verlauf, Logbuch
 - [Home (English)](https://cyberlage.org/en/): same content in English
 - [Monats-, Quartals- und Jahresberichte](https://cyberlage.org/bericht/): Rückblicke mit Zahlen
+- [Was jetzt zuerst patchen?](https://cyberlage.org/patchen/): tägliche Rangliste der Lücken mit Patch, nach Regeln
+- [Microsoft Patch Day: Rückblick](https://cyberlage.org/patch-day/): je Monat Zählung, ausgenutzt, im KEV
 - [Patches und Termine](https://cyberlage.org/#patches): Patch-Prioritäten, Patch Day, Support-Enden
 - [Regeln](https://cyberlage.org/RULES.md): Schwellen, Stufen, Bausteine und Quellen
 - [Rohdaten](https://cyberlage.org/data/lage.json): aktuelle Lage als JSON

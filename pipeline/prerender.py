@@ -243,6 +243,11 @@ def main():
         bs += linkseiten.schreibe(WURZEL)  # Linkseite aus data/links.json
     except (OSError, ValueError, KeyError) as err:
         print("Hinweis: Linkseite nicht geschrieben:", err)
+    import patchseiten
+    try:
+        bs += patchseiten.schreibe(WURZEL, lage)  # /patchen/ und /patch-day/
+    except (OSError, ValueError, KeyError) as err:
+        print("Hinweis: Patchseiten nicht geschrieben:", err)
     (WURZEL / "site" / "pegel.svg").write_text(pegel_svg(lage), encoding="utf-8")  # Pegel zum Einbetten
     (WURZEL / "site" / "en" / "pegel.svg").write_text(pegel_svg(lage, en=True), encoding="utf-8")
     (WURZEL / "site" / "sitemap.xml").write_text(sitemap(lage, bs), encoding="utf-8")
