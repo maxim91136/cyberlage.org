@@ -471,14 +471,14 @@
     });
   })();
 
-  (function () {
-    var b = $("rss-kopieren"); if (!b) return;
+  [["rss-kopieren", "rss-btn", "/feed.xml"], ["alarm-kopieren", "", "/alarm.xml"]].forEach(function (f) {
+    var b = $(f[0]); if (!b) return;
     b.addEventListener("click", function () {
-      var u = b.getAttribute("data-feed"), t = $("rss-btn"), ok = function () { t.textContent = pick("Kopiert – jetzt im Reader einfügen", "Copied – now paste it into your reader"); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, function () { window.location.href = "/feed.xml"; });
-      else window.location.href = "/feed.xml";
+      var u = b.getAttribute("data-feed"), t = f[1] ? $(f[1]) : b.querySelector("span"), ok = function () { t.removeAttribute("data-t"); t.textContent = pick("Kopiert – jetzt im Reader einfügen", "Copied – now paste it into your reader"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, function () { window.location.href = f[2]; });
+      else window.location.href = f[2];
     });
-  })();
+  });
 
   function fixTeile(fixe) {
     var t = [];

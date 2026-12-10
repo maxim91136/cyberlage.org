@@ -37,6 +37,8 @@
     tg_btn: "Subscribe to the Telegram channel",
     nm_k_alle: "All links ▸",
     eb_btn: "Embed the gauge: copy code", eb_txt: "a small image with level, value and date for an intranet or wiki. It is renewed with every data run.", eb_bild: "View image",
+    al_btn: "Quiet feed: copy the address",
+    al_txt: "only new ransomware alerts and monthly reports, no daily noise. By e-mail: feed services such as Feedly, Inoreader or Blogtrottr can send feeds as e-mail on request; Cyberlage stores no addresses for this.",
     rss_btn: "Copy the RSS feed address",
     rss_txt: "paste it into your feed reader (Feedly, Inoreader, NetNewsWire), no account needed.",
     tg_txt: "one daily report; instant messages only for a level change or a ransomware alert.",

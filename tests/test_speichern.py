@@ -21,6 +21,14 @@ class SpeichernPfade(unittest.TestCase):
         fehlt = [p for p in m.group(1).split() if not os.path.exists(os.path.join(WURZEL, p))]
         self.assertEqual(fehlt, [], "Pfade in speichern.sh, die es nicht gibt")
 
+    def test_erzeugte_dateien_werden_gespeichert(self):
+        """prerender.py schreibt site/pegel.svg (deutsch) und site/en/pegel.svg; beide müssen mit gespeichert werden.
+        Am 10.12.2026 stand die deutsche Datei noch auf dem Wert vom 07.12., weil nur site/en in PFADE war."""
+        m = re.search(r'^PFADE="([^"]+)"', self.skript, re.MULTILINE)
+        pfade = m.group(1).split()
+        for datei in ("site/pegel.svg", "site/en/pegel.svg", "site/feed.xml", "site/alarm.xml"):
+            self.assertTrue(any(datei == p or datei.startswith(p + "/") for p in pfade), datei + " fehlt in PFADE")
+
     def test_git_add_fehler_bricht_ab(self):
         for zeile in self.skript.splitlines():
             if zeile.strip().startswith("git add"):
