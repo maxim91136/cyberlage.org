@@ -84,11 +84,12 @@ def kurztext(lage, en=False):
     pg, k = lage.get("pegel") or {}, lage.get("kev") or {}
     if not isinstance(pg.get("wert"), int):
         return ""
+    tag = ".".join(reversed(str(lage.get("stand"))[:10].split("-")))
     if en:
-        return "Score %d out of 100, from %s of %s components. Newly added to the CISA catalogue of exploited vulnerabilities: %s in 7 days, %s in 30 days." % (
-            pg["wert"], pg.get("signale"), pg.get("von"), k.get("neu_7_tage"), k.get("neu_30_tage"))
-    return "Gesamtscore %d von 100 aus %s von %s Bausteinen. Neu im CISA-Katalog ausgenutzter Schwachstellen: %s in 7 Tagen, %s in 30 Tagen." % (
-        pg["wert"], pg.get("signale"), pg.get("von"), k.get("neu_7_tage"), k.get("neu_30_tage"))
+        return "Dreier Gauge today: %s, score %d out of 100 (as of %s), from %s of %s components. Newly added to the CISA catalogue of exploited vulnerabilities: %s in 7 days, %s in 30 days." % (
+            stufe_en(lage) or "no rating", pg["wert"], str(lage.get("stand"))[:10], pg.get("signale"), pg.get("von"), k.get("neu_7_tage"), k.get("neu_30_tage"))
+    return "Dreier-Pegel heute: %s, %d von 100 (Stand %s), aus %s von %s Bausteinen. Neu im CISA-Katalog ausgenutzter Schwachstellen: %s in 7 Tagen, %s in 30 Tagen." % (
+        NAME.get(lage.get("stufe"), "keine Bewertung"), pg["wert"], tag, pg.get("signale"), pg.get("von"), k.get("neu_7_tage"), k.get("neu_30_tage"))
 
 
 def stufe_en(lage):
