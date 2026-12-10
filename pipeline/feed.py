@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Schreibt site/feed.xml (RSS 2.0) aus site/data/lage.json. Nur Standardbibliothek.
+"""Schreibt site/feed.xml und den ruhigen Ereignis-Feed site/alarm.xml (RSS 2.0) aus site/data/lage.json. Nur Standardbibliothek.
 
 Einträge: neu aufgenommene KEV-Einträge (Fenster) und kritische CERT-Bund-Warnungen
 (nur Titel, Datum und Link mit Quellenangabe). Der Kanalkopf nennt die aktuelle Stufe.
@@ -73,18 +73,32 @@ def eintraege(lage, berichte=None):
     return liste[:MAX_EINTRAEGE]
 
 
-def baue(lage, berichte=None):
-    items = eintraege(lage, berichte)
+def ereignisse(lage, berichte=None):
+    """Der ruhige Feed: nur, was auch bei Telegram sofort gemeldet wird (neue KEV-Einträge mit bekannter
+    Ransomware-Nutzung), dazu neue Monatsberichte. Auswahl aus denselben Einträgen wie `eintraege`, nichts Eigenes."""
+    return [x for x in eintraege(lage, berichte) if x["id"].startswith("bericht-") or x["id"] in _ransom_ids(lage)]
+
+
+def _ransom_ids(lage):
+    return {"kev-" + n["cve"] for n in lage.get("neu") or [] if n.get("ransomware_bekannt")}
+
+
+def baue(lage, berichte=None, ruhig=False):
+    """RSS-Text. `ruhig=True` schreibt den Ereignis-Feed (alarm.xml), sonst den vollen Feed (feed.xml)."""
+    items = ereignisse(lage, berichte) if ruhig else eintraege(lage, berichte)
     stand = tag(lage["stand"])
     kopf = f"Dreier-Pegel: {NAME.get(lage.get('stufe'), 'keine Bewertung')}. {lage.get('stufe_begruendung') or ''}".strip()
+    name = "alarm.xml" if ruhig else "feed.xml"
+    titel = "Cyberlage: nur Ereignisse" if ruhig else "Cyberlage"
+    zusatz = "Ruhiger Feed: nur neue KEV-Einträge mit bekannter Ransomware-Nutzung und neue Monatsberichte, kein Tagesrauschen. " if ruhig else ""
     teile = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>',
-        "<title>Cyberlage</title>",
+        f"<title>{titel}</title>",
         f"<link>{SEITE}/</link>",
-        f"<description>{escape(kopf)} Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>",
+        f"<description>{escape(zusatz + kopf)} Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>",
         "<language>de</language>",
-        f'<atom:link href="{SEITE}/feed.xml" rel="self" type="application/rss+xml"/>',
+        f'<atom:link href="{SEITE}/{name}" rel="self" type="application/rss+xml"/>',
         f"<lastBuildDate>{format_datetime(stand)}</lastBuildDate>",
     ]
     for i in items:
@@ -107,11 +121,13 @@ def main():
         except (OSError, ValueError):  # ohne Berichte bleibt der Feed wie bisher
             berichte = None
         xml = baue(lage, berichte)
+        ruhig = baue(lage, berichte, ruhig=True)
     except (OSError, ValueError, KeyError) as err:
         print("FEHLER:", err)
         return 1
     (WURZEL / "site" / "feed.xml").write_text(xml, encoding="utf-8")
-    print("OK: site/feed.xml,", xml.count("<item>"), "Einträge")
+    (WURZEL / "site" / "alarm.xml").write_text(ruhig, encoding="utf-8")
+    print("OK: site/feed.xml,", xml.count("<item>"), "Einträge; site/alarm.xml,", ruhig.count("<item>"), "Einträge")
     return 0
 
 

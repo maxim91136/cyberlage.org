@@ -26,7 +26,7 @@ class SpeichernPfade(unittest.TestCase):
         Am 10.12.2026 stand die deutsche Datei noch auf dem Wert vom 07.12., weil nur site/en in PFADE war."""
         m = re.search(r'^PFADE="([^"]+)"', self.skript, re.MULTILINE)
         pfade = m.group(1).split()
-        for datei in ("site/pegel.svg", "site/en/pegel.svg", "site/feed.xml"):
+        for datei in ("site/pegel.svg", "site/en/pegel.svg", "site/feed.xml", "site/alarm.xml"):
             self.assertTrue(any(datei == p or datei.startswith(p + "/") for p in pfade), datei + " fehlt in PFADE")
 
     def test_git_add_fehler_bricht_ab(self):

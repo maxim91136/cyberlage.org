@@ -11,4 +11,5 @@
 - [Regeln](https://cyberlage.org/RULES.md): Schwellen, Stufen, Bausteine und Quellen
 - [Rohdaten](https://cyberlage.org/data/lage.json): aktuelle Lage als JSON
 - [RSS-Feed](https://cyberlage.org/feed.xml)
+- [RSS-Feed, nur Ereignisse](https://cyberlage.org/alarm.xml)
 - [Lizenz](https://cyberlage.org/LICENSE)
