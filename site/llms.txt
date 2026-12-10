@@ -5,6 +5,7 @@
 - [Startseite (Deutsch)](https://cyberlage.org/): aktuelle Lage, Verlauf, Logbuch
 - [Home (English)](https://cyberlage.org/en/): same content in English
 - [Monats-, Quartals- und Jahresberichte](https://cyberlage.org/bericht/): Rückblicke mit Zahlen
+- [Patches und Termine](https://cyberlage.org/#patches): Patch-Prioritäten, Patch Day, Support-Enden
 - [Regeln](https://cyberlage.org/RULES.md): Schwellen, Stufen, Bausteine und Quellen
 - [Rohdaten](https://cyberlage.org/data/lage.json): aktuelle Lage als JSON
 - [RSS-Feed](https://cyberlage.org/feed.xml)
