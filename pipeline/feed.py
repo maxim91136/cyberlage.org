@@ -22,8 +22,22 @@ def tag(datum):
     return datetime.strptime(datum, "%Y-%m-%d").replace(hour=12, tzinfo=timezone.utc)
 
 
-def eintraege(lage):
+def berichte_eintraege(berichte, anzahl=3):
+    """Die letzten Monatsberichte (id, Titel, Satz) als Feed-Einträge; Link auf die eigene Berichtsseite."""
     liste = []
+    for b in [x for x in (berichte or {}).get("berichte") or [] if x.get("art") == "monat"][:anzahl]:
+        liste.append({
+            "id": "bericht-" + b["id"],
+            "titel": f"Monatsbericht {b['titel']}",
+            "text": b.get("satz") or "",
+            "link": f"{SEITE}/bericht/{b['id']}/",
+            "datum": b["bis"],
+        })
+    return liste
+
+
+def eintraege(lage, berichte=None):
+    liste = berichte_eintraege(berichte)
     for n in lage.get("neu") or []:
         zus = " (in Ransomware-Kampagnen genutzt)" if n.get("ransomware_bekannt") else ""
         liste.append({
@@ -59,8 +73,8 @@ def eintraege(lage):
     return liste[:MAX_EINTRAEGE]
 
 
-def baue(lage):
-    items = eintraege(lage)
+def baue(lage, berichte=None):
+    items = eintraege(lage, berichte)
     stand = tag(lage["stand"])
     kopf = f"Dreier-Pegel: {NAME.get(lage.get('stufe'), 'keine Bewertung')}. {lage.get('stufe_begruendung') or ''}".strip()
     teile = [
@@ -88,7 +102,11 @@ def baue(lage):
 def main():
     try:
         lage = json.loads((WURZEL / "site" / "data" / "lage.json").read_text(encoding="utf-8"))
-        xml = baue(lage)
+        try:
+            berichte = json.loads((WURZEL / "site" / "data" / "berichte.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):  # ohne Berichte bleibt der Feed wie bisher
+            berichte = None
+        xml = baue(lage, berichte)
     except (OSError, ValueError, KeyError) as err:
         print("FEHLER:", err)
         return 1

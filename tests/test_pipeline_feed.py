@@ -22,6 +22,17 @@ class FeedTests(unittest.TestCase):
         self.assertNotIn("wid-WID-2", x)
         self.assertIn("Ransomware", x)
 
+    def test_feed_monatsbericht(self):
+        import feed
+        lage = {"stand": "2026-12-01", "stufe": "hoch", "neu": []}
+        ber = {"berichte": [{"id": "2026-11", "art": "monat", "titel": "November 2026", "bis": "2026-11-30", "satz": "Mittel 50 & mehr."},
+                            {"id": "2026-Q3", "art": "quartal", "titel": "Q3", "bis": "2026-09-30", "satz": "x"}]}
+        x = feed.baue(lage, ber)
+        self.assertEqual(x.count("<item>"), 1)
+        self.assertIn("bericht-2026-11", x)
+        self.assertIn("https://cyberlage.org/bericht/2026-11/", x)
+        self.assertNotIn("2026-Q3", x)
+
 
 if __name__ == "__main__":
     unittest.main()
