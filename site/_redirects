@@ -4,3 +4,9 @@
 /en/audit https://dreierlabs.com/en/audit/#dl360-cyberlage.org 301
 /en/audit/ https://dreierlabs.com/en/audit/#dl360-cyberlage.org 301
 /en/audit/* https://dreierlabs.com/en/audit/#dl360-cyberlage.org 301
+/abo /#abo 302
+/abo/ /#abo 302
+/subscribe /en/#abo 302
+/subscribe/ /en/#abo 302
+/en/abo /en/#abo 302
+/en/subscribe /en/#abo 302
