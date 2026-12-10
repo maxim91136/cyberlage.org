@@ -41,7 +41,7 @@ def baustein(lage):
 
 
 def siegel_fuss(en=False):
-    """Fuß: das Dreier-Labs-360-Siegel. Geprüft wird nur noch zentral bei Dreier Labs (seit 01.12.2026, Entscheidung Steve);
+    """Fuß: das Dreier-Labs-360-Siegel. Geprüft wird nur noch zentral bei Dreier Labs (seit 01.12.2026, Entscheidung des Betreibers);
     das Siegelbild liegt als /dl360.svg hier und wird täglich per .github/workflows/dl360.yml abgeglichen."""
     q = lambda t: html.escape(t, quote=True)  # noqa: E731
     de, e_ = "Dreier-Labs-360-Siegel ↗", "Dreier Labs 360 Seal ↗"

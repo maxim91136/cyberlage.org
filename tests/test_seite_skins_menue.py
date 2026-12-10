@@ -20,7 +20,7 @@ class SkinsMenue(unittest.TestCase):
         self.assertIn("window.__skin", (site / "modus.js").read_text(encoding="utf-8"))
         drive = (site / "skins.css").read_text(encoding="utf-8")
         self.assertIn("html.skin-drive main{overflow-x:clip}", drive)  # breiter Gitterboden darf keinen waagerechten Bildlauf erzeugen
-        self.assertNotIn("dv-sonne", drive)  # Entscheidung Steve: ohne Sonne
+        self.assertNotIn("dv-sonne", drive)  # Entscheidung: ohne Sonne
 
 
 if __name__ == "__main__":

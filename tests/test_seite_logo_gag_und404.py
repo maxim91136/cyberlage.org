@@ -1,4 +1,4 @@
-"""Seite: Brief #40: [p] nur per CSS und nur Deutsch, 404-Seite vorhanden und nicht im Index (LogoGagUnd404)."""
+"""Seite: [p] nur per CSS und nur Deutsch, 404-Seite vorhanden und nicht im Index (LogoGagUnd404)."""
 import sys
 import unittest
 from pathlib import Path
@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 
 
 class LogoGagUnd404(unittest.TestCase):
-    """Brief #40: [p] nur per CSS und nur Deutsch, 404-Seite vorhanden und nicht im Index."""
+    """[p] nur per CSS und nur Deutsch, 404-Seite vorhanden und nicht im Index."""
     SITE = Path(__file__).resolve().parent.parent / "site"
 
     def test_p_steht_nicht_im_text_der_startseiten(self):

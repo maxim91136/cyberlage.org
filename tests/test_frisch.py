@@ -1,4 +1,4 @@
-"""Ziehen zum Aktualisieren (Brief #117): Standalone-Erkennung, Schwelle, Richtung, Einbindung, CSP unverändert.
+"""Ziehen zum Aktualisieren (Pull-Geste): Standalone-Erkennung, Schwelle, Richtung, Einbindung, CSP unverändert.
 Die Logik in site/frisch.js läuft unter Node; fehlt Node, wird dieser Teil übersprungen."""
 import shutil
 import subprocess

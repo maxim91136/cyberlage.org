@@ -987,7 +987,7 @@ main h2.mono,main h3.rd-t,main h4.rd-t,main h4.kc-gh,.rd-t,.kc-gh{color:var(--te
 /* Einstieg ohne Eigenfarbe; das Blue-Team-Zeichen bleibt blau (Name und Farbe gehören zusammen) */
 .guide>summary{color:var(--dim);border-color:var(--dash);background:none}
 .guide>summary:hover{color:var(--text)}
-/* Ticker und Termine: ruhig (stehen wieder oben, Steve 28.11.) */
+/* Ticker und Termine: ruhig (stehen wieder oben, 28.11.) */
 .tk-l{background:var(--line);color:var(--text)}
 .tk-b a,.tk-b a.warn,.tk-i,.tk-i.warn{color:var(--dim)}
 .tk-b a:hover{color:var(--text)}
@@ -1064,7 +1064,7 @@ p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
   .nm-box a:hover,.nm-box a:focus-visible{background:var(--line);color:var(--green);outline:0}
   .nav-g1 .nm-box{right:auto;left:-21px}
   .nm.offen .nm-box{display:flex}
-  /* Kein Aufklappen beim Überfahren: alle Menüs öffnen nur per Klick, wie /abo und /info (Steve, 29.11.) */
+  /* Kein Aufklappen beim Überfahren: alle Menüs öffnen nur per Klick, wie /abo und /info (29.11.) */
   html.alarm .nm-box{background:#12070a;border-color:#5a1a22}
 }
 
@@ -1082,14 +1082,14 @@ p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
 .b-btns button{text-align:left}.b-btns .b-z{white-space:nowrap}
 .pw-z{margin:0 0 13px}.pw-z .b-mehr{margin:0 8px}.pw-z+.lbl{display:block}
 
-/* Logo-Gag (Brief #40, Steves Entscheidung 29.11.): Am Rechner zeigt das Logo beim Überfahren mit der Maus „cyber[p]lage“.
+/* Logo-Gag (Entscheidung 29.11.): Am Rechner zeigt das Logo beim Überfahren mit der Maus „cyber[p]lage“.
    Unabhängig vom Pegel, nur Deutsch, nur per CSS: Das [p] steht nicht im Text der Seite, das aria-label bleibt „cyberlage.org“. */
 @media (hover:hover) and (pointer:fine){
   html[lang="de"] .brand .pl::before{content:"[p]";font-size:0;opacity:0;color:var(--green);text-shadow:0 0 .45em var(--green);font-weight:500;letter-spacing:0;vertical-align:.14em;transition:font-size .25s ease,opacity .25s ease}
   html[lang="de"] .brand:hover .pl::before{font-size:.62em;opacity:1}
 }
 @media (prefers-reduced-motion:reduce){html[lang="de"] .brand .pl::before{transition:none}}
-/* Das Logo selbst bleibt beim Überfahren weiß; nur das [p] leuchtet grün (Steve, 29.11.) */
+/* Das Logo selbst bleibt beim Überfahren weiß; nur das [p] leuchtet grün (29.11.) */
 .brand:hover,html.alarm .brand:hover{color:var(--text)}
 /* Inhalte, die es nur auf Deutsch gibt */
 html[lang="en"] .nur-de{display:none}
@@ -1115,7 +1115,7 @@ html[lang="en"] .nur-de{display:none}
   .nm-mob .nm-box a{padding:8px 10px;min-height:36px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--text);text-decoration:none}
   .nm-mob .nm-box a:last-child{display:none}
 }
-/* Menüpfeile einheitlich und etwas größer: gezeichnet statt Schriftzeichen, damit sie in jedem Browser gleich aussehen (Steve, 29.11.) */
+/* Menüpfeile einheitlich und etwas größer: gezeichnet statt Schriftzeichen, damit sie in jedem Browser gleich aussehen (29.11.) */
 .dd>summary::after,.dd[open]>summary::after{content:"";display:inline-block;width:0;height:0;margin-left:8px;vertical-align:middle;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--dim);font-size:0}
 .dd[open]>summary::after{transform:rotate(180deg);border-top-color:var(--green)}
 @media (min-width:900px){
@@ -1163,7 +1163,7 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
   .mz .menue-knopf{flex:1;width:auto;min-width:0;margin:0;padding:0 10px;font-size:17px}
   .guide-wrap{padding-top:8px}
 }
-/* Verlaufslinie in der Pegelkarte mittig (Entscheidung Steve): Linie samt Beschriftung als Block in der Kartenmitte. */
+/* Verlaufslinie in der Pegelkarte mittig (Entscheidung): Linie samt Beschriftung als Block in der Kartenmitte. */
 .lage .rd-score .spark-w{justify-content:center;text-align:center;margin-top:8px;width:100%}
 /* Wochenkerzen. Gestiegen = gefüllt, gesunken = hohl; die Farbe ist die Stufe, in der die Woche schloss (dieselben Farben wie der Balken). */
 .spark{width:min(100%,340px);height:auto}
