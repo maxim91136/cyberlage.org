@@ -25,7 +25,7 @@ class RadarStufenTests(unittest.TestCase):
         self.assertEqual(f["stufe"], "angespannt")
         self.assertIn("KEV-Menge liegt weit über dem Üblichen", f["text"])
         self.assertTrue(f["text"].startswith("Die Bausteine liegen im Schnitt über"))  # Stufe des Gesamtscores zuerst, dann die Bausteine
-        self.assertEqual(f["status"], "vorlaeufig")
+        self.assertEqual(f["status"], "fest")  # Stufengrenzen am 10.12.2026 nach zwei Wochen Live-Betrieb bestätigt
         self.assertIsNone(score.fazit(None, "hoch", self.cfg))
         self.assertIsNone(score.fazit({"wert": 61}, "unbekannt", self.cfg))
 

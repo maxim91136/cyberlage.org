@@ -112,7 +112,7 @@
         var nm = el("div", "skn mono"), v0 = 0;
         kal.stufen.forEach(function (x) { var b2 = Math.min(x.bis, 100), t = el("span", x.ampel === ampel ? "akt" : "", pick(x.name, x.name_en)); t.style.width = (b2 - v0) + "%"; nm.appendChild(t); v0 = b2; });
         sk.appendChild(bar); sk.appendChild(zt); sk.appendChild(nm);
-        sk.appendChild(el("p", "mono dim fine skt", pick("Stufen: ruhig, unauffällig, angespannt, hoch, außergewöhnlich. Grenzen vorläufig.", "Levels: calm, unremarkable, tense, high, exceptional. Limits provisional.")));
+        sk.appendChild(el("p", "mono dim fine skt", pick("Stufen: ruhig, unauffällig, angespannt, hoch, außergewöhnlich. Grenzen " + (kal.status === "vorlaeufig" ? "vorläufig." : "bestätigt am 10.12.2026."), "Levels: calm, unremarkable, tense, high, exceptional. Limits " + (kal.status === "vorlaeufig" ? "provisional." : "confirmed on 10 Dec 2026."))));
         sk.hidden = false;
       }
     }

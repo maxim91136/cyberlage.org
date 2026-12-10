@@ -320,3 +320,11 @@ Microsoft nennt einzelne Lücken schon Tage vor dem Patch Day, etwa Cloud-Dienst
 - **Review am Folgetag:** Am Tag nach dem Patch Day (mittags UTC, einmal) kommt eine Review-Meldung: aktueller Stand und was sich gegenüber der Patch-Day-Meldung geändert hat (Anzahl, kritisch, ausgenutzt, öffentlich bekannt, KEV, neu als ausgenutzt). Microsoft ändert Einträge gern noch am Folgetag.
 - **Kein Nachtrag:** Lücken, die am Patch Day zur Vorabinfo dazukommen, zählen nicht als „nachträglich ergänzt“.
 - Der Baustein „Microsoft, ausgenutzt im letzten Patch Day“ rechnet unverändert mit dem jeweils letzten Monatsdokument, auch vor dem Patch Day. Schwellen, Stufen und die Rechenregel des Pegels ändern sich nicht.
+
+## Nachtrag: Stufengrenzen bestätigt, Hinweis auf die Meldungsmenge (10.12.2026)
+
+Die Stufengrenzen 35/50/64/80 waren bis zur Prüfung nach zwei Wochen Live-Betrieb vorläufig. Geprüft am 10.12.2026, sie bleiben **unverändert** und gelten jetzt als fest (`config/radar_stufen.json`, Status `fest`). Das Modell bleibt 1.0, der Pegel ändert sich dadurch nicht.
+
+- **Befund:** Live lag der Pegel an 15 von 16 Tagen in „hoch“, rückgerechnet war das nur an rund 9 % der Tage seit 2023 so. Ursache ist kein Rechenfehler: Seit Mitte 2026 melden Hersteller und Behörden ein Vielfaches an Lücken (Microsoft: Dezember 2025 72, Dezember 2026 1.329). Die Bausteine, die Meldungen zählen, liegen deshalb seit dem zweiten Halbjahr 2026 im Mittel über ihren Schwellen (CERT-Bund 2,04, EU-KEV 1,49, NCSC-NL 1,37, KEV-Menge 1,32, Ransomware 1,24; 2024 jeweils 0,5 bis 0,9). DShield, der einzige Baustein mit gemessenem Angriffsverkehr, liegt unverändert um 1,0.
+- **Entscheidung:** Die Grenzen sind aus drei Jahren Historie abgeleitet. Sie nachträglich anzuheben, damit der Pegel ruhiger aussieht, wäre Kosmetik. Der Pegel bildet die gestiegene Menge ab; die Seite sagt das unter dem Pegel in einem Satz.
+- **Für die Halbjahresprüfung (bis 25.05.2027):** ob zählende Bausteine künftig im Verhältnis zur Meldungsmenge gerechnet werden (das wäre Modell 1.1) und wie stark SANS Infocon zählt (die Ausschläge je Farbe sind gesetzt, nicht aus Daten abgeleitet; Gelb seit 09.12.2026 bringt rund 4 Punkte).
