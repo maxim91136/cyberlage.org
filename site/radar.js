@@ -47,20 +47,31 @@
         // Wochenkerzen über ein Jahr: je 7 Tage eine Kerze (Schluss der Vorwoche, letzter Tag, Hoch, Tief). Gestiegen = gefüllt, gesunken = hohl. Die Kerzen sind neutral grau (Vergleichsreihe aus 8 von 10 Bausteinen, eigene Skala); die Stufe zeigt nur der Punkt rechts: der echte Pegel von heute in der Farbe seiner Stufe.
         var rk9 = (window.__pegel || {}).reihe_k, a9 = rk9 && rk9.a ? rk9.a.slice(-364) : [];
         if (a9.length > 27) {
-          var NSs = "http://www.w3.org/2000/svg", Ws = 520, Hs = 84, mn = Math.min.apply(null, a9), mx = Math.max.apply(null, a9), sp = Math.max(mx - mn, 1), wo = [];
-          for (var k9 = a9.length % 7; k9 < a9.length; k9 += 7) { var t9 = a9.slice(k9, k9 + 7); var er = wo.length ? wo[wo.length - 1][1] : t9[0]; wo.push([er, t9[6], Math.max.apply(null, t9.concat(er)), Math.min.apply(null, t9.concat(er))]); }  // Eröffnung = Schluss der Vorwoche
-          var y9 = function (v) { return +(Hs - 5 - (v - mn) / sp * (Hs - 10)).toFixed(1); }, bw = (Ws - 20) / wo.length, n9 = function (nm, at, kl) {
+          // Zwei Quellen für die Kerzen: der volle Pegel (alle 10 Bausteine) gibt es nur, wo er live gespeichert wurde (seit dem 25.11.2026);
+          // davor nur die Vergleichsreihe aus den Bausteinen mit Archiv (ohne BSI und SANS). Eine Kerze ist nur dann „voll“ (farbig), wenn alle 7 Tage live sind.
+          var lv9 = rk9.live || {}, d9 = Date.parse(rk9.start + "T00:00:00Z") + (rk9.a.length - a9.length) * 86400000, diffs = [];
+          var vv = a9.map(function (a, i) { var q = lv9[new Date(d9 + i * 86400000).toISOString().slice(0, 10)]; if (q) diffs.push(a - q[0]); return q ? q[0] : null; });
+          var mix = a9.map(function (a, i) { return vv[i] === null ? a : vv[i]; });
+          var NSs = "http://www.w3.org/2000/svg", Ws = 520, Hs = 84, mn = Math.min.apply(null, mix), mx = Math.max.apply(null, mix), sp = Math.max(mx - mn, 1), wo = [];
+          for (var k9 = a9.length % 7; k9 < a9.length; k9 += 7) {
+            var t9 = mix.slice(k9, k9 + 7), voll = vv.slice(k9, k9 + 7).every(function (z) { return z !== null; }), vor = wo.length ? wo[wo.length - 1] : null;
+            var er = vor && vor[4] === voll ? vor[1] : t9[0];  // Eröffnung = Schluss der Vorwoche, außer an der Naht zwischen Vergleichsreihe und vollem Pegel (andere Skala)
+            wo.push([er, t9[6], Math.max.apply(null, t9.concat(er)), Math.min.apply(null, t9.concat(er)), voll]);
+          }
+          var y9 = function (v) { return +(Hs - 5 - (v - mn) / sp * (Hs - 10)).toFixed(1); }, bw = Ws / wo.length, n9 = function (nm, at, kl) {
             var e9 = document.createElementNS(NSs, nm); Object.keys(at).forEach(function (a) { e9.setAttribute(a, at[a]); }); if (kl) e9.setAttribute("class", kl); sv.appendChild(e9); return e9; };
           var sv = document.createElementNS(NSs, "svg"); sv.setAttribute("viewBox", "0 0 " + Ws + " " + Hs); sv.setAttribute("class", "spark"); sv.setAttribute("role", "img");
           n9("title", {}).textContent = pick("Verlauf der letzten 12 Monate in Wochenkerzen", "Course of the last 12 months in weekly candles");
           wo.forEach(function (w, i) {
             var x9 = +(i * bw + bw / 2).toFixed(1), ho = w[1] >= w[0], ob = y9(Math.max(w[0], w[1])), un = y9(Math.min(w[0], w[1])), am = "";
-            var kl = (ho ? "kz-h" : "kz-r") + " kz-neutral";  // keine Stufenfarbe: die Reihe hat 8 statt 10 Bausteine und kann in einer anderen Stufe stehen als der Pegel
+            st0.forEach(function (x) { if (!am && w[1] < x.bis) am = x.ampel; });  // Farbe = Stufe, in der die Woche schloss (nur beim vollen Pegel)
+            var kl = (ho ? "kz-h" : "kz-r") + (w[4] ? " kz-" + (am || "ausserordentlich") : " kz-neutral");  // grau = Vergleichsreihe ohne BSI und SANS
             n9("line", { x1: x9, x2: x9, y1: y9(w[2]), y2: y9(w[3]) }, kl);
             n9("rect", { x: +(x9 - bw * 0.31).toFixed(1), y: ob, width: +(bw * 0.62).toFixed(1), height: Math.max(un - ob, 1.5) }, kl);
           });
-          // Der echte Pegel von heute (alle 10 Bausteine) als Punkt am rechten Rand, in der Farbe seiner Stufe
-          if (typeof sc.wert === "number" && ampel) n9("circle", { cx: Ws - 8, cy: y9(Math.min(Math.max(sc.wert, mn), mx)), r: 6 }, "kz-pt kz-" + ampel);
+          // Naht: ab hier der volle Pegel mit allen 10 Bausteinen (andere Skala als die graue Vergleichsreihe davor)
+          var nt = wo.findIndex(function (w) { return w[4]; });
+          if (nt > 0) n9("line", { x1: +(nt * bw).toFixed(1), x2: +(nt * bw).toFixed(1), y1: 0, y2: Hs }, "kz-naht");
           // Gleitende Linien über 50 und 200 Tage (Tageswerte, je Wochenschluss ein Punkt). Dezent, abschaltbar, Wahl wird gemerkt.
           var alle = rk9.a, e0 = alle.length - a9.length + a9.length % 7 + 6, gl = function (tg, kl) {
             var pk = []; wo.forEach(function (_w, i) { var en = e0 + i * 7 + 1; if (en >= tg) { var su = 0; for (var q = en - tg; q < en; q++) su += alle[q];
@@ -83,10 +94,10 @@
           var glSetze = function () { f9.hidden = !glAn || !f9.textContent; sv.classList.toggle("gl-aus", !glAn); gk.setAttribute("aria-pressed", glAn ? "true" : "false"); gz.textContent = pick(glAn ? "an" : "aus", glAn ? "on" : "off"); };
           gk.addEventListener("click", function () { glAn = !glAn; try { localStorage.setItem("cl_gl", glAn ? "1" : "0"); } catch (e) { /* egal */ } glSetze(); }); glSetze();
           l9.appendChild(el("b", null, pick("1 Jahr in Wochenkerzen: " + mn + " bis " + mx, "1 year in weekly candles: " + mn + " to " + mx)));
-          l9.appendChild(el("span", null, pick("gefüllt = Woche gestiegen, hohl = gesunken · farbiger Punkt = Pegel heute (alle 10 Bausteine) in der Farbe seiner Stufe", "filled = week rose, hollow = fell · coloured dot = gauge today (all 10 components), in the colour of its level")));
+          l9.appendChild(el("span", null, pick("gefüllt = Woche gestiegen, hohl = gesunken · farbig = voller Pegel mit allen 10 Bausteinen (Farbe = Stufe der Woche), grau = Zeit davor", "filled = week rose, hollow = fell · coloured = full gauge with all 10 components (colour = level of the week), grey = time before")));
           var h9 = a9[a9.length - 1];  // Die Kerzen sind eine Vergleichsreihe aus 8 von 10 Bausteinen; weicht ihr letzter Wert vom Pegel ab, steht das dabei.
-          l9.appendChild(el("span", null, pick("Vergleichsreihe aus 8 von 10 Bausteinen, zurückgerechnet ohne BSI und SANS (dafür gibt es kein Archiv).", "Comparison series from 8 of 10 components, back-calculated without BSI and SANS (no archive exists for them).") +
-            (h9 !== sc.wert ? pick(" Sie steht heute bei " + h9 + ", der Pegel mit allen 10 Bausteinen bei " + sc.wert + ".", " It stands at " + h9 + " today, the gauge with all 10 components at " + sc.wert + ".") : "")));
+          l9.appendChild(el("span", null, pick("Grau: Vergleichsreihe aus 8 von 10 Bausteinen, zurückgerechnet ohne BSI Cyber Index und SANS Infocon (für beide gibt es vor dem 25.11.2026 keine Daten, und es wird nichts geschätzt). Farbig: der volle Pegel, gespeichert seit dem 25.11.2026; jede Woche kommt eine Kerze dazu.", "Grey: comparison series from 8 of 10 components, back-calculated without BSI Cyber Index and SANS Infocon (no data exists for either before 25 Nov 2026, and nothing is estimated). Coloured: the full gauge, stored since 25 Nov 2026; one candle is added every week.") +
+            (diffs.length ? (function () { var md = diffs.slice().sort(function (p, q) { return p - q; })[Math.floor(diffs.length / 2)]; return pick(" Die graue Reihe liegt im Schnitt " + md + " Punkte " + (md >= 0 ? "über" : "unter") + " dem vollen Pegel (gleiche Tage seit dem 25.11.): Der Sprung an der Linie kommt von den zwei fehlenden Bausteinen, nicht von der Lage.", " The grey series sits " + Math.abs(md) + " points " + (md >= 0 ? "above" : "below") + " the full gauge on the same days since 25 Nov: the step at the line comes from the two missing components, not from the situation."); })() : "")));
           l9.insertBefore(f9, l9.children[1] || null); w9.appendChild(l9); w9.appendChild(gk);
           tx.appendChild(w9);
         }
