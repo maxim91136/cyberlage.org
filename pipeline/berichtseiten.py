@@ -59,7 +59,7 @@ def _kopf(sp, titel, beschreibung, pfad_de, pfad_en, extra=""):
             '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s%s">\n'
             '<link rel="alternate" hreflang="de" href="%s%s">\n<link rel="alternate" hreflang="en" href="%s%s">\n<link rel="alternate" hreflang="x-default" href="%s%s">\n'
             '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n<meta property="og:url" content="%s%s">\n<meta property="og:type" content="article">\n'
-            '<meta property="og:image" content="%s/og.png">\n<meta name="twitter:card" content="summary_large_image">\n'
+            '<meta property="og:image" content="%s/og.png">\n'
             '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
             '<meta name="theme-color" content="#06090b">\n<link rel="stylesheet" href="/style.css"><!--matrix--><link rel="stylesheet" href="/matrix.css"><script src="/matrix.js" defer></script><!--/matrix-->%s</head>\n'
             '<body class="bs"><header class="kopf"><div class="wrap marke"><a class="brand" href="%s"><img src="/favicon.svg" width="30" height="30" alt=""><span>cyberlage<span class="dim">.org</span></span></a></div>'
