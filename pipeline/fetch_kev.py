@@ -9,6 +9,7 @@ Nur Standardbibliothek. Aufruf: python pipeline/fetch_kev.py
 """
 import json
 import os
+import re
 import sys
 import tempfile
 import urllib.request
@@ -40,6 +41,13 @@ def lade(url, timeout=60):
         return json.load(antwort)
 
 
+def cwe_liste(wert):
+    """Nur gültige Kennungen der Form CWE-123, in der Reihenfolge der CISA (für die Angreifersicht)."""
+    if not isinstance(wert, list):
+        return []
+    return [w.strip() for w in wert if isinstance(w, str) and re.fullmatch(r"CWE-\d{1,5}", w.strip())]
+
+
 def pruefe_und_verdichte(roh):
     """Prüft den Rohkatalog und gibt (meta, eintraege) zurück."""
     if not isinstance(roh, dict) or not isinstance(roh.get("vulnerabilities"), list):
@@ -69,6 +77,7 @@ def pruefe_und_verdichte(roh):
             "hinzugefuegt": v["dateAdded"],
             "frist": v.get("dueDate") or None,
             "ransomware_bekannt": v["knownRansomwareCampaignUse"] == "Known",
+            "cwes": cwe_liste(v.get("cwes")),
         })
     eintraege.sort(key=lambda e: (e["hinzugefuegt"], e["cve"]))
     meta = {

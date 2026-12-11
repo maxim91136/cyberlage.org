@@ -70,6 +70,7 @@ def vorbelegen(s, lage):
         s = re.sub(r'(<meta property="og:description" content=")[^"]*(">)', lambda m: m.group(1) + e(kurz + " Regelbasiert aus offenen Quellen.") + m.group(2), s, count=1)
     s = re.sub(r"<!--kt-start-->.*?<!--kt-end-->", lambda m: "<!--kt-start-->" + e(kurztext(lage)) + "<!--kt-end-->", s, count=1, flags=re.S)
     s = re.sub(r"<!--sg-start-->.*?<!--sg-end-->", lambda m: "<!--sg-start-->" + siegel_fuss() + "<!--sg-end-->", s, count=1, flags=re.S)
+    s = angreifer_block(s, lage, "de")
     li = "".join(f"<li>{e(t)}</li>" for t in lage.get("hinweise") or [])
     if li:
         s = re.sub(r'(<ul id="hinweise" class="hinw">).*?(</ul>)', lambda m: m.group(1) + li + m.group(2), s, count=1, flags=re.S)
@@ -77,6 +78,12 @@ def vorbelegen(s, lage):
 
 
 BASIS = "https://cyberlage.org"
+
+
+def angreifer_block(s, lage, sp):
+    """Kurzfassung der Angreifersicht in den Abschnitt #angreifer der Startseite (fertiges HTML, ohne Skript)."""
+    import angreiferseiten
+    return re.sub(r"<!--aw-start-->.*?<!--aw-end-->", lambda m: "<!--aw-start-->" + angreiferseiten.block(lage, sp) + "<!--aw-end-->", s, count=1, flags=re.S)
 
 
 def kurztext(lage, en=False):
@@ -157,6 +164,8 @@ def englisch(s, lage):
     s = s.replace('<audio controls preload="none" src="/guide-en.m4a"', '<audio controls preload="metadata" src="/guide-en.m4a"')
     s = s.replace('<a href="/links/"', '<a href="/en/links/"')  # Menüpunkt Links zeigt auf die englische Seite
     s = re.sub(r"<!--sg-start-->.*?<!--sg-end-->", lambda m: "<!--sg-start-->" + siegel_fuss(True) + "<!--sg-end-->", s, count=1, flags=re.S)
+    s = angreifer_block(s, lage, "en")
+    s = s.replace('<a href="/angreifersicht/"', '<a href="/en/attacker-view/"')
     name = stufe_en(lage)
     if name and isinstance((lage.get("pegel") or {}).get("wert"), int):
         s = re.sub(r'(<div class="stufe mono" id="stufe-wert">)[^<]*(</div>)', lambda m: m.group(1) + e(name) + m.group(2), s, count=1)
@@ -250,6 +259,11 @@ def main():
         bs += patchseiten.schreibe(WURZEL, lage)  # /patchen/ und /patch-day/
     except (OSError, ValueError, KeyError) as err:
         print("Hinweis: Patchseiten nicht geschrieben:", err)
+    import angreiferseiten
+    try:
+        bs += angreiferseiten.schreibe(WURZEL, lage)  # /angreifersicht/ und /en/attacker-view/
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as err:
+        print("Hinweis: Angreifersicht nicht geschrieben:", err)
     (WURZEL / "site" / "pegel.svg").write_text(pegel_svg(lage), encoding="utf-8")  # Pegel zum Einbetten
     (WURZEL / "site" / "en" / "pegel.svg").write_text(pegel_svg(lage, en=True), encoding="utf-8")
     (WURZEL / "site" / "sitemap.xml").write_text(sitemap(lage, bs), encoding="utf-8")

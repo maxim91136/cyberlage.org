@@ -50,6 +50,9 @@ jobs:
       - name: Radar rechnen (CVE-Liste, SANS, Trefferquote)
         run: python pipeline/fetch_radar.py
         continue-on-error: true
+      - name: Angreifersicht (CISA SSVC aus Vulnrichment)
+        run: python pipeline/fetch_ssvc.py
+        continue-on-error: true
       - name: Uhrzeit für den Patch-Takt
         id: zeit
         run: echo "stunde=$(date -u +%H)" >> "$GITHUB_OUTPUT"
