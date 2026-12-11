@@ -1262,3 +1262,20 @@ div.fine.absatz{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 /* Patch-Day-Rückblick: Tabelle scrollt auf dem Handy seitlich, die Seite bleibt schmal */
 .bs-tab{overflow-x:auto;margin:0 0 10px;-webkit-overflow-scrolling:touch}.bs-tab table{border-collapse:collapse;width:100%;font-size:14px}
 .bs-tab th,.bs-tab td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.bs-tab th{font-size:12px;color:var(--dim);font-weight:400}
+/* Angreifersicht (/angreifersicht/ und Abschnitt #angreifer): neutrale Kacheln, Balken ohne Alarmfarbe */
+.aw-frage{font-size:17px;max-width:62ch;margin:0 0 12px;text-wrap:pretty}
+.aw-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin:14px 0 10px}
+.aw-kurz{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.aw-k{border:1px solid var(--line);background:var(--panel);border-radius:var(--r2);padding:13px 15px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.aw-k p{margin:0}.aw-kenn{font-size:11px;letter-spacing:.08em;color:var(--dim)}
+.aw-gross{font-size:30px;font-weight:700;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums}
+.aw-satz{font-size:14px;line-height:1.45}.aw-vgl{font-size:12px}
+.aw-g,.aw-t{font-size:14px;line-height:1.5}.aw-g b,.aw-t b{color:var(--green2);font-weight:600}
+.aw-t a{white-space:nowrap}.aw-meta{font-size:11.5px;line-height:1.45;border-top:1px dashed var(--dash);padding-top:7px;margin-top:2px}
+.aw-bal{list-style:none;margin:2px 0;padding:0;display:grid;gap:5px}
+.aw-bal li{display:grid;grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"n z" "b b";gap:2px 8px;font-size:12.5px;line-height:1.3}
+.aw-bn{grid-area:n;min-width:0;overflow-wrap:anywhere}.aw-bz{grid-area:z;text-align:right;color:var(--dim);font-size:11.5px}
+.aw-bb{grid-area:b;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}.aw-bb>span{display:block;height:100%;background:var(--dim)}
+.aw-grenzen{max-width:70ch;padding-left:18px;font-size:14px;line-height:1.55}.aw-grenzen li{margin:0 0 6px}
+@media(max-width:520px){.aw-liste,.aw-kurz{grid-template-columns:1fr}.aw-gross{font-size:26px}}
+.aw-mehr a{display:inline-block;padding:5px 0;min-height:24px}
