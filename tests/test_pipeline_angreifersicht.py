@@ -108,7 +108,7 @@ class AngreifersichtTests(unittest.TestCase):
         for s in (de, en):
             self.assertNotIn("<script>", s)
             self.assertNotIn("exploit-db", s.lower())
-        self.assertIn("aw-kurz", angreiferseiten.block(lage, "de"))
+        self.assertIn('<h2 class="aw-h1">', angreiferseiten.block(lage, "de"))
         self.assertEqual(angreiferseiten.block({}, "de"), "")
         with tempfile.TemporaryDirectory() as t:
             self.assertEqual(len(angreiferseiten.schreibe(t, lage)), 1)

@@ -166,10 +166,8 @@ def englisch(s, lage):
     s = re.sub(r"<!--sg-start-->.*?<!--sg-end-->", lambda m: "<!--sg-start-->" + siegel_fuss(True) + "<!--sg-end-->", s, count=1, flags=re.S)
     s = angreifer_block(s, lage, "en")
     s = s.replace('<a href="/angreifersicht/"', '<a href="/en/attacker-view/"')
-    s = s.replace('<a class="blau mono pl" href="/patchen/"', '<a class="blau mono pl" href="/en/patchen/"')  # Pillen: Blue Team und Red Team
-    s = s.replace('<a class="blau rot mono pl" href="/angreifersicht/"', '<a class="blau rot mono pl" href="/en/attacker-view/"')
-    s = s.replace('title="Für alle, die Systeme verteidigen: was jetzt zuerst zu patchen ist"', 'title="For everyone who defends systems: what to patch first"')
-    s = s.replace('title="Die Angreifersicht: wie schnell, wo und womit Angreifer vorgehen"', 'title="The attacker view: how fast, where and with what attackers operate"')
+    s = s.replace('title="Blue Team: die Sicht der Verteidiger"', 'title="Blue Team: the defenders\' view"').replace('title="Red Team: so denkt der Gegner"', 'title="Red Team: how the opponent thinks"')
+    s = s.replace('role="group" aria-label="Ansicht"', 'role="group" aria-label="View"')
     name = stufe_en(lage)
     if name and isinstance((lage.get("pegel") or {}).get("wert"), int):
         s = re.sub(r'(<div class="stufe mono" id="stufe-wert">)[^<]*(</div>)', lambda m: m.group(1) + e(name) + m.group(2), s, count=1)
