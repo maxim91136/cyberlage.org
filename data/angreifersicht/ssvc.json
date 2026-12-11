@@ -1,5 +1,5 @@
 {
-"meta": {"quelle": "CISA Vulnrichment (SSVC)", "quelle_url": "https://github.com/cisagov/vulnrichment", "lizenz": "CC0 1.0", "abgerufen_am": "2026-12-11T22:15:35+00:00", "regel": "erste Erfassung je CVE zählt und wird nicht überschrieben"},
+"meta": {"quelle": "CISA Vulnrichment (SSVC)", "quelle_url": "https://github.com/cisagov/vulnrichment", "lizenz": "CC0 1.0", "abgerufen_am": "2026-12-11T23:37:57+00:00", "regel": "erste Erfassung je CVE zählt und wird nicht überschrieben"},
 "cves": {
 "CVE-2007-0671": {"automatable": "no", "impact": "total", "zeit": "2025-08-12", "erfasst": "2026-12-11"},
 "CVE-2008-0015": {"automatable": "no", "impact": "total", "zeit": "2026-02-17", "erfasst": "2026-12-11"},
