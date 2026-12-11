@@ -574,7 +574,7 @@ html[lang=en] #teil3 .akk>summary::after{content:"OPEN +"}html[lang=en] #teil3 .
 #fazit-verk{display:none!important}.verbund .fazit{margin-top:14px}
 
 /* Hero zentriert: Pegel-Kasten, darunter das Blue-Team-Abzeichen */
-.hero{text-align:center}.hero h1{margin-left:auto;margin-right:auto}.hero .blau{display:flex;width:fit-content;margin:12px auto 0}
+.hero{text-align:center}.hero h1{margin-left:auto;margin-right:auto}.hero .pillen{display:flex;width:fit-content;margin:12px auto 0}
 
 /* /abo-Menü: unter dem Knopf statt links am Rand (Spezifität von .dd-box.dd-l überschrieb right:0) */
 .dd-box.dd-l.dd-abo{left:auto;right:0;transform:none}
@@ -1033,16 +1033,16 @@ p.mono.fine,p.fine,div.p-w,div.p-ss,.kc-s{font-size:13px;line-height:1.55}
   .kopfzeile.guide-offen .guide-wrap{flex-basis:100%;max-width:none;padding:0 0 8px}
   .kopfzeile.guide-offen .guide{max-width:1160px;margin:0 auto}
   /* Bei offenem Guide steht das Blue-Team-Zeichen mittig unter der Karte statt verloren daneben. */
-  .kopfzeile:has(.guide[open]) p.blau.blau-k{margin:0 calc(50% - 66px) 4px}
-  .kopfzeile.guide-offen p.blau.blau-k{margin:0 calc(50% - 66px) 4px}
+  .kopfzeile:has(.guide[open]) p.pillen.blau-k{margin:0 auto 4px;width:fit-content}
+  .kopfzeile.guide-offen p.pillen.blau-k{margin:0 auto 4px;width:fit-content}
   .kopfzeile .brand{font-size:28px}.kopfzeile .brand img{width:42px;height:42px}
   section.wrap.hero{padding-top:21px;padding-bottom:0}
   .hero .lbl{margin-bottom:5px}
   .hero h1{margin-bottom:8px}
   .hero-kurz{max-width:none;margin-top:0}
   #lage{padding-top:34px}
-  .hero .blau{display:none}
-  .kopfzeile p.blau.blau-k{display:inline-flex;margin:0}
+  .hero .pillen{display:none}
+  .kopfzeile p.pillen.blau-k{display:flex;margin:0}
 }
 .blau-k{display:none}
 
@@ -1149,7 +1149,7 @@ main h3.faq-q{font:600 var(--t-text)/1.4 system-ui,-apple-system,"Segoe UI",Robo
   .guide-wrap{padding-bottom:4px}
   .guide>summary{padding:5px 14px}
   .hero{padding-top:8px;padding-bottom:6px}
-  .hero .blau{margin-top:8px}
+  .hero .pillen{margin-top:8px}
 }
 @media (max-width:600px){.bd-h{display:none}.bd-r{max-width:300px}.bd-x .bd-n{display:block;white-space:nowrap;text-overflow:ellipsis}}
 @media (max-width:600px){.hero{padding-bottom:0}#lage{padding-top:4px}#lage-box{padding-top:18px}}
@@ -1279,3 +1279,19 @@ div.fine.absatz{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 .aw-grenzen{max-width:70ch;padding-left:18px;font-size:14px;line-height:1.55}.aw-grenzen li{margin:0 0 6px}
 @media(max-width:520px){.aw-liste,.aw-kurz{grid-template-columns:1fr}.aw-gross{font-size:26px}}
 .aw-mehr a{display:inline-block;padding:5px 0;min-height:24px}
+/* Zwei Pillen: Blue Team führt zu /patchen, Red Team zur Angreifersicht; die Unterzeile sagt, wohin */
+.pillen{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 0}
+.pillen .blau{margin:0;text-decoration:none;min-height:30px}.pillen .blau:hover,.pillen .blau:focus-visible{filter:brightness(1.2)}
+.pl-z{font-weight:500;letter-spacing:.02em;font-size:12px;padding-left:8px;margin-left:1px;border-left:1px solid currentColor;opacity:.85;white-space:nowrap}
+.blau.rot{color:#ffa196;border-color:#d8503d;background:linear-gradient(180deg,rgba(216,80,61,.20),rgba(216,80,61,.06));box-shadow:0 0 18px -8px #d8503d}
+html.skin-hell .blau.rot{color:#b03a1f;border-color:#b03a1f;background:none;box-shadow:none}
+.pillen.blau-k{display:none}
+/* Handy: beide Pillen in einer Linie, Name oben, Ziel darunter */
+@media (max-width:620px){
+  .pillen{flex-wrap:nowrap;gap:6px}
+  .pillen .blau.pl{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:7px;row-gap:1px;align-items:center;padding:5px 11px 5px 9px;font-size:11px;letter-spacing:.12em;text-align:left}
+  .pillen .pl svg{grid-row:1/3}
+  .pillen .pl-z{border-left:0;padding-left:0;margin-left:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:11px;letter-spacing:0;line-height:1.2}
+}
+@media (max-width:620px){.pillen{max-width:100%}.pillen .blau.pl{min-width:0;flex:0 1 auto}.pillen .pl-z{white-space:normal}}
+html.skin-hell .pl-z{opacity:1}html.skin-hell .blau.rot{color:#9a2f17;border-color:#9a2f17}
