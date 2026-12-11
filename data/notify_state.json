@@ -3553,28 +3553,12 @@
   ]
  },
  "stufe": "hoch",
- "zusammenfassung": "2026-12-10",
+ "zusammenfassung": "2026-12-11",
  "offen": {
-  "kev": [
-   "• Fortinet FortiAnalyzer and FortiManager – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-147577\">CVE-2026-147577</a>",
-   "• JetBrains TeamCity – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-136858\">CVE-2026-136858</a>",
-   "• Palo Alto Networks PAN-OS – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-0342\">CVE-2026-0342</a>",
-   "• Microsoft Windows – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-105519\">CVE-2026-105519</a>"
-  ],
-  "bsi": [
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5160\">F5 BIG-IP: Mehrere Schwachstellen</a>",
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5183\">Fortinet Produkte: Mehrere Schwachstellen</a>",
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5181\">Cisco Secure Email Gateway: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Administratorrechten</a>"
-  ],
-  "eu": [
-   "• Palo Alto Networks – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-152142\">CVE-2026-0342</a>",
-   "• JetBrains – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-141890\">CVE-2026-136858</a>",
-   "• Fortinet – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-152089\">CVE-2026-147577</a>",
-   "• Microsoft – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-153468\">CVE-2026-105519</a>"
-  ],
-  "ms": [
-   "• Dezember 2026: 4 Lücken nachträglich ergänzt (<a href=\"https://msrc.microsoft.com/update-guide/vulnerability/ADV260002\">ADV260002</a>, <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139933\">CVE-2026-139933</a>, <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145711\">CVE-2026-145711</a>, <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145712\">CVE-2026-145712</a>), keine als ausgenutzt gekennzeichnet"
-  ]
+  "kev": [],
+  "bsi": [],
+  "eu": [],
+  "ms": []
  },
  "patches": {
   "ms": {
