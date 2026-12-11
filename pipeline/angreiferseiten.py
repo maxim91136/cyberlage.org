@@ -44,7 +44,7 @@ T = {
         "frage": "How fast, where and with what are attackers striking right now, and what does that mean for your defence?",
         "intro": "As of %s. Based on the %d flaws newly added in the last 365 days (%s to %s) to the CISA catalogue of known exploited vulnerabilities (KEV); compared with the same period one year earlier (%d flaws).",
         "zweck": "The attacker view serves defence. It names no groups, gives no instructions and links no exploits: it only counts what open data reveals about how attackers operate. It is not part of the Dreier Gauge.",
-        "gegner": "How the opponent thinks:", "tun": "What you do:", "vorjahr": "year before", "pp": "pts", "keine": "no statement yet (too few entries)",
+        "gegner": "How the opponent thinks:", "tun": "What you do:", "vorjahr": "Year before", "pp": "pts", "keine": "no statement yet (too few entries)",
         "mind": "at least", "von": "of", "grundlage": "Basis", "quelle": "Source",
         "grenzen_h": "Limits of these numbers",
         "grenzen": [
