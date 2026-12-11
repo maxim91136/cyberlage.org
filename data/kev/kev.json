@@ -1,5 +1,5 @@
 {
-"meta": {"katalog_version": "2026.12.10", "veroeffentlicht_am": "2026-12-10T20:48:33.5411Z", "anzahl": 1825, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-11T20:12:48+00:00"},
+"meta": {"katalog_version": "2026.12.11", "veroeffentlicht_am": "2026-12-11T20:18:40.5654Z", "anzahl": 1826, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-11T21:29:16+00:00"},
 "eintraege": [
 {"cve": "CVE-2010-5326", "hersteller": "SAP", "produkt": "NetWeaver", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": false, "cwes": []},
 {"cve": "CVE-2012-0158", "hersteller": "Microsoft", "produkt": "MSCOMCTL.OCX", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": true, "cwes": ["CWE-94"]},
@@ -1825,6 +1825,7 @@
 {"cve": "CVE-2026-0342", "hersteller": "Palo Alto Networks", "produkt": "PAN-OS", "hinzugefuegt": "2026-12-10", "frist": "2026-12-24", "ransomware_bekannt": false, "cwes": ["CWE-347"]},
 {"cve": "CVE-2026-105519", "hersteller": "Microsoft", "produkt": "Windows", "hinzugefuegt": "2026-12-10", "frist": "2026-12-13", "ransomware_bekannt": false, "cwes": ["CWE-41"]},
 {"cve": "CVE-2026-136858", "hersteller": "JetBrains", "produkt": "TeamCity", "hinzugefuegt": "2026-12-10", "frist": "2026-12-13", "ransomware_bekannt": false, "cwes": ["CWE-639"]},
-{"cve": "CVE-2026-147577", "hersteller": "Fortinet", "produkt": "FortiAnalyzer and FortiManager", "hinzugefuegt": "2026-12-10", "frist": "2026-12-13", "ransomware_bekannt": false, "cwes": ["CWE-287"]}
+{"cve": "CVE-2026-147577", "hersteller": "Fortinet", "produkt": "FortiAnalyzer and FortiManager", "hinzugefuegt": "2026-12-10", "frist": "2026-12-13", "ransomware_bekannt": false, "cwes": ["CWE-287"]},
+{"cve": "CVE-2026-140097", "hersteller": "Vite", "produkt": "Vite", "hinzugefuegt": "2026-12-11", "frist": "2026-12-14", "ransomware_bekannt": false, "cwes": ["CWE-116"]}
 ]
 }
