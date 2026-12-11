@@ -101,8 +101,8 @@ class AngreifersichtTests(unittest.TestCase):
         kev, veroeff, ssvc = daten()
         lage = {"stand": STAND.isoformat(), "angreifersicht": aw.berechne(kev, veroeff, ssvc, CFG, BER, STAND)}
         de, en = angreiferseiten.seite("de", lage), angreiferseiten.seite("en", lage)
-        self.assertIn("mind. 1,7 %", de)
-        self.assertIn("at least 1.7 %", en)
+        self.assertIn(">1,7 %<", de)
+        self.assertIn(">1.7 %<", en)
         self.assertIn("So denkt der Gegner:", de)
         self.assertIn('hreflang="en" href="https://cyberlage.org/en/attacker-view/"', de)
         for s in (de, en):

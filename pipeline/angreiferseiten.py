@@ -22,8 +22,8 @@ T = {
         "mind": "mind.", "von": "von", "grundlage": "Grundlage", "quelle": "Quelle",
         "grenzen_h": "Grenzen der Zahlen",
         "grenzen": [
-            "Das KEV-Datum ist der Tag, an dem die CISA eine Ausnutzung als belegt aufnimmt, nicht der Tag des ersten Angriffs. Der Vorsprung ist deshalb eine Untergrenze.",
-            "Der KEV ist eine Auswahl der US-Behörde CISA, keine Vollerhebung aller Angriffe. Lücken in Web-Baukästen wie WordPress fehlen fast ganz.",
+            "Das KEV-Datum ist der Tag, an dem die CISA eine Ausnutzung als belegt aufnimmt, nicht der Tag des ersten Angriffs. Verglichen wird mit dem Veröffentlichungsdatum des CVE-Eintrags; Hersteller-Hinweise erscheinen manchmal früher.",
+            "Der KEV ist eine Auswahl der US-Behörde CISA, keine Vollerhebung aller Angriffe. Lücken in Web-Baukästen wie WordPress sind kaum vertreten (8 von 1.825 Einträgen, Stand 10.12.2026).",
             "Die SSVC-Werte sind Einschätzungen der CISA. Gespeichert wird je Lücke die erste erfasste Einschätzung; für Lücken vor dem 11.12.2026 gilt die Einschätzung von diesem Tag.",
             "CWE-Angaben sind oft grob und stammen von verschiedenen Stellen. Deshalb werden Klassen gezählt, nicht einzelne Kennungen.",
             "Die Bereiche sind eine Zuordnung nach Hersteller- und Produktnamen, keine Aussage darüber, was bei dir im Einsatz ist.",
@@ -48,8 +48,8 @@ T = {
         "mind": "at least", "von": "of", "grundlage": "Basis", "quelle": "Source",
         "grenzen_h": "Limits of these numbers",
         "grenzen": [
-            "The KEV date is the day CISA adds proven exploitation, not the day of the first attack. The head start is therefore a lower bound.",
-            "The KEV is a selection by the US agency CISA, not a census of all attacks. Flaws in website builders such as WordPress are almost absent.",
+            "The KEV date is the day CISA adds proven exploitation, not the day of the first attack. It is compared with the publication date of the CVE record; vendor advisories sometimes appear earlier.",
+            "The KEV is a selection by the US agency CISA, not a census of all attacks. Flaws in website builders such as WordPress are barely represented (8 of 1,825 entries, as of 10 Dec 2026).",
             "SSVC values are CISA assessments. For each flaw the first recorded assessment is stored; for flaws before 11 Dec 2026 the assessment of that day applies.",
             "CWE entries are often coarse and come from different bodies. That is why classes are counted, not single identifiers.",
             "The areas are assigned by vendor and product name, not a statement about what you run.",
@@ -68,37 +68,37 @@ T = {
 # Feste Texte je Kennzahl: Kennung, Überschrift, Satz zur Zahl, Gegner-Satz, Tun-Satz, Link, Grundlage
 K = {
     "vorsprung": {
-        "de": ("VORSPRUNG", "der angegriffenen Lücken wurden am Tag ihrer Bekanntgabe oder früher als ausgenutzt gemeldet.",
-               "Angreifer warten nicht auf den Patch Day. Binnen 7 Tagen nach der Bekanntgabe sind %s der Lücken als ausgenutzt gemeldet, binnen 30 Tagen %s.",
+        "de": ("VORSPRUNG", "der angegriffenen Lücken standen spätestens am Tag, an dem ihre CVE veröffentlicht wurde, als ausgenutzt im KEV.",
+               "Angreifer warten nicht auf den Patch Day. Binnen 7 Tagen nach Veröffentlichung der CVE standen %s der Lücken im KEV, binnen 30 Tagen %s.",
                "Nicht auf den nächsten Patch-Termin warten: Bei Systemen, die aus dem Internet erreichbar sind, zuerst den Zugang einschränken, dann patchen.",
                ("/patchen/", "Was jetzt zuerst patchen?"),
-               "Tage zwischen Veröffentlichung der CVE und Aufnahme in den CISA-KEV, %d Lücken mit Datum. Untergrenze, weil das KEV-Datum nach dem ersten Angriff liegt."),
-        "en": ("HEAD START", "of attacked flaws were reported exploited on or before the day they were disclosed.",
-               "Attackers do not wait for patch day. Within 7 days of disclosure %s of the flaws are reported exploited, within 30 days %s.",
+               "Tage zwischen Veröffentlichung des CVE-Eintrags (CVE-Liste) und Aufnahme in den CISA-KEV, %d Lücken mit Datum. Das KEV-Datum liegt nach dem ersten belegten Angriff; ein Hersteller-Hinweis kann aber vor dem CVE-Eintrag erscheinen."),
+        "en": ("HEAD START", "of attacked flaws were in the KEV as exploited no later than the day their CVE was published.",
+               "Attackers do not wait for patch day. Within 7 days of CVE publication %s of the flaws were in the KEV, within 30 days %s.",
                "Do not wait for the next patch date: for systems reachable from the internet, restrict access first, then patch.",
                ("/en/patchen/", "What to patch first?"),
-               "Days between publication of the CVE and addition to the CISA KEV, %d flaws with a date. A lower bound, because the KEV date comes after the first attack."),
+               "Days between publication of the CVE record (CVE List) and addition to the CISA KEV, %d flaws with a date. The KEV date comes after the first proven attack; a vendor advisory may, however, appear before the CVE record."),
     },
     "massen": {
-        "de": ("MASSENTAUGLICH", "der angegriffenen Lücken lassen sich laut CISA automatisiert über viele Ziele ausnutzen.",
-               "Was sich automatisieren lässt, kann breit statt gezielt angegriffen werden: Angreifer können das ganze Internet absuchen. %s sind automatisierbar und geben zugleich die volle Kontrolle über das System.",
-               "Wissen, welche eigenen Systeme aus dem Internet erreichbar sind, und diese zuerst schützen. Wer erreichbar und verwundbar ist, wird gefunden.",
+        "de": ("MASSENTAUGLICH", "der angegriffenen Lücken gelten bei der CISA als automatisierbar: Aufklärung, Ausnutzung und alles dazwischen lassen sich zuverlässig automatisieren.",
+               "Was sich automatisieren lässt, kann breit statt gezielt angegriffen werden: Angreifer können das ganze Internet absuchen. %s sind automatisierbar und geben zugleich die volle Kontrolle über die betroffene Software.",
+               "Wissen, welche eigenen Systeme aus dem Internet erreichbar sind, und diese zuerst schützen. Wer erreichbar und verwundbar ist, kann ohne Zutun gefunden werden.",
                ("/patchen/", "Was jetzt zuerst patchen?"),
-               "CISA-Einschätzung SSVC „Automatable“ und „Technical Impact“ (Vulnrichment), %d Lücken mit Einschätzung."),
-        "en": ("MASS-SCALE", "of attacked flaws can be exploited automatically across many targets, according to CISA.",
-               "What can be automated can be attacked broadly instead of selectively: attackers can search the whole internet. %s are automatable and also give full control of the system.",
-               "Know which of your systems are reachable from the internet and protect them first. Whoever is reachable and vulnerable will be found.",
+               "CISA-Einschätzung SSVC „Automatable“ (Schritte 1 bis 4 der Angriffskette zuverlässig automatisierbar) und „Technical Impact“ (total = volle Kontrolle über die Software oder Offenlegung aller Daten des Systems), Quelle Vulnrichment, %d Lücken mit Einschätzung."),
+        "en": ("MASS-SCALE", "of attacked flaws are rated automatable by CISA: reconnaissance through exploitation can be reliably automated.",
+               "What can be automated can be attacked broadly instead of selectively: attackers can search the whole internet. %s are automatable and also give full control of the affected software.",
+               "Know which of your systems are reachable from the internet and protect them first. Whoever is reachable and vulnerable can be found without lifting a finger.",
                ("/en/patchen/", "What to patch first?"),
-               "CISA SSVC assessment “Automatable” and “Technical Impact” (Vulnrichment), %d flaws with an assessment."),
+               "CISA SSVC assessment “Automatable” (kill chain steps 1 to 4 reliably automatable) and “Technical Impact” (total = full control of the software or disclosure of all information on the system), source Vulnrichment, %d flaws with an assessment."),
     },
     "einfallstor": {
-        "de": ("EINFALLSTOR", "der angegriffenen Lücken stecken in Netzwerktechnik, Randgeräten und Fernwartung.",
-               "Firewalls, VPN-Zugänge und Fernwartung stehen direkt im Internet und sind von innen schwer zu überwachen. Am häufigsten: %s.",
+        "de": ("EINFALLSTOR", "der angegriffenen Lücken fallen in die Bereiche Netzwerk, Randgeräte und Industrie sowie Fernwartung, Verwaltung und Dateitransfer.",
+               "Firewalls, VPN-Zugänge und Fernwartung stehen oft direkt im Internet, und auf solchen Geräten fehlt meist ein Virenschutz oder EDR. Am häufigsten: %s.",
                "Die Patch-Liste nach deinem Bereich filtern und Randgeräte nicht erst am Patch Day aktualisieren.",
                ("/#patches", "Patches nach Bereich"),
                "Zuordnung nach Hersteller und Produkt über feste Suchmuster (config/bereiche.json), %d Lücken."),
-        "en": ("ENTRY POINT", "of attacked flaws sit in network gear, edge devices and remote management.",
-               "Firewalls, VPN gateways and remote management face the internet directly and are hard to monitor from inside. Most frequent: %s.",
+        "en": ("ENTRY POINT", "of attacked flaws fall into the areas network, edge devices and industrial plus remote management and file transfer.",
+               "Firewalls, VPN gateways and remote management often face the internet directly, and such devices usually lack antivirus or EDR. Most frequent: %s.",
                "Filter the patch list by your area and do not wait for patch day to update edge devices.",
                ("/en/#patches", "Patches by area"),
                "Assigned by vendor and product using fixed patterns (config/bereiche.json), %d flaws."),
@@ -114,12 +114,12 @@ K = {
                "CWE entries by CISA in the KEV, counted in classes (config/angreifersicht.json), %d flaws with an entry, %d without."),
     },
     "altlasten": {
-        "de": ("ALTLASTEN", "der neu gemeldeten Angriffe treffen Lücken, die bei der Aufnahme älter als zwei Jahre waren.",
+        "de": ("ALTLASTEN", "der neu in den KEV aufgenommenen Lücken waren bei der Aufnahme älter als zwei Jahre.",
                "Alte Lücken bleiben nützlich, solange Systeme ungepatcht weiterlaufen. Älter als ein Jahr: %s.",
                "Systeme ohne Sicherheitsupdates ersetzen oder abschotten, alte Patch-Rückstände nicht liegen lassen.",
                ("/#lebenszyklen", "Lebenszyklen: Support-Ende"),
                "Alter der CVE bei Aufnahme in den KEV, %d Lücken mit Datum."),
-        "en": ("LEGACY", "of newly reported attacks hit flaws that were more than two years old when added.",
+        "en": ("LEGACY", "of flaws newly added to the KEV were more than two years old when added.",
                "Old flaws stay useful as long as systems keep running unpatched. Older than one year: %s.",
                "Replace or isolate systems without security updates, do not leave old patch backlogs lying around.",
                ("/en/#lebenszyklen", "Life cycles: end of support"),
@@ -127,15 +127,15 @@ K = {
     },
     "wiederkehr": {
         "de": ("WIEDERKEHRENDE ZIELE", "der angegriffenen Lücken betreffen ein Produkt, das schon in den zwei Jahren davor im KEV stand.",
-               "Angriffe häufen sich bei denselben Produkten. Nach Hersteller gezählt sind es %s.",
+               "Neue Einträge häufen sich bei denselben Produkten; verbreitete Produkte stehen allerdings auch deshalb öfter im KEV, weil sie verbreitet sind. Nach Hersteller gezählt sind es %s.",
                "Wer ein Produkt betreibt, das schon im KEV stand, sollte mit der nächsten Lücke rechnen: Patch-Wege bereithalten und den Austausch einplanen.",
                ("/#patches", "Patches nach Bereich"),
-               "Hersteller und Produkt in der Schreibweise des KEV, Rückblick 730 Tage vor jeder Aufnahme, %d Lücken."),
+               "Hersteller und Produkt in der Schreibweise des KEV, Rückblick 730 Tage vor jeder Aufnahme, %d Lücken. Der KEV benennt Produkte nicht einheitlich (etwa „Windows“ und „Win32k“), der Wert ist deshalb eher zu niedrig."),
         "en": ("REPEAT TARGETS", "of attacked flaws concern a product that was already in the KEV in the two years before.",
-               "Attacks cluster on the same products. Counted by vendor it is %s.",
+               "New entries cluster on the same products; widely used products also appear more often simply because they are widely used. Counted by vendor it is %s.",
                "If you run a product that was already in the KEV, expect the next flaw: keep patch routes ready and plan for replacement.",
                ("/en/#patches", "Patches by area"),
-               "Vendor and product as spelt in the KEV, looking back 730 days before each addition, %d flaws."),
+               "Vendor and product as spelt in the KEV, looking back 730 days before each addition, %d flaws. The KEV does not name products consistently (e.g. “Windows” and “Win32k”), so the value tends to be too low."),
     },
 }
 REIHE = ("vorsprung", "massen", "einfallstor", "schwaeche", "altlasten", "wiederkehr")
@@ -196,7 +196,6 @@ def _inhalt(key, a, sp):
         return {"kenn": kenn, "gross": T[sp]["keine"], "satz": "", "vgl": "", "bild": "", "gegner": "", "tun": "", "link": link, "grund": ""}
     gross, bild = _p(j["wert"], sp), ""
     if key == "vorsprung":
-        gross = "%s %s" % (T[sp]["mind"], gross)
         gegner = gegner % (_p(j["bis7_anteil"], sp), _p(j["bis30_anteil"], sp))
         bild, grund = _rennen(j, sp), grund % j["n"]
     elif key == "massen":
