@@ -3,10 +3,42 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-11T12:12:34+00:00",
-  "anzahl": 1674
+  "abgerufen_am": "2026-12-11T14:12:34+00:00",
+  "anzahl": 1678
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5237",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Apache Tika: Mehrere Schwachstellen",
+   "datum": "2026-12-11",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5237"
+  },
+  {
+   "id": "WID-SEC-2026-5236",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "vllm: Mehrere Schwachstellen",
+   "datum": "2026-12-11",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5236"
+  },
+  {
+   "id": "WID-SEC-2026-5235",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Linux Kernel: Schwachstelle ermöglicht nicht spezifizierten Angriff",
+   "datum": "2026-12-11",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5235"
+  },
+  {
+   "id": "WID-SEC-2026-5234",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Bruno: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-11",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5234"
+  },
   {
    "id": "WID-SEC-2026-5233",
    "schwere": "mittel",
@@ -552,6 +584,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4801"
   },
   {
+   "id": "WID-SEC-2026-4798",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Valkey: Mehrere Schwachstellen",
+   "datum": "2026-12-11",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4798"
+  },
+  {
    "id": "WID-SEC-2026-4781",
    "schwere": "mittel",
    "status": "update",
@@ -1078,6 +1118,14 @@
    "titel": "Grafana: Mehrere Schwachstellen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3910"
+  },
+  {
+   "id": "WID-SEC-2026-3892",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Microsoft Windows und Windows Server: Mehrere Schwachstellen",
+   "datum": "2026-12-11",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3892"
   },
   {
    "id": "WID-SEC-2026-3867",
@@ -2398,14 +2446,6 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-10",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4889"
-  },
-  {
-   "id": "WID-SEC-2026-4798",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Valkey: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4798"
   },
   {
    "id": "WID-SEC-2026-4727",
@@ -8782,14 +8822,6 @@
    "titel": "Microsoft Entwicklerwerkzeuge: Mehrere Schwachstellen",
    "datum": "2026-12-02",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3893"
-  },
-  {
-   "id": "WID-SEC-2026-3892",
-   "schwere": "kritisch",
-   "status": "update",
-   "titel": "Microsoft Windows und Windows Server: Mehrere Schwachstellen",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3892"
   },
   {
    "id": "WID-SEC-2026-3885",

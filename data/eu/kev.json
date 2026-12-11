@@ -3,10 +3,24 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-11T12:12:34+00:00",
-  "anzahl": 108
+  "abgerufen_am": "2026-12-11T14:12:34+00:00",
+  "anzahl": 109
  },
  "eintraege": [
+  {
+   "id": "EUVD-2026-153848",
+   "cve": [
+    "CVE-2026-141170"
+   ],
+   "hersteller": [
+    "Magnolia International Ltd."
+   ],
+   "ausgenutzt_seit": "2026-12-11",
+   "veroeffentlicht": "2026-12-11",
+   "cvss": 9.8,
+   "epss": 0.0,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-153848"
+  },
   {
    "id": "EUVD-2026-153468",
    "cve": [
