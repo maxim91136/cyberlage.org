@@ -11,8 +11,8 @@
   "klassen": [
     {"id": "anmeldung", "name": "Anmeldung oder Rechte umgangen", "name_en": "Authentication or authorisation bypassed",
      "cwes": [250, 266, 269, 276, 284, 285, 287, 288, 289, 290, 294, 302, 304, 305, 306, 307, 345, 346, 347, 425, 639, 640, 732, 798, 862, 863, 1390, 1391],
-     "tun": "Hier hilft kein starkes Passwort und keine Mehrfaktor-Anmeldung: Nur Patch, Abschalten oder Abschotten des Dienstes schützt.",
-     "tun_en": "A strong password or multi-factor login does not help here: only patching, switching off or isolating the service protects."},
+     "tun": "Ein starkes Passwort oder eine Mehrfaktor-Anmeldung hilft hier meist nicht: Wirksam sind vor allem Patch, Abschalten oder Abschotten des Dienstes.",
+     "tun_en": "A strong password or multi-factor login usually does not help here: what works is mainly patching, switching off or isolating the service."},
     {"id": "befehle", "name": "Befehle oder Code eingeschleust", "name_en": "Commands or code injected",
      "cwes": [74, 77, 78, 88, 89, 90, 91, 94, 95, 96, 97, 117, 470, 643, 644, 917, 943, 1336],
      "tun": "Eingeschleuster Code läuft mit den Rechten des Dienstes: Dienste mit möglichst wenig Rechten betreiben und ihre Protokolle überwachen.",
