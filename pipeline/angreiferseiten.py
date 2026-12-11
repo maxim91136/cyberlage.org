@@ -32,7 +32,7 @@ T = {
         "quellen": "Quellen: CISA KEV (CC0 1.0), CISA Vulnrichment (CC0 1.0), CVE-Liste (Veröffentlichungsdatum).",
         "ransom": "Davon mit bekannter Nutzung durch Ransomware: %s (%d %s %d), Vorjahr %s.",
         "regeln": "Regeln und Formeln: RULES.md, Abschnitt Angreifersicht. Daten: data/lage.json.",
-        "nav": (("/patchen/", "Was jetzt zuerst patchen?"), ("/", "Dreier-Pegel heute"), ("/RULES.md", "Regeln")),
+        "nav": (("/#patches", "Zuerst patchen (Blue Team)"), ("/", "Dreier-Pegel heute"), ("/RULES.md", "Regeln")),
         "andere": "English", "projekt": "Ein privates Projekt von Dreier Labs, keine amtliche Stelle. Feste Regeln, keine Vorhersage.",
         "block_intro": "Wie schnell, wo und womit Angreifer gerade vorgehen, gezählt aus offenen Daten der letzten 365 Tage. Für Verteidiger, ohne Namen und ohne Anleitung. Kein Teil des Dreier-Pegels.",
         "block_mehr": "Alle sechs Kennzahlen, Regeln und Grenzen",
@@ -58,7 +58,7 @@ T = {
         "quellen": "Sources: CISA KEV (CC0 1.0), CISA Vulnrichment (CC0 1.0), CVE List (publication date).",
         "ransom": "Of these with known use by ransomware: %s (%d %s %d), year before %s.",
         "regeln": "Rules and formulas: RULES.md, section Angreifersicht (attacker view). Data: data/lage.json.",
-        "nav": (("/en/patchen/", "What to patch first?"), ("/en/", "Dreier Gauge today"), ("/RULES.md", "Rules")),
+        "nav": (("/en/#patches", "Patch first (Blue Team)"), ("/en/", "Dreier Gauge today"), ("/RULES.md", "Rules")),
         "andere": "Deutsch", "projekt": "A private project by Dreier Labs, not an official body. Fixed rules, no forecast.",
         "block_intro": "How fast, where and with what attackers are operating right now, counted from open data of the last 365 days. For defenders, without names and without instructions. Not part of the Dreier Gauge.",
         "block_mehr": "All six measures, rules and limits",
@@ -71,24 +71,24 @@ K = {
         "de": ("VORSPRUNG", "der angegriffenen Lücken standen spätestens am Tag, an dem ihre CVE veröffentlicht wurde, als ausgenutzt im KEV.",
                "Angreifer warten nicht auf den Patch Day. Binnen 7 Tagen nach Veröffentlichung der CVE standen %s der Lücken im KEV, binnen 30 Tagen %s.",
                "Nicht auf den nächsten Patch-Termin warten: Bei Systemen, die aus dem Internet erreichbar sind, zuerst den Zugang einschränken, dann patchen.",
-               ("/patchen/", "Was jetzt zuerst patchen?"),
+               ("/#patches", "Zuerst patchen (Blue Team)"),
                "Tage zwischen Veröffentlichung des CVE-Eintrags (CVE-Liste) und Aufnahme in den CISA-KEV, %d Lücken mit Datum. Das KEV-Datum liegt nach dem ersten belegten Angriff; ein Hersteller-Hinweis kann aber vor dem CVE-Eintrag erscheinen."),
         "en": ("HEAD START", "of attacked flaws were in the KEV as exploited no later than the day their CVE was published.",
                "Attackers do not wait for patch day. Within 7 days of CVE publication %s of the flaws were in the KEV, within 30 days %s.",
                "Do not wait for the next patch date: for systems reachable from the internet, restrict access first, then patch.",
-               ("/en/patchen/", "What to patch first?"),
+               ("/en/#patches", "Patch first (Blue Team)"),
                "Days between publication of the CVE record (CVE List) and addition to the CISA KEV, %d flaws with a date. The KEV date comes after the first proven attack; a vendor advisory may, however, appear before the CVE record."),
     },
     "massen": {
         "de": ("MASSENTAUGLICH", "der angegriffenen Lücken gelten bei der CISA als automatisierbar: Aufklärung, Ausnutzung und alles dazwischen lassen sich zuverlässig automatisieren.",
                "Was sich automatisieren lässt, kann breit statt gezielt angegriffen werden: Angreifer können das ganze Internet absuchen. %s sind automatisierbar und geben zugleich die volle Kontrolle über die betroffene Software.",
                "Wissen, welche eigenen Systeme aus dem Internet erreichbar sind, und diese zuerst schützen. Wer erreichbar und verwundbar ist, kann ohne Zutun gefunden werden.",
-               ("/patchen/", "Was jetzt zuerst patchen?"),
+               ("/#patches", "Zuerst patchen (Blue Team)"),
                "CISA-Einschätzung SSVC „Automatable“ (Schritte 1 bis 4 der Angriffskette zuverlässig automatisierbar) und „Technical Impact“ (total = volle Kontrolle über die Software oder Offenlegung aller Daten des Systems), Quelle Vulnrichment, %d Lücken mit Einschätzung."),
         "en": ("MASS-SCALE", "of attacked flaws are rated automatable by CISA: reconnaissance through exploitation can be reliably automated.",
                "What can be automated can be attacked broadly instead of selectively: attackers can search the whole internet. %s are automatable and also give full control of the affected software.",
                "Know which of your systems are reachable from the internet and protect them first. Whoever is reachable and vulnerable can be found without lifting a finger.",
-               ("/en/patchen/", "What to patch first?"),
+               ("/en/#patches", "Patch first (Blue Team)"),
                "CISA SSVC assessment “Automatable” (kill chain steps 1 to 4 reliably automatable) and “Technical Impact” (total = full control of the software or disclosure of all information on the system), source Vulnrichment, %d flaws with an assessment."),
     },
     "einfallstor": {
@@ -106,11 +106,11 @@ K = {
     "schwaeche": {
         "de": ("ART DER SCHWÄCHE", "%s: die häufigste Art der Schwäche unter den angegriffenen Lücken.",
                "Danach folgen %s.",
-               None, ("/patchen/", "Was jetzt zuerst patchen?"),
+               None, ("/#patches", "Zuerst patchen (Blue Team)"),
                "CWE-Angaben der CISA im KEV, in Klassen gezählt (config/angreifersicht.json), %d Lücken mit Angabe, %d ohne."),
         "en": ("TYPE OF WEAKNESS", "%s: the most common type of weakness among attacked flaws.",
                "Followed by %s.",
-               None, ("/en/patchen/", "What to patch first?"),
+               None, ("/en/#patches", "Patch first (Blue Team)"),
                "CWE entries by CISA in the KEV, counted in classes (config/angreifersicht.json), %d flaws with an entry, %d without."),
     },
     "altlasten": {
@@ -238,12 +238,11 @@ def _karte(key, a, sp, kurz=False):
     return "".join(z)
 
 
-def seite(sp, lage):
+def inhalt(sp, lage, h="h1"):
+    """Kern der Angreifersicht: Überschrift, Leitfrage, Einordnung, sechs Kennzahlen, Ransomware-Zeile, Grenzen, Quellen."""
     t, a = T[sp], lage["angreifersicht"]
     fj = a["fenster"]["jetzt"]
-    andere = "en" if sp == "de" else "de"
-    z = [bs._kopf(sp, t["titel"], t["beschr"], PFAD["de"], PFAD["en"]),
-         '<main class="wrap bs-main aw"><h1>%s</h1>\n<p class="aw-frage">%s</p>\n' % (_e(t["h1"]), _e(t["frage"])),
+    z = ['<%s class="aw-h1">%s</%s>\n<p class="aw-frage">%s</p>\n' % (h, _e(t["h1"]), h, _e(t["frage"])),
          '<p class="dim ln-intro">%s</p>\n' % _e(t["intro"] % (_datum(a["stand"], sp), a["eintraege"]["jetzt"], _datum(fj[0], sp), _datum(fj[1], sp), a["eintraege"]["vorjahr"])),
          '<p class="dim ln-intro">%s</p>\n' % _e(t["zweck"]),
          '<div class="aw-liste">\n']
@@ -252,21 +251,24 @@ def seite(sp, lage):
     r = a["kennzahlen"]["ransomware"]
     if r["jetzt"].get("wert") is not None and r["vorjahr"].get("wert") is not None:
         z.append('<p class="dim ln-intro">%s</p>\n' % _e(t["ransom"] % (_p(r["jetzt"]["wert"], sp), r["jetzt"]["anzahl"], t["von"], r["jetzt"]["n"], _p(r["vorjahr"]["wert"], sp))))
-    z.append('<h2 class="mono">%s</h2>\n<ul class="aw-grenzen dim">%s</ul>\n' % (_e(t["grenzen_h"]), "".join("<li>%s</li>" % _e(g) for g in t["grenzen"])))
+    z.append('<h2 class="mono aw-gh">%s</h2>\n<ul class="aw-grenzen dim">%s</ul>\n' % (_e(t["grenzen_h"]), "".join("<li>%s</li>" % _e(g) for g in t["grenzen"])))
     z.append('<p class="dim ln-intro">%s %s</p>\n' % (_e(t["quellen"]), _e(t["regeln"])))
-    z.append('<p class="bs-nav mono">%s · <a href="%s" hreflang="%s">%s</a></p>\n<p class="mono dim fine">%s</p>\n</main></body></html>\n'
-             % (" · ".join('<a href="%s">%s</a>' % (_e(u), _e(n)) for u, n in t["nav"]), PFAD[andere], andere, _e(t["andere"]), _e(t["projekt"])))
     return "".join(z)
 
 
-def block(lage, sp):
-    """Kurzfassung für die Startseite: drei Kacheln und der Link auf die ganze Seite. Leer, wenn es keine Daten gibt."""
-    a = lage.get("angreifersicht")
-    if not a:
-        return ""
+def seite(sp, lage):
     t = T[sp]
-    return ('<p class="dim">%s</p><div class="aw-liste aw-kurz">%s</div><p class="mono fine aw-mehr"><a href="%s">▸ %s</a></p>'
-            % (_e(t["block_intro"]), "".join(_karte(k, a, sp, kurz=True) for k in BLOCK), PFAD[sp], _e(t["block_mehr"])))
+    andere = "en" if sp == "de" else "de"
+    return (bs._kopf(sp, t["titel"], t["beschr"], PFAD["de"], PFAD["en"]) + '<main class="wrap bs-main aw">' + inhalt(sp, lage)
+            + '<p class="bs-nav mono">%s · <a href="%s" hreflang="%s">%s</a></p>\n<p class="mono dim fine">%s</p>\n</main></body></html>\n'
+            % (" · ".join('<a href="%s">%s</a>' % (_e(u), _e(n)) for u, n in t["nav"]), PFAD[andere], andere, _e(t["andere"]), _e(t["projekt"])))
+
+
+def block(lage, sp):
+    """Red-Team-Ansicht der Startseite (#rot): derselbe Inhalt wie /angreifersicht/. Leer, wenn es keine Daten gibt."""
+    if not lage.get("angreifersicht"):
+        return ""
+    return inhalt(sp, lage, h="h2")
 
 
 def schreibe(wurzel, lage):
