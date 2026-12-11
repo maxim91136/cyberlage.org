@@ -3,8 +3,8 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-11T21:29:16+00:00",
-  "anzahl": 110
+  "abgerufen_am": "2026-12-11T22:05:44+00:00",
+  "anzahl": 111
  },
  "eintraege": [
   {
@@ -20,6 +20,20 @@
    "cvss": 9.8,
    "epss": 0.0,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-153848"
+  },
+  {
+   "id": "EUVD-2026-139792",
+   "cve": [
+    "CVE-2026-140097"
+   ],
+   "hersteller": [
+    "vitejs"
+   ],
+   "ausgenutzt_seit": "2026-12-11",
+   "veroeffentlicht": "2026-11-30",
+   "cvss": 9.1,
+   "epss": 2.33,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-139792"
   },
   {
    "id": "EUVD-2026-153468",
