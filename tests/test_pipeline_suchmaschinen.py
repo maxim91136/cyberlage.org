@@ -29,6 +29,14 @@ class SuchmaschinenTests(unittest.TestCase):
         self.assertIn('"@type": "Dataset"', en)
         self.assertNotIn("<!--ssr-start-->de<", en)
 
+    def test_dataset_creator_ist_person(self):
+        import json, re, prerender
+        for en in (False, True):
+            ld = json.loads(re.search(r">(.*)</script>", prerender.strukturierte_daten(self.LAGE, en), re.S).group(1))
+            ds = [n for n in ld if n["@type"] == "Dataset"][0]
+            self.assertEqual(ds["creator"]["@type"], "Person")
+            self.assertNotIn("isPartOf", ds)
+
     def test_sitemap_nennt_beide_sprachen_ohne_html_endung(self):
         import prerender
         sm = prerender.sitemap(self.LAGE)

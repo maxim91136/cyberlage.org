@@ -116,11 +116,12 @@ def strukturierte_daten(lage, en=False):
     """JSON-LD: die Seite und der offene Datensatz dahinter. Nur Angaben, die auch auf der Seite stehen."""
     url = BASIS + ("/en/" if en else "/")
     wer = {"@type": "Organization", "name": "Dreier Labs", "url": "https://dreierlabs.com/"}
+    steve = {"@type": "Person", "@id": "https://dreierlabs.com/#steve", "name": "Steve Dreier", "url": "https://dreierlabs.com/"}
     daten = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Cyberlage", "url": url, "inLanguage": "en" if en else "de", "publisher": wer},
              {"@context": "https://schema.org", "@type": "Dataset", "name": "Dreier Gauge: daily cyber threat level" if en else "Dreier-Pegel: Tagesstand der Cyber-Bedrohungslage",
               "description": ("Daily score from 0 to 100 for the cyber threat level, computed by fixed rules from ten open components (exploited vulnerabilities, advisories, attack activity, external assessments). Rules and sources are published."
                               if en else "Täglicher Score von 0 bis 100 für die Cyber-Bedrohungslage, nach festen Regeln aus zehn offenen Bausteinen berechnet (ausgenutzte Schwachstellen, Warnungen, Angriffsaktivität, externe Einschätzungen). Regeln und Quellen sind veröffentlicht."),
-              "url": url, "creator": wer, "isAccessibleForFree": True, "license": BASIS + "/LICENSE", "dateModified": str(lage.get("stand"))[:10],
+              "url": url, "creator": steve, "isAccessibleForFree": True, "license": BASIS + "/LICENSE", "dateModified": str(lage.get("stand"))[:10],
               "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": BASIS + "/data/lage.json"},
                                {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": BASIS + "/data/berichte.json"}]}]
     return '<script type="application/ld+json">' + json.dumps(daten, ensure_ascii=False).replace("</", "<\\/") + "</script>"
