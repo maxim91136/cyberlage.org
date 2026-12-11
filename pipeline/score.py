@@ -616,6 +616,17 @@ def _schmale_pegelreihe(ergebnis):
         del pg["reihe"]
 
 
+def _angreifersicht(ergebnis, kev, stand):
+    """Angreifersicht (RULES.md): sechs Kennzahlen aus KEV, CVE-Veröffentlichung und CISA-SSVC. Kein Teil des Pegels; fehlt etwas, entfällt der Abschnitt."""
+    cfg = lese_optional(WURZEL / "config" / "angreifersicht.json")
+    veroeff = lese_optional(WURZEL / "data" / "radar" / "veroeffentlicht.json")
+    if not cfg or not veroeff:
+        return
+    import angreifersicht
+    ssvc = (lese_optional(WURZEL / "data" / "angreifersicht" / "ssvc.json") or {}).get("cves") or {}
+    ergebnis["angreifersicht"] = angreifersicht.berechne(kev, veroeff, ssvc, cfg, lese_optional(WURZEL / "config" / "bereiche.json"), stand)
+
+
 def _status_schreiben(ergebnis):
     """Kleine Statusdatei für die Überwachung schreiben."""
     sig = [x for x in ((ergebnis.get("radar") or {}).get("konsens") or {}).get("signale", [])]
@@ -655,6 +666,7 @@ def main(argv):
     _tempo(ergebnis, regeln, stand)
     stufen_cfg, rsc = _stufe_und_fazit(ergebnis)
     _patches(ergebnis)
+    _angreifersicht(ergebnis, kev, stand)
     _gesamtscore(ergebnis, regeln, reihe, rsc, stufen_cfg)
     ziel = WURZEL / "site" / "data" / "lage.json"
     ziel.parent.mkdir(parents=True, exist_ok=True)
