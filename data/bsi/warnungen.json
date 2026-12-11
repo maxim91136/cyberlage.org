@@ -3,10 +3,50 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-11T08:12:34+00:00",
+  "abgerufen_am": "2026-12-11T10:12:33+00:00",
   "anzahl": 1612
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5165",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
+   "datum": "2026-12-11",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5165"
+  },
+  {
+   "id": "WID-SEC-2026-5163",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (luksmeta): Mehrere Schwachstellen",
+   "datum": "2026-12-11",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5163"
+  },
+  {
+   "id": "WID-SEC-2026-5159",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (resource-agents): Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Benutzerrechten",
+   "datum": "2026-12-11",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5159"
+  },
+  {
+   "id": "WID-SEC-2026-5154",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Unbound: Mehrere Schwachstellen",
+   "datum": "2026-12-11",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5154"
+  },
+  {
+   "id": "WID-SEC-2026-5093",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Microsoft Windows: Mehrere Schwachstellen",
+   "datum": "2026-12-11",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5093"
+  },
   {
    "id": "WID-SEC-2026-5195",
    "schwere": "hoch",
@@ -248,28 +288,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5166"
   },
   {
-   "id": "WID-SEC-2026-5165",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5165"
-  },
-  {
    "id": "WID-SEC-2026-5164",
    "schwere": "hoch",
    "status": "neu",
    "titel": "Jenkins: Mehrere Schwachstellen",
    "datum": "2026-12-10",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5164"
-  },
-  {
-   "id": "WID-SEC-2026-5163",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "Red Hat Enterprise Linux (luksmeta): Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5163"
   },
   {
    "id": "WID-SEC-2026-5162",
@@ -296,14 +320,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5160"
   },
   {
-   "id": "WID-SEC-2026-5159",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (resource-agents): Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Benutzerrechten",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5159"
-  },
-  {
    "id": "WID-SEC-2026-5157",
    "schwere": "hoch",
    "status": "update",
@@ -318,14 +334,6 @@
    "titel": "Wazuh: Mehrere Schwachstellen",
    "datum": "2026-12-10",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5155"
-  },
-  {
-   "id": "WID-SEC-2026-5154",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Unbound: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5154"
   },
   {
    "id": "WID-SEC-2026-5153",
@@ -390,14 +398,6 @@
    "titel": "Mozilla Firefox, Mozilla Firefox ESR und Mozilla Thunderbird: Mehrere Schwachstellen",
    "datum": "2026-12-10",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5094"
-  },
-  {
-   "id": "WID-SEC-2026-5093",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Microsoft Windows: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5093"
   },
   {
    "id": "WID-SEC-2026-5090",
