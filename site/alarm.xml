@@ -2,10 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>Cyberlage: nur Ereignisse</title>
 <link>https://cyberlage.org/</link>
-<description>Ruhiger Feed: nur neue KEV-Einträge mit bekannter Ransomware-Nutzung und neue Monatsberichte, kein Tagesrauschen. Dreier-Pegel: hoch. Gesamtscore 77 von 100 aus 10 von 10 Bausteinen. Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>
+<description>Ruhiger Feed: nur neue KEV-Einträge mit bekannter Ransomware-Nutzung und neue Monatsberichte, kein Tagesrauschen. Dreier-Pegel: hoch. Gesamtscore 76 von 100 aus 10 von 10 Bausteinen. Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>
 <language>de</language>
 <atom:link href="https://cyberlage.org/alarm.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 12:00:00 +0000</lastBuildDate>
 <item><title>KEV: CVE-2026-142748 – Microsoft .NET Framework (in Ransomware-Kampagnen genutzt)</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-142748</link><guid isPermaLink="false">kev-CVE-2026-142748</guid><pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-12-09). Frist für Bundesbehörden der USA: 2026-12-12. Quelle: CISA KEV.</description></item>
 <item><title>Monatsbericht November 2026</title><link>https://cyberlage.org/bericht/2026-11/</link><guid isPermaLink="false">bericht-2026-11</guid><pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate><description>November 2026: Dreier-Pegel im Mittel 66,3 von 100 (hoch), 0,8 Punkte höher als im Vormonat. Höchststand 71 (24.11.), Tiefststand 63 (8.11.), 2 Stufenwechsel. Stärkster Baustein: CERT-Bund, im Mittel das 2,0-Fache der Schwelle, an 100 % der Tage an oder über der Schwelle.</description></item>
 <item><title>KEV: CVE-2024-10441 – Synology DiskStation Manager (DSM) (in Ransomware-Kampagnen genutzt)</title><link>https://nvd.nist.gov/vuln/detail/CVE-2024-10441</link><guid isPermaLink="false">kev-CVE-2024-10441</guid><pubDate>Wed, 18 Nov 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-11-18). Frist für Bundesbehörden der USA: 2026-11-21. Quelle: CISA KEV.</description></item>
