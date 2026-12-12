@@ -1,8 +1,11 @@
 {
   "name": "cyberlage",
   "compatibility_date": "2026-11-01",
+  "main": "./rand/eingang.mjs",
   "assets": {
     "directory": "./site",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/"]
   }
 }
