@@ -1,37 +1,62 @@
-Copyright (c) 2026 Steve Dreier, Dreier Labs. Alle Rechte vorbehalten. All rights reserved.
+Copyright (c) 2026 Steve Dreier (Dreier Labs)
 
 DEUTSCH
 
-Regeln, Rohdaten und Quellenliste von cyberlage.org sind öffentlich einsehbar (RULES.md, data/), damit jede Zahl
-nachprüfbar ist. Öffentlich einsehbar heißt nicht frei verwendbar. Das gilt auch für den Quelltext im öffentlichen Repository.
+Regeln, Rohdaten und Quellenliste von cyberlage.org sind öffentlich (RULES.md, data/), damit jede Zahl nachprüfbar ist.
+Für die Nutzung gelten zwei Lizenzen, je nach Inhalt:
 
-1. Code, Texte, Regeln, Modell und Gestaltung (Quelltext, RULES.md, der "Dreier-Pegel" mit seinen Bausteinen,
-   Schwellen und Stufen, das Erscheinungsbild der Seite) dürfen gelesen, zitiert und zur Prüfung lokal ausgeführt werden.
-2. Jede weitere Nutzung braucht die vorherige schriftliche Zustimmung des Rechteinhabers. Das gilt insbesondere für das
-   Kopieren, Verändern, Weiterverbreiten, den Betrieb eigener Angebote auf dieser Grundlage und jede kommerzielle Nutzung.
-3. Die Namen und Zeichen "Cyberlage", "cyberlage.org", "Dreier-Pegel", "Dreier Labs" sowie das Logo sind nicht Teil
-   irgendeiner Erlaubnis. Sie dürfen nicht für eigene Angebote verwendet werden.
-4. Daten Dritter (unter anderem CISA, ENISA, BSI/CERT-Bund, NCSC-NL, SANS ISC, FIRST, NIST, Microsoft, Red Hat, SUSE,
-   Canonical, Debian, AlmaLinux, Rocky Linux, Amazon, Cisco, SAP) bleiben bei ihren Urhebern und unterliegen deren
-   Bedingungen. Diese Datei räumt daran keine Rechte ein. Die jeweilige Quelle und ihr Status stehen in data/sources.csv.
-5. Die Inhalte werden ohne Gewähr bereitgestellt. Eine Haftung für Richtigkeit, Vollständigkeit oder Folgen der Nutzung
-   ist ausgeschlossen, soweit gesetzlich zulässig.
+1. Programme und Skripte (pipeline/, werkzeuge/, tests/, Workflows, die Skripte in site/): MIT-Lizenz, Text unten.
+2. Texte, Regeln und Modell (RULES.md, config/, Seitentexte, eigene Auswertungen; darunter der Dreier-Pegel mit seinen
+   Bausteinen, Schwellen und Stufen): Creative Commons Namensnennung 4.0 International (CC BY 4.0),
+   https://creativecommons.org/licenses/by/4.0/deed.de
+   Namensnennung: "Dreier-Pegel von Steve Dreier (Dreier Labs), cyberlage.org, CC BY 4.0"
+   Selbst berechnete Werte nach dieser Methode sind eigene Werte, keine Angaben von cyberlage.org.
 
-Anfragen: siehe https://cyberlage.org/impressum.html
+Nicht von diesen Lizenzen erfasst:
+- Die Namen und Zeichen "Cyberlage", "cyberlage.org", "Dreier-Pegel", "Dreier Gauge", "Dreier Labs" sowie Logo, Bilder und
+  Gestaltung der Seite. CC BY 4.0 räumt keine Markenrechte ein. Sie dürfen nicht für eigene Angebote verwendet werden.
+- Daten Dritter (unter anderem CISA, ENISA, BSI/CERT-Bund, NCSC-NL, SANS ISC, FIRST, NIST, Microsoft, Red Hat, SUSE,
+  Canonical, Debian, AlmaLinux, Rocky Linux, Amazon, Cisco, SAP). Sie bleiben bei ihren Urhebern und unterliegen deren
+  Bedingungen. Quelle und Status stehen in data/sources.csv.
+
+Die Inhalte werden ohne Gewähr bereitgestellt, soweit gesetzlich zulässig. Anfragen: siehe https://cyberlage.org/impressum.html
 
 ENGLISH
 
 The rules, raw data and source list of cyberlage.org are public (RULES.md, data/) so that every number can be verified.
-Public does not mean free to use. This also applies to the source code in the public repository.
+Two licences apply, by content type:
 
-1. Code, texts, rules, model and design (source code, RULES.md, the "Dreier-Pegel" / "Dreier Gauge" with its components,
-   thresholds and levels, the look of the site) may be read, quoted and run locally for verification.
-2. Any other use requires prior written permission from the rights holder, in particular copying, modifying,
-   redistributing, operating services based on it, and any commercial use.
-3. The names and marks "Cyberlage", "cyberlage.org", "Dreier-Pegel", "Dreier Gauge", "Dreier Labs" and the logo are not
-   covered by any permission and must not be used for other offerings.
-4. Third-party data remains with its originators and is subject to their terms. This file grants no rights to it.
-   Sources and their status are listed in data/sources.csv.
-5. Provided without warranty. Liability is excluded to the extent permitted by law.
+1. Programs and scripts (pipeline/, werkzeuge/, tests/, workflows, the scripts in site/): MIT licence, text below.
+2. Texts, rules and model (RULES.md, config/, page texts, own analyses; including the Dreier-Pegel / Dreier Gauge with
+   its components, thresholds and levels): Creative Commons Attribution 4.0 International (CC BY 4.0),
+   https://creativecommons.org/licenses/by/4.0/
+   Attribution: "Dreier Gauge (Dreier-Pegel) by Steve Dreier (Dreier Labs), cyberlage.org, CC BY 4.0"
+   Values you compute yourself with this method are your own, not figures of cyberlage.org.
 
-Contact: see https://cyberlage.org/impressum.html
+Not covered by these licences:
+- The names and marks "Cyberlage", "cyberlage.org", "Dreier-Pegel", "Dreier Gauge", "Dreier Labs", the logo, images and the look of the site.
+  CC BY 4.0 grants no trademark rights. They must not be used for other offerings.
+- Third-party data. It remains with its originators and is subject to their terms. Sources and their status are listed
+  in data/sources.csv.
+
+Provided without warranty, to the extent permitted by law. Contact: see https://cyberlage.org/impressum.html
+
+MIT LICENSE (programs and scripts)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
