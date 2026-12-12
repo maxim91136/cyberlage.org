@@ -75,6 +75,27 @@ def _kurz(text, n=110):
     return text if len(text) <= n else text[: n - 1].rstrip() + "…"
 
 
+def _prio_karte(sp, t, x):
+    """Eine Karte der Prioritätenliste."""
+    stufe = x.get("stufe_name_en" if sp == "en" else "stufe_name") or x.get("stufe_name") or ""
+    grund = x.get("grund_en" if sp == "en" else "grund") or x.get("grund") or ""
+    patch = x.get("patch_text_en" if sp == "en" else "patch_text") or x.get("patch_text") or ""
+    cves = ", ".join(x.get("cves") or [])[:140]
+    titel = _kurz(x.get("titel") or cves)
+    meta = ["%s %d: %s" % (t["stufe"], x["stufe"], stufe)]
+    if x.get("epss") is not None:
+        meta.append("%s %s %%" % (t["epss"], ("%.1f" % (x["epss"] * 100)).replace(".", ",") if sp == "de" else "%.1f" % (x["epss"] * 100)))
+    if x.get("cvss_max") is not None:
+        meta.append("CVSS %s" % (("%.1f" % x["cvss_max"]).replace(".", ",") if sp == "de" else "%.1f" % x["cvss_max"]))
+    if x.get("datum"):
+        meta.append("%s %s" % (t["stand"], _datum(x["datum"], sp)))
+    quelle = _e(x.get("quelle") or x.get("betrifft") or "")
+    if x.get("link"):
+        quelle = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (_e(x["link"]), quelle)
+    return ('<article class="ln-k"><h3>%d. %s</h3><p class="ln-text">%s %s<br>%s: %s</p><p class="ln-meta mono dim">%s · %s: %s</p></article>\n'
+             % (x.get("rang") or 0, _e(titel), _e(cves + ":" if cves else ""), _e(grund), _e(t["patch"]), _e(patch), _e(" · ".join(meta)), _e(t["quelle"]), quelle))
+
+
 def prio_seite(sp, lage):
     t = T[sp]
     p = (lage.get("patches") or {}).get("prioritaet") or {}
@@ -86,24 +107,7 @@ def prio_seite(sp, lage):
     if regeln and sp == "de":
         z.append('<p class="dim ln-intro">%s.</p>\n' % _e(t["p_intro"][1] % regeln.rstrip(".")))
     z.append('<div class="ln-liste">\n')
-    for x in liste:
-        stufe = x.get("stufe_name_en" if sp == "en" else "stufe_name") or x.get("stufe_name") or ""
-        grund = x.get("grund_en" if sp == "en" else "grund") or x.get("grund") or ""
-        patch = x.get("patch_text_en" if sp == "en" else "patch_text") or x.get("patch_text") or ""
-        cves = ", ".join(x.get("cves") or [])[:140]
-        titel = _kurz(x.get("titel") or cves)
-        meta = ["%s %d: %s" % (t["stufe"], x["stufe"], stufe)]
-        if x.get("epss") is not None:
-            meta.append("%s %s %%" % (t["epss"], ("%.1f" % (x["epss"] * 100)).replace(".", ",") if sp == "de" else "%.1f" % (x["epss"] * 100)))
-        if x.get("cvss_max") is not None:
-            meta.append("CVSS %s" % (("%.1f" % x["cvss_max"]).replace(".", ",") if sp == "de" else "%.1f" % x["cvss_max"]))
-        if x.get("datum"):
-            meta.append("%s %s" % (t["stand"], _datum(x["datum"], sp)))
-        quelle = _e(x.get("quelle") or x.get("betrifft") or "")
-        if x.get("link"):
-            quelle = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (_e(x["link"]), quelle)
-        z.append('<article class="ln-k"><h3>%d. %s</h3><p class="ln-text">%s %s<br>%s: %s</p><p class="ln-meta mono dim">%s · %s: %s</p></article>\n'
-                 % (x.get("rang") or 0, _e(titel), _e(cves + ":" if cves else ""), _e(grund), _e(t["patch"]), _e(patch), _e(" · ".join(meta)), _e(t["quelle"]), quelle))
+    z.extend(_prio_karte(sp, t, x) for x in liste)
     z.append("</div>\n")
     if p.get("gesamt"):
         z.append('<p class="dim ln-intro">%s</p>\n' % _e(t["weitere"] % (p["gesamt"], len(liste))))
