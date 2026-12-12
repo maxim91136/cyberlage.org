@@ -3623,20 +3623,12 @@
   ]
  },
  "stufe": "hoch",
- "zusammenfassung": "2026-12-11",
+ "zusammenfassung": "2026-12-12",
  "offen": {
-  "kev": [
-   "• Vite Vite – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-140097\">CVE-2026-140097</a>"
-  ],
+  "kev": [],
   "bsi": [],
-  "eu": [
-   "• Magnolia International Ltd. – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-153848\">CVE-2026-141170</a>",
-   "• Apache Software Foundation – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-37355\">CVE-2024-38474</a>",
-   "• vitejs – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-139792\">CVE-2026-140097</a>"
-  ],
-  "ms": [
-   "• Dezember 2026: 1 Lücke nachträglich ergänzt (<a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122184\">CVE-2026-122184</a>), keine als ausgenutzt gekennzeichnet"
-  ]
+  "eu": [],
+  "ms": []
  },
  "patches": {
   "ms": {
