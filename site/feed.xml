@@ -2,10 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>Cyberlage</title>
 <link>https://cyberlage.org/</link>
-<description>Dreier-Pegel: hoch. Gesamtscore 73 von 100 aus 10 von 10 Bausteinen. Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>
+<description>Dreier-Pegel: hoch. Gesamtscore 71 von 100 aus 10 von 10 Bausteinen. Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>
 <language>de</language>
 <atom:link href="https://cyberlage.org/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 11 Dec 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
 <item><title>KEV: CVE-2026-140097 – Vite Vite</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-140097</link><guid isPermaLink="false">kev-CVE-2026-140097</guid><pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-12-11). Frist für Bundesbehörden der USA: 2026-12-14. Quelle: CISA KEV.</description></item>
 <item><title>CERT-Bund kritisch: Microsoft Developer Tools: Mehrere Schwachstellen</title><link>https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5090</link><guid isPermaLink="false">wid-WID-SEC-2026-5090</guid><pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate><description>Warnung WID-SEC-2026-5090 vom 2026-12-11. Quelle: CERT-Bund / BSI Warn- und Informationsdienst.</description></item>
 <item><title>KEV: CVE-2026-147577 – Fortinet FortiAnalyzer and FortiManager</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-147577</link><guid isPermaLink="false">kev-CVE-2026-147577</guid><pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-12-10). Frist für Bundesbehörden der USA: 2026-12-13. Quelle: CISA KEV.</description></item>
