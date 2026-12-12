@@ -79,7 +79,7 @@ Die Seite zeigt Zahlen aus öffentlichen Quellen. Sie ersetzt keine Warnung des 
 
 ## Lizenz
 
-Das Repository ist öffentlich, damit alles nachprüfbar ist. Öffentlich heißt nicht frei verwendbar: Es gelten die Bedingungen in [LICENSE](LICENSE) (Alle Rechte vorbehalten). Lesen, zitieren und zur Prüfung lokal ausführen ist erlaubt. Jede weitere Nutzung, etwa Kopieren, Verändern, Weiterverbreiten, eigene Angebote auf dieser Grundlage oder kommerzielle Nutzung, braucht die vorherige schriftliche Zustimmung. Die Namen „Cyberlage“ und „Dreier-Pegel“ sowie das Logo sind nicht freigegeben. Daten Dritter bleiben bei ihren Urhebern und unterliegen deren Bedingungen. Anfragen: siehe [Impressum](https://cyberlage.org/impressum.html).
+Das Repository ist öffentlich, damit alles nachprüfbar ist. Programme und Skripte stehen unter der MIT-Lizenz. Texte, Regeln und Modell, darunter der Dreier-Pegel, stehen unter CC BY 4.0 mit Namensnennung „Dreier-Pegel von Steve Dreier (Dreier Labs), cyberlage.org, CC BY 4.0“. Die Namen „Cyberlage“ und „Dreier-Pegel“ sowie Logo und Bilder sind nicht freigegeben. Daten Dritter bleiben bei ihren Urhebern und unterliegen deren Bedingungen. Einzelheiten in [LICENSE](LICENSE).
 
 ## Dank
 

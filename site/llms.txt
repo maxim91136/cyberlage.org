@@ -13,4 +13,4 @@
 - [Rohdaten](https://cyberlage.org/data/lage.json): aktuelle Lage als JSON
 - [RSS-Feed](https://cyberlage.org/feed.xml)
 - [RSS-Feed, nur Ereignisse](https://cyberlage.org/alarm.xml)
-- [Lizenz](https://cyberlage.org/LICENSE)
+- [Lizenz](https://cyberlage.org/LICENSE): Code MIT; Regeln, Texte und Dreier-Pegel CC BY 4.0, Namensnennung „Dreier-Pegel von Steve Dreier (Dreier Labs), cyberlage.org, CC BY 4.0“; Namen nicht freigegeben
