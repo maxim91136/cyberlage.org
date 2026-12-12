@@ -143,6 +143,27 @@ def _review_text(k, m, zust, jetzt):
     return "\n".join(zeilen)
 
 
+def _tage_seit(m, jetzt):
+    """Tage seit der ersten Veröffentlichung des Monatsdokuments; 999, wenn das Datum fehlt oder unlesbar ist."""
+    try:
+        return (jetzt.date() - datetime.fromisoformat(str(m.get("erste_veroeffentlichung")).replace("Z", "+00:00")).date()).days
+    except (TypeError, ValueError):
+        return 999
+
+
+def _patch_day_text(k, m, b, vorab):
+    """Meldung zum Patch Day (oder Vorabinfo davor) eines Monatsdokuments."""
+    zeilen = [f"{'Bisher bekannt: ' if vorab else ''}{zahl(m['cves'])} CVEs, davon {zahl(m['schwere'].get('Critical'))} kritisch",
+              f"ausgenutzt: <b>{zahl(m['ausgenutzt'])}</b>, öffentlich bekannt: {zahl(m['oeffentlich_bekannt'])}, im CISA-KEV: <b>{zahl(m['im_kev'])}</b>"]
+    if not vorab:
+        zeilen.append(f"Umfang: {e(b.get('groesse', '–'))}, Dringlichkeit: <b>{e(b.get('dringlichkeit', '–'))}</b>")
+    zeilen.append(f"Empfehlung: {e(b.get('empfehlung', ''))}")
+    if m.get("ausgenutzt_cves"):
+        zeilen.append("Ausgenutzt: " + ", ".join(verweis("https://msrc.microsoft.com/update-guide/vulnerability/" + str(c), c) for c in m["ausgenutzt_cves"][:6]))
+    kopf = f"<b>Microsoft Patch Day {e(k)}: Vorabinfo, noch keine Patches</b>" if vorab else f"<b>Microsoft Patch Day {e(k)}</b>"
+    return kopf + "\n" + "\n".join(zeilen) + f"\nNicht mitgezählt: Chromium (Edge) und Azure-Linux-Paketlücken.\n{SEITE}/#patches"
+
+
 def patch_nachrichten(lage, alt, jetzt, leise=None):
     """Meldungen zu Microsoft-Patch-Days und späteren Nachträgen (Microsoft ergänzt ein älteres Monatsdokument; kein Notfall-Patch). alt = {"ms": {id: {"aktuell", "nachtraege"}}} oder None.
     Gibt (nachrichten, neuer_stand) zurück. Ohne früheren Stand wird nur gemerkt (kein Rückblick-Spam), neue Monate nur bis 10 Tage nach Veröffentlichung gemeldet."""
@@ -155,10 +176,7 @@ def patch_nachrichten(lage, alt, jetzt, leise=None):
     for k, m in sorted(monate.items(), key=lambda kv: str(kv[1].get("erste_veroeffentlichung"))):
         frueher = alt["ms"].get(k)
         b = m.get("bewertung") or {}
-        try:
-            tage = (jetzt.date() - datetime.fromisoformat(str(m.get("erste_veroeffentlichung")).replace("Z", "+00:00")).date()).days
-        except (TypeError, ValueError):
-            tage = 999
+        tage = _tage_seit(m, jetzt)
         if not m.get("cves"):
             continue  # vorab angelegtes Monatsdokument ohne gezählte Lücken: noch kein Patch Day
         if frueher:
@@ -166,15 +184,7 @@ def patch_nachrichten(lage, alt, jetzt, leise=None):
         if (frueher is None or (frueher.get("vorab") and not m.get("vorab"))) and 0 <= tage <= 10:
             # Vorabinfo (vor dem Patch Day) und die eigentliche Patch-Day-Meldung sind zwei Meldungen; die erste sagt ausdrücklich, dass es noch keine Patches gibt
             vorab = bool(m.get("vorab"))
-            zeilen = [f"{'Bisher bekannt: ' if vorab else ''}{zahl(m['cves'])} CVEs, davon {zahl(m['schwere'].get('Critical'))} kritisch",
-                      f"ausgenutzt: <b>{zahl(m['ausgenutzt'])}</b>, öffentlich bekannt: {zahl(m['oeffentlich_bekannt'])}, im CISA-KEV: <b>{zahl(m['im_kev'])}</b>"]
-            if not vorab:
-                zeilen.append(f"Umfang: {e(b.get('groesse', '–'))}, Dringlichkeit: <b>{e(b.get('dringlichkeit', '–'))}</b>")
-            zeilen.append(f"Empfehlung: {e(b.get('empfehlung', ''))}")
-            if m.get("ausgenutzt_cves"):
-                zeilen.append("Ausgenutzt: " + ", ".join(verweis("https://msrc.microsoft.com/update-guide/vulnerability/" + str(c), c) for c in m["ausgenutzt_cves"][:6]))
-            kopf = f"<b>Microsoft Patch Day {e(k)}: Vorabinfo, noch keine Patches</b>" if vorab else f"<b>Microsoft Patch Day {e(k)}</b>"
-            nachrichten.append(kopf + "\n" + "\n".join(zeilen) + f"\nNicht mitgezählt: Chromium (Edge) und Azure-Linux-Paketlücken.\n{SEITE}/#patches")
+            nachrichten.append(_patch_day_text(k, m, b, vorab))
             if not vorab:
                 neu["ms"][k]["melde"] = _melde_stand(m)  # Zahlen der Patch-Day-Meldung, für die Review am Folgetag
         elif frueher is not None and len(m.get("nachtraege") or []) > frueher.get("nachtraege", 0):
