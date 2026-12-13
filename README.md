@@ -18,7 +18,7 @@ Jede Zahl auf der Seite soll nachprüfbar sein: woher sie kommt, wie sie gerechn
 | --- | --- |
 | **Lage** | Der Dreier-Pegel mit Verlauf, die zehn Bausteine als Radar, Signale und Rückblick |
 | **Handeln** | Patches (was zuerst, womit), Windows-Patch-Level, Patch-Kalender, Lebenszyklen mit Support-Ende (Daten von endoflife.date), Neues zu ausgenutzten Schwachstellen, Hersteller und Linux-Distributionen |
-| **Belege** | Logbuch jeder Stufenänderung, Monats-, Quartals- und Jahresberichte; im Fuß das Dreier-Labs-360-Siegel |
+| **Belege** | Logbuch jeder Stufenänderung, Monats-, Quartals- und Jahresberichte; im Fuß das Dreier-360-Siegel |
 | **Info** | Quellen, Begriffe, Methode, Hinweise, FAQ |
 
 ## Der Dreier-Pegel
@@ -42,7 +42,7 @@ Jeder Baustein folgt einer festen Regel mit Schwelle (abgeleitet aus 36 Monaten 
 
 ## Prüfung von außen
 
-Cyberlage wird von Dreier Labs geprüft, zusammen mit den anderen Seiten von Dreier Labs. Das Ergebnis steht als **Dreier-Labs-360-Siegel** im Fuß der Startseite und unter [dreierlabs.com/audit](https://dreierlabs.com/audit/#dl360-cyberlage.org). Die Prüfung läuft nicht in diesem Repo; hier liegt nur das Siegelbild (`site/dl360.svg`), das `.github/workflows/dl360.yml` einmal täglich abgleicht.
+Cyberlage wird von Dreier Labs geprüft, zusammen mit den anderen Seiten von Dreier Labs. Das Ergebnis steht als **Dreier-360-Siegel** im Fuß der Startseite und unter [dreierlabs.com/audit](https://dreierlabs.com/audit/#dl360-cyberlage.org). Die Prüfung läuft nicht in diesem Repo; hier liegt nur das Siegelbild (`site/dl360.svg`), das `.github/workflows/dl360.yml` einmal täglich abgleicht.
 
 ## Aufbau
 

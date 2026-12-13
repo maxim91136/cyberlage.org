@@ -355,7 +355,7 @@ def pruefe_berichtseiten(pg, wurzel, sprache, p):
 
 
 def pruefe_fuss_siegel(pg, wurzel, sprache, p):
-    """Dreier-Labs-360-Siegel im Fuß der Startseite: da, Bild geladen, Link zur Zeile von cyberlage.org auf dreierlabs.com/audit, Text in der Sprache."""
+    """Dreier-360-Siegel im Fuß der Startseite: da, Bild geladen, Link zur Zeile von cyberlage.org auf dreierlabs.com/audit, Text in der Sprache."""
     lade(pg, wurzel + ("/en/" if sprache == "en" else "/"), p)
     fs = pg.evaluate("""() => { const a = document.getElementById('dl360-marke'); if (!a) return null; const i = a.querySelector('img');
         return { href: a.getAttribute('href'), text: a.querySelector('span').textContent, geladen: i.complete && i.naturalWidth > 0, sichtbar: a.offsetHeight > 0 }; }""")
@@ -363,7 +363,7 @@ def pruefe_fuss_siegel(pg, wurzel, sprache, p):
     if fs:
         ziel = "https://dreierlabs.com/%saudit/#dl360-cyberlage.org" % ("en/" if sprache == "en" else "")
         p.ok(fs["href"] == ziel and fs["geladen"], "360-Siegel im Fuß: Link %s, Bild geladen: %s" % (fs["href"], fs["geladen"]))
-        p.ok(fs["text"] == ("Dreier Labs 360 Seal ↗" if sprache == "en" else "Dreier-Labs-360-Siegel ↗"), "360-Siegel im Fuß: Text %s" % fs["text"])
+        p.ok(fs["text"] == ("Dreier 360 Seal ↗" if sprache == "en" else "Dreier-360-Siegel ↗"), "360-Siegel im Fuß: Text %s" % fs["text"])
     r = pg.request.get(wurzel + "/dl360.svg")
     p.ok(r.status == 200 and "svg" in r.headers.get("content-type", ""), "Siegel-Datei: Status %s, Typ %s" % (r.status, r.headers.get("content-type")))
     p.ok(rand(pg) <= 1, "Fuß mit Siegel: %d px über dem Rand" % rand(pg))
