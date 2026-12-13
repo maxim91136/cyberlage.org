@@ -18,6 +18,7 @@ import json
 import re
 import statistics
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -211,15 +212,23 @@ def abgleich_eu(kev_eintraege, eu):
             "eu_datum_frueher": eu_zuerst}
 
 
-def hole_sans():
-    try:
-        req = urllib.request.Request(sicher.nur_https(SANS_URL), headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=30) as r:  # nosec B310 (Adresse über sicher.nur_https geprüft)
-            status = json.loads(r.read()).get("status")
-        if status in ("green", "yellow", "orange", "red"):
-            return {"status": status, "abgerufen_am": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    except (urllib.error.URLError, TimeoutError, ValueError, AttributeError):
-        pass
+def hole_sans(versuche=3, pause=5):
+    """SANS-Ampel holen. Die Schnittstelle antwortet gelegentlich nicht; dann bis zu drei Versuche mit kurzer Pause.
+    Bleibt es dabei, fehlt der Wert (None), es wird nichts geschätzt."""
+    letzter = None
+    for i in range(versuche):
+        try:
+            req = urllib.request.Request(sicher.nur_https(SANS_URL), headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:  # nosec B310 (Adresse über sicher.nur_https geprüft)
+                status = json.loads(r.read()).get("status")
+            if status in ("green", "yellow", "orange", "red"):
+                return {"status": status, "abgerufen_am": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            letzter = "unbekannter Status %r" % (status,)
+        except (urllib.error.URLError, TimeoutError, ValueError, AttributeError, OSError) as ex:
+            letzter = ex
+        if i < versuche - 1:
+            time.sleep(pause * (i + 1))
+    print("SANS Infocon nicht erreichbar nach %d Versuchen: %s" % (versuche, letzter), file=sys.stderr)
     return None
 
 
