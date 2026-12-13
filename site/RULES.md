@@ -295,7 +295,7 @@ Die Seiten werden im Klicktest automatisch auf Barrieren geprüft (axe-core, fes
 
 ## Nachtrag: Prüfung nur noch bei Dreier Labs (01.12.2026)
 
-Web-Audit und Code-Audit laufen nicht mehr in diesem Repo. Cyberlage wird wie alle Seiten von Dreier Labs zentral geprüft; das Ergebnis steht als **Dreier-Labs-360-Siegel** im Fuß der Startseite und unter dreierlabs.com/audit. Die Seite `/audit` leitet dorthin weiter. Die Regeln und Siegel der Abschnitte oben (Code-Audit, Dreier-Web-Siegel, Dreier-Code-Siegel) gelten damit für dieses Repo nicht mehr; sie bleiben als Verlauf stehen. Der Dreier-Pegel, seine Bausteine, Schwellen und Stufen ändern sich dadurch nicht. Die Barrierefreiheitsprüfung im Klicktest bleibt.
+Web-Audit und Code-Audit laufen nicht mehr in diesem Repo. Cyberlage wird wie alle Seiten von Dreier Labs zentral geprüft; das Ergebnis steht als **Dreier-360-Siegel** im Fuß der Startseite und unter dreierlabs.com/audit. Die Seite `/audit` leitet dorthin weiter. Die Regeln und Siegel der Abschnitte oben (Code-Audit, Dreier-Web-Siegel, Dreier-Code-Siegel) gelten damit für dieses Repo nicht mehr; sie bleiben als Verlauf stehen. Der Dreier-Pegel, seine Bausteine, Schwellen und Stufen ändern sich dadurch nicht. Die Barrierefreiheitsprüfung im Klicktest bleibt.
 
 ## Nachtrag: Microsoft-Monat erst mit gezählten Lücken (03.12.2026)
 

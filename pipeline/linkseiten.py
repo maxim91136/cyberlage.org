@@ -21,7 +21,7 @@ T = {
            "fuss_h": "Hinweise",
            "fuss": ("Von Hand gepflegte Listen können Lücken haben oder veralten. Wo eine Seite Vorfälle sammelt, heißt das nicht, dass jeder Vorfall erfasst ist.",
                     "Fehlt eine gute Seite? Vorschläge gern per Hinweis an uns. Aufgenommen wird nur, was wir geprüft haben."),
-           "heute": "Dreier-Pegel heute", "audit": "Dreier-Labs-360-Siegel", "regeln": "Regeln", "projekt": "Ein privates Projekt von Dreier Labs, keine amtliche Stelle. Feste Regeln, keine Vorhersage."},
+           "heute": "Dreier-Pegel heute", "audit": "Dreier-360-Siegel", "regeln": "Regeln", "projekt": "Ein privates Projekt von Dreier Labs, keine amtliche Stelle. Feste Regeln, keine Vorhersage."},
     "en": {"pfad": "/en/links/", "andere": "Deutsch", "start": "/en/", "titel": "More sources: selected situation reports and data sites · Cyberlage",
            "beschr": "Sites selected and individually checked by Cyberlage on the cyber situation, vulnerabilities and attack data: agencies, municipalities, sensors, ransomware.",
            "h1": "More sources",
@@ -31,7 +31,7 @@ T = {
            "fuss_h": "Notes",
            "fuss": ("Hand-kept lists can have gaps or go stale. Where a site collects incidents, that does not mean every incident is covered.",
                     "Missing a good site? Suggestions welcome via the contact notice. We only add what we have checked."),
-           "heute": "Dreier Gauge today", "audit": "Dreier Labs 360 Seal", "regeln": "Rules", "projekt": "A private project by Dreier Labs, not an official body. Fixed rules, no forecast."},
+           "heute": "Dreier Gauge today", "audit": "Dreier 360 Seal", "regeln": "Rules", "projekt": "A private project by Dreier Labs, not an official body. Fixed rules, no forecast."},
 }
 
 

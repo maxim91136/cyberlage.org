@@ -64,12 +64,12 @@ class DurchlaufTest(unittest.TestCase):
         self.assertIn("FEHLER", aus.getvalue())
 
     def test_siegel_fuss_ist_das_360_siegel(self):
-        """Seit 01.12.2026: im Fuß das Dreier-Labs-360-Siegel, Bild von dieser Seite, Link zur Zeile auf dreierlabs.com/audit."""
+        """Seit 01.12.2026: im Fuß das Dreier-360-Siegel, Bild von dieser Seite, Link zur Zeile auf dreierlabs.com/audit."""
         de, en = prerender.siegel_fuss(), prerender.siegel_fuss(True)
         self.assertIn('src="/dl360.svg"', de)
         self.assertIn("https://dreierlabs.com/audit/#dl360-cyberlage.org", de)
         self.assertIn("https://dreierlabs.com/en/audit/#dl360-cyberlage.org", en)
-        self.assertIn("Dreier Labs 360 Seal", en)
+        self.assertIn("Dreier 360 Seal", en)
 
 
 if __name__ == "__main__":

@@ -191,7 +191,7 @@
     var name = hatStufe ? txt(String(d.stufe)) : null;
     $("stufe-wert").textContent = hatStufe ? name : "null";
     // Der Seitentitel bleibt fest (ohne Pegelwert): Suchmaschinen zeigen ihn oft tagelang, ein Wert dort wäre veraltet.
-    Array.prototype.forEach.call(document.querySelectorAll(".fuss-siegel"), function (fsg) {  // Dreier-Labs-360-Siegel im Fuß
+    Array.prototype.forEach.call(document.querySelectorAll(".fuss-siegel"), function (fsg) {  // Dreier-360-Siegel im Fuß
       fsg.href = pick("https://dreierlabs.com/audit/", "https://dreierlabs.com/en/audit/") + "#dl360-cyberlage.org"; fsg.querySelector("span").textContent = pick(fsg.getAttribute("data-de"), fsg.getAttribute("data-en"));
     });
     var nl = $("n-links"); if (nl) nl.href = pick("/links/", "/en/links/");
