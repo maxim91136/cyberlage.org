@@ -1,10 +1,10 @@
 {
-  "abgerufen_am": "2026-12-14T14:16:10+00:00",
+  "abgerufen_am": "2026-12-14T16:12:34+00:00",
   "fenster_tage": 14,
-  "geprueft": 11679,
+  "geprueft": 10567,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 6,
-  "epss_datum": "2026-12-13",
+  "hoch_wahrscheinlich": 7,
+  "epss_datum": "2026-12-14",
   "liste": [
     {
       "cve": "CVE-2026-145705",
@@ -19,7 +19,7 @@
     {
       "cve": "CVE-2026-125682",
       "epss": 0.23529,
-      "perzentil": 0.97926,
+      "perzentil": 0.97927,
       "veroeffentlicht": "2026-12-02",
       "cvss": 8.8,
       "beschreibung": "Zohocorp ManageEngine ADManager Plus version below 8043 was affected by an authenticated PowerShell command injection vulnerability in the GPO Management module, allowin…",
@@ -29,7 +29,7 @@
     {
       "cve": "CVE-2026-129245",
       "epss": 0.21634,
-      "perzentil": 0.97768,
+      "perzentil": 0.97769,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.2,
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
@@ -39,7 +39,7 @@
     {
       "cve": "CVE-2026-121827",
       "epss": 0.13015,
-      "perzentil": 0.96565,
+      "perzentil": 0.96566,
       "veroeffentlicht": "2026-12-04",
       "cvss": 9.8,
       "beschreibung": "ZohoCorp ManageEngine Applications Manager versions 182800 and below were affected by an remote command execution vulnerability in the management socket.",
@@ -49,7 +49,7 @@
     {
       "cve": "CVE-2026-130196",
       "epss": 0.10783,
-      "perzentil": 0.96082,
+      "perzentil": 0.96084,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.8,
       "beschreibung": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
@@ -59,7 +59,7 @@
     {
       "cve": "CVE-2026-125615",
       "epss": 0.1016,
-      "perzentil": 0.95906,
+      "perzentil": 0.95908,
       "veroeffentlicht": "2026-12-01",
       "cvss": 9.3,
       "beschreibung": "Movable Type and PowerCMS contain an OS command injection vulnerability.",
@@ -67,9 +67,19 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
     },
     {
+      "cve": "CVE-2026-151073",
+      "epss": 0.1015,
+      "perzentil": 0.95905,
+      "veroeffentlicht": "2026-12-13",
+      "cvss": 9.3,
+      "beschreibung": "D-Link DIR-820LW rev A1 firmware through 1.01ALB12 contains an os command injection vulnerability in the ncc2 mydlink dispatcher via the api_page parameter.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151073"
+    },
+    {
       "cve": "CVE-2026-125690",
       "epss": 0.0742,
-      "perzentil": 0.94741,
+      "perzentil": 0.94743,
       "veroeffentlicht": "2026-12-07",
       "cvss": 10.0,
       "beschreibung": "A chain of vulnerabilities in TeamViewer Remote, Tensor and ONE clients could allow an unauthenticated attacker to achieve remote code execution (RCE).",
@@ -79,7 +89,7 @@
     {
       "cve": "CVE-2026-105101",
       "epss": 0.069,
-      "perzentil": 0.94398,
+      "perzentil": 0.94399,
       "veroeffentlicht": "2026-12-04",
       "cvss": 8.8,
       "beschreibung": "An OS command injection vulnerability in the ping diagnostic function (InternetState.java) in Elinktek UZ801 4G LTE USB Dongle firmware UFI003S_V03_ZX_DD_250226 and earl…",
@@ -89,22 +99,12 @@
     {
       "cve": "CVE-2026-129244",
       "epss": 0.05621,
-      "perzentil": 0.93324,
+      "perzentil": 0.93326,
       "veroeffentlicht": "2026-12-08",
       "cvss": 6.9,
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129244"
-    },
-    {
-      "cve": "CVE-2026-100285",
-      "epss": 0.05613,
-      "perzentil": 0.93302,
-      "veroeffentlicht": "2026-12-10",
-      "cvss": 8.6,
-      "beschreibung": "Multiple OS command injection vulnerabilities in the USB backup page (/web/backups/usb_backup.php) of the Western Digital My Cloud OS 3 web interface allow a remote atta…",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-100285"
     }
   ],
   "kandidaten": [
@@ -137,6 +137,11 @@
       "cve": "CVE-2026-125615",
       "epss": 0.1016,
       "veroeffentlicht": "2026-12-01"
+    },
+    {
+      "cve": "CVE-2026-151073",
+      "epss": 0.1015,
+      "veroeffentlicht": "2026-12-13"
     }
   ]
 }
