@@ -1,5 +1,5 @@
 {
- "abgerufen_am": "2026-12-13T23:53:29+00:00",
+ "abgerufen_am": "2026-12-14T00:15:37+00:00",
  "zeit_bis_kev": {
   "verlauf": [
    {
@@ -424,21 +424,21 @@
    }
   ],
   "jetzt": {
-   "bis": "2026-12-13",
+   "bis": "2026-12-14",
    "n": 113,
    "n_frisch": 101,
    "median_frisch": 5,
    "anteil_30": 0.761
   },
   "vor_12_monaten": {
-   "bis": "2025-12-13",
+   "bis": "2025-12-14",
    "n": 61,
    "n_frisch": 44,
    "median_frisch": 10.5,
    "anteil_30": 0.426
   },
   "vor_24_monaten": {
-   "bis": "2024-12-13",
+   "bis": "2024-12-14",
    "n": 60,
    "n_frisch": 44,
    "median_frisch": 6.5,
@@ -447,11 +447,6 @@
   "frisch_tage": 365,
   "ohne_datum": 3,
   "tempo_reihe": [
-   {
-    "stand": "2023-12-09",
-    "wert": 4,
-    "n": 55
-   },
    {
     "stand": "2023-12-10",
     "wert": 4,
@@ -5951,6 +5946,11 @@
     "stand": "2026-12-13",
     "wert": 5,
     "n": 101
+   },
+   {
+    "stand": "2026-12-14",
+    "wert": 5,
+    "n": 101
    }
   ]
  },
@@ -5975,7 +5975,7 @@
  },
  "sans": {
   "status": "green",
-  "abgerufen_am": "2026-12-13T23:53:28+00:00"
+  "abgerufen_am": "2026-12-14T00:15:36+00:00"
  },
  "ncsc": {
   "advisories_30": 25,
