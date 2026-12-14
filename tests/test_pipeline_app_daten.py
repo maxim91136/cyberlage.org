@@ -56,6 +56,12 @@ class AppDaten(unittest.TestCase):
         self.assertIsNone(links["kev-CVE-2"])
         self.assertTrue(links["kev-CVE-1"].startswith("https://"))
 
+    def test_angreifer_nur_zahlen(self):
+        lage = dict(LAGE, angreifersicht={"kennzahlen": {
+            "vorsprung": {"jetzt": {"wert": 19.5}}, "massen": {"jetzt": {"wert": "x"}}, "einfallstor": {"jetzt": {"wert": 32.2}}}})
+        self.assertEqual(app_daten.baue(lage, PRIO)["angreifer"], {"vorsprung": 19.5, "einfallstor": 32.2})
+        self.assertEqual(app_daten.baue(LAGE, PRIO)["angreifer"], {})
+
     def test_leere_lage(self):
         d = app_daten.baue({}, {})
         self.assertEqual((d["patches"], d["ereignisse"], d["pegel"]["verlauf"]), ([], [], []))
