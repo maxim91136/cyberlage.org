@@ -88,6 +88,8 @@ jobs:
         run: python pipeline/score.py
       - name: RSS-Feed schreiben
         run: python pipeline/feed.py
+      - name: Lagedatei für Widgets und App schreiben
+        run: python pipeline/app_daten.py
       - name: Text für Crawler schreiben
         run: python pipeline/prerender.py
       - name: Telegram prüfen
