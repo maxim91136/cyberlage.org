@@ -116,6 +116,21 @@ def ereignisse_teil(lage):
     return liste[:MAX_EREIGNISSE]
 
 
+ANGREIFER = ("vorsprung", "massen", "einfallstor")
+
+
+def angreifer_teil(lage):
+    """Drei Kennzahlen der Angreifersicht (Prozent, 365 Tage) für die Red-Team-Ansicht der App."""
+    kennzahlen = ((lage.get("angreifersicht") or {}).get("kennzahlen")) or {}
+    teil = {}
+    for name in ANGREIFER:
+        jetzt = (kennzahlen.get(name) or {}).get("jetzt") or {}
+        wert = jetzt.get("wert")
+        if isinstance(wert, (int, float)) and not isinstance(wert, bool):
+            teil[name] = wert
+    return teil
+
+
 def baue(lage, prio):
     kev = lage.get("kev") or {}
     cert = lage.get("cert_bund") or {}
@@ -128,6 +143,7 @@ def baue(lage, prio):
             "kev_neu_7_tage": kev.get("neu_7_tage"),
             "cert_kritisch_7_tage": cert.get("kritisch_7_tage"),
         },
+        "angreifer": angreifer_teil(lage),
         "patches": patches_teil(prio),
         "ereignisse": ereignisse_teil(lage),
         "hinweis": "Regelbasiertes Lagebild aus offenen Quellen, Regeln: https://cyberlage.org/RULES.md. Kein Ersatz für Warnungen des BSI oder eines CERT.",
