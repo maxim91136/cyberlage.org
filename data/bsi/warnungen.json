@@ -3,10 +3,226 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-14T10:12:34+00:00",
-  "anzahl": 1678
+  "abgerufen_am": "2026-12-14T12:12:34+00:00",
+  "anzahl": 1768
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5264",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "sudo: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5264"
+  },
+  {
+   "id": "WID-SEC-2026-5263",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "CUPS: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5263"
+  },
+  {
+   "id": "WID-SEC-2026-5262",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "vBulletin: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5262"
+  },
+  {
+   "id": "WID-SEC-2026-5261",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Google Cloud Platform: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5261"
+  },
+  {
+   "id": "WID-SEC-2026-5260",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Apache Airflow: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5260"
+  },
+  {
+   "id": "WID-SEC-2026-5259",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "QEMU: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5259"
+  },
+  {
+   "id": "WID-SEC-2026-5258",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Red Hat Enterprise Linux (libdbus): Schwachstelle ermöglicht Privilegieneskalation",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5258"
+  },
+  {
+   "id": "WID-SEC-2026-5257",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "ImageMagick: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5257"
+  },
+  {
+   "id": "WID-SEC-2026-5256",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "GStreamer: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5256"
+  },
+  {
+   "id": "WID-SEC-2026-5255",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Xen: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5255"
+  },
+  {
+   "id": "WID-SEC-2026-5254",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Microsoft AutoUpdate (MAU): Schwachstelle ermöglicht Privilegieneskalation",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5254"
+  },
+  {
+   "id": "WID-SEC-2026-5253",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Microsoft Windows und Windows Server: Schwachstelle ermöglicht Privilegieneskalation",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5253"
+  },
+  {
+   "id": "WID-SEC-2026-5252",
+   "schwere": "niedrig",
+   "status": "neu",
+   "titel": "Gruntwork Terragrunt: Schwachstelle ermöglicht Manipulation von Dateien",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5252"
+  },
+  {
+   "id": "WID-SEC-2026-5251",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Red Hat Advanced Cluster Security for Kubernetes: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5251"
+  },
+  {
+   "id": "WID-SEC-2026-5250",
+   "schwere": "niedrig",
+   "status": "neu",
+   "titel": "GNU libc: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5250"
+  },
+  {
+   "id": "WID-SEC-2026-5249",
+   "schwere": "niedrig",
+   "status": "neu",
+   "titel": "phpMyAdmin: Schwachstelle ermöglicht Cross-Site Scripting",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5249"
+  },
+  {
+   "id": "WID-SEC-2026-5248",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Wazuh: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5248"
+  },
+  {
+   "id": "WID-SEC-2026-5247",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Dell Secure Connect Gateway: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5247"
+  },
+  {
+   "id": "WID-SEC-2026-5246",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Apache CXF: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5246"
+  },
+  {
+   "id": "WID-SEC-2026-5245",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "IBM SPSS: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5245"
+  },
+  {
+   "id": "WID-SEC-2026-5244",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "QT: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5244"
+  },
+  {
+   "id": "WID-SEC-2026-5243",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "OpenWrt: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5243"
+  },
+  {
+   "id": "WID-SEC-2026-5242",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Langflow: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5242"
+  },
+  {
+   "id": "WID-SEC-2026-5241",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Vaadin: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5241"
+  },
+  {
+   "id": "WID-SEC-2026-5240",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat JBoss Enterprise Application Platform: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5240"
+  },
+  {
+   "id": "WID-SEC-2026-5239",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "ffmpeg: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5239"
+  },
+  {
+   "id": "WID-SEC-2026-5238",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Webmin: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5238"
+  },
   {
    "id": "WID-SEC-2026-5233",
    "schwere": "mittel",
@@ -14,6 +230,1790 @@
    "titel": "MLflow: Mehrere Schwachstellen ermöglichen Codeausführung",
    "datum": "2026-12-14",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5233"
+  },
+  {
+   "id": "WID-SEC-2026-5228",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Samba: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5228"
+  },
+  {
+   "id": "WID-SEC-2026-5188",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Dropbear SSH: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5188"
+  },
+  {
+   "id": "WID-SEC-2026-5174",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "NGINX: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5174"
+  },
+  {
+   "id": "WID-SEC-2026-5165",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5165"
+  },
+  {
+   "id": "WID-SEC-2026-5159",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (resource-agents): Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Benutzerrechten",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5159"
+  },
+  {
+   "id": "WID-SEC-2026-5154",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Unbound: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5154"
+  },
+  {
+   "id": "WID-SEC-2026-5153",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Node.js: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5153"
+  },
+  {
+   "id": "WID-SEC-2026-5145",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat OpenShift Container Platform: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5145"
+  },
+  {
+   "id": "WID-SEC-2026-5144",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Google Chrome / Microsoft Edge: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5144"
+  },
+  {
+   "id": "WID-SEC-2026-5132",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "GitLab: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5132"
+  },
+  {
+   "id": "WID-SEC-2026-5118",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "CUPS: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5118"
+  },
+  {
+   "id": "WID-SEC-2026-5115",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Golang Go: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5115"
+  },
+  {
+   "id": "WID-SEC-2026-5114",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "GNU libc: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5114"
+  },
+  {
+   "id": "WID-SEC-2026-5094",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Mozilla Firefox, Mozilla Firefox ESR und Mozilla Thunderbird: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5094"
+  },
+  {
+   "id": "WID-SEC-2026-5090",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Microsoft Developer Tools: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5090"
+  },
+  {
+   "id": "WID-SEC-2026-5069",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "GStreamer: Mehrere Schwachstellen ermöglichen DOS und die Offenlegung von Informationen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5069"
+  },
+  {
+   "id": "WID-SEC-2026-5058",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "HP HPLIP: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5058"
+  },
+  {
+   "id": "WID-SEC-2026-5041",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (spice): Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5041"
+  },
+  {
+   "id": "WID-SEC-2026-5040",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5040"
+  },
+  {
+   "id": "WID-SEC-2026-5020",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (glib2, zstd): Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5020"
+  },
+  {
+   "id": "WID-SEC-2026-4986",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenVPN: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4986"
+  },
+  {
+   "id": "WID-SEC-2026-4959",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Django: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4959"
+  },
+  {
+   "id": "WID-SEC-2026-4956",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4956"
+  },
+  {
+   "id": "WID-SEC-2026-4920",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Google Chrome / Microsoft Edge: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4920"
+  },
+  {
+   "id": "WID-SEC-2026-4918",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (libfontenc): Schwachstelle ermöglicht Privilegieneskalation",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4918"
+  },
+  {
+   "id": "WID-SEC-2026-4880",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "CPython: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4880"
+  },
+  {
+   "id": "WID-SEC-2026-4873",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4873"
+  },
+  {
+   "id": "WID-SEC-2026-4844",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Xen: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4844"
+  },
+  {
+   "id": "WID-SEC-2026-4840",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "RabbitMQ: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4840"
+  },
+  {
+   "id": "WID-SEC-2026-4833",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Samba: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4833"
+  },
+  {
+   "id": "WID-SEC-2026-4817",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Satellite (python3.12, openvox-agent: ruby): Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4817"
+  },
+  {
+   "id": "WID-SEC-2026-4816",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4816"
+  },
+  {
+   "id": "WID-SEC-2026-4798",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Valkey: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4798"
+  },
+  {
+   "id": "WID-SEC-2026-4781",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Mozilla Firefox, Firefox ESR und Thunderbird: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4781"
+  },
+  {
+   "id": "WID-SEC-2026-4774",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (gdm, openscap, cockpit-appstream, pyasn1): Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4774"
+  },
+  {
+   "id": "WID-SEC-2026-4771",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenSSL: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4771"
+  },
+  {
+   "id": "WID-SEC-2026-4746",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "PostgreSQL: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4746"
+  },
+  {
+   "id": "WID-SEC-2026-4745",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat JBoss Fuse: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4745"
+  },
+  {
+   "id": "WID-SEC-2026-4733",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "GPGME: Schwachstelle ermöglicht Codeausführung und Offenlegung von Informationen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4733"
+  },
+  {
+   "id": "WID-SEC-2026-4731",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (lerc, librabbitmq, libgsf, xdg-desktop-portal, rapidjson): Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4731"
+  },
+  {
+   "id": "WID-SEC-2026-4715",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat JBoss Enterprise Application Platform: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4715"
+  },
+  {
+   "id": "WID-SEC-2026-4707",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (cifs-utils,netpbm, gfs2-utils): Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4707"
+  },
+  {
+   "id": "WID-SEC-2026-4695",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4695"
+  },
+  {
+   "id": "WID-SEC-2026-4689",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (fltk, flatpak): Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4689"
+  },
+  {
+   "id": "WID-SEC-2026-4684",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "PHP: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4684"
+  },
+  {
+   "id": "WID-SEC-2026-4675",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "WebKitGTK: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4675"
+  },
+  {
+   "id": "WID-SEC-2026-4672",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Wireshark: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4672"
+  },
+  {
+   "id": "WID-SEC-2026-4662",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "ClamAV und Cisco Secure Endpoint Connector: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4662"
+  },
+  {
+   "id": "WID-SEC-2026-4660",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenSSL: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4660"
+  },
+  {
+   "id": "WID-SEC-2026-4655",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4655"
+  },
+  {
+   "id": "WID-SEC-2026-4646",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "rsyslog: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4646"
+  },
+  {
+   "id": "WID-SEC-2026-4624",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Oracle Java und GraalVM: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4624"
+  },
+  {
+   "id": "WID-SEC-2026-4607",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "OpenSSL: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4607"
+  },
+  {
+   "id": "WID-SEC-2026-4582",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "FRRouting Project FRRouting (bgpd): Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4582"
+  },
+  {
+   "id": "WID-SEC-2026-4573",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4573"
+  },
+  {
+   "id": "WID-SEC-2026-4571",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "PostgreSQL: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4571"
+  },
+  {
+   "id": "WID-SEC-2026-4549",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (crun, xfsprogs, glib-networking): Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4549"
+  },
+  {
+   "id": "WID-SEC-2026-4548",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "FRRouting: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4548"
+  },
+  {
+   "id": "WID-SEC-2026-4532",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Ansible Automation Platform (GitPython): Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4532"
+  },
+  {
+   "id": "WID-SEC-2026-4525",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Node.js: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4525"
+  },
+  {
+   "id": "WID-SEC-2026-2970",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2970"
+  },
+  {
+   "id": "WID-SEC-2026-2920",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (attr): Schwachstelle ermöglicht Privilegieneskalation",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2920"
+  },
+  {
+   "id": "WID-SEC-2026-2906",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "expat: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2906"
+  },
+  {
+   "id": "WID-SEC-2026-2897",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Oracle Java SE: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2897"
+  },
+  {
+   "id": "WID-SEC-2026-2881",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "RabbitMQ: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2881"
+  },
+  {
+   "id": "WID-SEC-2026-2868",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (pcp): Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2868"
+  },
+  {
+   "id": "WID-SEC-2026-2852",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2852"
+  },
+  {
+   "id": "WID-SEC-2026-2844",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "PostgreSQL: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2844"
+  },
+  {
+   "id": "WID-SEC-2026-2843",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenSSL: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2843"
+  },
+  {
+   "id": "WID-SEC-2026-2832",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2832"
+  },
+  {
+   "id": "WID-SEC-2026-2816",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (nodejs:24): Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2816"
+  },
+  {
+   "id": "WID-SEC-2026-2799",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2799"
+  },
+  {
+   "id": "WID-SEC-2026-2789",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (open-iscsi): Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2789"
+  },
+  {
+   "id": "WID-SEC-2026-2747",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "OpenSSH: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2747"
+  },
+  {
+   "id": "WID-SEC-2026-2740",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "GNU libc: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2740"
+  },
+  {
+   "id": "WID-SEC-2026-2730",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2730"
+  },
+  {
+   "id": "WID-SEC-2026-2728",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Rapid7 Velociraptor: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2728"
+  },
+  {
+   "id": "WID-SEC-2026-2725",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (brace-expansion): Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2725"
+  },
+  {
+   "id": "WID-SEC-2026-2707",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenVPN: Mehrere Schwachstellen ermöglichen Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2707"
+  },
+  {
+   "id": "WID-SEC-2026-2683",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "PowerDNS: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2683"
+  },
+  {
+   "id": "WID-SEC-2026-2662",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "GStreamer: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2662"
+  },
+  {
+   "id": "WID-SEC-2026-2659",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2659"
+  },
+  {
+   "id": "WID-SEC-2026-2622",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Bouncy Castle: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2622"
+  },
+  {
+   "id": "WID-SEC-2026-2605",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenVPN: Schwachstelle ermöglicht DoS und die Offenlegung von Informationen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2605"
+  },
+  {
+   "id": "WID-SEC-2026-2588",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (perl-Archive-Tar, httplib2): Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2588"
+  },
+  {
+   "id": "WID-SEC-2026-2558",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "GStreamer: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2558"
+  },
+  {
+   "id": "WID-SEC-2026-2545",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "binutils: Schwachstelle ermöglicht Denial of Service und Offenlegung",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2545"
+  },
+  {
+   "id": "WID-SEC-2026-2536",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2536"
+  },
+  {
+   "id": "WID-SEC-2026-2527",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2527"
+  },
+  {
+   "id": "WID-SEC-2026-2471",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "PowerDNS: Mehrere Schwachstellen ermöglichen Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2471"
+  },
+  {
+   "id": "WID-SEC-2026-2459",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "QT: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2459"
+  },
+  {
+   "id": "WID-SEC-2026-2453",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (acl): Mehrere Schwachstellen ermöglichen Privilegieneskalation und Manipulation von Dateien",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2453"
+  },
+  {
+   "id": "WID-SEC-2026-2430",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Oracle Database Server: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2430"
+  },
+  {
+   "id": "WID-SEC-2026-2424",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "ProFTPD: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2424"
+  },
+  {
+   "id": "WID-SEC-2026-2406",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "ProFTPD: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2406"
+  },
+  {
+   "id": "WID-SEC-2026-2403",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2403"
+  },
+  {
+   "id": "WID-SEC-2026-2384",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "FreeRDP: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2384"
+  },
+  {
+   "id": "WID-SEC-2026-2334",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat OpenShift Container Platform (fast-uri,OpenTelemetry-Go) : Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2334"
+  },
+  {
+   "id": "WID-SEC-2026-2313",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2313"
+  },
+  {
+   "id": "WID-SEC-2026-2300",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (plexus-utils): Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Benutzerrechten",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2300"
+  },
+  {
+   "id": "WID-SEC-2026-2282",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "CUPS: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2282"
+  },
+  {
+   "id": "WID-SEC-2026-2259",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "GStreamer: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2259"
+  },
+  {
+   "id": "WID-SEC-2026-2240",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "X.Org X11 und Xwayland: Mehrere Schwachstellen ermöglichen Codeausführung und DoS",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2240"
+  },
+  {
+   "id": "WID-SEC-2026-2222",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (python-pip): Schwachstelle ermöglicht Codeausführung",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2222"
+  },
+  {
+   "id": "WID-SEC-2026-2209",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "FreeRDP: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2209"
+  },
+  {
+   "id": "WID-SEC-2026-2199",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "PostgreSQL JDBC Driver: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2199"
+  },
+  {
+   "id": "WID-SEC-2026-2197",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "OpenVPN: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2197"
+  },
+  {
+   "id": "WID-SEC-2026-2111",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "docker: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2111"
+  },
+  {
+   "id": "WID-SEC-2026-2091",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "PowerDNS: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2091"
+  },
+  {
+   "id": "WID-SEC-2026-2079",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "RabbitMQ: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2079"
+  },
+  {
+   "id": "WID-SEC-2026-2078",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "PowerDNS Authoritative Server: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2078"
+  },
+  {
+   "id": "WID-SEC-2026-2077",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2077"
+  },
+  {
+   "id": "WID-SEC-2026-2069",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "ProFTPD: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen und Manipulation von Dateien",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2069"
+  },
+  {
+   "id": "WID-SEC-2026-2065",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "cURL: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2065"
+  },
+  {
+   "id": "WID-SEC-2026-2056",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2056"
+  },
+  {
+   "id": "WID-SEC-2026-2052",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "cURL: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2052"
+  },
+  {
+   "id": "WID-SEC-2026-2031",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2031"
+  },
+  {
+   "id": "WID-SEC-2026-1968",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "CUPS: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1968"
+  },
+  {
+   "id": "WID-SEC-2026-1933",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "FreeRDP: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1933"
+  },
+  {
+   "id": "WID-SEC-2026-1919",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "GStreamer: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1919"
+  },
+  {
+   "id": "WID-SEC-2026-1870",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1870"
+  },
+  {
+   "id": "WID-SEC-2026-1866",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "ImageMagick: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1866"
+  },
+  {
+   "id": "WID-SEC-2026-1855",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "QEMU: Schwachstelle ermöglicht Privilegieneskalation",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1855"
+  },
+  {
+   "id": "WID-SEC-2026-1852",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "OpenSSL: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1852"
+  },
+  {
+   "id": "WID-SEC-2026-1824",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1824"
+  },
+  {
+   "id": "WID-SEC-2026-1774",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "X.Org X11 und Xwayland: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1774"
+  },
+  {
+   "id": "WID-SEC-2026-1760",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "ImageMagick: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1760"
+  },
+  {
+   "id": "WID-SEC-2026-1700",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1700"
+  },
+  {
+   "id": "WID-SEC-2026-1656",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1656"
+  },
+  {
+   "id": "WID-SEC-2026-1574",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "ImageMagick (pixel cache server): Mehrere Schwachstellen ermöglichen Offenlegung von Informationen oder DoS",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1574"
+  },
+  {
+   "id": "WID-SEC-2026-1567",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "ImageMagick: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1567"
+  },
+  {
+   "id": "WID-SEC-2026-1445",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "PgBouncer: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1445"
+  },
+  {
+   "id": "WID-SEC-2026-1405",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1405"
+  },
+  {
+   "id": "WID-SEC-2026-1363",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "ProFTPD: Schwachstelle ermöglicht SQL-Injection",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1363"
+  },
+  {
+   "id": "WID-SEC-2026-1354",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1354"
+  },
+  {
+   "id": "WID-SEC-2026-1352",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "Postfix: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1352"
+  },
+  {
+   "id": "WID-SEC-2026-1346",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1346"
+  },
+  {
+   "id": "WID-SEC-2026-1326",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1326"
+  },
+  {
+   "id": "WID-SEC-2026-1307",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "cURL: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1307"
+  },
+  {
+   "id": "WID-SEC-2026-1294",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1294"
+  },
+  {
+   "id": "WID-SEC-2026-1268",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (go-jose): Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1268"
+  },
+  {
+   "id": "WID-SEC-2026-1264",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenVPN: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1264"
+  },
+  {
+   "id": "WID-SEC-2026-1236",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "PowerDNS: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1236"
+  },
+  {
+   "id": "WID-SEC-2026-1225",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "PowerDNS: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1225"
+  },
+  {
+   "id": "WID-SEC-2026-1217",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "binutils: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1217"
+  },
+  {
+   "id": "WID-SEC-2026-1201",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Oracle Java SE: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1201"
+  },
+  {
+   "id": "WID-SEC-2026-1119",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "X.Org X11, Xwayland: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1119"
+  },
+  {
+   "id": "WID-SEC-2026-0995",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenSSL: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0995"
+  },
+  {
+   "id": "WID-SEC-2026-0985",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0985"
+  },
+  {
+   "id": "WID-SEC-2026-0979",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenSSH: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0979"
+  },
+  {
+   "id": "WID-SEC-2026-0947",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "CUPS: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0947"
+  },
+  {
+   "id": "WID-SEC-2026-0880",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "FreeRDP: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0880"
+  },
+  {
+   "id": "WID-SEC-2026-0861",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0861"
+  },
+  {
+   "id": "WID-SEC-2026-0827",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "binutils: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0827"
+  },
+  {
+   "id": "WID-SEC-2026-0744",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "ImageMagick: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0744"
+  },
+  {
+   "id": "WID-SEC-2026-0725",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "FreeRDP: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0725"
+  },
+  {
+   "id": "WID-SEC-2026-0690",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "cURL: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0690"
+  },
+  {
+   "id": "WID-SEC-2026-0645",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "binutils: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0645"
+  },
+  {
+   "id": "WID-SEC-2026-0643",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "ImageMagick: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0643"
+  },
+  {
+   "id": "WID-SEC-2026-0632",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "binutils: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0632"
+  },
+  {
+   "id": "WID-SEC-2026-0615",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (nfs-utils): Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0615"
+  },
+  {
+   "id": "WID-SEC-2026-0564",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "binutils (bfd linker): Mehrere Schwachstellen ermöglichen DoS und Offenlegung von Informationen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0564"
+  },
+  {
+   "id": "WID-SEC-2026-0514",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "FreeRDP: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0514"
+  },
+  {
+   "id": "WID-SEC-2026-0484",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "ImageMagick: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0484"
+  },
+  {
+   "id": "WID-SEC-2026-0421",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0421"
+  },
+  {
+   "id": "WID-SEC-2026-0355",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "PowerDNS Recursor: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0355"
+  },
+  {
+   "id": "WID-SEC-2026-0244",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "FreeRDP: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0244"
+  },
+  {
+   "id": "WID-SEC-2026-0215",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0215"
+  },
+  {
+   "id": "WID-SEC-2026-0212",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Keycloak (netty-codec-http): Schwachstelle ermöglicht Manipulation von Dateien",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0212"
+  },
+  {
+   "id": "WID-SEC-2026-0164",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Oracle Java SE: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0164"
+  },
+  {
+   "id": "WID-SEC-2026-0148",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "ImageMagick: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0148"
+  },
+  {
+   "id": "WID-SEC-2026-0145",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "FreeRDP: Mehrere Schwachstellen ermöglichen DoS und Codeausführung",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0145"
+  },
+  {
+   "id": "WID-SEC-2026-0113",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (vsftpd): Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0113"
+  },
+  {
+   "id": "WID-SEC-2026-0111",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "FreeRDP: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0111"
+  },
+  {
+   "id": "WID-SEC-2026-0086",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0086"
+  },
+  {
+   "id": "WID-SEC-2026-0030",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "cURL: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0030"
+  },
+  {
+   "id": "WID-SEC-2025-2929",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2929"
+  },
+  {
+   "id": "WID-SEC-2025-2920",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2920"
+  },
+  {
+   "id": "WID-SEC-2025-2868",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2868"
+  },
+  {
+   "id": "WID-SEC-2025-2758",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "PowerDNS: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2758"
+  },
+  {
+   "id": "WID-SEC-2025-2645",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Golang Go: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2645"
+  },
+  {
+   "id": "WID-SEC-2025-2636",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "OpenVPN: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2636"
+  },
+  {
+   "id": "WID-SEC-2025-2608",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Golang Go: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2608"
+  },
+  {
+   "id": "WID-SEC-2025-2485",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "cURL (wcurl): Schwachstelle ermöglicht Manipulation von Dateien",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2485"
+  },
+  {
+   "id": "WID-SEC-2025-2436",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Xwayland und X.Org X11: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2436"
+  },
+  {
+   "id": "WID-SEC-2025-2431",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2431"
+  },
+  {
+   "id": "WID-SEC-2025-2390",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "PowerDNS Recursor: Mehrere Schwachstellen ermöglichen Manipulation von Dateien",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2390"
+  },
+  {
+   "id": "WID-SEC-2025-2365",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Oracle Java SE: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2365"
+  },
+  {
+   "id": "WID-SEC-2025-2339",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "ImageMagick (BMP decoder): Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2339"
+  },
+  {
+   "id": "WID-SEC-2025-2327",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "binutils: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2327"
+  },
+  {
+   "id": "WID-SEC-2025-2166",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenSSL und LibreSSL: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2166"
+  },
+  {
+   "id": "WID-SEC-2025-2144",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "binutils: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2144"
+  },
+  {
+   "id": "WID-SEC-2025-2023",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "cURL: Mehrere Schwachstellen ermöglichen Manipulation von Dateien",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2023"
+  },
+  {
+   "id": "WID-SEC-2025-1976",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1976"
+  },
+  {
+   "id": "WID-SEC-2025-1948",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "libxml2 (exsltDynMapFunction): Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1948"
+  },
+  {
+   "id": "WID-SEC-2025-1906",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "ImageMagick: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1906"
+  },
+  {
+   "id": "WID-SEC-2025-1813",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "ImageMagick: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1813"
+  },
+  {
+   "id": "WID-SEC-2025-1529",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1529"
+  },
+  {
+   "id": "WID-SEC-2025-1352",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "X.Org X11 und Xwayland: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1352"
+  },
+  {
+   "id": "WID-SEC-2025-1312",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "libxml2: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1312"
+  },
+  {
+   "id": "WID-SEC-2025-0889",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "Ghostscript: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0889"
+  },
+  {
+   "id": "WID-SEC-2025-0879",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "BusyBox: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0879"
+  },
+  {
+   "id": "WID-SEC-2025-0861",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0861"
+  },
+  {
+   "id": "WID-SEC-2025-0853",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "libxml2: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0853"
+  },
+  {
+   "id": "WID-SEC-2025-0844",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0844"
+  },
+  {
+   "id": "WID-SEC-2025-0815",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Oracle Java SE: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0815"
+  },
+  {
+   "id": "WID-SEC-2025-0730",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "libxml2: Schwachstelle ermöglicht Manipulation von Dateien",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0730"
+  },
+  {
+   "id": "WID-SEC-2025-0694",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenVPN: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0694"
+  },
+  {
+   "id": "WID-SEC-2025-0435",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "X.Org X11: Mehrere Schwachstellen ermöglichen nicht näher spezifizierte Auswirkungen, möglicherweise Codeausführung",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0435"
+  },
+  {
+   "id": "WID-SEC-2025-0403",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "libxml2: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0403"
+  },
+  {
+   "id": "WID-SEC-2024-3176",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Eclipse Jetty: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-3176"
+  },
+  {
+   "id": "WID-SEC-2024-1641",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Oracle Construction and Engineering: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-1641"
+  },
+  {
+   "id": "WID-SEC-2024-1504",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-1504"
+  },
+  {
+   "id": "WID-SEC-2024-1469",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenSSL: Schwachstelle ermöglicht Denial of Service und Offenlegung von Informationen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-1469"
+  },
+  {
+   "id": "WID-SEC-2024-1433",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "OpenVPN: Mehrere Schwachstellen ermöglichen Denial of Service und Privilegieneskalation",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-1433"
+  },
+  {
+   "id": "WID-SEC-2024-0801",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Apache HTTP Server: Mehrere Schwachstellen ermöglichen Manipulation von Daten",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-0801"
+  },
+  {
+   "id": "WID-SEC-2023-2627",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Eclipse Jetty: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2023-2627"
+  },
+  {
+   "id": "WID-SEC-2023-2359",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Eclipse Jetty: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2023-2359"
+  },
+  {
+   "id": "WID-SEC-2023-1009",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Eclipse Jetty: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2023-1009"
+  },
+  {
+   "id": "WID-SEC-2022-1611",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Apache CXF: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-1611"
+  },
+  {
+   "id": "WID-SEC-2022-1595",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Eclipse Jetty: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-1595"
+  },
+  {
+   "id": "WID-SEC-2022-1365",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Eclipse Jetty: Mehrere Schwachstellen",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-1365"
+  },
+  {
+   "id": "WID-SEC-2022-1347",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "jQuery: Mehrere Schwachstellen ermöglichen Cross-Site Scripting",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-1347"
   },
   {
    "id": "WID-SEC-2026-5237",
@@ -78,14 +2078,6 @@
    "titel": "PJSIP: Mehrere Schwachstellen ermöglichen Denial of Service",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5229"
-  },
-  {
-   "id": "WID-SEC-2026-5228",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Samba: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5228"
   },
   {
    "id": "WID-SEC-2026-5227",
@@ -344,44 +2336,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5196"
   },
   {
-   "id": "WID-SEC-2026-5165",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5165"
-  },
-  {
    "id": "WID-SEC-2026-5163",
    "schwere": "mittel",
    "status": "update",
    "titel": "Red Hat Enterprise Linux (luksmeta): Mehrere Schwachstellen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5163"
-  },
-  {
-   "id": "WID-SEC-2026-5159",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (resource-agents): Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Benutzerrechten",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5159"
-  },
-  {
-   "id": "WID-SEC-2026-5154",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Unbound: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5154"
-  },
-  {
-   "id": "WID-SEC-2026-5144",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Google Chrome / Microsoft Edge: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5144"
   },
   {
    "id": "WID-SEC-2026-5127",
@@ -400,38 +2360,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5121"
   },
   {
-   "id": "WID-SEC-2026-5118",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "CUPS: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5118"
-  },
-  {
-   "id": "WID-SEC-2026-5115",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Golang Go: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5115"
-  },
-  {
-   "id": "WID-SEC-2026-5114",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "GNU libc: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5114"
-  },
-  {
-   "id": "WID-SEC-2026-5094",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Mozilla Firefox, Mozilla Firefox ESR und Mozilla Thunderbird: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5094"
-  },
-  {
    "id": "WID-SEC-2026-5093",
    "schwere": "hoch",
    "status": "update",
@@ -440,44 +2368,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5093"
   },
   {
-   "id": "WID-SEC-2026-5090",
-   "schwere": "kritisch",
-   "status": "update",
-   "titel": "Microsoft Developer Tools: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5090"
-  },
-  {
-   "id": "WID-SEC-2026-5040",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5040"
-  },
-  {
    "id": "WID-SEC-2026-5029",
    "schwere": "mittel",
    "status": "update",
    "titel": "ProFTPD: Mehrere Schwachstellen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5029"
-  },
-  {
-   "id": "WID-SEC-2026-4986",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "OpenVPN: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4986"
-  },
-  {
-   "id": "WID-SEC-2026-4956",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4956"
   },
   {
    "id": "WID-SEC-2026-4927",
@@ -494,22 +2390,6 @@
    "titel": "rsyslog: Mehrere Schwachstellen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4923"
-  },
-  {
-   "id": "WID-SEC-2026-4920",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Google Chrome / Microsoft Edge: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4920"
-  },
-  {
-   "id": "WID-SEC-2026-4918",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (libfontenc): Schwachstelle ermöglicht Privilegieneskalation",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4918"
   },
   {
    "id": "WID-SEC-2026-4917",
@@ -536,22 +2416,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4877"
   },
   {
-   "id": "WID-SEC-2026-4873",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4873"
-  },
-  {
-   "id": "WID-SEC-2026-4840",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "RabbitMQ: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4840"
-  },
-  {
    "id": "WID-SEC-2026-4819",
    "schwere": "hoch",
    "status": "update",
@@ -560,60 +2424,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4819"
   },
   {
-   "id": "WID-SEC-2026-4817",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat Satellite (python3.12, openvox-agent: ruby): Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4817"
-  },
-  {
-   "id": "WID-SEC-2026-4816",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4816"
-  },
-  {
    "id": "WID-SEC-2026-4801",
    "schwere": "hoch",
    "status": "update",
    "titel": "PostgreSQL ODBC Driver: Mehrere Schwachstellen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4801"
-  },
-  {
-   "id": "WID-SEC-2026-4798",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Valkey: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4798"
-  },
-  {
-   "id": "WID-SEC-2026-4781",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Mozilla Firefox, Firefox ESR und Thunderbird: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4781"
-  },
-  {
-   "id": "WID-SEC-2026-4774",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (gdm, openscap, cockpit-appstream, pyasn1): Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4774"
-  },
-  {
-   "id": "WID-SEC-2026-4771",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "OpenSSL: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4771"
   },
   {
    "id": "WID-SEC-2026-4753",
@@ -632,52 +2448,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4738"
   },
   {
-   "id": "WID-SEC-2026-4707",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (cifs-utils,netpbm, gfs2-utils): Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4707"
-  },
-  {
    "id": "WID-SEC-2026-4701",
    "schwere": "hoch",
    "status": "update",
    "titel": "MongoDB Treiber: Mehrere Schwachstellen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4701"
-  },
-  {
-   "id": "WID-SEC-2026-4695",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4695"
-  },
-  {
-   "id": "WID-SEC-2026-4662",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "ClamAV und Cisco Secure Endpoint Connector: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4662"
-  },
-  {
-   "id": "WID-SEC-2026-4660",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "OpenSSL: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4660"
-  },
-  {
-   "id": "WID-SEC-2026-4655",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4655"
   },
   {
    "id": "WID-SEC-2026-4636",
@@ -696,36 +2472,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4634"
   },
   {
-   "id": "WID-SEC-2026-4607",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "OpenSSL: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4607"
-  },
-  {
    "id": "WID-SEC-2026-4591",
    "schwere": "hoch",
    "status": "update",
    "titel": "LibreOffice: Mehrere Schwachstellen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4591"
-  },
-  {
-   "id": "WID-SEC-2026-4573",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4573"
-  },
-  {
-   "id": "WID-SEC-2026-4571",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "PostgreSQL: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4571"
   },
   {
    "id": "WID-SEC-2026-4568",
@@ -742,14 +2494,6 @@
    "titel": "Red Hat Enterprise Linux: Mehrere Schwachstellen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4542"
-  },
-  {
-   "id": "WID-SEC-2026-4532",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat Ansible Automation Platform (GitPython): Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4532"
   },
   {
    "id": "WID-SEC-2026-4515",
@@ -1536,36 +3280,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0774"
   },
   {
-   "id": "WID-SEC-2026-0645",
-   "schwere": "niedrig",
-   "status": "update",
-   "titel": "binutils: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0645"
-  },
-  {
    "id": "WID-SEC-2026-0634",
    "schwere": "mittel",
    "status": "update",
    "titel": "libssh: Schwachstelle ermöglicht Denial of Service",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0634"
-  },
-  {
-   "id": "WID-SEC-2026-0632",
-   "schwere": "niedrig",
-   "status": "update",
-   "titel": "binutils: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0632"
-  },
-  {
-   "id": "WID-SEC-2026-0564",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "binutils (bfd linker): Mehrere Schwachstellen ermöglichen DoS und Offenlegung von Informationen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0564"
   },
   {
    "id": "WID-SEC-2026-0548",
@@ -1576,28 +3296,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0548"
   },
   {
-   "id": "WID-SEC-2026-0484",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "ImageMagick: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0484"
-  },
-  {
    "id": "WID-SEC-2026-0462",
    "schwere": "hoch",
    "status": "update",
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0462"
-  },
-  {
-   "id": "WID-SEC-2026-0421",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0421"
   },
   {
    "id": "WID-SEC-2026-0280",
@@ -1608,14 +3312,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0280"
   },
   {
-   "id": "WID-SEC-2026-0215",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0215"
-  },
-  {
    "id": "WID-SEC-2026-0129",
    "schwere": "mittel",
    "status": "update",
@@ -1624,44 +3320,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0129"
   },
   {
-   "id": "WID-SEC-2026-0086",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0086"
-  },
-  {
-   "id": "WID-SEC-2025-2929",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2929"
-  },
-  {
-   "id": "WID-SEC-2025-2920",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2920"
-  },
-  {
    "id": "WID-SEC-2025-2904",
    "schwere": "mittel",
    "status": "update",
    "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2904"
-  },
-  {
-   "id": "WID-SEC-2025-2868",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2868"
   },
   {
    "id": "WID-SEC-2025-2765",
@@ -1696,28 +3360,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2450"
   },
   {
-   "id": "WID-SEC-2025-2431",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2431"
-  },
-  {
    "id": "WID-SEC-2025-2430",
    "schwere": "hoch",
    "status": "update",
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2430"
-  },
-  {
-   "id": "WID-SEC-2025-2327",
-   "schwere": "niedrig",
-   "status": "update",
-   "titel": "binutils: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2327"
   },
   {
    "id": "WID-SEC-2025-2298",
@@ -1750,14 +3398,6 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2170"
-  },
-  {
-   "id": "WID-SEC-2025-2144",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "binutils: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2144"
   },
   {
    "id": "WID-SEC-2025-2099",
@@ -1910,14 +3550,6 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0922"
-  },
-  {
-   "id": "WID-SEC-2025-0844",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0844"
   },
   {
    "id": "WID-SEC-2025-0453",
@@ -2152,14 +3784,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5189"
   },
   {
-   "id": "WID-SEC-2026-5188",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Dropbear SSH: Schwachstelle ermöglicht Offenlegung von Informationen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5188"
-  },
-  {
    "id": "WID-SEC-2026-5187",
    "schwere": "mittel",
    "status": "neu",
@@ -2262,14 +3886,6 @@
    "titel": "Avaya Aura Device Services: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
    "datum": "2026-12-10",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5175"
-  },
-  {
-   "id": "WID-SEC-2026-5174",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "NGINX: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5174"
   },
   {
    "id": "WID-SEC-2026-5173",
@@ -2384,22 +4000,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5155"
   },
   {
-   "id": "WID-SEC-2026-5153",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Node.js: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5153"
-  },
-  {
-   "id": "WID-SEC-2026-5132",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "GitLab: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5132"
-  },
-  {
    "id": "WID-SEC-2026-5126",
    "schwere": "hoch",
    "status": "update",
@@ -2424,14 +4024,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5116"
   },
   {
-   "id": "WID-SEC-2026-5020",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (glib2, zstd): Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5020"
-  },
-  {
    "id": "WID-SEC-2026-4995",
    "schwere": "hoch",
    "status": "update",
@@ -2454,14 +4046,6 @@
    "titel": "Snipe-IT: Mehrere Schwachstellen",
    "datum": "2026-12-10",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4727"
-  },
-  {
-   "id": "WID-SEC-2026-4689",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (fltk, flatpak): Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4689"
   },
   {
    "id": "WID-SEC-2026-4653",
@@ -2712,14 +4296,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2484"
   },
   {
-   "id": "WID-SEC-2026-2282",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "CUPS: Schwachstelle ermöglicht Offenlegung von Informationen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2282"
-  },
-  {
    "id": "WID-SEC-2026-2221",
    "schwere": "mittel",
    "status": "update",
@@ -2736,22 +4312,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2121"
   },
   {
-   "id": "WID-SEC-2026-2111",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "docker: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2111"
-  },
-  {
-   "id": "WID-SEC-2026-2077",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2077"
-  },
-  {
    "id": "WID-SEC-2026-2037",
    "schwere": "mittel",
    "status": "update",
@@ -2760,28 +4320,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2037"
   },
   {
-   "id": "WID-SEC-2026-2031",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2031"
-  },
-  {
    "id": "WID-SEC-2026-2012",
    "schwere": "hoch",
    "status": "update",
    "titel": "HAProxy: Mehrere Schwachstellen",
    "datum": "2026-12-10",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2012"
-  },
-  {
-   "id": "WID-SEC-2026-1968",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "CUPS: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1968"
   },
   {
    "id": "WID-SEC-2026-1950",
@@ -2840,28 +4384,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1437"
   },
   {
-   "id": "WID-SEC-2026-1346",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1346"
-  },
-  {
    "id": "WID-SEC-2026-1274",
    "schwere": "niedrig",
    "status": "update",
    "titel": "CUPS: Schwachstelle ermöglicht Offenlegung von Informationen",
    "datum": "2026-12-10",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1274"
-  },
-  {
-   "id": "WID-SEC-2026-1268",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (go-jose): Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1268"
   },
   {
    "id": "WID-SEC-2026-1136",
@@ -2888,22 +4416,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0994"
   },
   {
-   "id": "WID-SEC-2026-0979",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "OpenSSH: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0979"
-  },
-  {
-   "id": "WID-SEC-2026-0947",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "CUPS: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0947"
-  },
-  {
    "id": "WID-SEC-2026-0591",
    "schwere": "hoch",
    "status": "update",
@@ -2918,22 +4430,6 @@
    "titel": "Red Hat JBoss Enterprise Application Platform (Undertow): Mehrere Schwachstellen",
    "datum": "2026-12-10",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0054"
-  },
-  {
-   "id": "WID-SEC-2025-2645",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Golang Go: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2645"
-  },
-  {
-   "id": "WID-SEC-2025-2608",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Golang Go: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2608"
   },
   {
    "id": "WID-SEC-2025-2326",
@@ -3150,14 +4646,6 @@
    "titel": "MongoDB Server: Mehrere Schwachstellen",
    "datum": "2026-12-09",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5146"
-  },
-  {
-   "id": "WID-SEC-2026-5145",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat OpenShift Container Platform: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5145"
   },
   {
    "id": "WID-SEC-2026-5143",
@@ -3608,14 +5096,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5049"
   },
   {
-   "id": "WID-SEC-2026-5041",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (spice): Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5041"
-  },
-  {
    "id": "WID-SEC-2026-5028",
    "schwere": "mittel",
    "status": "update",
@@ -3638,14 +5118,6 @@
    "titel": "Coolify: Mehrere Schwachstellen",
    "datum": "2026-12-09",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4983"
-  },
-  {
-   "id": "WID-SEC-2026-4959",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Django: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4959"
   },
   {
    "id": "WID-SEC-2026-4944",
@@ -3760,14 +5232,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4722"
   },
   {
-   "id": "WID-SEC-2026-4715",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat JBoss Enterprise Application Platform: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4715"
-  },
-  {
    "id": "WID-SEC-2026-4712",
    "schwere": "niedrig",
    "status": "update",
@@ -3776,28 +5240,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4712"
   },
   {
-   "id": "WID-SEC-2026-4684",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "PHP: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4684"
-  },
-  {
    "id": "WID-SEC-2026-4658",
    "schwere": "hoch",
    "status": "update",
    "titel": "NGINX: Mehrere Schwachstellen",
    "datum": "2026-12-09",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4658"
-  },
-  {
-   "id": "WID-SEC-2026-4624",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Oracle Java und GraalVM: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4624"
   },
   {
    "id": "WID-SEC-2026-4610",
@@ -3822,14 +5270,6 @@
    "titel": "QT: Schwachstelle ermöglicht Denial of Service",
    "datum": "2026-12-09",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4585"
-  },
-  {
-   "id": "WID-SEC-2026-4549",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (crun, xfsprogs, glib-networking): Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4549"
   },
   {
    "id": "WID-SEC-2026-4531",
@@ -4248,36 +5688,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2915"
   },
   {
-   "id": "WID-SEC-2026-2852",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2852"
-  },
-  {
-   "id": "WID-SEC-2026-2730",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2730"
-  },
-  {
    "id": "WID-SEC-2026-2682",
    "schwere": "mittel",
    "status": "update",
    "titel": "Apache CXF: Mehrere Schwachstellen",
    "datum": "2026-12-09",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2682"
-  },
-  {
-   "id": "WID-SEC-2026-2622",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Bouncy Castle: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2622"
   },
   {
    "id": "WID-SEC-2026-2591",
@@ -4288,36 +5704,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2591"
   },
   {
-   "id": "WID-SEC-2026-2536",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2536"
-  },
-  {
-   "id": "WID-SEC-2026-2527",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2527"
-  },
-  {
    "id": "WID-SEC-2026-2511",
    "schwere": "mittel",
    "status": "update",
    "titel": "Netty: Mehrere Schwachstellen ermöglichen Denial of Service",
    "datum": "2026-12-09",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2511"
-  },
-  {
-   "id": "WID-SEC-2026-2403",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2403"
   },
   {
    "id": "WID-SEC-2026-2175",
@@ -4328,28 +5720,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2175"
   },
   {
-   "id": "WID-SEC-2026-2056",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2056"
-  },
-  {
    "id": "WID-SEC-2026-1895",
    "schwere": "mittel",
    "status": "update",
    "titel": "Apache CXF: Mehrere Schwachstellen",
    "datum": "2026-12-09",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1895"
-  },
-  {
-   "id": "WID-SEC-2026-1700",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-09",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1700"
   },
   {
    "id": "WID-SEC-2026-1585",
@@ -4728,14 +6104,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5070"
   },
   {
-   "id": "WID-SEC-2026-5069",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "GStreamer: Mehrere Schwachstellen ermöglichen DOS und die Offenlegung von Informationen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5069"
-  },
-  {
    "id": "WID-SEC-2026-5068",
    "schwere": "mittel",
    "status": "neu",
@@ -4798,14 +6166,6 @@
    "titel": "Google Cloud Service Mesh, BigQuery Studio, Colab Enterprise und Dataform: Mehrere Schwachstellen",
    "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5059"
-  },
-  {
-   "id": "WID-SEC-2026-5058",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "HP HPLIP: Mehrere Schwachstellen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5058"
   },
   {
    "id": "WID-SEC-2026-5057",
@@ -4982,14 +6342,6 @@
    "titel": "Gogs: Mehrere Schwachstellen",
    "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4796"
-  },
-  {
-   "id": "WID-SEC-2026-4731",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (lerc, librabbitmq, libgsf, xdg-desktop-portal, rapidjson): Mehrere Schwachstellen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4731"
   },
   {
    "id": "WID-SEC-2026-4623",
@@ -5280,28 +6632,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2980"
   },
   {
-   "id": "WID-SEC-2026-2970",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2970"
-  },
-  {
    "id": "WID-SEC-2026-2918",
    "schwere": "hoch",
    "status": "update",
    "titel": "OpenBao: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
    "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2918"
-  },
-  {
-   "id": "WID-SEC-2026-2789",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (open-iscsi): Mehrere Schwachstellen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2789"
   },
   {
    "id": "WID-SEC-2026-2720",
@@ -5318,14 +6654,6 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2680"
-  },
-  {
-   "id": "WID-SEC-2026-2659",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2659"
   },
   {
    "id": "WID-SEC-2026-2640",
@@ -5382,14 +6710,6 @@
    "titel": "libarchive: Schwachstelle ermöglicht Codeausführung and DoS",
    "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2279"
-  },
-  {
-   "id": "WID-SEC-2026-2197",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "OpenVPN: Mehrere Schwachstellen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2197"
   },
   {
    "id": "WID-SEC-2026-2126",
@@ -5464,14 +6784,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1439"
   },
   {
-   "id": "WID-SEC-2026-1405",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1405"
-  },
-  {
    "id": "WID-SEC-2026-1328",
    "schwere": "mittel",
    "status": "update",
@@ -5494,14 +6806,6 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1279"
-  },
-  {
-   "id": "WID-SEC-2026-1264",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "OpenVPN: Mehrere Schwachstellen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1264"
   },
   {
    "id": "WID-SEC-2026-1252",
@@ -5528,14 +6832,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1130"
   },
   {
-   "id": "WID-SEC-2026-0985",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0985"
-  },
-  {
    "id": "WID-SEC-2026-0942",
    "schwere": "hoch",
    "status": "update",
@@ -5550,14 +6846,6 @@
    "titel": "Internet Systems Consortium BIND: Mehrere Schwachstellen",
    "datum": "2026-12-08",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0863"
-  },
-  {
-   "id": "WID-SEC-2026-0861",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-08",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0861"
   },
   {
    "id": "WID-SEC-2026-0808",
@@ -6080,14 +7368,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4948"
   },
   {
-   "id": "WID-SEC-2026-4880",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "CPython: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4880"
-  },
-  {
    "id": "WID-SEC-2026-4865",
    "schwere": "mittel",
    "status": "update",
@@ -6144,14 +7424,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4750"
   },
   {
-   "id": "WID-SEC-2026-4733",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "GPGME: Schwachstelle ermöglicht Codeausführung und Offenlegung von Informationen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4733"
-  },
-  {
    "id": "WID-SEC-2026-4732",
    "schwere": "mittel",
    "status": "update",
@@ -6190,22 +7462,6 @@
    "titel": "Snipe-IT: Schwachstelle ermöglicht Erlangen von Benutzerrechten",
    "datum": "2026-12-07",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4649"
-  },
-  {
-   "id": "WID-SEC-2026-4646",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "rsyslog: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4646"
-  },
-  {
-   "id": "WID-SEC-2026-4525",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Node.js: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4525"
   },
   {
    "id": "WID-SEC-2026-4518",
@@ -6488,28 +7744,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3454"
   },
   {
-   "id": "WID-SEC-2026-2799",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2799"
-  },
-  {
    "id": "WID-SEC-2026-2427",
    "schwere": "mittel",
    "status": "update",
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-07",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2427"
-  },
-  {
-   "id": "WID-SEC-2026-2065",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "cURL: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2065"
   },
   {
    "id": "WID-SEC-2026-2058",
@@ -6528,44 +7768,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2055"
   },
   {
-   "id": "WID-SEC-2026-2052",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "cURL: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2052"
-  },
-  {
    "id": "WID-SEC-2026-1971",
    "schwere": "mittel",
    "status": "update",
    "titel": "CPython: Mehrere Schwachstellen",
    "datum": "2026-12-07",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1971"
-  },
-  {
-   "id": "WID-SEC-2026-1933",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "FreeRDP: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1933"
-  },
-  {
-   "id": "WID-SEC-2026-1870",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1870"
-  },
-  {
-   "id": "WID-SEC-2026-1866",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "ImageMagick: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1866"
   },
   {
    "id": "WID-SEC-2026-1830",
@@ -6606,38 +7814,6 @@
    "titel": "OpenSC: Schwachstelle ermöglicht Codeausführung",
    "datum": "2026-12-07",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1769"
-  },
-  {
-   "id": "WID-SEC-2026-1760",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "ImageMagick: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1760"
-  },
-  {
-   "id": "WID-SEC-2026-1656",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1656"
-  },
-  {
-   "id": "WID-SEC-2026-1574",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "ImageMagick (pixel cache server): Mehrere Schwachstellen ermöglichen Offenlegung von Informationen oder DoS",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1574"
-  },
-  {
-   "id": "WID-SEC-2026-1567",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "ImageMagick: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1567"
   },
   {
    "id": "WID-SEC-2026-1548",
@@ -6704,36 +7880,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1368"
   },
   {
-   "id": "WID-SEC-2026-1326",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1326"
-  },
-  {
-   "id": "WID-SEC-2026-1307",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "cURL: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1307"
-  },
-  {
    "id": "WID-SEC-2026-1305",
    "schwere": "mittel",
    "status": "update",
    "titel": "Rapid7 Velociraptor: Mehrere Schwachstellen",
    "datum": "2026-12-07",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1305"
-  },
-  {
-   "id": "WID-SEC-2026-1294",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1294"
   },
   {
    "id": "WID-SEC-2026-1166",
@@ -6784,14 +7936,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0917"
   },
   {
-   "id": "WID-SEC-2026-0880",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "FreeRDP: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0880"
-  },
-  {
    "id": "WID-SEC-2026-0790",
    "schwere": "mittel",
    "status": "update",
@@ -6800,124 +7944,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0790"
   },
   {
-   "id": "WID-SEC-2026-0744",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "ImageMagick: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0744"
-  },
-  {
-   "id": "WID-SEC-2026-0725",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "FreeRDP: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0725"
-  },
-  {
-   "id": "WID-SEC-2026-0690",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "cURL: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0690"
-  },
-  {
-   "id": "WID-SEC-2026-0643",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "ImageMagick: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0643"
-  },
-  {
-   "id": "WID-SEC-2026-0615",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (nfs-utils): Schwachstelle ermöglicht Offenlegung von Informationen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0615"
-  },
-  {
-   "id": "WID-SEC-2026-0514",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "FreeRDP: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0514"
-  },
-  {
-   "id": "WID-SEC-2026-0244",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "FreeRDP: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0244"
-  },
-  {
    "id": "WID-SEC-2026-0209",
    "schwere": "mittel",
    "status": "update",
    "titel": "Cpython: Mehrere Schwachstellen",
    "datum": "2026-12-07",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0209"
-  },
-  {
-   "id": "WID-SEC-2026-0148",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "ImageMagick: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0148"
-  },
-  {
-   "id": "WID-SEC-2026-0145",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "FreeRDP: Mehrere Schwachstellen ermöglichen DoS und Codeausführung",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0145"
-  },
-  {
-   "id": "WID-SEC-2026-0113",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (vsftpd): Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0113"
-  },
-  {
-   "id": "WID-SEC-2026-0111",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "FreeRDP: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0111"
-  },
-  {
-   "id": "WID-SEC-2026-0030",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "cURL: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0030"
-  },
-  {
-   "id": "WID-SEC-2025-2485",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "cURL (wcurl): Schwachstelle ermöglicht Manipulation von Dateien",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2485"
-  },
-  {
-   "id": "WID-SEC-2025-2339",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "ImageMagick (BMP decoder): Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2339"
   },
   {
    "id": "WID-SEC-2025-2164",
@@ -6936,30 +7968,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2107"
   },
   {
-   "id": "WID-SEC-2025-2023",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "cURL: Mehrere Schwachstellen ermöglichen Manipulation von Dateien",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2023"
-  },
-  {
-   "id": "WID-SEC-2025-1906",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "ImageMagick: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1906"
-  },
-  {
-   "id": "WID-SEC-2025-1813",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "ImageMagick: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1813"
-  },
-  {
    "id": "WID-SEC-2025-1338",
    "schwere": "hoch",
    "status": "update",
@@ -6974,22 +7982,6 @@
    "titel": "Python: Mehrere Schwachstellen",
    "datum": "2026-12-07",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1231"
-  },
-  {
-   "id": "WID-SEC-2025-0879",
-   "schwere": "niedrig",
-   "status": "update",
-   "titel": "BusyBox: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0879"
-  },
-  {
-   "id": "WID-SEC-2025-0861",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0861"
   },
   {
    "id": "WID-SEC-2025-0754",
@@ -7336,14 +8328,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4862"
   },
   {
-   "id": "WID-SEC-2026-4844",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Xen: Mehrere Schwachstellen",
-   "datum": "2026-12-04",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4844"
-  },
-  {
    "id": "WID-SEC-2026-4797",
    "schwere": "hoch",
    "status": "update",
@@ -7480,22 +8464,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2967"
   },
   {
-   "id": "WID-SEC-2026-2881",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "RabbitMQ: Mehrere Schwachstellen",
-   "datum": "2026-12-04",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2881"
-  },
-  {
-   "id": "WID-SEC-2026-2588",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (perl-Archive-Tar, httplib2): Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-04",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2588"
-  },
-  {
    "id": "WID-SEC-2026-2521",
    "schwere": "mittel",
    "status": "update",
@@ -7592,14 +8560,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1957"
   },
   {
-   "id": "WID-SEC-2026-1852",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "OpenSSL: Mehrere Schwachstellen",
-   "datum": "2026-12-04",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1852"
-  },
-  {
    "id": "WID-SEC-2026-1272",
    "schwere": "mittel",
    "status": "update",
@@ -7622,14 +8582,6 @@
    "titel": "ImageMagick: Mehrere Schwachstellen",
    "datum": "2026-12-04",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1075"
-  },
-  {
-   "id": "WID-SEC-2026-0995",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "OpenSSL: Mehrere Schwachstellen",
-   "datum": "2026-12-04",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0995"
   },
   {
    "id": "WID-SEC-2026-0775",
@@ -8096,14 +9048,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4683"
   },
   {
-   "id": "WID-SEC-2026-4675",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "WebKitGTK: Mehrere Schwachstellen",
-   "datum": "2026-12-03",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4675"
-  },
-  {
    "id": "WID-SEC-2026-4668",
    "schwere": "hoch",
    "status": "update",
@@ -8240,28 +9184,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2923"
   },
   {
-   "id": "WID-SEC-2026-2897",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Oracle Java SE: Mehrere Schwachstellen",
-   "datum": "2026-12-03",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2897"
-  },
-  {
    "id": "WID-SEC-2026-2452",
    "schwere": "hoch",
    "status": "update",
    "titel": "Red Hat Ansible Automation Platform (node-tar, linkify-it, protobufjs, brace-expansion, fast-uri, DOMPurify): Mehrere Schwachstellen",
    "datum": "2026-12-03",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2452"
-  },
-  {
-   "id": "WID-SEC-2026-2300",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (plexus-utils): Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Benutzerrechten",
-   "datum": "2026-12-03",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2300"
   },
   {
    "id": "WID-SEC-2026-2140",
@@ -8286,14 +9214,6 @@
    "titel": "GIMP: Schwachstelle ermöglicht Codeausführung",
    "datum": "2026-12-03",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2064"
-  },
-  {
-   "id": "WID-SEC-2026-1919",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "GStreamer: Mehrere Schwachstellen",
-   "datum": "2026-12-03",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1919"
   },
   {
    "id": "WID-SEC-2026-1699",
@@ -8992,52 +9912,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2961"
   },
   {
-   "id": "WID-SEC-2026-2906",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "expat: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2906"
-  },
-  {
    "id": "WID-SEC-2026-2842",
    "schwere": "hoch",
    "status": "update",
    "titel": "vllm: Mehrere Schwachstellen",
    "datum": "2026-12-02",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2842"
-  },
-  {
-   "id": "WID-SEC-2026-2832",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2832"
-  },
-  {
-   "id": "WID-SEC-2026-2747",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "OpenSSH: Mehrere Schwachstellen",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2747"
-  },
-  {
-   "id": "WID-SEC-2026-2740",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "GNU libc: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2740"
-  },
-  {
-   "id": "WID-SEC-2026-2662",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "GStreamer: Mehrere Schwachstellen",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2662"
   },
   {
    "id": "WID-SEC-2026-2657",
@@ -9054,14 +9934,6 @@
    "titel": "Ansible: Schwachstelle ermöglicht Codeausführung",
    "datum": "2026-12-02",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2462"
-  },
-  {
-   "id": "WID-SEC-2026-2459",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "QT: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2459"
   },
   {
    "id": "WID-SEC-2026-2419",
@@ -9120,14 +9992,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2039"
   },
   {
-   "id": "WID-SEC-2026-1824",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1824"
-  },
-  {
    "id": "WID-SEC-2026-1810",
    "schwere": "hoch",
    "status": "update",
@@ -9150,14 +10014,6 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-02",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1691"
-  },
-  {
-   "id": "WID-SEC-2026-1354",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1354"
   },
   {
    "id": "WID-SEC-2026-1300",
@@ -9214,14 +10070,6 @@
    "titel": "Ruby SAML: Schwachstelle ermöglicht Denial of Service",
    "datum": "2026-12-02",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1686"
-  },
-  {
-   "id": "WID-SEC-2025-1529",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1529"
   },
   {
    "id": "WID-SEC-2025-1339",
@@ -9384,14 +10232,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-2151"
   },
   {
-   "id": "WID-SEC-2024-1504",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-1504"
-  },
-  {
    "id": "WID-SEC-2024-0961",
    "schwere": "mittel",
    "status": "update",
@@ -9406,14 +10246,6 @@
    "titel": "Ansible: Mehrere Schwachstellen ermöglichen Ausführen von beliebigem Programmcode",
    "datum": "2026-12-02",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-0959"
-  },
-  {
-   "id": "WID-SEC-2024-0801",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Apache HTTP Server: Mehrere Schwachstellen ermöglichen Manipulation von Daten",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-0801"
   },
   {
    "id": "WID-SEC-2024-0585",
@@ -9936,14 +10768,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2924"
   },
   {
-   "id": "WID-SEC-2026-2868",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (pcp): Mehrere Schwachstellen",
-   "datum": "2026-12-01",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2868"
-  },
-  {
    "id": "WID-SEC-2026-2819",
    "schwere": "hoch",
    "status": "update",
@@ -10070,14 +10894,6 @@
    "titel": "QT (Declarative module): Schwachstelle ermöglicht Denial of Service",
    "datum": "2026-12-01",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2736"
-  },
-  {
-   "id": "WID-SEC-2025-2166",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "OpenSSL und LibreSSL: Mehrere Schwachstellen",
-   "datum": "2026-12-01",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2166"
   },
   {
    "id": "WID-SEC-2025-2060",
@@ -10374,14 +11190,6 @@
    "titel": "vim: Schwachstelle ermöglicht Offenlegung von Informationen",
    "datum": "2026-11-30",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4754"
-  },
-  {
-   "id": "WID-SEC-2026-4745",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat JBoss Fuse: Mehrere Schwachstellen",
-   "datum": "2026-11-30",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4745"
   },
   {
    "id": "WID-SEC-2026-4716",
@@ -10704,14 +11512,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2242"
   },
   {
-   "id": "WID-SEC-2026-2199",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "PostgreSQL JDBC Driver: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
-   "datum": "2026-11-30",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2199"
-  },
-  {
    "id": "WID-SEC-2026-2172",
    "schwere": "mittel",
    "status": "update",
@@ -10926,14 +11726,6 @@
    "titel": "Logback: Schwachstelle ermöglicht Codeausführung",
    "datum": "2026-11-30",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2181"
-  },
-  {
-   "id": "WID-SEC-2025-1976",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-11-30",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1976"
   },
   {
    "id": "WID-SEC-2025-1830",
@@ -11152,14 +11944,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4835"
   },
   {
-   "id": "WID-SEC-2026-4833",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "Samba: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-11-27",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4833"
-  },
-  {
    "id": "WID-SEC-2026-4832",
    "schwere": "hoch",
    "status": "neu",
@@ -11368,22 +12152,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2585"
   },
   {
-   "id": "WID-SEC-2026-2545",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "binutils: Schwachstelle ermöglicht Denial of Service und Offenlegung",
-   "datum": "2026-11-27",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2545"
-  },
-  {
-   "id": "WID-SEC-2026-2313",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-11-27",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2313"
-  },
-  {
    "id": "WID-SEC-2026-2234",
    "schwere": "niedrig",
    "status": "update",
@@ -11416,14 +12184,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2004"
   },
   {
-   "id": "WID-SEC-2026-1217",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "binutils: Mehrere Schwachstellen",
-   "datum": "2026-11-27",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1217"
-  },
-  {
    "id": "WID-SEC-2026-1160",
    "schwere": "hoch",
    "status": "update",
@@ -11446,14 +12206,6 @@
    "titel": "NGINX und NGINX Plus: Mehrere Schwachstellen",
    "datum": "2026-11-27",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0860"
-  },
-  {
-   "id": "WID-SEC-2026-0827",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "binutils: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-11-27",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-0827"
   },
   {
    "id": "WID-SEC-2026-0309",
@@ -12824,14 +13576,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4747"
   },
   {
-   "id": "WID-SEC-2026-4746",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "PostgreSQL: Mehrere Schwachstellen",
-   "datum": "2026-11-24",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4746"
-  },
-  {
    "id": "WID-SEC-2026-4744",
    "schwere": "mittel",
    "status": "update",
@@ -13184,14 +13928,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4680"
   },
   {
-   "id": "WID-SEC-2026-4672",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Wireshark: Mehrere Schwachstellen",
-   "datum": "2026-11-23",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4672"
-  },
-  {
    "id": "WID-SEC-2026-4565",
    "schwere": "hoch",
    "status": "update",
@@ -13318,22 +14054,6 @@
    "titel": "Jolokia: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
    "datum": "2026-11-23",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3148"
-  },
-  {
-   "id": "WID-SEC-2026-2816",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (nodejs:24): Mehrere Schwachstellen",
-   "datum": "2026-11-23",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2816"
-  },
-  {
-   "id": "WID-SEC-2026-2725",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Red Hat Enterprise Linux (brace-expansion): Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-11-23",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2725"
   },
   {
    "id": "WID-SEC-2025-2268",
