@@ -3,10 +3,18 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-14T08:12:36+00:00",
+  "abgerufen_am": "2026-12-14T10:12:34+00:00",
   "anzahl": 1678
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5233",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "MLflow: Mehrere Schwachstellen ermöglichen Codeausführung",
+   "datum": "2026-12-14",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5233"
+  },
   {
    "id": "WID-SEC-2026-5237",
    "schwere": "hoch",
@@ -38,14 +46,6 @@
    "titel": "Bruno: Schwachstelle ermöglicht Offenlegung von Informationen",
    "datum": "2026-12-11",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5234"
-  },
-  {
-   "id": "WID-SEC-2026-5233",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "MLflow: Mehrere Schwachstellen ermöglichen Codeausführung",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5233"
   },
   {
    "id": "WID-SEC-2026-5232",
