@@ -77,6 +77,11 @@
               var dv = tage9.map(function (k) { return lv9[k][0]; }), wo = dv.map(function (v, i) { var o = i ? dv[i - 1] : v; return [o, v, Math.max(o, v), Math.min(o, v)]; });
               var k1 = kerzen(wo, function (w) { return "kz-" + stufeVon(w[1]); }, pick("Dreier-Pegel pro Tag seit dem 25.11.2026, alle 10 Bausteine", "Dreier Gauge per day since 25 Nov 2026, all 10 components"));
               box.appendChild(k1.sv);
+              // Zeitachse unter den Kerzen: erster Tag, Mitte, letzter Tag (echte Daten, kein Wertebereich).
+              var kd = function (t) { return datum(t).replace(/\s?\d{4}$/, "").replace(/\/$/, ""); }, ax = el("div", "kz-achse mono");
+              ax.setAttribute("aria-hidden", "true");
+              [tage9[0], tage9.length > 2 ? tage9[Math.floor((tage9.length - 1) / 2)] : "", tage9[tage9.length - 1]].forEach(function (t) { ax.appendChild(el("span", null, t ? kd(t) : "")); });
+              box.appendChild(ax);
               l9.appendChild(el("b", null, pick("Pegel pro Tag seit dem " + datum(tage9[0]) + ": " + k1.mn + " bis " + k1.mx, "Gauge per day since " + datum(tage9[0]) + ": " + k1.mn + " to " + k1.mx)));
               l9.appendChild(el("span", null, pick("gefüllt = Tag gestiegen, hohl = gesunken · Farbe = Stufe des Tages", "filled = day rose, hollow = fell · colour = level of the day")));
               l9.appendChild(el("span", null, pick("Der volle Pegel mit allen 10 Bausteinen wird erst seit dem 25.11.2026 gespeichert, früher gibt es für BSI Cyber Index und SANS Infocon keine Daten. Jeden Tag kommt eine Kerze dazu." + (hatJahr ? " Den Blick zurück zeigt „1 Jahr“, als Trend." : ""), "The full gauge with all 10 components has only been stored since 25 Nov 2026; there is no earlier data for BSI Cyber Index and SANS Infocon. One candle is added every day." + (hatJahr ? " “1 year” shows the look back, as a trend." : ""))));
