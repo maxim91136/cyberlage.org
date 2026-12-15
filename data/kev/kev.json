@@ -1,5 +1,5 @@
 {
-"meta": {"katalog_version": "2026.12.11", "veroeffentlicht_am": "2026-12-11T20:18:40.5654Z", "anzahl": 1826, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-15T16:12:48+00:00"},
+"meta": {"katalog_version": "2026.12.15", "veroeffentlicht_am": "2026-12-15T17:48:53.3599Z", "anzahl": 1828, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-15T18:12:34+00:00"},
 "eintraege": [
 {"cve": "CVE-2010-5326", "hersteller": "SAP", "produkt": "NetWeaver", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": false, "cwes": []},
 {"cve": "CVE-2012-0158", "hersteller": "Microsoft", "produkt": "MSCOMCTL.OCX", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": true, "cwes": ["CWE-94"]},
@@ -951,7 +951,7 @@
 {"cve": "CVE-2020-35730", "hersteller": "Roundcube", "produkt": "Roundcube Webmail", "hinzugefuegt": "2023-06-22", "frist": "2023-07-13", "ransomware_bekannt": false, "cwes": ["CWE-79"]},
 {"cve": "CVE-2021-44026", "hersteller": "Roundcube", "produkt": "Roundcube Webmail", "hinzugefuegt": "2023-06-22", "frist": "2023-07-13", "ransomware_bekannt": false, "cwes": ["CWE-89"]},
 {"cve": "CVE-2023-20887", "hersteller": "VMware", "produkt": "Aria Operations for Networks", "hinzugefuegt": "2023-06-22", "frist": "2023-07-13", "ransomware_bekannt": false, "cwes": ["CWE-77"]},
-{"cve": "CVE-2023-20867", "hersteller": "VMware", "produkt": "Tools", "hinzugefuegt": "2023-06-23", "frist": "2023-07-14", "ransomware_bekannt": false, "cwes": ["CWE-287"]},
+{"cve": "CVE-2023-20867", "hersteller": "VMware", "produkt": "Tools", "hinzugefuegt": "2023-06-23", "frist": "2023-07-14", "ransomware_bekannt": true, "cwes": ["CWE-287"]},
 {"cve": "CVE-2023-27992", "hersteller": "Zyxel", "produkt": "Multiple Network-Attached Storage (NAS) Devices", "hinzugefuegt": "2023-06-23", "frist": "2023-07-14", "ransomware_bekannt": false, "cwes": ["CWE-78"]},
 {"cve": "CVE-2023-32434", "hersteller": "Apple", "produkt": "Multiple Products", "hinzugefuegt": "2023-06-23", "frist": "2023-07-14", "ransomware_bekannt": false, "cwes": ["CWE-190"]},
 {"cve": "CVE-2023-32435", "hersteller": "Apple", "produkt": "Multiple Products", "hinzugefuegt": "2023-06-23", "frist": "2023-07-14", "ransomware_bekannt": false, "cwes": ["CWE-787"]},
@@ -1387,7 +1387,7 @@
 {"cve": "CVE-2025-2776", "hersteller": "SysAid", "produkt": "SysAid On-Prem", "hinzugefuegt": "2025-07-22", "frist": "2025-08-12", "ransomware_bekannt": false, "cwes": ["CWE-611"]},
 {"cve": "CVE-2025-49704", "hersteller": "Microsoft", "produkt": "SharePoint", "hinzugefuegt": "2025-07-22", "frist": "2025-07-23", "ransomware_bekannt": true, "cwes": ["CWE-94"]},
 {"cve": "CVE-2025-49706", "hersteller": "Microsoft", "produkt": "SharePoint", "hinzugefuegt": "2025-07-22", "frist": "2025-07-23", "ransomware_bekannt": true, "cwes": ["CWE-287"]},
-{"cve": "CVE-2025-54309", "hersteller": "CrushFTP", "produkt": "CrushFTP", "hinzugefuegt": "2025-07-22", "frist": "2025-08-12", "ransomware_bekannt": false, "cwes": ["CWE-420"]},
+{"cve": "CVE-2025-54309", "hersteller": "CrushFTP", "produkt": "CrushFTP", "hinzugefuegt": "2025-07-22", "frist": "2025-08-12", "ransomware_bekannt": true, "cwes": ["CWE-420"]},
 {"cve": "CVE-2025-6558", "hersteller": "Google", "produkt": "Chromium", "hinzugefuegt": "2025-07-22", "frist": "2025-08-12", "ransomware_bekannt": false, "cwes": ["CWE-20"]},
 {"cve": "CVE-2023-2533", "hersteller": "PaperCut", "produkt": "NG/MF", "hinzugefuegt": "2025-07-28", "frist": "2025-08-18", "ransomware_bekannt": false, "cwes": ["CWE-352"]},
 {"cve": "CVE-2025-20281", "hersteller": "Cisco", "produkt": "Identity Services Engine", "hinzugefuegt": "2025-07-28", "frist": "2025-08-18", "ransomware_bekannt": false, "cwes": ["CWE-74"]},
@@ -1826,6 +1826,8 @@
 {"cve": "CVE-2026-105519", "hersteller": "Microsoft", "produkt": "Windows", "hinzugefuegt": "2026-12-10", "frist": "2026-12-13", "ransomware_bekannt": false, "cwes": ["CWE-41"]},
 {"cve": "CVE-2026-136858", "hersteller": "JetBrains", "produkt": "TeamCity", "hinzugefuegt": "2026-12-10", "frist": "2026-12-13", "ransomware_bekannt": false, "cwes": ["CWE-639"]},
 {"cve": "CVE-2026-147577", "hersteller": "Fortinet", "produkt": "FortiAnalyzer and FortiManager", "hinzugefuegt": "2026-12-10", "frist": "2026-12-13", "ransomware_bekannt": false, "cwes": ["CWE-287"]},
-{"cve": "CVE-2026-140097", "hersteller": "Vite", "produkt": "Vite", "hinzugefuegt": "2026-12-11", "frist": "2026-12-14", "ransomware_bekannt": false, "cwes": ["CWE-116"]}
+{"cve": "CVE-2026-140097", "hersteller": "Vite", "produkt": "Vite", "hinzugefuegt": "2026-12-11", "frist": "2026-12-14", "ransomware_bekannt": false, "cwes": ["CWE-116"]},
+{"cve": "CVE-2026-123903", "hersteller": "Broadcom", "produkt": "VMware vCenter Server", "hinzugefuegt": "2026-12-15", "frist": "2026-12-18", "ransomware_bekannt": false, "cwes": ["CWE-287"]},
+{"cve": "CVE-2026-142119", "hersteller": "ONLYOFFICE", "produkt": "Workspace", "hinzugefuegt": "2026-12-15", "frist": "2026-12-18", "ransomware_bekannt": false, "cwes": ["CWE-345", "CWE-502"]}
 ]
 }

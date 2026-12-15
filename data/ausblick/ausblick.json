@@ -1,7 +1,7 @@
 {
-  "abgerufen_am": "2026-12-15T16:12:51+00:00",
+  "abgerufen_am": "2026-12-15T18:12:36+00:00",
   "fenster_tage": 14,
-  "geprueft": 11030,
+  "geprueft": 10953,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 5,
   "epss_datum": "2026-12-15",
@@ -62,7 +62,7 @@
       "perzentil": 0.94678,
       "veroeffentlicht": "2026-12-07",
       "cvss": 10.0,
-      "beschreibung": "A chain of vulnerabilities in TeamViewer Remote, Tensor and ONE clients could allow an unauthenticated attacker to achieve remote code execution (RCE).",
+      "beschreibung": "Multiple security weaknesses in affected TeamViewer Clients, including improper authentication validation and memory corruption vulnerabilities, could be exploited in co…",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125690"
     },
@@ -87,16 +87,6 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-116625"
     },
     {
-      "cve": "CVE-2026-142119",
-      "epss": 0.05861,
-      "perzentil": 0.93503,
-      "veroeffentlicht": "2026-12-07",
-      "cvss": 9.8,
-      "beschreibung": "ONLYOFFICE Workspace versions 12.8 and earlier running on Mono do not validate the integrity of ViewState data on the affected authentication page.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
-    },
-    {
       "cve": "CVE-2026-129244",
       "epss": 0.05621,
       "perzentil": 0.93262,
@@ -105,6 +95,16 @@
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129244"
+    },
+    {
+      "cve": "CVE-2026-100285",
+      "epss": 0.05613,
+      "perzentil": 0.9324,
+      "veroeffentlicht": "2026-12-10",
+      "cvss": 8.6,
+      "beschreibung": "Multiple OS command injection vulnerabilities in the USB backup page (/web/backups/usb_backup.php) of the Western Digital My Cloud OS 3 web interface allow a remote atta…",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-100285"
     }
   ],
   "kandidaten": [

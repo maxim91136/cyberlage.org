@@ -1,5 +1,5 @@
 {
- "abgerufen_am": "2026-12-15T16:16:13+00:00",
+ "abgerufen_am": "2026-12-15T18:15:29+00:00",
  "zeit_bis_kev": {
   "verlauf": [
    {
@@ -417,18 +417,18 @@
    },
    {
     "monat": "2026-12",
-    "n": 16,
-    "n_frisch": 16,
+    "n": 18,
+    "n_frisch": 18,
     "median_frisch": 1.0,
-    "anteil_30": 0.938
+    "anteil_30": 0.944
    }
   ],
   "jetzt": {
    "bis": "2026-12-15",
-   "n": 110,
-   "n_frisch": 98,
+   "n": 112,
+   "n_frisch": 100,
    "median_frisch": 5.0,
-   "anteil_30": 0.755
+   "anteil_30": 0.759
   },
   "vor_12_monaten": {
    "bis": "2025-12-15",
@@ -5950,18 +5950,18 @@
    {
     "stand": "2026-12-15",
     "wert": 5.0,
-    "n": 98
+    "n": 100
    }
   ]
  },
  "trefferquote": {
   "prognosen": 28,
-  "eingetreten": 0,
-  "offen": 28,
+  "eingetreten": 1,
+  "offen": 27,
   "reif": 0,
   "reif_eingetreten": 0,
   "quote_reif": null,
-  "median_tage_bis_eintritt": null,
+  "median_tage_bis_eintritt": 13,
   "seit": "2026-11-24",
   "schwelle": 0.1,
   "reif_nach_tagen": 30
@@ -5975,7 +5975,7 @@
  },
  "sans": {
   "status": "green",
-  "abgerufen_am": "2026-12-15T16:16:12+00:00"
+  "abgerufen_am": "2026-12-15T18:15:27+00:00"
  },
  "ncsc": {
   "advisories_30": 25,
