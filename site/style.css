@@ -1,3 +1,5 @@
+/* Doppeltipp vergrößert nicht, Zwei-Finger-Zoom bleibt */
+*{touch-action:manipulation}
 :root{--bg:#06090b;--panel:#0c1014;--line:#1d262e;--dash:#263340;--text:#dfe6ec;--dim:#8a99a6;--green:#6fe0a0;--amber:#e3b341;--warn:#ff8a7a;--bg2:#080c0f;--raster:#0d1317;--green2:#a6f0c4;--bg3:#05080a}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
