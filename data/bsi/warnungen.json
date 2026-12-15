@@ -3,10 +3,34 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-15T08:12:33+00:00",
-  "anzahl": 1775
+  "abgerufen_am": "2026-12-15T10:12:35+00:00",
+  "anzahl": 1776
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5246",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Apache CXF: Mehrere Schwachstellen",
+   "datum": "2026-12-15",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5246"
+  },
+  {
+   "id": "WID-SEC-2026-4861",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "vllm: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-15",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4861"
+  },
+  {
+   "id": "WID-SEC-2026-4606",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "ONLYOFFICE Docs: Mehrere Schwachstellen",
+   "datum": "2026-12-15",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4606"
+  },
   {
    "id": "WID-SEC-2026-5270",
    "schwere": "hoch",
@@ -198,14 +222,6 @@
    "titel": "Dell Secure Connect Gateway: Mehrere Schwachstellen",
    "datum": "2026-12-14",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5247"
-  },
-  {
-   "id": "WID-SEC-2026-5246",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "Apache CXF: Mehrere Schwachstellen",
-   "datum": "2026-12-14",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5246"
   },
   {
    "id": "WID-SEC-2026-5245",
@@ -11134,14 +11150,6 @@
    "titel": "Roundcube: Mehrere Schwachstellen",
    "datum": "2026-11-30",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4866"
-  },
-  {
-   "id": "WID-SEC-2026-4861",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "vllm: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-11-30",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4861"
   },
   {
    "id": "WID-SEC-2026-4859",
