@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2026-12-15T14:12:38+00:00",
+  "abgerufen_am": "2026-12-15T16:12:51+00:00",
   "fenster_tage": 14,
-  "geprueft": 10188,
+  "geprueft": 11030,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 6,
-  "epss_datum": "2026-12-14",
+  "hoch_wahrscheinlich": 5,
+  "epss_datum": "2026-12-15",
   "liste": [
     {
       "cve": "CVE-2026-145705",
-      "epss": 0.73983,
-      "perzentil": 0.99516,
+      "epss": 0.72903,
+      "perzentil": 0.99469,
       "veroeffentlicht": "2026-12-08",
       "cvss": 7.5,
       "beschreibung": "Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.",
@@ -19,7 +19,7 @@
     {
       "cve": "CVE-2026-125682",
       "epss": 0.23529,
-      "perzentil": 0.97927,
+      "perzentil": 0.9789,
       "veroeffentlicht": "2026-12-02",
       "cvss": 8.8,
       "beschreibung": "Zohocorp ManageEngine ADManager Plus version below 8043 was affected by an authenticated PowerShell command injection vulnerability in the GPO Management module, allowin…",
@@ -29,7 +29,7 @@
     {
       "cve": "CVE-2026-129245",
       "epss": 0.21634,
-      "perzentil": 0.97769,
+      "perzentil": 0.97727,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.2,
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
@@ -39,7 +39,7 @@
     {
       "cve": "CVE-2026-121827",
       "epss": 0.13015,
-      "perzentil": 0.96566,
+      "perzentil": 0.96503,
       "veroeffentlicht": "2026-12-04",
       "cvss": 9.8,
       "beschreibung": "ZohoCorp ManageEngine Applications Manager versions 182800 and below were affected by an remote command execution vulnerability in the management socket.",
@@ -49,7 +49,7 @@
     {
       "cve": "CVE-2026-130196",
       "epss": 0.10783,
-      "perzentil": 0.96084,
+      "perzentil": 0.96029,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.8,
       "beschreibung": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
@@ -57,19 +57,9 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130196"
     },
     {
-      "cve": "CVE-2026-151073",
-      "epss": 0.1015,
-      "perzentil": 0.95905,
-      "veroeffentlicht": "2026-12-13",
-      "cvss": 9.3,
-      "beschreibung": "D-Link DIR-820LW rev A1 firmware through 1.01ALB12 contains an os command injection vulnerability in the ncc2 mydlink dispatcher via the api_page parameter.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151073"
-    },
-    {
       "cve": "CVE-2026-125690",
       "epss": 0.0742,
-      "perzentil": 0.94743,
+      "perzentil": 0.94678,
       "veroeffentlicht": "2026-12-07",
       "cvss": 10.0,
       "beschreibung": "A chain of vulnerabilities in TeamViewer Remote, Tensor and ONE clients could allow an unauthenticated attacker to achieve remote code execution (RCE).",
@@ -79,7 +69,7 @@
     {
       "cve": "CVE-2026-105101",
       "epss": 0.069,
-      "perzentil": 0.94399,
+      "perzentil": 0.94335,
       "veroeffentlicht": "2026-12-04",
       "cvss": 8.8,
       "beschreibung": "An OS command injection vulnerability in the ping diagnostic function (InternetState.java) in Elinktek UZ801 4G LTE USB Dongle firmware UFI003S_V03_ZX_DD_250226 and earl…",
@@ -87,30 +77,40 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105101"
     },
     {
+      "cve": "CVE-2026-116625",
+      "epss": 0.0614,
+      "perzentil": 0.9375,
+      "veroeffentlicht": "2026-12-10",
+      "cvss": 9.8,
+      "beschreibung": "The LocateAndFilter plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 1.7.1 via the 'locate-anything-marker-symbol' param…",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-116625"
+    },
+    {
+      "cve": "CVE-2026-142119",
+      "epss": 0.05861,
+      "perzentil": 0.93503,
+      "veroeffentlicht": "2026-12-07",
+      "cvss": 9.8,
+      "beschreibung": "ONLYOFFICE Workspace versions 12.8 and earlier running on Mono do not validate the integrity of ViewState data on the affected authentication page.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
+    },
+    {
       "cve": "CVE-2026-129244",
       "epss": 0.05621,
-      "perzentil": 0.93326,
+      "perzentil": 0.93262,
       "veroeffentlicht": "2026-12-08",
       "cvss": 6.9,
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129244"
-    },
-    {
-      "cve": "CVE-2026-100285",
-      "epss": 0.05613,
-      "perzentil": 0.93304,
-      "veroeffentlicht": "2026-12-10",
-      "cvss": 8.6,
-      "beschreibung": "Multiple OS command injection vulnerabilities in the USB backup page (/web/backups/usb_backup.php) of the Western Digital My Cloud OS 3 web interface allow a remote atta…",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-100285"
     }
   ],
   "kandidaten": [
     {
       "cve": "CVE-2026-145705",
-      "epss": 0.73983,
+      "epss": 0.72903,
       "veroeffentlicht": "2026-12-08"
     },
     {
@@ -132,11 +132,6 @@
       "cve": "CVE-2026-130196",
       "epss": 0.10783,
       "veroeffentlicht": "2026-12-08"
-    },
-    {
-      "cve": "CVE-2026-151073",
-      "epss": 0.1015,
-      "veroeffentlicht": "2026-12-13"
     }
   ]
 }
