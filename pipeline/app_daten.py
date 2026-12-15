@@ -14,7 +14,7 @@ LAGE = WURZEL / "site" / "data" / "lage.json"
 PRIO = WURZEL / "data" / "patches" / "prioritaet.json"
 ZIEL = WURZEL / "site" / "data" / "app.json"
 FORMAT = 1
-VERLAUF_TAGE = 30
+VERLAUF_TAGE = 366  # ganzer gespeicherter Pegel seit 25.11.2026 (App-Kerzenchart wie die Seite)
 MAX_PATCHES = 5
 MAX_EREIGNISSE = 30
 
