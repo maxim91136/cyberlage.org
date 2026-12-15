@@ -3,10 +3,38 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-15T18:12:34+00:00",
-  "anzahl": 111
+  "abgerufen_am": "2026-12-15T20:12:36+00:00",
+  "anzahl": 113
  },
  "eintraege": [
+  {
+   "id": "EUVD-2026-146593",
+   "cve": [
+    "CVE-2026-142119"
+   ],
+   "hersteller": [
+    "ONLYOFFICE"
+   ],
+   "ausgenutzt_seit": "2026-12-15",
+   "veroeffentlicht": "2026-12-07",
+   "cvss": 9.8,
+   "epss": 1.26,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-146593"
+  },
+  {
+   "id": "EUVD-2026-136166",
+   "cve": [
+    "CVE-2026-123903"
+   ],
+   "hersteller": [
+    "VMware"
+   ],
+   "ausgenutzt_seit": "2026-12-15",
+   "veroeffentlicht": "2026-11-26",
+   "cvss": 9.8,
+   "epss": 20.71,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-136166"
+  },
   {
    "id": "EUVD-2026-153848",
    "cve": [
