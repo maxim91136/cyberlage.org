@@ -37,8 +37,11 @@ class AppDaten(unittest.TestCase):
         self.assertEqual((p["wert"], p["stufe"], p["name_en"], p["delta"]), (71, "hoch", "high", -2))
         self.assertEqual([t for t, _ in p["verlauf"]], ["2026-12-12", "2026-12-13", "2026-12-14"])
 
-    def test_patches_begrenzt(self):
-        self.assertEqual(len(self.d["patches"]), app_daten.MAX_PATCHES)
+    def test_patches_alle_mit_hersteller(self):
+        self.assertEqual(len(self.d["patches"]), min(8, app_daten.MAX_PATCHES))
+        self.assertEqual(app_daten.hersteller_aus_quelle("Cisco Security Advisories"), "Cisco")
+        self.assertEqual(app_daten.hersteller_aus_quelle("Rocky Linux Errata"), "Rocky Linux")
+        self.assertEqual(app_daten.hersteller_aus_quelle("Microsoft"), "Microsoft")
         self.assertEqual(len(self.d["patches"][0]["cves"]), 3)
 
     def test_ereignisse_feste_ids_und_arten(self):
@@ -70,3 +73,14 @@ class AppDaten(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CertAusWarnungsdatei(unittest.TestCase):
+    def test_kritische_der_letzten_30_tage_aus_voller_datei(self):
+        bsi = {"eintraege": [
+            {"id": "W-A", "schwere": "kritisch", "titel": "A", "datum": "2026-12-10", "link": "https://wid.cert-bund.de/a"},
+            {"id": "W-B", "schwere": "kritisch", "titel": "B", "datum": "2026-11-01", "link": "https://wid.cert-bund.de/b"},
+            {"id": "W-C", "schwere": "hoch", "titel": "C", "datum": "2026-12-13", "link": "https://wid.cert-bund.de/c"},
+        ]}
+        ids = [e["id"] for e in app_daten.baue(LAGE, PRIO, bsi)["ereignisse"] if e["art"] == "cert_kritisch"]
+        self.assertEqual(ids, ["cert-W-A"])

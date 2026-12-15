@@ -7,16 +7,19 @@ Feste IDs, damit ein Empfänger jedes Ereignis nur einmal meldet. Keine Daten ü
 """
 import json
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
 LAGE = WURZEL / "site" / "data" / "lage.json"
 PRIO = WURZEL / "data" / "patches" / "prioritaet.json"
+BSI = WURZEL / "data" / "bsi" / "warnungen.json"
+CERT_TAGE = 30
 ZIEL = WURZEL / "site" / "data" / "app.json"
 FORMAT = 1
 VERLAUF_TAGE = 366  # ganzer gespeicherter Pegel seit 25.11.2026 (App-Kerzenchart wie die Seite)
-MAX_PATCHES = 5
-MAX_EREIGNISSE = 30
+MAX_PATCHES = 40  # ganze Patch-Reihenfolge (App zeigt sie gefiltert nach Herstellern)
+MAX_EREIGNISSE = 120  # alle Ereignisse des Fensters, sonst fallen CERT-Bund-Warnungen heraus
 
 
 def lese(pfad, vorgabe):
@@ -58,13 +61,24 @@ def pegel_teil(lage):
     }
 
 
+def hersteller_aus_quelle(quelle):
+    """„Cisco Security Advisories“ → „Cisco“: Herstellername für die Auswahl in der App."""
+    q = str(quelle or "").strip()
+    for wort in (" Security", " PSIRT", " Errata", " Advisories", " Notices", " Updates"):
+        if wort in q:
+            q = q.split(wort)[0]
+    return q.strip() or None
+
+
 def patches_teil(prio):
     liste = []
     for x in (prio.get("liste") or [])[:MAX_PATCHES]:
         liste.append({
             "stufe": x.get("stufe"),
             "quelle": x.get("quelle"),
+            "hersteller": hersteller_aus_quelle(x.get("quelle")),
             "titel": x.get("titel"),
+            "cvss": x.get("cvss_max"),
             "cves": (x.get("cves") or [])[:3],
             "patch": x.get("patch"),
             "text": x.get("patch_text"),
@@ -77,7 +91,20 @@ def patches_teil(prio):
     return liste
 
 
-def ereignisse_teil(lage):
+def cert_kritisch(lage, bsi):
+    """Kritische CERT-Bund-Warnungen der letzten CERT_TAGE Tage. Aus der vollen Warnungsdatei, denn die Liste in
+    lage.json ist auf 40 Einträge gekürzt und enthält sonst fast nur „hoch“ vom selben Tag."""
+    eintraege = (bsi or {}).get("eintraege")
+    if not isinstance(eintraege, list):
+        return [c for c in ((lage.get("cert_bund") or {}).get("liste") or []) if c.get("schwere") == "kritisch"]
+    try:
+        von = (date.fromisoformat(str(lage.get("stand"))[:10]) - timedelta(days=CERT_TAGE)).isoformat()
+    except ValueError:
+        von = ""
+    return [e for e in eintraege if e.get("schwere") == "kritisch" and str(e.get("datum") or "") > von]
+
+
+def ereignisse_teil(lage, bsi=None):
     liste = []
     for k in lage.get("neu") or []:
         liste.append({
@@ -90,9 +117,7 @@ def ereignisse_teil(lage):
             "link": https(k.get("link")),
             "quelle": "CISA KEV",
         })
-    for c in (lage.get("cert_bund") or {}).get("liste") or []:
-        if c.get("schwere") != "kritisch":
-            continue
+    for c in cert_kritisch(lage, bsi):
         liste.append({
             "id": "cert-" + str(c.get("id")),
             "art": "cert_kritisch",
@@ -131,7 +156,7 @@ def angreifer_teil(lage):
     return teil
 
 
-def baue(lage, prio):
+def baue(lage, prio, bsi=None):
     kev = lage.get("kev") or {}
     cert = lage.get("cert_bund") or {}
     return {
@@ -145,7 +170,7 @@ def baue(lage, prio):
         },
         "angreifer": angreifer_teil(lage),
         "patches": patches_teil(prio),
-        "ereignisse": ereignisse_teil(lage),
+        "ereignisse": ereignisse_teil(lage, bsi),
         "hinweis": "Regelbasiertes Lagebild aus offenen Quellen, Regeln: https://cyberlage.org/RULES.md. Kein Ersatz für Warnungen des BSI oder eines CERT.",
         "hinweis_en": "Rule-based picture from open sources, rules: https://cyberlage.org/RULES.md. No substitute for warnings from the BSI or a CERT.",
     }
@@ -156,7 +181,7 @@ def main():
     if not lage:
         print("app_daten: lage.json fehlt, nichts geschrieben")
         return 1
-    daten = baue(lage, lese(PRIO, {}))
+    daten = baue(lage, lese(PRIO, {}), lese(BSI, None))
     text = json.dumps(daten, ensure_ascii=False, separators=(",", ":"))
     ZIEL.write_text(text + "\n", encoding="utf-8")
     print(f"app_daten: {ZIEL.relative_to(WURZEL)} ({len(text)} Byte)")
