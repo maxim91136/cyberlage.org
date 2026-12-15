@@ -3,10 +3,42 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-15T10:12:35+00:00",
-  "anzahl": 1776
+  "abgerufen_am": "2026-12-15T11:29:24+00:00",
+  "anzahl": 1777
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5271",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Apple iOS, iPadOS, macOS und Safari: Mehrere Schwachstellen",
+   "datum": "2026-12-15",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5271"
+  },
+  {
+   "id": "WID-SEC-2026-5258",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Red Hat Enterprise Linux (libdbus): Schwachstelle ermöglicht Privilegieneskalation",
+   "datum": "2026-12-15",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5258"
+  },
+  {
+   "id": "WID-SEC-2026-5257",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "ImageMagick: Mehrere Schwachstellen",
+   "datum": "2026-12-15",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5257"
+  },
+  {
+   "id": "WID-SEC-2026-5249",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "phpMyAdmin: Schwachstelle ermöglicht Cross-Site Scripting",
+   "datum": "2026-12-15",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5249"
+  },
   {
    "id": "WID-SEC-2026-5246",
    "schwere": "mittel",
@@ -128,22 +160,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5259"
   },
   {
-   "id": "WID-SEC-2026-5258",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Red Hat Enterprise Linux (libdbus): Schwachstelle ermöglicht Privilegieneskalation",
-   "datum": "2026-12-14",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5258"
-  },
-  {
-   "id": "WID-SEC-2026-5257",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "ImageMagick: Mehrere Schwachstellen",
-   "datum": "2026-12-14",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5257"
-  },
-  {
    "id": "WID-SEC-2026-5256",
    "schwere": "hoch",
    "status": "neu",
@@ -198,14 +214,6 @@
    "titel": "GNU libc: Schwachstelle ermöglicht Denial of Service",
    "datum": "2026-12-14",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5250"
-  },
-  {
-   "id": "WID-SEC-2026-5249",
-   "schwere": "niedrig",
-   "status": "neu",
-   "titel": "phpMyAdmin: Schwachstelle ermöglicht Cross-Site Scripting",
-   "datum": "2026-12-14",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5249"
   },
   {
    "id": "WID-SEC-2026-5248",
