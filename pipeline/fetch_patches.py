@@ -525,6 +525,7 @@ LIFE_PRODUKTE = (
     ("ubuntu", "Ubuntu", "os", False), ("debian", "Debian", "os", False), ("rhel", "Red Hat Enterprise Linux", "os", False),
     ("sles", "SUSE Linux Enterprise Server", "os", False), ("almalinux", "AlmaLinux", "os", False), ("rocky-linux", "Rocky Linux", "os", False),
     ("amazon-linux", "Amazon Linux", "os", False), ("macos", "Apple macOS", "os", False),
+    ("ios", "Apple iOS", "os", False), ("ipados", "Apple iPadOS", "os", False),
     ("cisco-ios-xe", "Cisco IOS XE", "netz", False), ("fortios", "Fortinet FortiOS", "netz", False), ("panos", "Palo Alto PAN-OS", "netz", False),
     ("firefox", "Mozilla Firefox ESR", "browser", True),
     ("citrix-vad", "Citrix Virtual Apps and Desktops", "virt", False), ("esxi", "VMware ESXi", "virt", False),
@@ -1044,6 +1045,37 @@ def parse_apple(html_text):
     return list({i["id"]: i for i in out}.values())
 
 
+APPLE_AUSGENUTZT = re.compile(r"\b(?:may have been|might have been|has been|have been|was|were)\s+(?:actively\s+)?exploited\b", re.I)
+APPLE_DETAIL_MAX = 25  # höchstens so viele Detailseiten je Lauf (nur Meldungen der letzten 30 Tage)
+
+
+def parse_apple_detail(html_text):
+    """Detailseite einer Apple-Meldung („About the security content of …“): alle genannten CVEs und die CVEs der Einträge,
+    zu denen Apple schreibt, die Lücke sei (möglicherweise) ausgenutzt worden („Apple is aware of a report that this issue
+    may have been exploited …“). Ein Eintrag reicht von „Impact:“ bis zum nächsten „Impact:“; der Abschnitt
+    „Additional recognition“ zählt nicht. Keine Texte, nur Kennungen."""
+    text = re.sub(r"<(script|style)\b.*?</\1>", " ", html_text, flags=re.S | re.I)
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text)))
+    text = re.split(r"Additional recognition", text, maxsplit=1)[0]
+    cves = set(CVE_RE.findall(text))
+    aus = set()
+    for teil in re.split(r"\bImpact:", text)[1:]:
+        if APPLE_AUSGENUTZT.search(teil):
+            aus.update(CVE_RE.findall(teil))
+    return sorted(cves), sorted(aus)
+
+
+def _apple_details(items, heute, lade):
+    """CVEs und gemeldete Ausnutzung aus den Detailseiten der Meldungen der letzten 30 Tage; Fehler je Seite lassen die Meldung ohne CVEs."""
+    offen = [i for i in items if 0 <= (heute - i["datum"]).days < FENSTER and i["link"].startswith("https://support.apple.com/") and i["link"].rstrip("/") != APPLE_URL]
+    for i in sorted(offen, key=lambda i: i["datum"], reverse=True)[:APPLE_DETAIL_MAX]:
+        try:
+            i["cves"], i["ausgenutzt"] = parse_apple_detail(lade(i["link"]).decode("utf-8", "replace"))
+        except Exception:
+            continue
+    return items
+
+
 def _mehrere(urls, parse, lade, name):
     """Mehrere Feeds derselben Quelle: was erreichbar ist, zählt; doppelte Kennungen nur einmal."""
     alle, fehler = {}, []
@@ -1068,7 +1100,10 @@ def verdichte_quelle(items, heute, kev=()):
     kev = set(kev)
     mit_kev = [dict(id=i["id"], datum=i["datum"].isoformat(), titel=i["titel"][:140], link=i["link"], cves_kev=sorted(set(i["cves"]) & kev)[:6])
                for i in sorted(inner, key=lambda i: (i["datum"], i["id"]), reverse=True) if set(i["cves"]) & kev]
-    return {"im_kev_30": len(mit_kev), "im_kev_meldungen": mit_kev[:8], "neu_7": len(sieben), "neu_30": len(inner), "kritisch_30": len([i for i in inner if i["schwere"] == "kritisch"]) if mit_sev else None,
+    # vom Hersteller als ausgenutzt gemeldet (bisher nur Apple, aus den Detailseiten)
+    mit_aus = [dict(id=i["id"], datum=i["datum"].isoformat(), titel=i["titel"][:140], link=i["link"], cves_aus=sorted(i["ausgenutzt"])[:6])
+               for i in sorted(inner, key=lambda i: (i["datum"], i["id"]), reverse=True) if i.get("ausgenutzt")]
+    return {"im_kev_30": len(mit_kev), "im_kev_meldungen": mit_kev[:12], "ausgenutzt_30": len(mit_aus), "ausgenutzt_meldungen": mit_aus[:12], "neu_7": len(sieben), "neu_30": len(inner), "kritisch_30": len([i for i in inner if i["schwere"] == "kritisch"]) if mit_sev else None,
             "hoch_30": len([i for i in inner if i["schwere"] == "hoch"]) if mit_sev else None, "cves_30": len(cves),
             "schwere_bekannt": bool(mit_sev),
             "letzte": [{"id": i["id"], "datum": i["datum"].isoformat(), "titel": i["titel"][:140], "link": i["link"], "schwere": i["schwere"]} for i in letzte]}
@@ -1088,7 +1123,7 @@ QUELLEN = [
     {"id": "paloalto", "bereich": "netzwerk", "name": "Palo Alto Networks Security Advisories", "typ": "hersteller", "url": "https://security.paloaltonetworks.com/", "lizenz": "Öffentlicher Feed des Herstellers, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "vmware", "bereich": "virtualisierung", "name": "VMware Security Advisories (Broadcom)", "typ": "hersteller", "url": "https://support.broadcom.com/web/ecx/security-advisory?segment=VC", "lizenz": "Öffentliche Abfrage des Herstellers (von Broadcom dokumentiert, ohne Anmeldung), Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Kennung, Titel, Datum, Schweregrad, Link"},
     {"id": "ivanti", "bereich": "fernwartung", "name": "Ivanti Security Advisories", "typ": "hersteller", "url": "https://www.ivanti.com/blog/topics/security-advisory", "lizenz": "Öffentlicher Feed des Herstellers, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Titel, Datum, Link"},
-    {"id": "apple", "bereich": "arbeitsplatz", "name": "Apple Security Releases", "typ": "hersteller", "url": "https://support.apple.com/en-us/100100", "lizenz": "Öffentliche Übersichtsseite, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Name, Datum, Link"},
+    {"id": "apple", "bereich": "arbeitsplatz", "name": "Apple Security Releases", "typ": "hersteller", "url": "https://support.apple.com/en-us/100100", "lizenz": "Öffentliche Übersichts- und Detailseiten, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Name, Datum, CVE-Kennungen, Link"},
     {"id": "chrome", "bereich": "arbeitsplatz", "name": "Chrome Releases (Stable, Extended Stable)", "typ": "hersteller", "url": "https://chromereleases.googleblog.com/", "lizenz": "Öffentlicher Atom-Feed des Herstellers, nur Versionsnummer, Kanal, Datum und Verweis"},
     {"id": "mozilla", "bereich": "arbeitsplatz", "name": "Mozilla Security Advisories (Firefox, Thunderbird)", "typ": "hersteller", "url": "https://www.mozilla.org/en-US/security/advisories/", "lizenz": "Öffentliche Übersichtsseite (Inhalte unter CC BY-SA); nur Zählung, Kennung, Titel, Datum, Link"},
 ]
@@ -1205,7 +1240,7 @@ def hole_quelle(qid, heute, lade=lade_roh):
     if qid == "mozilla":
         return parse_mozilla(lade(MOZILLA_URL).decode("utf-8", "replace"))
     if qid == "apple":
-        return parse_apple(lade(APPLE_URL).decode("utf-8", "replace"))
+        return _apple_details(parse_apple(lade(APPLE_URL).decode("utf-8", "replace")), heute, lade)
     raise QuellFehler("unbekannte Quelle " + qid)
 
 
@@ -1349,12 +1384,54 @@ def _ms_kandidaten(ms_monate, kev, epss, heute, gesehen, kand, ohne):
                          "link": "https://msrc.microsoft.com/update-guide/vulnerability/" + k["cve"]})
 
 
+def _apple_kandidaten(q, heute, gesehen, kand):
+    """Apple: alle Meldungen eines Tages (iOS, macOS, Safari …) schließen meist dieselben Lücken und werden zu einem Eintrag
+    zusammengefasst. Stufe 1, wenn eine Lücke im CISA-KEV steht, sonst Stufe 2, wenn Apple sie als ausgenutzt meldet."""
+    tage = {}
+    for art, feld in (("kev", "cves_kev"), ("aus", "cves_aus")):
+        for x in q.get("im_kev_meldungen" if art == "kev" else "ausgenutzt_meldungen", []):
+            try:
+                alter = (heute - datetime.fromisoformat(x["datum"]).date()).days
+            except (TypeError, ValueError):
+                continue
+            if alter > ZEIT_HERSTELLER_TAGE or alter < 0:
+                continue
+            t = tage.setdefault(x["datum"], {"kev": [], "aus": [], "namen": [], "links": []})
+            t[art] += [c for c in x.get(feld, []) if c not in t[art]]
+            if x["titel"] not in t["namen"]:
+                t["namen"].append(x["titel"])
+                t["links"].append(x["link"])
+    for datum, t in sorted(tage.items(), reverse=True):
+        kev_neu = [c for c in t["kev"] if c not in gesehen]
+        aus_neu = [c for c in t["aus"] if c not in gesehen and c not in t["kev"]]
+        if not kev_neu and not aus_neu:
+            continue
+        gesehen.update(kev_neu + aus_neu)
+        namen = sorted(t["namen"])
+        liste = ", ".join(namen[:6]) + (" und %d weitere" % (len(namen) - 6) if len(namen) > 6 else "")
+        liste_en = ", ".join(namen[:6]) + (" and %d more" % (len(namen) - 6) if len(namen) > 6 else "")
+        if kev_neu:
+            n = len(kev_neu)
+            g = "Schließt 1 Lücke aus dem CISA-KEV: nachweislich angegriffen." if n == 1 else "Schließt %d Lücken aus dem CISA-KEV: nachweislich angegriffen." % n
+            ge = "Closes 1 flaw from the CISA KEV: proven to be attacked." if n == 1 else "Closes %d flaws from the CISA KEV: proven to be attacked." % n
+        else:
+            n = len(aus_neu)
+            g = "Apple meldet, dass die Lücke ausgenutzt worden sein könnte." if n == 1 else "Apple meldet für %d Lücken, dass sie ausgenutzt worden sein könnten." % n
+            ge = "Apple reports that the flaw may have been exploited." if n == 1 else "Apple reports that %d flaws may have been exploited." % n
+        kand.append({"stufe": 1 if kev_neu else 2, "epss": None, "quelle": q["name"], "titel": "Apple-Updates: " + liste, "cves": kev_neu + aus_neu,
+                     "grund": g, "grund_en": ge, "patch": "ja", "patch_text": "Updates liegen vor: " + liste, "patch_text_en": "Updates available: " + liste_en,
+                     "betrifft": q["name"], "datum": datum, "link": t["links"][0] if len(t["links"]) == 1 else APPLE_URL})
+
+
 def _hersteller_kandidaten(hersteller, heute, gesehen, kand):
-    """Meldungen der Hersteller: KEV-Schließungen (Stufe 1) und kritische Hersteller-Meldungen (Stufe 4)."""
+    """Meldungen der Hersteller: KEV-Schließungen (Stufe 1), vom Hersteller als ausgenutzt gemeldet (Stufe 2, bisher Apple)
+    und kritische Hersteller-Meldungen (Stufe 4)."""
     for q in (hersteller or {}).get("quellen", {}).values():
         if q.get("status") != "ok":
             continue
-        for x in q.get("im_kev_meldungen", []):
+        if q.get("id") == "apple":
+            _apple_kandidaten(q, heute, gesehen, kand)
+        for x in ([] if q.get("id") == "apple" else q.get("im_kev_meldungen", [])):
             try:
                 tage = (heute - datetime.fromisoformat(x["datum"]).date()).days
             except (TypeError, ValueError):
@@ -1463,7 +1540,7 @@ def main():
         kev = set(kev_cves())
         monate = list((ms.get("monate") or {}).values())
         kand = [k["cve"] for m in monate[-2:] for k in m.get("kandidaten", [])]
-        epss = hole_epss(kand + [c for q in (hs.get("quellen") or {}).values() for x in q.get("im_kev_meldungen", []) for c in x.get("cves_kev", [])])
+        epss = hole_epss(kand + [c for q in (hs.get("quellen") or {}).values() for x in q.get("im_kev_meldungen", []) + q.get("ausgenutzt_meldungen", []) for c in x.get("cves_kev", []) + x.get("cves_aus", [])])
         vorab = priorisiere(monate, hs, kev, epss, jetzt.date())
         cache = lese_datei(CVSS_DATEI) or {}
         brauch = [c for k in vorab["liste"] if k.get("cvss_max") is None for c in k["cves"][:3]]
