@@ -3,10 +3,24 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-16T10:12:47+00:00",
-  "anzahl": 113
+  "abgerufen_am": "2026-12-16T12:12:33+00:00",
+  "anzahl": 115
  },
  "eintraege": [
+  {
+   "id": "EUVD-2026-155651",
+   "cve": [
+    "CVE-2026-107105"
+   ],
+   "hersteller": [
+    "Trellix"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2026-12-14",
+   "cvss": 9.2,
+   "epss": 0.54,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-155651"
+  },
   {
    "id": "EUVD-2026-146593",
    "cve": [
@@ -441,6 +455,20 @@
    "cvss": 8.8,
    "epss": 22.06,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2023-29802"
+  },
+  {
+   "id": "EUVD-2026-136173",
+   "cve": [
+    "CVE-2026-123910"
+   ],
+   "hersteller": [
+    "VMware"
+   ],
+   "ausgenutzt_seit": "2026-11-24",
+   "veroeffentlicht": "2026-11-26",
+   "cvss": 9.8,
+   "epss": 1.41,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-136173"
   },
   {
    "id": "EUVD-2026-135952",
