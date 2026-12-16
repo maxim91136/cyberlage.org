@@ -3,8 +3,8 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-16T20:12:34+00:00",
-  "anzahl": 134
+  "abgerufen_am": "2026-12-16T22:12:35+00:00",
+  "anzahl": 135
  },
  "eintraege": [
   {
@@ -48,6 +48,20 @@
    "cvss": 9.8,
    "epss": 2.47,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-152097"
+  },
+  {
+   "id": "EUVD-2026-148868",
+   "cve": [
+    "CVE-2026-145705"
+   ],
+   "hersteller": [
+    "Microsoft"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2026-12-08",
+   "cvss": 7.5,
+   "epss": 72.9,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-148868"
   },
   {
    "id": "EUVD-2026-120700",
