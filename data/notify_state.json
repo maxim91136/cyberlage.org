@@ -1831,6 +1831,10 @@
    "CVE-2026-142119"
   ],
   "bsi": [
+   "WID-SEC-2026-5347",
+   "WID-SEC-2026-5346",
+   "WID-SEC-2026-5345",
+   "WID-SEC-2026-5344",
    "WID-SEC-2026-5343",
    "WID-SEC-2026-5342",
    "WID-SEC-2026-5341",
@@ -1877,7 +1881,10 @@
    "WID-SEC-2026-5290",
    "WID-SEC-2026-5282",
    "WID-SEC-2026-5264",
+   "WID-SEC-2026-5261",
    "WID-SEC-2026-5258",
+   "WID-SEC-2026-5255",
+   "WID-SEC-2026-5254",
    "WID-SEC-2026-5235",
    "WID-SEC-2026-5228",
    "WID-SEC-2026-5227",
@@ -1953,6 +1960,7 @@
    "WID-SEC-2026-4443",
    "WID-SEC-2026-4435",
    "WID-SEC-2026-4424",
+   "WID-SEC-2026-4420",
    "WID-SEC-2026-4324",
    "WID-SEC-2026-4307",
    "WID-SEC-2026-4305",
@@ -2291,11 +2299,8 @@
    "WID-SEC-2026-5265",
    "WID-SEC-2026-5263",
    "WID-SEC-2026-5262",
-   "WID-SEC-2026-5261",
    "WID-SEC-2026-5259",
    "WID-SEC-2026-5256",
-   "WID-SEC-2026-5255",
-   "WID-SEC-2026-5254",
    "WID-SEC-2026-5253",
    "WID-SEC-2026-5252",
    "WID-SEC-2026-5251",
@@ -3868,7 +3873,9 @@
  "zusammenfassung": "2026-12-16",
  "offen": {
   "kev": [],
-  "bsi": [],
+  "bsi": [
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4420\">SAP Patch Day November 2026: Mehrere Schwachstellen</a>"
+  ],
   "eu": [
    "• Trellix – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-155651\">CVE-2026-107105</a>",
    "• VMware – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-136173\">CVE-2026-123910</a>"

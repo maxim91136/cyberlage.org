@@ -3,10 +3,42 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-16T12:12:33+00:00",
-  "anzahl": 1914
+  "abgerufen_am": "2026-12-16T14:12:49+00:00",
+  "anzahl": 1919
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5347",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Apache Wicket: Mehrere Schwachstellen",
+   "datum": "2026-12-16",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5347"
+  },
+  {
+   "id": "WID-SEC-2026-5346",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Argo CD: Mehrere Schwachstellen",
+   "datum": "2026-12-16",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5346"
+  },
+  {
+   "id": "WID-SEC-2026-5345",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "MLflow: Mehrere Schwachstellen",
+   "datum": "2026-12-16",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5345"
+  },
+  {
+   "id": "WID-SEC-2026-5344",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Froxlor: Mehrere Schwachstellen",
+   "datum": "2026-12-16",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5344"
+  },
   {
    "id": "WID-SEC-2026-5343",
    "schwere": "mittel",
@@ -376,12 +408,36 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5264"
   },
   {
+   "id": "WID-SEC-2026-5261",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Google Cloud Platform: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-16",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5261"
+  },
+  {
    "id": "WID-SEC-2026-5258",
    "schwere": "hoch",
    "status": "update",
    "titel": "Red Hat Enterprise Linux (libdbus): Schwachstelle ermöglicht Privilegieneskalation",
    "datum": "2026-12-16",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5258"
+  },
+  {
+   "id": "WID-SEC-2026-5255",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Xen: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-16",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5255"
+  },
+  {
+   "id": "WID-SEC-2026-5254",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Microsoft AutoUpdate (MAU): Schwachstelle ermöglicht Privilegieneskalation",
+   "datum": "2026-12-16",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5254"
   },
   {
    "id": "WID-SEC-2026-5235",
@@ -982,6 +1038,14 @@
    "titel": "Ghostscript: Schwachstelle ermöglicht Codeausführung",
    "datum": "2026-12-16",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4424"
+  },
+  {
+   "id": "WID-SEC-2026-4420",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "SAP Patch Day November 2026: Mehrere Schwachstellen",
+   "datum": "2026-12-16",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4420"
   },
   {
    "id": "WID-SEC-2026-4324",
@@ -3688,14 +3752,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5262"
   },
   {
-   "id": "WID-SEC-2026-5261",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "Google Cloud Platform: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
-   "datum": "2026-12-14",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5261"
-  },
-  {
    "id": "WID-SEC-2026-5259",
    "schwere": "mittel",
    "status": "neu",
@@ -3710,22 +3766,6 @@
    "titel": "GStreamer: Mehrere Schwachstellen",
    "datum": "2026-12-14",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5256"
-  },
-  {
-   "id": "WID-SEC-2026-5255",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "Xen: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-14",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5255"
-  },
-  {
-   "id": "WID-SEC-2026-5254",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "Microsoft AutoUpdate (MAU): Schwachstelle ermöglicht Privilegieneskalation",
-   "datum": "2026-12-14",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5254"
   },
   {
    "id": "WID-SEC-2026-5253",
