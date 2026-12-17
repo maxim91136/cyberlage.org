@@ -3,7 +3,7 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-17T11:16:58+00:00",
+  "abgerufen_am": "2026-12-17T11:46:12+00:00",
   "anzahl": 1933
  },
  "eintraege": [
@@ -38,6 +38,14 @@
    "titel": "MediaWiki: Mehrere Schwachstellen",
    "datum": "2026-12-17",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5337"
+  },
+  {
+   "id": "WID-SEC-2026-5306",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "TeamViewer: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5306"
   },
   {
    "id": "WID-SEC-2026-5271",
@@ -486,14 +494,6 @@
    "titel": "xwiki: Mehrere Schwachstellen ermöglichen Codeausführung",
    "datum": "2026-12-16",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5307"
-  },
-  {
-   "id": "WID-SEC-2026-5306",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "TeamViewer: Mehrere Schwachstellen",
-   "datum": "2026-12-16",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5306"
   },
   {
    "id": "WID-SEC-2026-5305",
