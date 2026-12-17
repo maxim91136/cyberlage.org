@@ -3,8 +3,8 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-17T10:12:48+00:00",
-  "anzahl": 1932
+  "abgerufen_am": "2026-12-17T11:16:58+00:00",
+  "anzahl": 1933
  },
  "eintraege": [
   {
@@ -54,6 +54,30 @@
    "titel": "GNU Emacs: Schwachstelle ermöglicht Codeausführung",
    "datum": "2026-12-17",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5267"
+  },
+  {
+   "id": "WID-SEC-2026-5183",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Fortinet Produkte: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5183"
+  },
+  {
+   "id": "WID-SEC-2026-5093",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Microsoft Windows: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5093"
+  },
+  {
+   "id": "WID-SEC-2026-1532",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "F5 BIG-IP Produkte: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1532"
   },
   {
    "id": "WID-SEC-2025-2011",
@@ -5248,14 +5272,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5121"
   },
   {
-   "id": "WID-SEC-2026-5093",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Microsoft Windows: Mehrere Schwachstellen",
-   "datum": "2026-12-11",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5093"
-  },
-  {
    "id": "WID-SEC-2026-5029",
    "schwere": "mittel",
    "status": "update",
@@ -6158,14 +6174,6 @@
    "titel": "xwiki: Schwachstelle ermöglicht Codeausführung",
    "datum": "2026-12-10",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5184"
-  },
-  {
-   "id": "WID-SEC-2026-5183",
-   "schwere": "kritisch",
-   "status": "neu",
-   "titel": "Fortinet Produkte: Mehrere Schwachstellen",
-   "datum": "2026-12-10",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5183"
   },
   {
    "id": "WID-SEC-2026-5182",

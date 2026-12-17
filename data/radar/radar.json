@@ -1,5 +1,5 @@
 {
- "abgerufen_am": "2026-12-17T10:15:55+00:00",
+ "abgerufen_am": "2026-12-17T11:25:19+00:00",
  "zeit_bis_kev": {
   "verlauf": [
    {
@@ -5975,12 +5975,9 @@
  },
  "sans": {
   "status": "green",
-  "abgerufen_am": "2026-12-17T10:15:53+00:00"
+  "abgerufen_am": "2026-12-17T11:25:19+00:00"
  },
- "ncsc": {
-  "advisories_30": 25,
-  "hoch_hoch_30": 0
- },
+ "ncsc": null,
  "einschaetzungen": [
   {
    "name": "BSI Cyber Index 2026",
