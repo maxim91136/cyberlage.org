@@ -3,8 +3,8 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-16T22:12:35+00:00",
-  "anzahl": 135
+  "abgerufen_am": "2026-12-17T00:07:48+00:00",
+  "anzahl": 132
  },
  "eintraege": [
   {
@@ -1855,48 +1855,6 @@
    "cvss": 8.6,
    "epss": 47.37,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-60473"
-  },
-  {
-   "id": "EUVD-2026-54216",
-   "cve": [
-    "CVE-2026-65400"
-   ],
-   "hersteller": [
-    "Apple"
-   ],
-   "ausgenutzt_seit": "2026-08-18",
-   "veroeffentlicht": "2026-08-06",
-   "cvss": 9.8,
-   "epss": 18.06,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-54216"
-  },
-  {
-   "id": "EUVD-2026-44211",
-   "cve": [
-    "CVE-2026-55040"
-   ],
-   "hersteller": [
-    "Microsoft"
-   ],
-   "ausgenutzt_seit": "2026-08-18",
-   "veroeffentlicht": "2026-07-14",
-   "cvss": 9.1,
-   "epss": 69.54,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-44211"
-  },
-  {
-   "id": "EUVD-2026-22641",
-   "cve": [
-    "CVE-2026-33824"
-   ],
-   "hersteller": [
-    "Microsoft"
-   ],
-   "ausgenutzt_seit": "2026-08-18",
-   "veroeffentlicht": "2026-04-14",
-   "cvss": 9.8,
-   "epss": 78.25,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-22641"
   }
  ]
 }
