@@ -3,17 +3,153 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-17T08:12:36+00:00",
-  "anzahl": 1919
+  "abgerufen_am": "2026-12-17T10:12:48+00:00",
+  "anzahl": 1932
  },
  "eintraege": [
   {
+   "id": "WID-SEC-2026-5349",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Zyxel Firewall: Schwachstelle ermöglicht Privilegieneskalation",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5349"
+  },
+  {
+   "id": "WID-SEC-2026-5348",
+   "schwere": "kritisch",
+   "status": "neu",
+   "titel": "Cisco Adaptive Security Appliance und Cisco Secure Firewall Threat Defense: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5348"
+  },
+  {
    "id": "WID-SEC-2026-5347",
    "schwere": "hoch",
-   "status": "neu",
+   "status": "update",
    "titel": "Apache Wicket: Mehrere Schwachstellen",
-   "datum": "2026-12-16",
+   "datum": "2026-12-17",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5347"
+  },
+  {
+   "id": "WID-SEC-2026-5337",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "MediaWiki: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5337"
+  },
+  {
+   "id": "WID-SEC-2026-5271",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Apple iOS, iPadOS, macOS und Safari: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5271"
+  },
+  {
+   "id": "WID-SEC-2026-5267",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "GNU Emacs: Schwachstelle ermöglicht Codeausführung",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5267"
+  },
+  {
+   "id": "WID-SEC-2025-2011",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Adobe Experience Manager: Mehrere Schwachstellen ermöglichen Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-2011"
+  },
+  {
+   "id": "WID-SEC-2025-1752",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Liferay Portal und DXP: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1752"
+  },
+  {
+   "id": "WID-SEC-2025-1353",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Moodle: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1353"
+  },
+  {
+   "id": "WID-SEC-2025-1096",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Grafana: Schwachstelle ermöglicht Cross-Site Scripting",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1096"
+  },
+  {
+   "id": "WID-SEC-2025-0950",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Liferay Liferay DXP: Schwachstelle ermöglicht Cross-Site Scripting",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0950"
+  },
+  {
+   "id": "WID-SEC-2024-1504",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-1504"
+  },
+  {
+   "id": "WID-SEC-2024-0846",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Google Chrome / Microsoft Edge: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-0846"
+  },
+  {
+   "id": "WID-SEC-2024-0428",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Liferay Portal und DXP: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-0428"
+  },
+  {
+   "id": "WID-SEC-2023-2628",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Apache Tomcat: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2023-2628"
+  },
+  {
+   "id": "WID-SEC-2022-0782",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Apple iOS: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0782"
+  },
+  {
+   "id": "WID-SEC-2022-0778",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Apple macOS: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0778"
+  },
+  {
+   "id": "WID-SEC-2022-0339",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Apple iOS: Mehrere Schwachstellen",
+   "datum": "2026-12-17",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0339"
   },
   {
    "id": "WID-SEC-2026-5346",
@@ -86,14 +222,6 @@
    "titel": "Check Point Management Server: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
    "datum": "2026-12-16",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5338"
-  },
-  {
-   "id": "WID-SEC-2026-5337",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "MediaWiki: Mehrere Schwachstellen",
-   "datum": "2026-12-16",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5337"
   },
   {
    "id": "WID-SEC-2026-5336",
@@ -2520,14 +2648,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5272"
   },
   {
-   "id": "WID-SEC-2026-5271",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Apple iOS, iPadOS, macOS und Safari: Mehrere Schwachstellen",
-   "datum": "2026-12-15",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5271"
-  },
-  {
    "id": "WID-SEC-2026-5260",
    "schwere": "mittel",
    "status": "update",
@@ -3632,14 +3752,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-3676"
   },
   {
-   "id": "WID-SEC-2024-1504",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
-   "datum": "2026-12-15",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-1504"
-  },
-  {
    "id": "WID-SEC-2024-0801",
    "schwere": "mittel",
    "status": "update",
@@ -3710,14 +3822,6 @@
    "titel": "Dassault SolidWorks eDrawings: Mehrere Schwachstellen ermöglichen Codeausführung",
    "datum": "2026-12-14",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5268"
-  },
-  {
-   "id": "WID-SEC-2026-5267",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "GNU Emacs: Schwachstelle ermöglicht Codeausführung",
-   "datum": "2026-12-14",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5267"
   },
   {
    "id": "WID-SEC-2026-5266",

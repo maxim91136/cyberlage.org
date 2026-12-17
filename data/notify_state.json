@@ -1853,7 +1853,24 @@
    "CVE-2026-86934"
   ],
   "bsi": [
+   "WID-SEC-2026-5349",
+   "WID-SEC-2026-5348",
    "WID-SEC-2026-5347",
+   "WID-SEC-2026-5337",
+   "WID-SEC-2026-5271",
+   "WID-SEC-2026-5267",
+   "WID-SEC-2025-2011",
+   "WID-SEC-2025-1752",
+   "WID-SEC-2025-1353",
+   "WID-SEC-2025-1096",
+   "WID-SEC-2025-0950",
+   "WID-SEC-2024-1504",
+   "WID-SEC-2024-0846",
+   "WID-SEC-2024-0428",
+   "WID-SEC-2023-2628",
+   "WID-SEC-2022-0782",
+   "WID-SEC-2022-0778",
+   "WID-SEC-2022-0339",
    "WID-SEC-2026-5346",
    "WID-SEC-2026-5345",
    "WID-SEC-2026-5344",
@@ -1863,7 +1880,6 @@
    "WID-SEC-2026-5340",
    "WID-SEC-2026-5339",
    "WID-SEC-2026-5338",
-   "WID-SEC-2026-5337",
    "WID-SEC-2026-5336",
    "WID-SEC-2026-5335",
    "WID-SEC-2026-5334",
@@ -2167,7 +2183,6 @@
    "WID-SEC-2026-5274",
    "WID-SEC-2026-5273",
    "WID-SEC-2026-5272",
-   "WID-SEC-2026-5271",
    "WID-SEC-2026-5260",
    "WID-SEC-2026-5257",
    "WID-SEC-2026-5249",
@@ -2306,7 +2321,6 @@
    "WID-SEC-2025-0394",
    "WID-SEC-2025-0017",
    "WID-SEC-2024-3676",
-   "WID-SEC-2024-1504",
    "WID-SEC-2024-0801",
    "WID-SEC-2024-0585",
    "WID-SEC-2024-0462",
@@ -2316,7 +2330,6 @@
    "WID-SEC-2026-5270",
    "WID-SEC-2026-5269",
    "WID-SEC-2026-5268",
-   "WID-SEC-2026-5267",
    "WID-SEC-2026-5266",
    "WID-SEC-2026-5265",
    "WID-SEC-2026-5263",
@@ -3775,7 +3788,9 @@
   ],
   "eu": [
    "EUVD-2026-158613",
+   "EUVD-2026-155652",
    "EUVD-2026-155651",
+   "EUVD-2026-155649",
    "EUVD-2026-152097",
    "EUVD-2026-148868",
    "EUVD-2026-120700",
@@ -3912,8 +3927,17 @@
  "zusammenfassung": "2026-12-17",
  "offen": {
   "kev": [],
-  "bsi": [],
-  "eu": [],
+  "bsi": [
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5349\">Zyxel Firewall: Schwachstelle ermöglicht Privilegieneskalation</a>",
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5348\">Cisco Adaptive Security Appliance und Cisco Secure Firewall Threat Defense: Mehrere Schwachstellen</a>",
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0782\">Apple iOS: Mehrere Schwachstellen</a>",
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0778\">Apple macOS: Mehrere Schwachstellen</a>",
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0339\">Apple iOS: Mehrere Schwachstellen</a>"
+  ],
+  "eu": [
+   "• Trellix – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-155652\">CVE-2026-107101</a>",
+   "• Trellix – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-155649\">CVE-2026-13403</a>"
+  ],
   "ms": []
  },
  "patches": {
