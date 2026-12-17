@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2026-12-17T04:12:35+00:00",
+  "abgerufen_am": "2026-12-17T04:46:12+00:00",
   "fenster_tage": 14,
-  "geprueft": 10960,
+  "geprueft": 10773,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 3,
   "epss_datum": "2026-12-16",
   "liste": [
     {
       "cve": "CVE-2026-129245",
-      "epss": 0.21634,
-      "perzentil": 0.97727,
+      "epss": 0.24242,
+      "perzentil": 0.97946,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.2,
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
@@ -35,6 +35,16 @@
       "beschreibung": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
       "produkt": "microsoft sharepoint server",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130196"
+    },
+    {
+      "cve": "CVE-2026-147791",
+      "epss": 0.09508,
+      "perzentil": 0.95652,
+      "veroeffentlicht": "2026-12-09",
+      "cvss": 9.3,
+      "beschreibung": "OpenL Studio before 7.0.0 contains an expression language injection vulnerability in TableEditorDispatcher that allows unauthenticated remote attackers to execute arbitr…",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147791"
     },
     {
       "cve": "CVE-2026-125690",
@@ -69,7 +79,7 @@
     {
       "cve": "CVE-2026-129244",
       "epss": 0.05621,
-      "perzentil": 0.93262,
+      "perzentil": 0.93276,
       "veroeffentlicht": "2026-12-08",
       "cvss": 6.9,
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
@@ -95,22 +105,12 @@
       "beschreibung": "Out-of-bounds write in Windows OLE allows an unauthorized attacker to execute code over a network.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135353"
-    },
-    {
-      "cve": "CVE-2026-118158",
-      "epss": 0.0554,
-      "perzentil": 0.93176,
-      "veroeffentlicht": "2026-12-08",
-      "cvss": 9.8,
-      "beschreibung": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158"
     }
   ],
   "kandidaten": [
     {
       "cve": "CVE-2026-129245",
-      "epss": 0.21634,
+      "epss": 0.24242,
       "veroeffentlicht": "2026-12-08"
     },
     {
