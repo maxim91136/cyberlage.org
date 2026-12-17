@@ -3,10 +3,24 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-17T18:12:36+00:00",
-  "anzahl": 134
+  "abgerufen_am": "2026-12-17T19:02:05+00:00",
+  "anzahl": 135
  },
  "eintraege": [
+  {
+   "id": "EUVD-2026-158841",
+   "cve": [
+    "CVE-2026-151754"
+   ],
+   "hersteller": [
+    "Barracuda Networks"
+   ],
+   "ausgenutzt_seit": "2026-12-17",
+   "veroeffentlicht": "2026-12-16",
+   "cvss": 9.2,
+   "epss": 0.0,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-158841"
+  },
   {
    "id": "EUVD-2026-158613",
    "cve": [
