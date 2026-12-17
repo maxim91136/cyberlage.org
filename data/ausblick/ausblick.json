@@ -1,5 +1,5 @@
 {
-  "abgerufen_am": "2026-12-17T05:55:53+00:00",
+  "abgerufen_am": "2026-12-17T06:12:36+00:00",
   "fenster_tage": 14,
   "geprueft": 10770,
   "schwelle_hoch": 0.1,
@@ -19,7 +19,7 @@
     {
       "cve": "CVE-2026-121827",
       "epss": 0.13015,
-      "perzentil": 0.96503,
+      "perzentil": 0.96511,
       "veroeffentlicht": "2026-12-04",
       "cvss": 9.8,
       "beschreibung": "ZohoCorp ManageEngine Applications Manager versions 182800 and below were affected by an remote command execution vulnerability in the management socket.",
@@ -28,8 +28,8 @@
     },
     {
       "cve": "CVE-2026-130196",
-      "epss": 0.10783,
-      "perzentil": 0.96029,
+      "epss": 0.1056,
+      "perzentil": 0.95977,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.8,
       "beschreibung": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
@@ -99,7 +99,7 @@
     {
       "cve": "CVE-2026-135353",
       "epss": 0.05589,
-      "perzentil": 0.93219,
+      "perzentil": 0.93234,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.8,
       "beschreibung": "Out-of-bounds write in Windows OLE allows an unauthorized attacker to execute code over a network.",
@@ -120,7 +120,7 @@
     },
     {
       "cve": "CVE-2026-130196",
-      "epss": 0.10783,
+      "epss": 0.1056,
       "veroeffentlicht": "2026-12-08"
     }
   ]
