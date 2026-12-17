@@ -123,6 +123,7 @@ def ereignisse_teil(lage, bsi=None):
             "art": "cert_kritisch",
             "titel": c.get("titel"),
             "datum": c.get("datum"),
+            "status": c.get("status"),
             "link": https(c.get("link")),
             "quelle": "CERT-Bund",
         })
