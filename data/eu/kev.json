@@ -3,8 +3,8 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-17T23:39:26+00:00",
-  "anzahl": 137
+  "abgerufen_am": "2026-12-18T00:12:33+00:00",
+  "anzahl": 136
  },
  "eintraege": [
   {
@@ -1911,20 +1911,6 @@
    "cvss": 10.0,
    "epss": 1.84,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-63693"
-  },
-  {
-   "id": "EUVD-2026-60473",
-   "cve": [
-    "CVE-2026-64849"
-   ],
-   "hersteller": [
-    "mlflow"
-   ],
-   "ausgenutzt_seit": "2026-08-19",
-   "veroeffentlicht": "2026-08-17",
-   "cvss": 8.6,
-   "epss": 47.37,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-60473"
   }
  ]
 }

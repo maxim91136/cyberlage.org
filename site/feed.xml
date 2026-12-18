@@ -2,10 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>Cyberlage</title>
 <link>https://cyberlage.org/</link>
-<description>Dreier-Pegel: hoch. Gesamtscore 74 von 100 aus 10 von 10 Bausteinen. Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>
+<description>Dreier-Pegel: hoch. Gesamtscore 73 von 100 aus 10 von 10 Bausteinen. Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>
 <language>de</language>
 <atom:link href="https://cyberlage.org/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 12:00:00 +0000</lastBuildDate>
 <item><title>KEV: CVE-2026-154269 – Drupal Core</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-154269</link><guid isPermaLink="false">kev-CVE-2026-154269</guid><pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-12-17). Frist für Bundesbehörden der USA: 2026-12-20. Quelle: CISA KEV.</description></item>
 <item><title>KEV: CVE-2026-151754 – Barracuda Networks Email Security Gateway (ESG)</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-151754</link><guid isPermaLink="false">kev-CVE-2026-151754</guid><pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-12-17). Frist für Bundesbehörden der USA: 2026-12-20. Quelle: CISA KEV.</description></item>
 <item><title>KEV: CVE-2026-133146 – Ping Identity PingAM</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-133146</link><guid isPermaLink="false">kev-CVE-2026-133146</guid><pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-12-17). Frist für Bundesbehörden der USA: 2026-12-20. Quelle: CISA KEV.</description></item>
