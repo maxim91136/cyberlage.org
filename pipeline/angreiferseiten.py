@@ -56,7 +56,7 @@ T = {
             "These sources have no per-country figures. The attacker view is worldwide.",
         ],
         "quellen": "Sources: CISA KEV (CC0 1.0), CISA Vulnrichment (CC0 1.0), CVE List (publication date).",
-        "ransom": "Of these with known use by ransomware: %s (%d %s %d), year before %s.",
+        "ransom": "Known use by ransomware among these flaws: %s (%d %s %d), year before %s.",
         "regeln": "Rules and formulas: RULES.md, section Angreifersicht (attacker view). Data: data/lage.json.",
         "nav": (("/en/#patches", "Patch first (Blue Team)"), ("/en/", "Dreier Gauge today"), ("/RULES.md", "Rules")),
         "andere": "Deutsch", "projekt": "A private project by Dreier Labs, not an official body. Fixed rules, no forecast.",
