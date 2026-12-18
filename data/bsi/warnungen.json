@@ -3,10 +3,34 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-18T10:49:23+00:00",
-  "anzahl": 2025
+  "abgerufen_am": "2026-12-18T11:26:56+00:00",
+  "anzahl": 2028
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5388",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "NetApp ActiveIQ Unified Manager: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5388"
+  },
+  {
+   "id": "WID-SEC-2026-5387",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Samba: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5387"
+  },
+  {
+   "id": "WID-SEC-2026-5386",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Mailcow: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5386"
+  },
   {
    "id": "WID-SEC-2026-5383",
    "schwere": "hoch",
@@ -2088,12 +2112,28 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1437"
   },
   {
+   "id": "WID-SEC-2025-1914",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "Linux Kernel: Schwachstelle ermöglicht Codeausführung",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1914"
+  },
+  {
    "id": "WID-SEC-2025-1740",
    "schwere": "mittel",
    "status": "update",
    "titel": "Golang Go: Mehrere Schwachstellen ermöglichen Manipulation von Dateien",
    "datum": "2026-12-18",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1740"
+  },
+  {
+   "id": "WID-SEC-2023-3169",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "libTIFF: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2023-3169"
   },
   {
    "id": "WID-SEC-2026-5380",
@@ -3312,14 +3352,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1976"
   },
   {
-   "id": "WID-SEC-2025-1914",
-   "schwere": "niedrig",
-   "status": "update",
-   "titel": "Linux Kernel: Schwachstelle ermöglicht Codeausführung",
-   "datum": "2026-12-17",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1914"
-  },
-  {
    "id": "WID-SEC-2025-1752",
    "schwere": "mittel",
    "status": "update",
@@ -3414,14 +3446,6 @@
    "titel": "Liferay Portal und DXP: Mehrere Schwachstellen",
    "datum": "2026-12-17",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-0428"
-  },
-  {
-   "id": "WID-SEC-2023-3169",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "libTIFF: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-17",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2023-3169"
   },
   {
    "id": "WID-SEC-2023-2628",
