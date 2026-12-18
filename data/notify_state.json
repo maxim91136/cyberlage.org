@@ -3987,31 +3987,12 @@
   ]
  },
  "stufe": "hoch",
- "zusammenfassung": "2026-12-17",
+ "zusammenfassung": "2026-12-18",
  "offen": {
-  "kev": [
-   "• Barracuda Networks Email Security Gateway (ESG) – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-151754\">CVE-2026-151754</a>",
-   "• Drupal Core – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-154269\">CVE-2026-154269</a>",
-   "• Ping Identity PingAM – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133146\">CVE-2026-133146</a>"
-  ],
-  "bsi": [
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5349\">Zyxel Firewall: Schwachstelle ermöglicht Privilegieneskalation</a>",
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5348\">Cisco Adaptive Security Appliance und Cisco Secure Firewall Threat Defense: Mehrere Schwachstellen</a>",
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0782\">Apple iOS: Mehrere Schwachstellen</a>",
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0778\">Apple macOS: Mehrere Schwachstellen</a>",
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0339\">Apple iOS: Mehrere Schwachstellen</a>",
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5352\">Barracuda Networks Email Security Gateway: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit den Rechten des Dienstes</a>"
-  ],
-  "eu": [
-   "• Trellix – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-155652\">CVE-2026-107101</a>",
-   "• Trellix – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-155649\">CVE-2026-13403</a>",
-   "• Barracuda Networks – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-158841\">CVE-2026-151754</a>",
-   "• Ping Identity – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-160005\">CVE-2026-133146</a>",
-   "• Drupal – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-160345\">CVE-2026-154269</a>"
-  ],
-  "ms": [
-   "• Dezember 2026: 9 Lücken nachträglich ergänzt (<a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109489\">CVE-2026-109489</a>, <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-116716\">CVE-2026-116716</a>, <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122186\">CVE-2026-122186</a>, <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124115\">CVE-2026-124115</a>), keine als ausgenutzt gekennzeichnet"
-  ]
+  "kev": [],
+  "bsi": [],
+  "eu": [],
+  "ms": []
  },
  "patches": {
   "ms": {
