@@ -1813,8 +1813,6 @@
    "CVE-2026-61500",
    "CVE-2026-87887",
    "CVE-2026-139934",
-   "CVE-2026-80325",
-   "CVE-2026-80326",
    "CVE-2026-145693",
    "CVE-2026-131530",
    "CVE-2026-142748",
@@ -1853,7 +1851,17 @@
    "CVE-2026-86934",
    "CVE-2026-133146",
    "CVE-2026-151754",
-   "CVE-2026-154269"
+   "CVE-2026-154269",
+   "CVE-2026-146857",
+   "CVE-2026-146859",
+   "CVE-2026-146868",
+   "CVE-2026-146879",
+   "CVE-2026-146888",
+   "CVE-2026-152070",
+   "CVE-2026-152079",
+   "CVE-2026-155111",
+   "CVE-2026-155112",
+   "CVE-2026-155117"
   ],
   "bsi": [
    "WID-SEC-2026-5424",
@@ -4065,7 +4073,18 @@
  "stufe": "hoch",
  "zusammenfassung": "2026-12-18",
  "offen": {
-  "kev": [],
+  "kev": [
+   "• Acronis Acronis Backup – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152070\">CVE-2026-152070</a>",
+   "• Acronis Acronis Backup – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152079\">CVE-2026-152079</a>",
+   "• Mitel MiCollab – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-146857\">CVE-2026-146857</a>",
+   "• Mitel MiCollab – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-146859\">CVE-2026-146859</a>",
+   "• Mitel MiCollab and MiVoice – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-146868\">CVE-2026-146868</a>",
+   "• Mitel MiCollab – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-146879\">CVE-2026-146879</a>",
+   "• Mitel MiCollab – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-146888\">CVE-2026-146888</a>",
+   "• Mitel MiCollab – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-155111\">CVE-2026-155111</a>",
+   "• Mitel MiCollab – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-155112\">CVE-2026-155112</a>",
+   "• Mitel MiCollab – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-155117\">CVE-2026-155117</a>"
+  ],
   "bsi": [
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5405\">xwiki: Mehrere Schwachstellen ermöglichen Codeausführung</a>",
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5413\">ServiceNow AI Platform: Mehrere Schwachstellen</a>",
