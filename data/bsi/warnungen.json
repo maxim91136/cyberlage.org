@@ -3,8 +3,8 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-18T10:12:42+00:00",
-  "anzahl": 2023
+  "abgerufen_am": "2026-12-18T10:49:23+00:00",
+  "anzahl": 2025
  },
  "eintraege": [
   {
@@ -78,6 +78,14 @@
    "titel": "Google Chrome: Mehrere Schwachstellen",
    "datum": "2026-12-18",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5305"
+  },
+  {
+   "id": "WID-SEC-2026-5273",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Red Hat OpenShift Container Platform: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5273"
   },
   {
    "id": "WID-SEC-2026-5244",
@@ -200,6 +208,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5143"
   },
   {
+   "id": "WID-SEC-2026-5128",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Valkey: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5128"
+  },
+  {
    "id": "WID-SEC-2026-5127",
    "schwere": "hoch",
    "status": "update",
@@ -246,6 +262,14 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-18",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5040"
+  },
+  {
+   "id": "WID-SEC-2026-5032",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "helm: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5032"
   },
   {
    "id": "WID-SEC-2026-5020",
@@ -520,6 +544,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4525"
   },
   {
+   "id": "WID-SEC-2026-4517",
+   "schwere": "kritisch",
+   "status": "update",
+   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4517"
+  },
+  {
    "id": "WID-SEC-2026-4515",
    "schwere": "hoch",
    "status": "update",
@@ -750,6 +782,14 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-18",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4152"
+  },
+  {
+   "id": "WID-SEC-2026-4136",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "TianoCore EDK2 PXE Treiber: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode und DoS",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4136"
   },
   {
    "id": "WID-SEC-2026-4123",
@@ -2032,6 +2072,30 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1653"
   },
   {
+   "id": "WID-SEC-2026-1609",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Microsoft Windows 11 und Windows Server 2025: Schwachstelle ermöglicht Umgehen der Laufwerksverschlüsselung",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1609"
+  },
+  {
+   "id": "WID-SEC-2026-1437",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Golang Go: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1437"
+  },
+  {
+   "id": "WID-SEC-2025-1740",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Golang Go: Mehrere Schwachstellen ermöglichen Manipulation von Dateien",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1740"
+  },
+  {
    "id": "WID-SEC-2026-5380",
    "schwere": "hoch",
    "status": "neu",
@@ -2400,14 +2464,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5144"
   },
   {
-   "id": "WID-SEC-2026-5128",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Valkey: Mehrere Schwachstellen",
-   "datum": "2026-12-17",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5128"
-  },
-  {
    "id": "WID-SEC-2026-5118",
    "schwere": "mittel",
    "status": "update",
@@ -2598,14 +2654,6 @@
    "titel": "GNU libc: Mehrere Schwachstellen",
    "datum": "2026-12-17",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4521"
-  },
-  {
-   "id": "WID-SEC-2026-4517",
-   "schwere": "kritisch",
-   "status": "update",
-   "titel": "Apache HTTP Server: Mehrere Schwachstellen",
-   "datum": "2026-12-17",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4517"
   },
   {
    "id": "WID-SEC-2026-4460",
@@ -4328,14 +4376,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1576"
   },
   {
-   "id": "WID-SEC-2026-1437",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Golang Go: Mehrere Schwachstellen",
-   "datum": "2026-12-16",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1437"
-  },
-  {
    "id": "WID-SEC-2026-1350",
    "schwere": "hoch",
    "status": "update",
@@ -4742,14 +4782,6 @@
    "titel": "Apple Xcode: Mehrere Schwachstellen",
    "datum": "2026-12-15",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5274"
-  },
-  {
-   "id": "WID-SEC-2026-5273",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "Red Hat OpenShift Container Platform: Mehrere Schwachstellen",
-   "datum": "2026-12-15",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5273"
   },
   {
    "id": "WID-SEC-2026-5260",
@@ -10112,14 +10144,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5033"
   },
   {
-   "id": "WID-SEC-2026-5032",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "helm: Mehrere Schwachstellen",
-   "datum": "2026-12-07",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5032"
-  },
-  {
    "id": "WID-SEC-2026-5030",
    "schwere": "mittel",
    "status": "neu",
@@ -12262,14 +12286,6 @@
    "titel": "xwiki: Schwachstelle ermöglicht Offenlegung von Informationen",
    "datum": "2026-12-02",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4300"
-  },
-  {
-   "id": "WID-SEC-2026-4136",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "TianoCore EDK2 PXE Treiber: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode und DoS",
-   "datum": "2026-12-02",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4136"
   },
   {
    "id": "WID-SEC-2026-4122",
