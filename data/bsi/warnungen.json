@@ -3,10 +3,162 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-18T11:26:56+00:00",
-  "anzahl": 2028
+  "abgerufen_am": "2026-12-18T12:12:39+00:00",
+  "anzahl": 2047
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5407",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Mattermost: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5407"
+  },
+  {
+   "id": "WID-SEC-2026-5406",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Wazuh: Schwachstelle ermöglicht Manipulation von Daten",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5406"
+  },
+  {
+   "id": "WID-SEC-2026-5405",
+   "schwere": "kritisch",
+   "status": "neu",
+   "titel": "xwiki: Mehrere Schwachstellen ermöglichen Codeausführung",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5405"
+  },
+  {
+   "id": "WID-SEC-2026-5404",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Sonatype Nexus Repository Manager: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5404"
+  },
+  {
+   "id": "WID-SEC-2026-5403",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "LiteLLM: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5403"
+  },
+  {
+   "id": "WID-SEC-2026-5402",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "OpenBao: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5402"
+  },
+  {
+   "id": "WID-SEC-2026-5401",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Microsoft Clouddienste: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5401"
+  },
+  {
+   "id": "WID-SEC-2026-5400",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Apache SpamAssassin: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5400"
+  },
+  {
+   "id": "WID-SEC-2026-5399",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Google Chrome: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5399"
+  },
+  {
+   "id": "WID-SEC-2026-5398",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "sudo: Schwachstelle ermöglicht Manipulation von Daten und Denial of Service",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5398"
+  },
+  {
+   "id": "WID-SEC-2026-5397",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "IBM Operational Decision Manager: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5397"
+  },
+  {
+   "id": "WID-SEC-2026-5396",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Pexip Infinity: Schwachstelle ermöglicht Codeausführung",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5396"
+  },
+  {
+   "id": "WID-SEC-2026-5395",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Apache Traffic Server: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5395"
+  },
+  {
+   "id": "WID-SEC-2026-5394",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Apache Camel: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5394"
+  },
+  {
+   "id": "WID-SEC-2026-5393",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "IBM Langflow Desktop: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5393"
+  },
+  {
+   "id": "WID-SEC-2026-5392",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Octopus Deploy: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5392"
+  },
+  {
+   "id": "WID-SEC-2026-5391",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Node.js: Schwachstelle ermöglicht Codeausführung",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5391"
+  },
+  {
+   "id": "WID-SEC-2026-5390",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "VMware Cloud Foundation: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5390"
+  },
+  {
+   "id": "WID-SEC-2026-5389",
+   "schwere": "niedrig",
+   "status": "neu",
+   "titel": "Red Hat Developer Hub: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5389"
+  },
   {
    "id": "WID-SEC-2026-5388",
    "schwere": "mittel",
