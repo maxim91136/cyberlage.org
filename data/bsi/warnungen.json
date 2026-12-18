@@ -3,10 +3,34 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-18T12:49:56+00:00",
-  "anzahl": 2063
+  "abgerufen_am": "2026-12-18T14:12:44+00:00",
+  "anzahl": 2066
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5424",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Red Hat Ansible Automation Platform: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5424"
+  },
+  {
+   "id": "WID-SEC-2026-5423",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "NeoVIM: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Benutzerrechten",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5423"
+  },
+  {
+   "id": "WID-SEC-2026-5422",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "OpenTofu: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5422"
+  },
   {
    "id": "WID-SEC-2026-5421",
    "schwere": "hoch",
