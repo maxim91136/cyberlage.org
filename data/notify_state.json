@@ -3932,6 +3932,16 @@
    "WID-SEC-2024-0534"
   ],
   "eu": [
+   "EUVD-2026-161184",
+   "EUVD-2026-161181",
+   "EUVD-2026-161180",
+   "EUVD-2026-161178",
+   "EUVD-2026-161176",
+   "EUVD-2026-161170",
+   "EUVD-2026-161143",
+   "EUVD-2026-161131",
+   "EUVD-2026-159863",
+   "EUVD-2026-159858",
    "EUVD-2026-160345",
    "EUVD-2026-160005",
    "EUVD-2026-158841",
@@ -4091,7 +4101,18 @@
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5411\">PingIdentity PingAM: Schwachstelle ermöglicht Privilegieneskalation</a>",
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5410\">SonicWall SMA: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen</a>"
   ],
-  "eu": [],
+  "eu": [
+   "• Mitel – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-161184\">CVE-2026-146879</a>",
+   "• Mitel – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-161181\">CVE-2026-146859</a>",
+   "• Mitel – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-161180\">CVE-2026-146857</a>",
+   "• Mitel – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-161178\">CVE-2026-155111</a>",
+   "• Mitel – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-161176\">CVE-2026-155112</a>",
+   "• Mitel – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-161170\">CVE-2026-146888</a>",
+   "• Mitel – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-161143\">CVE-2026-155117</a>",
+   "• Mitel – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-161131\">CVE-2026-146868</a>",
+   "• Acronis – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-159863\">CVE-2026-152070</a>",
+   "• Acronis – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-159858\">CVE-2026-152079</a>"
+  ],
   "ms": []
  },
  "patches": {
