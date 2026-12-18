@@ -3,17 +3,33 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-18T06:12:38+00:00",
-  "anzahl": 1990
+  "abgerufen_am": "2026-12-18T08:13:00+00:00",
+  "anzahl": 1991
  },
  "eintraege": [
   {
    "id": "WID-SEC-2026-5383",
    "schwere": "hoch",
-   "status": "neu",
+   "status": "update",
    "titel": "Rapid7 Velociraptor: Mehrere Schwachstellen",
-   "datum": "2026-12-17",
+   "datum": "2026-12-18",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5383"
+  },
+  {
+   "id": "WID-SEC-2026-5314",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Oracle Database Server: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5314"
+  },
+  {
+   "id": "WID-SEC-2026-2822",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "WordPress: Schwachstelle ermöglicht Codeausführung",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2822"
   },
   {
    "id": "WID-SEC-2026-5382",
@@ -2334,14 +2350,6 @@
    "titel": "Oracle Financial Services Applications: Schwachstelle gefährdet Vertraulichkeit",
    "datum": "2026-12-16",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5315"
-  },
-  {
-   "id": "WID-SEC-2026-5314",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Oracle Database Server: Mehrere Schwachstellen",
-   "datum": "2026-12-16",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5314"
   },
   {
    "id": "WID-SEC-2026-5313",
