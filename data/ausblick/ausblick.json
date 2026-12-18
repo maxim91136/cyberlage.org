@@ -1,7 +1,7 @@
 {
-  "abgerufen_am": "2026-12-18T02:12:40+00:00",
+  "abgerufen_am": "2026-12-18T04:12:43+00:00",
   "fenster_tage": 14,
-  "geprueft": 10816,
+  "geprueft": 10723,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 3,
   "epss_datum": "2026-12-17",
@@ -57,16 +57,6 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125690"
     },
     {
-      "cve": "CVE-2026-105101",
-      "epss": 0.069,
-      "perzentil": 0.94358,
-      "veroeffentlicht": "2026-12-04",
-      "cvss": 8.8,
-      "beschreibung": "An OS command injection vulnerability in the ping diagnostic function (InternetState.java) in Elinktek UZ801 4G LTE USB Dongle firmware UFI003S_V03_ZX_DD_250226 and earl…",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105101"
-    },
-    {
       "cve": "CVE-2026-116625",
       "epss": 0.0614,
       "perzentil": 0.93778,
@@ -105,6 +95,16 @@
       "beschreibung": "Out-of-bounds write in Windows OLE allows an unauthorized attacker to execute code over a network.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135353"
+    },
+    {
+      "cve": "CVE-2026-118158",
+      "epss": 0.0554,
+      "perzentil": 0.93192,
+      "veroeffentlicht": "2026-12-08",
+      "cvss": 9.8,
+      "beschreibung": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158"
     }
   ],
   "kandidaten": [
