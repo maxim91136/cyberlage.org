@@ -1,9 +1,9 @@
 {
-  "abgerufen_am": "2026-12-18T12:12:41+00:00",
+  "abgerufen_am": "2026-12-18T12:49:58+00:00",
   "fenster_tage": 14,
-  "geprueft": 10661,
+  "geprueft": 10634,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 3,
+  "hoch_wahrscheinlich": 2,
   "epss_datum": "2026-12-17",
   "liste": [
     {
@@ -15,16 +15,6 @@
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129245"
-    },
-    {
-      "cve": "CVE-2026-121827",
-      "epss": 0.13015,
-      "perzentil": 0.96518,
-      "veroeffentlicht": "2026-12-04",
-      "cvss": 9.8,
-      "beschreibung": "ZohoCorp ManageEngine Applications Manager versions 182800 and below were affected by an remote command execution vulnerability in the management socket.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121827"
     },
     {
       "cve": "CVE-2026-130196",
@@ -105,6 +95,16 @@
       "beschreibung": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158"
+    },
+    {
+      "cve": "CVE-2026-132575",
+      "epss": 0.0554,
+      "perzentil": 0.93192,
+      "veroeffentlicht": "2026-12-08",
+      "cvss": 9.8,
+      "beschreibung": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132575"
     }
   ],
   "kandidaten": [
@@ -112,11 +112,6 @@
       "cve": "CVE-2026-129245",
       "epss": 0.24242,
       "veroeffentlicht": "2026-12-08"
-    },
-    {
-      "cve": "CVE-2026-121827",
-      "epss": 0.13015,
-      "veroeffentlicht": "2026-12-04"
     },
     {
       "cve": "CVE-2026-130196",

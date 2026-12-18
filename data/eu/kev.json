@@ -3,7 +3,7 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-18T12:12:39+00:00",
+  "abgerufen_am": "2026-12-18T12:49:56+00:00",
   "anzahl": 136
  },
  "eintraege": [
@@ -48,6 +48,62 @@
    "cvss": 9.2,
    "epss": 1.15,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-158841"
+  },
+  {
+   "id": "EUVD-2026-85431",
+   "cve": [
+    "CVE-2026-86934"
+   ],
+   "hersteller": [
+    "Claris"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2026-09-23",
+   "cvss": 9.1,
+   "epss": 0.81,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-85431"
+  },
+  {
+   "id": "EUVD-2026-52761",
+   "cve": [
+    "CVE-2026-58072"
+   ],
+   "hersteller": [
+    "Veeam"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2026-08-04",
+   "cvss": 9.0,
+   "epss": 1.29,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-52761"
+  },
+  {
+   "id": "EUVD-2026-52758",
+   "cve": [
+    "CVE-2026-58073"
+   ],
+   "hersteller": [
+    "Veeam"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2026-08-04",
+   "cvss": 9.5,
+   "epss": 1.53,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-52758"
+  },
+  {
+   "id": "EUVD-2026-29986",
+   "cve": [
+    "CVE-2026-41225"
+   ],
+   "hersteller": [
+    "F5"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2026-05-13",
+   "cvss": 8.6,
+   "epss": 0.79,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-29986"
   },
   {
    "id": "EUVD-2026-158613",
@@ -148,6 +204,104 @@
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-120700"
   },
   {
+   "id": "EUVD-2025-7243",
+   "cve": [
+    "CVE-2025-29927"
+   ],
+   "hersteller": [
+    "vercel"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2025-03-21",
+   "cvss": 9.1,
+   "epss": 99.21,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-7243"
+  },
+  {
+   "id": "EUVD-2025-27290",
+   "cve": [
+    "CVE-2025-54249"
+   ],
+   "hersteller": [
+    "Adobe"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2025-09-09",
+   "cvss": 6.5,
+   "epss": 24.63,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-27290"
+  },
+  {
+   "id": "EUVD-2025-23996",
+   "cve": [
+    "CVE-2025-4576"
+   ],
+   "hersteller": [
+    "Liferay"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2025-08-08",
+   "cvss": 6.9,
+   "epss": 3.51,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-23996"
+  },
+  {
+   "id": "EUVD-2025-16107",
+   "cve": [
+    "CVE-2025-4123"
+   ],
+   "hersteller": [
+    "Grafana"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2025-05-22",
+   "cvss": 7.6,
+   "epss": 98.81,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-16107"
+  },
+  {
+   "id": "EUVD-2025-13628",
+   "cve": [
+    "CVE-2025-4388"
+   ],
+   "hersteller": [
+    "Liferay"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2025-05-06",
+   "cvss": 6.9,
+   "epss": 16.56,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-13628"
+  },
+  {
+   "id": "EUVD-2025-13113",
+   "cve": [
+    "CVE-2025-46337"
+   ],
+   "hersteller": [
+    "ADOdb"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2025-05-01",
+   "cvss": 10.0,
+   "epss": 1.37,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-13113"
+  },
+  {
+   "id": "EUVD-2024-37355",
+   "cve": [
+    "CVE-2024-38474"
+   ],
+   "hersteller": [
+    "Apache Software Foundation"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2024-07-01",
+   "cvss": 8.1,
+   "epss": 4.11,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-37355"
+  },
+  {
    "id": "EUVD-2024-31754",
    "cve": [
     "CVE-2024-3157"
@@ -160,6 +314,48 @@
    "cvss": 8.3,
    "epss": 1.64,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-31754"
+  },
+  {
+   "id": "EUVD-2024-22931",
+   "cve": [
+    "CVE-2024-25608"
+   ],
+   "hersteller": [
+    "Liferay"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2024-02-20",
+   "cvss": 6.1,
+   "epss": 1.96,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-22931"
+  },
+  {
+   "id": "EUVD-2024-1978",
+   "cve": [
+    "CVE-2024-37152"
+   ],
+   "hersteller": [
+    "argoproj"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2024-06-06",
+   "cvss": 5.3,
+   "epss": 18.62,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-1978"
+  },
+  {
+   "id": "EUVD-2023-2799",
+   "cve": [
+    "CVE-2023-45648"
+   ],
+   "hersteller": [
+    "Apache Software Foundation"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2023-10-10",
+   "cvss": 5.3,
+   "epss": 25.19,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2023-2799"
   },
   {
    "id": "EUVD-2022-35859",
@@ -188,6 +384,20 @@
    "cvss": 8.4,
    "epss": 2.34,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2022-31321"
+  },
+  {
+   "id": "EUVD-2022-15502",
+   "cve": [
+    "CVE-2022-0342"
+   ],
+   "hersteller": [
+    "Zyxel"
+   ],
+   "ausgenutzt_seit": "2026-12-16",
+   "veroeffentlicht": "2022-03-28",
+   "cvss": 9.8,
+   "epss": 99.93,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2022-15502"
   },
   {
    "id": "EUVD-2026-146593",
@@ -681,62 +891,6 @@
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-129010"
   },
   {
-   "id": "EUVD-2026-85431",
-   "cve": [
-    "CVE-2026-86934"
-   ],
-   "hersteller": [
-    "Claris"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2026-09-23",
-   "cvss": 9.1,
-   "epss": 0.81,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-85431"
-  },
-  {
-   "id": "EUVD-2026-52761",
-   "cve": [
-    "CVE-2026-58072"
-   ],
-   "hersteller": [
-    "Veeam"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2026-08-04",
-   "cvss": 9.0,
-   "epss": 1.29,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-52761"
-  },
-  {
-   "id": "EUVD-2026-52758",
-   "cve": [
-    "CVE-2026-58073"
-   ],
-   "hersteller": [
-    "Veeam"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2026-08-04",
-   "cvss": 9.5,
-   "epss": 1.53,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-52758"
-  },
-  {
-   "id": "EUVD-2026-29986",
-   "cve": [
-    "CVE-2026-41225"
-   ],
-   "hersteller": [
-    "F5"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2026-05-13",
-   "cvss": 8.6,
-   "epss": 0.79,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-29986"
-  },
-  {
    "id": "EUVD-2026-132805",
    "cve": [
     "CVE-2026-134624"
@@ -763,160 +917,6 @@
    "cvss": 9.8,
    "epss": 78.21,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-131722"
-  },
-  {
-   "id": "EUVD-2025-7243",
-   "cve": [
-    "CVE-2025-29927"
-   ],
-   "hersteller": [
-    "vercel"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2025-03-21",
-   "cvss": 9.1,
-   "epss": 99.21,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-7243"
-  },
-  {
-   "id": "EUVD-2025-27290",
-   "cve": [
-    "CVE-2025-54249"
-   ],
-   "hersteller": [
-    "Adobe"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2025-09-09",
-   "cvss": 6.5,
-   "epss": 24.63,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-27290"
-  },
-  {
-   "id": "EUVD-2025-23996",
-   "cve": [
-    "CVE-2025-4576"
-   ],
-   "hersteller": [
-    "Liferay"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2025-08-08",
-   "cvss": 6.9,
-   "epss": 3.51,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-23996"
-  },
-  {
-   "id": "EUVD-2025-16107",
-   "cve": [
-    "CVE-2025-4123"
-   ],
-   "hersteller": [
-    "Grafana"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2025-05-22",
-   "cvss": 7.6,
-   "epss": 98.81,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-16107"
-  },
-  {
-   "id": "EUVD-2025-13628",
-   "cve": [
-    "CVE-2025-4388"
-   ],
-   "hersteller": [
-    "Liferay"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2025-05-06",
-   "cvss": 6.9,
-   "epss": 16.56,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-13628"
-  },
-  {
-   "id": "EUVD-2025-13113",
-   "cve": [
-    "CVE-2025-46337"
-   ],
-   "hersteller": [
-    "ADOdb"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2025-05-01",
-   "cvss": 10.0,
-   "epss": 1.37,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-13113"
-  },
-  {
-   "id": "EUVD-2024-37355",
-   "cve": [
-    "CVE-2024-38474"
-   ],
-   "hersteller": [
-    "Apache Software Foundation"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2024-07-01",
-   "cvss": 8.1,
-   "epss": 4.11,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-37355"
-  },
-  {
-   "id": "EUVD-2024-22931",
-   "cve": [
-    "CVE-2024-25608"
-   ],
-   "hersteller": [
-    "Liferay"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2024-02-20",
-   "cvss": 6.1,
-   "epss": 1.96,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-22931"
-  },
-  {
-   "id": "EUVD-2024-1978",
-   "cve": [
-    "CVE-2024-37152"
-   ],
-   "hersteller": [
-    "argoproj"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2024-06-06",
-   "cvss": 5.3,
-   "epss": 18.62,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-1978"
-  },
-  {
-   "id": "EUVD-2023-2799",
-   "cve": [
-    "CVE-2023-45648"
-   ],
-   "hersteller": [
-    "Apache Software Foundation"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2023-10-10",
-   "cvss": 5.3,
-   "epss": 25.19,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2023-2799"
-  },
-  {
-   "id": "EUVD-2022-15502",
-   "cve": [
-    "CVE-2022-0342"
-   ],
-   "hersteller": [
-    "Zyxel"
-   ],
-   "ausgenutzt_seit": "2026-11-23",
-   "veroeffentlicht": "2022-03-28",
-   "cvss": 9.8,
-   "epss": 99.93,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2022-15502"
   },
   {
    "id": "EUVD-2026-131451",

@@ -3,10 +3,122 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-18T12:12:39+00:00",
-  "anzahl": 2047
+  "abgerufen_am": "2026-12-18T12:49:56+00:00",
+  "anzahl": 2063
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5421",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "DrayTek Vigor: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5421"
+  },
+  {
+   "id": "WID-SEC-2026-5420",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Element Web: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5420"
+  },
+  {
+   "id": "WID-SEC-2026-5419",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Hitachi Virtual Storage Platform One SDS Block: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5419"
+  },
+  {
+   "id": "WID-SEC-2026-5418",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "vim: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5418"
+  },
+  {
+   "id": "WID-SEC-2026-5417",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "SuiteCRM: Mehrere Schwachstellen ermöglichen Offenlegung von Informationen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5417"
+  },
+  {
+   "id": "WID-SEC-2026-5416",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Checkmk: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5416"
+  },
+  {
+   "id": "WID-SEC-2026-5415",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Traefik: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5415"
+  },
+  {
+   "id": "WID-SEC-2026-5414",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Portainer: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5414"
+  },
+  {
+   "id": "WID-SEC-2026-5413",
+   "schwere": "kritisch",
+   "status": "neu",
+   "titel": "ServiceNow AI Platform: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5413"
+  },
+  {
+   "id": "WID-SEC-2026-5412",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "VMware Tanzu Spring Cloud, Boot, Framework, Security: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5412"
+  },
+  {
+   "id": "WID-SEC-2026-5411",
+   "schwere": "kritisch",
+   "status": "neu",
+   "titel": "PingIdentity PingAM: Schwachstelle ermöglicht Privilegieneskalation",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5411"
+  },
+  {
+   "id": "WID-SEC-2026-5410",
+   "schwere": "kritisch",
+   "status": "neu",
+   "titel": "SonicWall SMA: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5410"
+  },
+  {
+   "id": "WID-SEC-2026-5409",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "HAProxy: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5409"
+  },
+  {
+   "id": "WID-SEC-2026-5408",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Fleet: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5408"
+  },
   {
    "id": "WID-SEC-2026-5407",
    "schwere": "mittel",
@@ -182,6 +294,14 @@
    "titel": "Mailcow: Mehrere Schwachstellen",
    "datum": "2026-12-18",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5386"
+  },
+  {
+   "id": "WID-SEC-2026-5384",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "PHP: Mehrere Schwachstellen",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5384"
   },
   {
    "id": "WID-SEC-2026-5383",
@@ -2278,6 +2398,14 @@
    "titel": "Golang Go: Mehrere Schwachstellen ermöglichen Manipulation von Dateien",
    "datum": "2026-12-18",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-1740"
+  },
+  {
+   "id": "WID-SEC-2024-3116",
+   "schwere": "niedrig",
+   "status": "update",
+   "titel": "PHP: Schwachstelle ermöglicht Manipulation von Dateien",
+   "datum": "2026-12-18",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-3116"
   },
   {
    "id": "WID-SEC-2023-3169",
