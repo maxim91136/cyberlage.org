@@ -1296,3 +1296,14 @@ html.team-rot body{background-color:var(--bg)}
 html.team-rot main>*:not(.hero):not(#rot),html.team-rot .nav-links,html.team-rot .bd,html.team-rot .hero h1,html.team-rot .hero-laie,html.team-rot .hero-kurz,html.team-rot #neu-daten{display:none!important}
 .rot-ansicht{padding-top:10px;padding-bottom:30px}.rot-ansicht .aw-h1{font-size:clamp(22px,5vw,32px);margin:6px 0 8px;text-align:center}
 .rot-ansicht .aw-frage{text-align:center;margin-left:auto;margin-right:auto}.rot-ansicht .aw-gh{font-size:15px;color:var(--dim);margin:26px 0 8px}
+
+/* NEU: die App im App Store, kompakt unter dem Kurzstand. Offizielle Apple-Badges unverändert (min. 40 px hoch).
+   Abstände 8 : 13 (goldener Schnitt). In der App selbst ausgeblendet (body.in-app aus cyberlage.app). */
+.store-neu{margin:13px auto 0;text-align:center}
+.sn-z{margin:0 auto 8px;max-width:80ch;text-wrap:balance;color:var(--text);font-size:14px;line-height:1.5}
+.sn-neu{display:inline-block;margin-right:8px;padding:1px 8px;border:1px solid var(--green);border-radius:999px;color:var(--green);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;vertical-align:1px}
+.sn-b{display:flex;justify-content:center;align-items:center;gap:8px 13px;flex-wrap:wrap;margin:0}
+.sn-b a{display:inline-flex;border-radius:8px}
+.sn-b img{display:block;height:40px;width:auto}
+.in-app .store-neu{display:none}
+@media (max-width:420px){.sn-z{font-size:13px}}
