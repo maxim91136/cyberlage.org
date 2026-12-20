@@ -4080,14 +4080,12 @@
   ]
  },
  "stufe": "hoch",
- "zusammenfassung": "2026-12-19",
+ "zusammenfassung": "2026-12-20",
  "offen": {
   "kev": [],
   "bsi": [],
   "eu": [],
-  "ms": [
-   "• Oktober 2026: 3 Lücken nachträglich ergänzt (<a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119373\">CVE-2026-119373</a>, <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119374\">CVE-2026-119374</a>, <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119379\">CVE-2026-119379</a>), keine als ausgenutzt gekennzeichnet"
-  ]
+  "ms": []
  },
  "patches": {
   "ms": {
