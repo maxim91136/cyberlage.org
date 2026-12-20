@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2026-12-20T14:12:42+00:00",
+  "abgerufen_am": "2026-12-20T14:36:51+00:00",
   "fenster_tage": 14,
   "geprueft": 10716,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 2,
-  "epss_datum": "2026-12-19",
+  "epss_datum": "2026-12-20",
   "liste": [
     {
       "cve": "CVE-2026-129245",
       "epss": 0.24242,
-      "perzentil": 0.97956,
+      "perzentil": 0.97958,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.2,
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
@@ -19,7 +19,7 @@
     {
       "cve": "CVE-2026-130196",
       "epss": 0.1056,
-      "perzentil": 0.95998,
+      "perzentil": 0.96002,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.8,
       "beschreibung": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
@@ -29,7 +29,7 @@
     {
       "cve": "CVE-2026-147791",
       "epss": 0.09508,
-      "perzentil": 0.95673,
+      "perzentil": 0.95676,
       "veroeffentlicht": "2026-12-09",
       "cvss": 9.3,
       "beschreibung": "OpenL Studio before 7.0.0 contains an expression language injection vulnerability in TableEditorDispatcher that allows unauthenticated remote attackers to execute arbitr…",
@@ -39,7 +39,7 @@
     {
       "cve": "CVE-2026-125690",
       "epss": 0.08437,
-      "perzentil": 0.95248,
+      "perzentil": 0.95251,
       "veroeffentlicht": "2026-12-07",
       "cvss": 10.0,
       "beschreibung": "Multiple security weaknesses in affected TeamViewer Clients, including improper authentication validation and memory corruption vulnerabilities, could be exploited in co…",
@@ -49,7 +49,7 @@
     {
       "cve": "CVE-2026-127507",
       "epss": 0.07308,
-      "perzentil": 0.94656,
+      "perzentil": 0.94659,
       "veroeffentlicht": "2026-12-15",
       "cvss": 9.8,
       "beschreibung": "Vulnerability in the XML Database component of Oracle Database Server.",
@@ -59,7 +59,7 @@
     {
       "cve": "CVE-2026-116625",
       "epss": 0.0614,
-      "perzentil": 0.93796,
+      "perzentil": 0.938,
       "veroeffentlicht": "2026-12-10",
       "cvss": 9.8,
       "beschreibung": "The LocateAndFilter plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 1.7.1 via the 'locate-anything-marker-symbol' param…",
@@ -69,7 +69,7 @@
     {
       "cve": "CVE-2026-129244",
       "epss": 0.05621,
-      "perzentil": 0.93311,
+      "perzentil": 0.93315,
       "veroeffentlicht": "2026-12-08",
       "cvss": 6.9,
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
@@ -79,7 +79,7 @@
     {
       "cve": "CVE-2026-100285",
       "epss": 0.05613,
-      "perzentil": 0.9329,
+      "perzentil": 0.93294,
       "veroeffentlicht": "2026-12-10",
       "cvss": 8.6,
       "beschreibung": "Multiple OS command injection vulnerabilities in the USB backup page (/web/backups/usb_backup.php) of the Western Digital My Cloud OS 3 web interface allow a remote atta…",
@@ -89,7 +89,7 @@
     {
       "cve": "CVE-2026-135353",
       "epss": 0.05589,
-      "perzentil": 0.93269,
+      "perzentil": 0.93273,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.8,
       "beschreibung": "Out-of-bounds write in Windows OLE allows an unauthorized attacker to execute code over a network.",
@@ -99,7 +99,7 @@
     {
       "cve": "CVE-2026-118158",
       "epss": 0.0554,
-      "perzentil": 0.93212,
+      "perzentil": 0.93216,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.8,
       "beschreibung": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
