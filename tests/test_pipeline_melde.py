@@ -61,7 +61,7 @@ class MeldeTests(unittest.TestCase):
         self.assertFalse(any("Dreier-Pegel geändert" in x for x in n0))  # erster Lauf mit neuer Stufe: noch kein Alarm (Flattern)
         n, z2 = notify.ermittle(self.kev, self.bsi, None, lage2, z1, self.jetzt)
         self.assertTrue(any("Dreier-Pegel geändert" in x and "hoch" in x for x in n))
-        self.assertTrue(any("Tageslage" in x for x in n + n0))
+        self.assertFalse(any("Tageslage" in x for x in n + n0))  # der Stufenwechsel ist schon gemeldet, sonst nichts Neues: keine Tageslage
         n2, _ = notify.ermittle(self.kev, self.bsi, None, lage2, z2, self.jetzt)
         self.assertEqual(n2, [])
 
