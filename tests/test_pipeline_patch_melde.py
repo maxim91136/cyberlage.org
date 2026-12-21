@@ -93,24 +93,42 @@ class PatchMeldeTests(unittest.TestCase):
         n, _ = notify.patch_nachrichten(self.lage, {"ms": {}}, self.jetzt)
         self.assertEqual(n, [])
 
-    def test_fazit_nur_bei_aenderung_oder_montags(self):
-        zustand = {"gesehen": {"kev": ["CVE-1"], "bsi": [], "eu": []}, "stufe": "hoch", "zusammenfassung": "2026-11-24", "offen": {"kev": [], "bsi": [], "eu": []},
-                   "patches": {"ms": {"2026-Nov": {"aktuell": "2026-11-10T08:00:00Z", "nachtraege": 0}}}, "fazit_gesendet": None}
-        n, z = notify.ermittle(self.kev, None, None, self.lage, zustand, self.jetzt)
-        tages = [x for x in n if "Tageslage" in x][0]
-        self.assertIn("Fazit", tages)
-        self.assertIn("Diese Woche zuerst patchen", tages)
-        self.assertEqual(z["fazit_gesendet"], "angespannt|hoch|erhoeht")
-        # gleicher Stand, kein Montag: kein Fazit
-        z["zusammenfassung"] = "2026-11-24"
-        n2, _ = notify.ermittle(self.kev, None, None, self.lage, z, self.jetzt)
-        self.assertNotIn("Fazit", [x for x in n2 if "Tageslage" in x][0])
-        # Montag: Wochenstand
+    def test_tageslage_nur_bei_aenderung(self):
         from datetime import datetime, timezone
-        montag = datetime(2026, 11, 30, 9, 0, tzinfo=timezone.utc)
-        z["zusammenfassung"] = "2026-11-29"
-        n3, _ = notify.ermittle(self.kev, None, None, self.lage, z, montag)
-        self.assertIn("Fazit", [x for x in n3 if "Tageslage" in x][0])
+        lage = self.lage
+        lage["patches"]["prioritaet"] = {"liste": [{"rang": 1, "quelle": "Cisco", "link": "https://x/1", "cves": ["CVE-A"], "titel": "t", "grund": "KEV", "patch_text": "Patch da"}]}
+        zustand = {"gesehen": {"kev": ["CVE-1"], "bsi": [], "eu": []}, "stufe": "hoch", "zusammenfassung": "2026-11-23", "offen": {"kev": [], "bsi": [], "eu": [], "ms": []},
+                   "patches": {"ms": {"2026-Nov": {"aktuell": "2026-11-10T08:00:00Z", "nachtraege": 0}}}, "fazit_gesendet": None, "zuerst_gesendet": []}
+        n, z = notify.ermittle(self.kev, None, None, lage, zustand, self.jetzt)
+        tages = [x for x in n if "neu seit der letzten Meldung" in x][0]
+        self.assertIn("Fazit neu", tages)
+        self.assertIn("Neu bei „zuerst patchen“", tages)
+        self.assertEqual(z["fazit_gesendet"], "angespannt|hoch|erhoeht")
+        # gleicher Stand an den Folgetagen, auch montags: keine Nachricht
+        for tag in (24, 30):
+            z["zusammenfassung"] = "2026-11-%d" % (tag - 1)
+            n2, z = notify.ermittle(self.kev, None, None, lage, z, datetime(2026, 11, tag, 9, 0, tzinfo=timezone.utc))
+            self.assertEqual(n2, [])
+        # neuer Eintrag bei „zuerst patchen“: nur der neue, nicht der alte
+        lage["patches"]["prioritaet"]["liste"].append({"rang": 2, "quelle": "Microsoft", "link": "https://x/2", "cves": ["CVE-B"], "titel": "u", "grund": "KEV", "patch_text": "Patch da"})
+        z["zusammenfassung"] = "2026-11-30"
+        n3, z = notify.ermittle(self.kev, None, None, lage, z, datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc))
+        self.assertEqual(len(n3), 1)
+        self.assertIn("CVE-B", n3[0]); self.assertNotIn("CVE-A", n3[0]); self.assertNotIn("Fazit", n3[0])
+        # Fazit ändert sich: nur das Fazit
+        lage["fazit"] = dict(lage["fazit"], ampel="ruhig")
+        z["zusammenfassung"] = "2026-12-01"
+        n4, _ = notify.ermittle(self.kev, None, None, lage, z, datetime(2026, 12, 2, 9, 0, tzinfo=timezone.utc))
+        self.assertEqual(len(n4), 1); self.assertIn("Fazit neu", n4[0])
+
+    def test_erster_lauf_nach_umstellung_wiederholt_nichts(self):
+        lage = self.lage
+        lage["patches"]["prioritaet"] = {"liste": [{"rang": 1, "quelle": "Cisco", "link": "https://x/1", "cves": ["CVE-A"], "titel": "t", "grund": "KEV", "patch_text": "Patch da"}]}
+        zustand = {"gesehen": {"kev": ["CVE-1"], "bsi": [], "eu": []}, "stufe": "hoch", "zusammenfassung": "2026-11-22", "offen": {"kev": [], "bsi": [], "eu": [], "ms": []},
+                   "patches": {"ms": {"2026-Nov": {"aktuell": "2026-11-10T08:00:00Z", "nachtraege": 0}}}, "fazit_gesendet": "angespannt|hoch|erhoeht"}
+        n, z = notify.ermittle(self.kev, None, None, lage, zustand, self.jetzt)
+        self.assertEqual(n, [])
+        self.assertEqual(z["zuerst_gesendet"], ["CVE-A"])
 
 
 if __name__ == "__main__":

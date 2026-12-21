@@ -5,7 +5,8 @@ Wenig Rauschen: sofort gesendet wird nur
   - ein Wechsel der Stufe
   - ein neuer KEV-Eintrag mit bekannter Ransomware-Nutzung
 Alles andere Neue (KEV, kritische CERT-Bund-Warnungen, EU-KEV) wird gesammelt und einmal
-täglich in einer Tageslage gesendet (ab 06:00 deutscher Zeit, also vor 07:00).
+täglich in einer Tageslage gesendet (ab 06:00 deutscher Zeit, also vor 07:00), aber nur, wenn sich gegenüber
+der letzten Meldung etwas geändert hat. Ohne Änderung kommt keine Nachricht.
 
 Zustand: data/notify_state.json. Beim ersten Lauf wird nur der Stand gemerkt, nichts gesendet.
 Ohne TELEGRAM_BOT_TOKEN und TELEGRAM_CHAT_ID wird nur angezeigt, was gesendet würde, und der Zustand bleibt unverändert.
@@ -226,9 +227,12 @@ def ermittle(kev, bsi, eu, lage, zustand, jetzt):
     patch_msgs, patch_neu = patch_nachrichten(lage, (zustand or {}).get("patches"), jetzt, leise)
     neu_zustand["patches"] = patch_neu
     neu_zustand["fazit_gesendet"] = (zustand or {}).get("fazit_gesendet")
+    neu_zustand["zuerst_gesendet"] = (zustand or {}).get("zuerst_gesendet")
     nachrichten = []
     if zustand is None:  # erster Lauf: nur merken
         neu_zustand["zusammenfassung"] = jetzt.date().isoformat()
+        neu_zustand["zuerst_gesendet"] = zuerst_schluessel(lage)
+        neu_zustand["fazit_gesendet"] = fazit_kombi(lage)
         return [], neu_zustand
     g = zustand.get("gesehen", {})
     offen = {k: list((zustand.get("offen") or {}).get(k, [])) for k in ("kev", "bsi", "eu", "ms")}
@@ -242,7 +246,9 @@ def ermittle(kev, bsi, eu, lage, zustand, jetzt):
     lokal = jetzt.astimezone(ZoneInfo("Europe/Berlin"))  # Tageslage ab 06:00 deutscher Zeit, damit sie vor 07:00 da ist
     heute = lokal.date().isoformat()
     if zustand.get("zusammenfassung") != heute and lokal.hour >= TAGESLAGE_AB:
-        nachrichten.append(_tageslage(lage, zustand, stufe, lokal, offen, neu_zustand))
+        tages = _tageslage(lage, zustand, stufe, lokal, offen, neu_zustand)
+        if tages:
+            nachrichten.append(tages)
         neu_zustand["zusammenfassung"] = heute
         offen = {"kev": [], "bsi": [], "eu": [], "ms": []}
     neu_zustand["offen"] = offen
@@ -288,40 +294,42 @@ def _neue_meldungen(kev, bsi, eu, g, offen):
     return nachrichten
 
 
-def _kopfzeilen(lage, stufe):
-    k = lage["kev"]
-    zeilen = [f"Dreier-Pegel: <b>{STUFENNAME.get(stufe, e(stufe))}</b>" + (f" ({lage['pegel']['wert']} von 100)" if (lage.get("pegel") or {}).get("wert") is not None else ""),
-              f"CISA-KEV: {k['neu_7_tage']} neu in 7 Tagen, {k['neu_30_tage']} in 30 Tagen"]
-    if lage.get("cert_bund"):
-        c = lage["cert_bund"]
-        zeilen.append(f"CERT-Bund: {c['kritisch_7_tage']} kritisch, {c['hoch_7_tage']} hoch in 7 Tagen")
-    if lage.get("eu_kev"):
-        zeilen.append(f"EU-KEV: {lage['eu_kev']['neu_30_tage']} neu in 30 Tagen")
-    return zeilen
+def zuerst_schluessel(lage, n=3):
+    """Kennungen der obersten Einträge von „zuerst patchen“, um zu erkennen, was seit der letzten Meldung wirklich neu ist."""
+    liste = ((((lage or {}).get("patches") or {}).get("prioritaet") or {}).get("liste")) or []
+    return [str((k.get("cves") or [k.get("titel")])[0]) for k in liste[:n]]
 
 
 def _tageslage(lage, zustand, stufe, lokal, offen, neu_zustand):
-    """Baut den Text der Tageslage; setzt `fazit_gesendet` in neu_zustand, wenn das Fazit mitgeht."""
-    zeilen = _kopfzeilen(lage, stufe)
+    """Baut die Tageslage, aber nur, wenn sich seit der letzten gesendeten Meldung etwas geändert hat; sonst None (keine Nachricht).
+    Geändert heißt: neuer Eintrag (KEV, CERT-Bund, EU-KEV, Microsoft-Nachtrag), neuer Eintrag bei „zuerst patchen“ oder neues Fazit.
+    Ein Stufenwechsel geht schon als eigene Meldung raus. Gleiches wird nie wiederholt."""
+    zeilen = []
     kombi = fazit_kombi(lage)
-    if kombi and (kombi != zustand.get("fazit_gesendet") or lokal.weekday() == 0):  # bei Änderung, sonst montags als Wochenstand
+    if kombi and kombi != zustand.get("fazit_gesendet"):
         f = lage["fazit"]
-        zeilen.append("<b>Fazit</b>" + (" (vorläufig)" if f.get("status") == "vorlaeufig" else "") + f": {e(f['text'])}\nFür Verteidiger: {e(f['hinweis'])}")
+        zeilen.append("<b>Fazit neu</b>" + (" (vorläufig)" if f.get("status") == "vorlaeufig" else "") + f": {e(f['text'])}\nFür Verteidiger: {e(f['hinweis'])}")
         neu_zustand["fazit_gesendet"] = kombi
-    teile = ["<b>Cyberlage, Tageslage</b>\n" + "\n".join(zeilen)]
-    z = zuerst_zeilen(lage)
-    if z:
-        teile.append("<b>Diese Woche zuerst patchen</b>\n" + "\n".join(z) + f"\n{SEITE}/#patches")
+    # Erster Lauf nach der Umstellung: Stand nur merken, nicht als neu melden
+    aktuell = zuerst_schluessel(lage)
+    gesendet = zustand.get("zuerst_gesendet")
+    neu_zustand["zuerst_gesendet"] = aktuell
+    if gesendet is not None:
+        liste = ((((lage or {}).get("patches") or {}).get("prioritaet") or {}).get("liste")) or []
+        z = [zl for zl, key in zip(zuerst_zeilen(lage), aktuell) if key not in set(gesendet)]
+        if z:
+            zeilen.append("<b>Neu bei „zuerst patchen“</b>\n" + "\n".join(z) + f"\n{SEITE}/#patches")
     for liste, kopf in ((offen["kev"], f"<b>Neu im CISA-KEV ({len(offen['kev'])})</b>"),
-                        (offen["bsi"], f"<b>CERT-Bund, neue kritische Warnungen ({len(offen['bsi'])})</b>"),
+                        (offen["bsi"], f"<b>CERT-Bund, neu kritisch ({len(offen['bsi'])})</b>"),
                         (offen["eu"], f"<b>Neu im EU-KEV ({len(offen['eu'])})</b>"),
-                        (offen["ms"], f"<b>Microsoft, ältere Patch Days ergänzt ({len(offen['ms'])})</b>")):
+                        (offen["ms"], f"<b>Microsoft, älterer Patch Day ergänzt ({len(offen['ms'])})</b>")):
         if liste:
-            teile.append(abschnitt(liste, kopf))
-    if not any(offen.values()):
-        teile.append("Seit der letzten Tageslage nichts Neues.")
-    text = "\n\n".join(teile) + f"\n\nQuellen: CISA KEV (CC0), CERT-Bund / BSI (Titel, Link), EUVD / ENISA\n{SEITE}"
-    return text[:MAX_ZEICHEN]
+            zeilen.append(abschnitt(liste, kopf))
+    if not zeilen:
+        return None
+    pegel = (lage.get("pegel") or {}).get("wert")
+    kopf = f"<b>Cyberlage, neu seit der letzten Meldung</b>\nDreier-Pegel: {STUFENNAME.get(stufe, e(stufe))}" + (f" ({pegel} von 100)" if pegel is not None else "")
+    return ("\n\n".join([kopf] + zeilen) + f"\n\n{SEITE}")[:MAX_ZEICHEN]
 
 
 def sende(text, token, chat):
