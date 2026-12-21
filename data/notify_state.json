@@ -1865,6 +1865,9 @@
   ],
   "bsi": [
    "WID-SEC-2026-5424",
+   "WID-SEC-2026-5408",
+   "WID-SEC-2026-5399",
+   "WID-SEC-2026-5394",
    "WID-SEC-2026-5423",
    "WID-SEC-2026-5422",
    "WID-SEC-2026-5421",
@@ -1880,7 +1883,6 @@
    "WID-SEC-2026-5411",
    "WID-SEC-2026-5410",
    "WID-SEC-2026-5409",
-   "WID-SEC-2026-5408",
    "WID-SEC-2026-5407",
    "WID-SEC-2026-5406",
    "WID-SEC-2026-5405",
@@ -1889,12 +1891,10 @@
    "WID-SEC-2026-5402",
    "WID-SEC-2026-5401",
    "WID-SEC-2026-5400",
-   "WID-SEC-2026-5399",
    "WID-SEC-2026-5398",
    "WID-SEC-2026-5397",
    "WID-SEC-2026-5396",
    "WID-SEC-2026-5395",
-   "WID-SEC-2026-5394",
    "WID-SEC-2026-5393",
    "WID-SEC-2026-5392",
    "WID-SEC-2026-5391",
@@ -4188,5 +4188,10 @@
   }
  },
  "fazit_gesendet": "hoch|hoch|erhoeht",
+ "zuerst_gesendet": [
+  "Cisco Security Advisories|CVE-2026-111497",
+  "Microsoft|CVE-2026-142748",
+  "Ubuntu Security Notices|CVE-2022-30333"
+ ],
  "stufe_kandidat": null
 }

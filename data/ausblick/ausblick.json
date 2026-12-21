@@ -1,7 +1,7 @@
 {
-  "abgerufen_am": "2026-12-21T10:12:41+00:00",
+  "abgerufen_am": "2026-12-21T12:13:03+00:00",
   "fenster_tage": 14,
-  "geprueft": 10663,
+  "geprueft": 10646,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 2,
   "epss_datum": "2026-12-20",
@@ -35,16 +35,6 @@
       "beschreibung": "OpenL Studio before 7.0.0 contains an expression language injection vulnerability in TableEditorDispatcher that allows unauthenticated remote attackers to execute arbitr…",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147791"
-    },
-    {
-      "cve": "CVE-2026-125690",
-      "epss": 0.08437,
-      "perzentil": 0.95251,
-      "veroeffentlicht": "2026-12-07",
-      "cvss": 10.0,
-      "beschreibung": "Multiple security weaknesses in affected TeamViewer Clients, including improper authentication validation and memory corruption vulnerabilities, could be exploited in co…",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125690"
     },
     {
       "cve": "CVE-2026-127507",
@@ -105,6 +95,16 @@
       "beschreibung": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158"
+    },
+    {
+      "cve": "CVE-2026-132575",
+      "epss": 0.0554,
+      "perzentil": 0.93216,
+      "veroeffentlicht": "2026-12-08",
+      "cvss": 9.8,
+      "beschreibung": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132575"
     }
   ],
   "kandidaten": [

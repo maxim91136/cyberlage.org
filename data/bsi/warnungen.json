@@ -3,17 +3,41 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-21T10:12:39+00:00",
+  "abgerufen_am": "2026-12-21T12:13:02+00:00",
   "anzahl": 2066
  },
  "eintraege": [
   {
    "id": "WID-SEC-2026-5424",
    "schwere": "hoch",
-   "status": "neu",
+   "status": "update",
    "titel": "Red Hat Ansible Automation Platform: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
-   "datum": "2026-12-18",
+   "datum": "2026-12-21",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5424"
+  },
+  {
+   "id": "WID-SEC-2026-5408",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Fleet: Mehrere Schwachstellen",
+   "datum": "2026-12-21",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5408"
+  },
+  {
+   "id": "WID-SEC-2026-5399",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Google Chrome: Mehrere Schwachstellen",
+   "datum": "2026-12-21",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5399"
+  },
+  {
+   "id": "WID-SEC-2026-5394",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Apache Camel: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-21",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5394"
   },
   {
    "id": "WID-SEC-2026-5423",
@@ -136,14 +160,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5409"
   },
   {
-   "id": "WID-SEC-2026-5408",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Fleet: Mehrere Schwachstellen",
-   "datum": "2026-12-18",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5408"
-  },
-  {
    "id": "WID-SEC-2026-5407",
    "schwere": "mittel",
    "status": "neu",
@@ -208,14 +224,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5400"
   },
   {
-   "id": "WID-SEC-2026-5399",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Google Chrome: Mehrere Schwachstellen",
-   "datum": "2026-12-18",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5399"
-  },
-  {
    "id": "WID-SEC-2026-5398",
    "schwere": "mittel",
    "status": "neu",
@@ -246,14 +254,6 @@
    "titel": "Apache Traffic Server: Mehrere Schwachstellen",
    "datum": "2026-12-18",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5395"
-  },
-  {
-   "id": "WID-SEC-2026-5394",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Apache Camel: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
-   "datum": "2026-12-18",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5394"
   },
   {
    "id": "WID-SEC-2026-5393",
