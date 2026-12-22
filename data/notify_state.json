@@ -4038,6 +4038,8 @@
    "WID-SEC-2024-0534"
   ],
   "eu": [
+   "EUVD-2026-163445",
+   "EUVD-2026-160281",
    "EUVD-2026-159863",
    "EUVD-2026-159858",
    "EUVD-2026-160345",
@@ -4193,7 +4195,10 @@
    "• ServiceNow ServiceNow AI Platform – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-138442\">CVE-2026-138442</a>"
   ],
   "bsi": [],
-  "eu": [],
+  "eu": [
+   "• Apple – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-163445\">CVE-2026-145459</a>",
+   "• Servicenow – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-160281\">CVE-2026-138442</a>"
+  ],
   "ms": []
  },
  "patches": {

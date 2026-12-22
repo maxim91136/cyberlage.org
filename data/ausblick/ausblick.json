@@ -1,9 +1,9 @@
 {
-  "abgerufen_am": "2026-12-22T18:12:41+00:00",
+  "abgerufen_am": "2026-12-22T20:12:41+00:00",
   "fenster_tage": 14,
-  "geprueft": 10512,
+  "geprueft": 9144,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 4,
+  "hoch_wahrscheinlich": 3,
   "epss_datum": "2026-12-22",
   "liste": [
     {
@@ -35,16 +35,6 @@
       "beschreibung": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945"
-    },
-    {
-      "cve": "CVE-2026-130196",
-      "epss": 0.1056,
-      "perzentil": 0.9601,
-      "veroeffentlicht": "2026-12-08",
-      "cvss": 9.8,
-      "beschreibung": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
-      "produkt": "microsoft sharepoint server",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130196"
     },
     {
       "cve": "CVE-2026-147791",
@@ -105,6 +95,16 @@
       "beschreibung": "Multiple OS command injection vulnerabilities in the USB backup page (/web/backups/usb_backup.php) of the Western Digital My Cloud OS 3 web interface allow a remote atta…",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-100285"
+    },
+    {
+      "cve": "CVE-2026-35017",
+      "epss": 0.0526,
+      "perzentil": 0.92958,
+      "veroeffentlicht": "2026-12-11",
+      "cvss": 8.6,
+      "beschreibung": "Iocharger firmware before 20261027 contains an OS command injection vulnerability that allows authenticated users to execute commands as root by submitting crafted input…",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-35017"
     }
   ],
   "kandidaten": [
@@ -122,11 +122,6 @@
       "cve": "CVE-2026-143945",
       "epss": 0.17675,
       "veroeffentlicht": "2026-12-17"
-    },
-    {
-      "cve": "CVE-2026-130196",
-      "epss": 0.1056,
-      "veroeffentlicht": "2026-12-08"
     }
   ]
 }
