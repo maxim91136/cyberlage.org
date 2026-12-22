@@ -1,15 +1,25 @@
 {
-  "abgerufen_am": "2026-12-22T14:12:43+00:00",
+  "abgerufen_am": "2026-12-22T15:54:08+00:00",
   "fenster_tage": 14,
-  "geprueft": 10218,
+  "geprueft": 10584,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 2,
-  "epss_datum": "2026-12-21",
+  "hoch_wahrscheinlich": 4,
+  "epss_datum": "2026-12-22",
   "liste": [
+    {
+      "cve": "CVE-2026-127507",
+      "epss": 0.50645,
+      "perzentil": 0.98973,
+      "veroeffentlicht": "2026-12-15",
+      "cvss": 9.8,
+      "beschreibung": "Vulnerability in the XML Database component of Oracle Database Server.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127507"
+    },
     {
       "cve": "CVE-2026-129245",
       "epss": 0.24242,
-      "perzentil": 0.9796,
+      "perzentil": 0.97962,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.2,
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
@@ -17,9 +27,19 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129245"
     },
     {
+      "cve": "CVE-2026-143945",
+      "epss": 0.17675,
+      "perzentil": 0.97308,
+      "veroeffentlicht": "2026-12-17",
+      "cvss": 9.8,
+      "beschreibung": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945"
+    },
+    {
       "cve": "CVE-2026-130196",
       "epss": 0.1056,
-      "perzentil": 0.96004,
+      "perzentil": 0.9601,
       "veroeffentlicht": "2026-12-08",
       "cvss": 9.8,
       "beschreibung": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
@@ -29,7 +49,7 @@
     {
       "cve": "CVE-2026-147791",
       "epss": 0.09508,
-      "perzentil": 0.9568,
+      "perzentil": 0.95685,
       "veroeffentlicht": "2026-12-09",
       "cvss": 9.3,
       "beschreibung": "OpenL Studio before 7.0.0 contains an expression language injection vulnerability in TableEditorDispatcher that allows unauthenticated remote attackers to execute arbitr…",
@@ -37,19 +57,9 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147791"
     },
     {
-      "cve": "CVE-2026-127507",
-      "epss": 0.07308,
-      "perzentil": 0.94662,
-      "veroeffentlicht": "2026-12-15",
-      "cvss": 9.8,
-      "beschreibung": "Vulnerability in the XML Database component of Oracle Database Server.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127507"
-    },
-    {
       "cve": "CVE-2026-155121",
       "epss": 0.07019,
-      "perzentil": 0.94465,
+      "perzentil": 0.94472,
       "veroeffentlicht": "2026-12-18",
       "cvss": 10.0,
       "beschreibung": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…",
@@ -57,9 +67,19 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155121"
     },
     {
+      "cve": "CVE-2026-154683",
+      "epss": 0.06175,
+      "perzentil": 0.93847,
+      "veroeffentlicht": "2026-12-21",
+      "cvss": 9.3,
+      "beschreibung": "Joomla Extension - joomcoder.com - Unauthenticated OS command injection in Audio field in JoomCCK extension 1.0-6.4.4 - The file conversion method of the Audio field cou…",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154683"
+    },
+    {
       "cve": "CVE-2026-116625",
       "epss": 0.0614,
-      "perzentil": 0.93804,
+      "perzentil": 0.93813,
       "veroeffentlicht": "2026-12-10",
       "cvss": 9.8,
       "beschreibung": "The LocateAndFilter plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 1.7.1 via the 'locate-anything-marker-symbol' param…",
@@ -69,7 +89,7 @@
     {
       "cve": "CVE-2026-129244",
       "epss": 0.05621,
-      "perzentil": 0.93319,
+      "perzentil": 0.93328,
       "veroeffentlicht": "2026-12-08",
       "cvss": 6.9,
       "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
@@ -79,39 +99,29 @@
     {
       "cve": "CVE-2026-100285",
       "epss": 0.05613,
-      "perzentil": 0.93298,
+      "perzentil": 0.93307,
       "veroeffentlicht": "2026-12-10",
       "cvss": 8.6,
       "beschreibung": "Multiple OS command injection vulnerabilities in the USB backup page (/web/backups/usb_backup.php) of the Western Digital My Cloud OS 3 web interface allow a remote atta…",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-100285"
-    },
-    {
-      "cve": "CVE-2026-135353",
-      "epss": 0.05589,
-      "perzentil": 0.93277,
-      "veroeffentlicht": "2026-12-08",
-      "cvss": 9.8,
-      "beschreibung": "Out-of-bounds write in Windows OLE allows an unauthorized attacker to execute code over a network.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135353"
-    },
-    {
-      "cve": "CVE-2026-118158",
-      "epss": 0.0554,
-      "perzentil": 0.93221,
-      "veroeffentlicht": "2026-12-08",
-      "cvss": 9.8,
-      "beschreibung": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158"
     }
   ],
   "kandidaten": [
     {
+      "cve": "CVE-2026-127507",
+      "epss": 0.50645,
+      "veroeffentlicht": "2026-12-15"
+    },
+    {
       "cve": "CVE-2026-129245",
       "epss": 0.24242,
       "veroeffentlicht": "2026-12-08"
+    },
+    {
+      "cve": "CVE-2026-143945",
+      "epss": 0.17675,
+      "veroeffentlicht": "2026-12-17"
     },
     {
       "cve": "CVE-2026-130196",
