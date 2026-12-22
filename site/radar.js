@@ -28,19 +28,23 @@
     ["ruhig", "unauffaellig", "angespannt", "hoch", "ausserordentlich"].forEach(function (a) { [sb, rb, fzb].forEach(function (n) { if (n) n.classList.remove("ra-" + a); }); });
     if (ampel) [sb, rb, fzb].forEach(function (n) { if (n) n.classList.add("ra-" + ampel); });
     if (sc) {
+      // Angezeigt wird die Nachkommastelle; Stufe, Logbuch und ältere Apps folgen der ganzen Zahl.
+      var wg = typeof sc.genau === "number" ? sc.genau : sc.wert;
+      var z9 = function (v) { v = Math.round(v * 10) / 10; return pick(String(v).replace(".", ","), String(v)); };
+      var w1 = typeof sc.genau === "number" ? pick(wg.toFixed(1).replace(".", ","), wg.toFixed(1)) : String(sc.wert);
       var szl = $("stufe-zahl");
       if (szl) {
-        szl.textContent = ""; szl.appendChild(document.createTextNode(String(sc.wert))); szl.appendChild(el("small", "", " / 100"));
+        szl.textContent = ""; szl.appendChild(document.createTextNode(w1)); szl.appendChild(el("small", "", " / 100"));
         if (sc.signale < sc.von) szl.appendChild(el("small", "sz-n", pick("aus " + sc.signale + " von " + sc.von + " Bausteinen", "from " + sc.signale + " of " + sc.von + " components")));
-        szl.setAttribute("aria-label", pick("Dreier-Pegel " + sc.wert + " von 100", "Dreier Gauge " + sc.wert + " out of 100")); szl.hidden = false;
+        szl.setAttribute("aria-label", pick("Dreier-Pegel " + w1 + " von 100", "Dreier Gauge " + w1 + " out of 100")); szl.hidden = false;
       }
       var tx = el("div", "st");
       var st0 = (window.CL.skala() && window.CL.skala().stufen) || [], ix = -1; st0.forEach(function (x, i) { if (ix < 0 && sc.wert < x.bis) ix = i; });
       if (ix >= 0) {
         var teile = [];
-        if (ix < st0.length - 1) teile.push(pick((st0[ix].bis - sc.wert) + (st0[ix].bis - sc.wert === 1 ? " Punkt" : " Punkte") + " bis „" + st0[ix + 1].name + "“", (st0[ix].bis - sc.wert) + (st0[ix].bis - sc.wert === 1 ? " point" : " points") + " to “" + st0[ix + 1].name_en + "”"));
+        if (ix < st0.length - 1) teile.push(pick(z9(st0[ix].bis - wg) + (z9(st0[ix].bis - wg) === "1" ? " Punkt" : " Punkte") + " bis „" + st0[ix + 1].name + "“", z9(st0[ix].bis - wg) + (z9(st0[ix].bis - wg) === "1" ? " point" : " points") + " to “" + st0[ix + 1].name_en + "”"));
         // Abstand nach unten: Die Stufe beginnt bei der Grenze selbst (z. B. „hoch“ ab 64), 65 liegt also 1 darüber
-        if (ix > 0) { var ub = sc.wert - st0[ix - 1].bis, gz = st0[ix - 1].bis; teile.push(ub === 0 ? pick("genau an der Schwelle zu „" + st0[ix].name + "“ (" + gz + ")", "exactly at the threshold to “" + st0[ix].name_en + "” (" + gz + ")") : pick(ub + " über der Schwelle zu „" + st0[ix].name + "“ (" + gz + ")", ub + " above the threshold to “" + st0[ix].name_en + "” (" + gz + ")")); }
+        if (ix > 0) { var ub = Math.max(0, Math.round((wg - st0[ix - 1].bis) * 10) / 10), gz = st0[ix - 1].bis; teile.push(ub === 0 ? pick("genau an der Schwelle zu „" + st0[ix].name + "“ (" + gz + ")", "exactly at the threshold to “" + st0[ix].name_en + "” (" + gz + ")") : pick(z9(ub) + " über der Schwelle zu „" + st0[ix].name + "“ (" + gz + ")", z9(ub) + " above the threshold to “" + st0[ix].name_en + "” (" + gz + ")")); }
         var lv = ((window.__pegel || {}).reihe_k || {}).live || {}, tg = Object.keys(lv).sort(), gest = tg.length > 1 ? lv[tg[tg.length - 2]][0] : null;
         if (typeof gest === "number" && !(window.__pegel || {}).vortag) teile.push(pick("am Vortag " + gest, "previous day " + gest));  // steht sonst in der Zeile „Gestern …, heute …“ darüber
         if (teile.length) tx.appendChild(el("span", "mono", pick("Abstand: ", "Margin: ") + teile.join(" · ")));
@@ -74,8 +78,26 @@
             Object.keys(tb).forEach(function (k) { tb[k].setAttribute("aria-pressed", k === ansicht ? "true" : "false"); });
             var l9 = el("span", "dim spark-t");
             if (ansicht === "pegel") {
-              var dv = tage9.map(function (k) { return lv9[k][0]; }), wo = dv.map(function (v, i) { var o = i ? dv[i - 1] : v; return [o, v, Math.max(o, v), Math.min(o, v)]; });
-              var k1 = kerzen(wo, function (w) { return "kz-" + stufeVon(w[1]); }, pick("Dreier-Pegel pro Tag seit dem 25.11.2026, alle 10 Bausteine", "Dreier Gauge per day since 25 Nov 2026, all 10 components"));
+              // Linie mit einem Punkt je Tag. Nachkommastelle aus rk9.genau; fehlt sie für einen Tag, gilt die gespeicherte ganze Zahl (hohler Punkt).
+              var fein = rk9.genau || {}, dv = tage9.map(function (k) { return typeof fein[k] === "number" ? fein[k] : lv9[k][0]; });
+              var mn9 = Math.min.apply(null, dv), mx9 = Math.max.apply(null, dv), lo = Math.floor(mn9 - 3), hi = Math.ceil(mx9 + 4);
+              var W = 340, H = 132, li = 22, re = 8, z1 = function (v) { return pick(v.toFixed(1).replace(".", ","), v.toFixed(1)); };
+              var px = function (i) { return +(li + i * (W - li - re) / Math.max(dv.length - 1, 1)).toFixed(1); }, py = function (v) { return +(H - 6 - (v - lo) / (hi - lo) * (H - 20)).toFixed(1); };
+              var sv1 = document.createElementNS(NSs, "svg");
+              var n1 = function (nm, at, kl, txt) { var e1 = document.createElementNS(NSs, nm); Object.keys(at).forEach(function (a) { e1.setAttribute(a, at[a]); }); if (kl) e1.setAttribute("class", kl); if (txt) e1.textContent = txt; sv1.appendChild(e1); return e1; };
+              sv1.setAttribute("viewBox", "0 0 " + W + " " + H); sv1.setAttribute("class", "spark pl"); sv1.setAttribute("role", "img");
+              n1("title", {}, "", pick("Dreier-Pegel pro Tag seit dem 25.11.2026, alle 10 Bausteine", "Dreier Gauge per day since 25 Nov 2026, all 10 components"));
+              st0.forEach(function (x) { if (x.bis > lo && x.bis < hi) { n1("line", { x1: li, x2: W - re, y1: py(x.bis), y2: py(x.bis) }, "pl-grenze"); n1("text", { x: li - 5, y: py(x.bis) + 3, "text-anchor": "end" }, "pl-zahl", String(x.bis)); } });
+              // Wie im Widget: Linie mit leichter Fläche und Endpunkt. Jedes Stück in der Farbe der Stufe seines Tages.
+              var jetzt = "kz-" + stufeVon(lv9[tage9[dv.length - 1]][0]), defs = n1("defs", {}), gr = document.createElementNS(NSs, "linearGradient");
+              [["id", "pl-grad"], ["x1", 0], ["y1", 0], ["x2", 0], ["y2", 1], ["class", jetzt]].forEach(function (a) { gr.setAttribute(a[0], a[1]); });
+              [[0, .34], [1, 0]].forEach(function (o) { var st = document.createElementNS(NSs, "stop"); st.setAttribute("offset", o[0]); st.setAttribute("stop-opacity", o[1]); st.setAttribute("class", "pl-stop"); gr.appendChild(st); }); defs.appendChild(gr);
+              var pkt = dv.map(function (v, i) { return px(i) + "," + py(v); });
+              n1("polygon", { points: px(0) + "," + (H - 4) + " " + pkt.join(" ") + " " + px(dv.length - 1) + "," + (H - 4), fill: "url(#pl-grad)" });
+              for (var j = 1; j < dv.length; j++) n1("polyline", { points: pkt[j - 1] + " " + pkt[j] }, "pl-linie kz-" + stufeVon(lv9[tage9[j]][0]));
+              n1("circle", { cx: px(dv.length - 1), cy: py(dv[dv.length - 1]), r: 4 }, "pl-punkt " + jetzt);
+              n1("text", { x: W - re + 3, y: py(dv[dv.length - 1]) - 9, "text-anchor": "end" }, "pl-zahl pl-heute", z1(dv[dv.length - 1]));
+              var k1 = { sv: sv1, mn: z1(mn9), mx: z1(mx9) };
               box.appendChild(k1.sv);
               // Zeitachse unter den Kerzen: erster Tag, Mitte, letzter Tag (echte Daten, kein Wertebereich).
               var kd = function (t) { return datum(t).replace(/\s?\d{4}$/, "").replace(/\/$/, ""); }, ax = el("div", "kz-achse mono");
@@ -83,8 +105,8 @@
               [tage9[0], tage9.length > 2 ? tage9[Math.floor((tage9.length - 1) / 2)] : "", tage9[tage9.length - 1]].forEach(function (t) { ax.appendChild(el("span", null, t ? kd(t) : "")); });
               box.appendChild(ax);
               l9.appendChild(el("b", null, pick("Pegel pro Tag seit dem " + datum(tage9[0]) + ": " + k1.mn + " bis " + k1.mx, "Gauge per day since " + datum(tage9[0]) + ": " + k1.mn + " to " + k1.mx)));
-              l9.appendChild(el("span", null, pick("gefüllt = Tag gestiegen, hohl = gesunken · Farbe = Stufe des Tages", "filled = day rose, hollow = fell · colour = level of the day")));
-              l9.appendChild(el("span", null, pick("Der volle Pegel mit allen 10 Bausteinen wird erst seit dem 25.11.2026 gespeichert, früher gibt es für BSI Cyber Index und SANS Infocon keine Daten. Jeden Tag kommt eine Kerze dazu." + (hatJahr ? " Den Blick zurück zeigt „1 Jahr“, als Trend." : ""), "The full gauge with all 10 components has only been stored since 25 Nov 2026; there is no earlier data for BSI Cyber Index and SANS Infocon. One candle is added every day." + (hatJahr ? " “1 year” shows the look back, as a trend." : ""))));
+              l9.appendChild(el("span", null, pick("Ein Wert je Tag · Farbe = Stufe des Tages", "One value per day · colour = level of the day")));
+              l9.appendChild(el("span", null, pick("Der volle Pegel mit allen 10 Bausteinen wird erst seit dem 25.11.2026 gespeichert, früher gibt es für BSI Cyber Index und SANS Infocon keine Daten. Jeden Tag kommt ein Wert dazu." + (hatJahr ? " Den Blick zurück zeigt „1 Jahr“, als Trend." : ""), "The full gauge with all 10 components has only been stored since 25 Nov 2026; there is no earlier data for BSI Cyber Index and SANS Infocon. One value is added every day." + (hatJahr ? " “1 year” shows the look back, as a trend." : ""))));
               box.appendChild(l9);
             } else {
               var alle = rk9.a, wj = [];
@@ -142,7 +164,7 @@
           var bis = Math.min(x.bis, 100), seg = el("span", "sg ra-" + x.ampel); seg.style.width = (bis - von) + "%";
           seg.title = pick(x.name, x.name_en) + " (" + von + "–" + (bis === 100 ? 100 : bis - 1) + ")"; bar.appendChild(seg); von = bis;
         });
-        var mk = el("i", "mk"), mz = el("b", "mkz mono", String(sc.wert)), zl1 = Math.max(0, Math.min(100, sc.wert)) + "%", zl2 = Math.max(2, Math.min(98, sc.wert)) + "%";
+        var mk = el("i", "mk"), mz = el("b", "mkz mono", w1), zl1 = Math.max(0, Math.min(100, sc.wert)) + "%", zl2 = Math.max(2, Math.min(98, sc.wert)) + "%";
         var ruhe = window.__zeigerLief || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
         bar.appendChild(mk); bar.appendChild(mz);
         if (ruhe) { mk.style.left = zl1; mz.style.left = zl2; }
@@ -164,7 +186,7 @@
       var b = el("div", "sg"), st = s.erhoeht === true ? ["●", "an"] : (s.erhoeht === false ? ["○", "aus"] : ["–", "kn"]);
       b.appendChild(el("span", "p mono " + st[1], st[0]));
       b.appendChild(el("span", "n", pick(s.name, s.name_en) + " · " + (s.erhoeht === true ? pick("an oder über der Schwelle", "at or above threshold") : (s.erhoeht === false ? pick("unter der Schwelle", "below threshold") : pick("noch keine Aussage", "no rating yet")))));
-b.appendChild(el("span", "g", typeof s.ausschlag === "number" ? pick("Messwert: das ", "reading: ") + s.ausschlag.toLocaleString(window.I18N.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + pick("-Fache der Schwelle", "x the threshold") : pick("noch kein Messwert", "no reading yet")));
+b.appendChild(el("span", "g", s.erhoeht === false && s.ausschlag >= 1 ? pick("Messwert: knapp unter der Schwelle", "reading: just below the threshold") : typeof s.ausschlag === "number" ? pick("Messwert: das ", "reading: ") + s.ausschlag.toLocaleString(window.I18N.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + pick("-Fache der Schwelle", "x the threshold") : pick("noch kein Messwert", "no reading yet")));
       box.appendChild(b);
     });
   }
