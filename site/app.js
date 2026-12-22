@@ -200,11 +200,13 @@
       (((d.radar || {}).konsens || {}).score || {}).modell_gruppen && d.radar.konsens.score.modell_gruppen.forEach(function (g) { g.bausteine.forEach(function (b) { namen[b.id] = b.name; }); });
       return Object.keys(u).map(function (k) { return pick(" Für " + (namen[k] || k) + " gilt der Wert vom " + datum(u[k]) + " (Quelle zuletzt nicht erreichbar).", " For " + (namen[k] || k) + " the value from " + datum(u[k]) + " applies (source last unreachable)."); }).join("");
     };
+    // Pegel wie auf der Karte: mit Nachkommastelle (deutsch Komma, englisch Punkt), sonst die ganze Zahl
+    var pz = d.pegel && typeof d.pegel.genau === "number" ? pick(d.pegel.genau.toFixed(1).replace(".", ","), d.pegel.genau.toFixed(1)) : d.pegel && d.pegel.wert;
     var hk = $("hero-kurz");
     if (hk && d.pegel && typeof d.pegel.wert === "number" && d.kev) {
       var tag = String(d.stand || "").slice(0, 10);
-      hk.textContent = pick("Dreier-Pegel heute: " + (hatStufe ? name : "keine Bewertung") + ", " + d.pegel.wert + " von 100 (Stand " + datum(tag) + "), aus " + d.pegel.signale + " von " + d.pegel.von + " Bausteinen. Neu im CISA-Katalog ausgenutzter Schwachstellen: " + d.kev.neu_7_tage + " in 7 Tagen, " + d.kev.neu_30_tage + " in 30 Tagen.",
-        "Dreier Gauge today: " + (hatStufe ? name : "no rating") + ", score " + d.pegel.wert + " out of 100 (as of " + tag + "), from " + d.pegel.signale + " of " + d.pegel.von + " components. Newly added to the CISA catalogue of exploited vulnerabilities: " + d.kev.neu_7_tage + " in 7 days, " + d.kev.neu_30_tage + " in 30 days.") + ausfallHinweis(d);
+      hk.textContent = pick("Dreier-Pegel heute: " + (hatStufe ? name : "keine Bewertung") + ", " + pz + " von 100 (Stand " + datum(tag) + "), aus " + d.pegel.signale + " von " + d.pegel.von + " Bausteinen. Neu im CISA-Katalog ausgenutzter Schwachstellen: " + d.kev.neu_7_tage + " in 7 Tagen, " + d.kev.neu_30_tage + " in 30 Tagen.",
+        "Dreier Gauge today: " + (hatStufe ? name : "no rating") + ", score " + pz + " out of 100 (as of " + tag + "), from " + d.pegel.signale + " of " + d.pegel.von + " components. Newly added to the CISA catalogue of exploited vulnerabilities: " + d.kev.neu_7_tage + " in 7 days, " + d.kev.neu_30_tage + " in 30 days.") + ausfallHinweis(d);
     }
     var ls = document.querySelector('[data-t="l_stufe"]');
     if (ls && d.pegel && d.pegel.modell) ls.textContent = pick("dreier-pegel " + d.pegel.modell + " · weltweit", "dreier gauge " + d.pegel.modell + " · worldwide");
@@ -212,7 +214,7 @@
     if (rkh && d.pegel && d.pegel.modell) rkh.textContent = pick("Bausteine des Dreier-Pegels " + d.pegel.modell, "Components of the Dreier Gauge " + d.pegel.modell);
     var rv = document.querySelector('[data-t="r_rscore"]');
     if (rv && d.pegel && d.pegel.modell) rv.textContent = pick("Dreier-Pegel " + d.pegel.modell + " im Verlauf · 3 Jahre", "Dreier Gauge " + d.pegel.modell + " over time · 3 years");
-    window.DP = hatStufe ? name + (d.pegel && typeof d.pegel.wert === "number" ? " " + d.pegel.wert : "") : "";
+    window.DP = hatStufe ? name + (d.pegel && typeof d.pegel.wert === "number" ? " " + pz : "") : "";
     if (hatStufe) $("lage-box").classList.add("st-" + d.stufe);
     $("stufe-text").textContent = hatStufe ? "" : txt("keine_bew");
     $("stufe-text").hidden = hatStufe;
