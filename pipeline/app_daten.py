@@ -46,6 +46,7 @@ def pegel_teil(lage):
     stufe = p.get("stufe") or {}
     live = ((p.get("reihe_k") or {}).get("live") or {})
     verlauf = [[tag, wert[0]] for tag, wert in sorted(live.items()) if isinstance(wert, list) and wert][-VERLAUF_TAGE:]
+    fein = (p.get("reihe_k") or {}).get("genau") or {}
     vortag = p.get("vortag") or {}
     return {
         "wert": p.get("wert"),
@@ -58,6 +59,10 @@ def pegel_teil(lage):
         "satz_en": stufe.get("satz_en"),
         "delta": vortag.get("delta"),
         "verlauf": verlauf,
+        # Nachkommastelle als eigene Felder: ältere App-Versionen lesen weiter die ganzen Zahlen.
+        "wert_genau": p.get("genau"),
+        "delta_genau": vortag.get("delta_genau"),
+        "verlauf_genau": [[tag, fein.get(tag, wert)] for tag, wert in verlauf],
     }
 
 

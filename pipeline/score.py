@@ -381,7 +381,7 @@ def _modell_gruppen(ergebnis, mcfg, stand, roh):
     rs["uebernommen"] = uebernommen
     ms = modell.score(einzel, mcfg)
     if ms:
-        rs.update(wert=ms["wert"], signale=ms["signale"], von=ms["von"], gruppen=ms["gruppen"], modell=mcfg["version"])
+        rs.update(wert=ms["wert"], genau=ms["genau"], signale=ms["signale"], von=ms["von"], gruppen=ms["gruppen"], modell=mcfg["version"])
     beob = modell.beobachtung_heute(stand, lese_optional(WURZEL / "data" / "bsi" / "warnungen.json"), lese_optional(WURZEL / "data" / "eu" / "kev.json"),
                                     lese_optional(WURZEL / "data" / "patches" / "microsoft.json"), ergebnis["radar"].get("ncsc"))
     beob = {b["id"]: beob.get(b["id"]) for b in mcfg["bausteine"] if b["status"] == "beobachtung"}
@@ -399,7 +399,7 @@ def _live_reihe(ergebnis, mcfg, stand, arch_aus):
     sp = WURZEL / "data" / "radar" / "score.json"
     rs = ergebnis["radar"]["konsens"]["score"]
     sr = [p for p in (lese_optional(sp) or {}).get("reihe", []) if p["stand"] < stand.isoformat()]
-    sr.append({"stand": stand.isoformat(), "wert": rs["wert"], "signale": rs["signale"], "von": rs["von"], "modell": rs.get("modell")})
+    sr.append({"stand": stand.isoformat(), "wert": rs["wert"], "genau": rs.get("genau"), "signale": rs["signale"], "von": rs["von"], "modell": rs.get("modell")})
     sp.write_text(json.dumps({"meta": {"name": "Dreier-Pegel (Gesamtscore)", "hinweis": "Tagesstand des vollen Pegels, live gespeichert; die Rückrechnung aus den Archivdaten steht in lage.json"},
                               "reihe": sr}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     rs["live_seit"] = sr[0]["stand"]
@@ -434,7 +434,8 @@ def _rueckrechnung(ergebnis, regeln, mcfg, stand, reihe, arch_aus, sr):
             "stand": stand.isoformat(), "modell": mcfg["version"], "daten_seit": alt[0]["stand"] if alt else None, "live_seit": sr[0]["stand"], "berichte": ber}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     rs["reihe_voll"] = [{"stand": x["stand"], "ausnutzung": x["ausnutzung"], "n": x["n"],
                          "wert": live[x["stand"]]["wert"] if x["stand"] in live else None,
-                         "signale": live[x["stand"]]["signale"] if x["stand"] in live else None} for x in alt]
+                         "signale": live[x["stand"]]["signale"] if x["stand"] in live else None,
+                         "genau": live[x["stand"]].get("genau") if x["stand"] in live else None} for x in alt]
 
 
 def _radar_score(ergebnis, regeln, stand, reihe):
@@ -533,7 +534,7 @@ def _gesamtscore(ergebnis, regeln, reihe, rsc, stufen_cfg):
         ergebnis["stufe"] = next((x["ampel"] for x in stufen_cfg["stufen"] if x["name"] == rsc["stufe"]["name"]), None)
         ergebnis["stufe_begruendung"] = "Gesamtscore %s von 100 aus %s von %s Bausteinen." % (rsc["wert"], rsc["signale"], rsc["von"])
         ergebnis["stufe_begruendung_en"] = "Overall score %s of 100 from %s of %s components." % (rsc["wert"], rsc["signale"], rsc["von"])
-        ergebnis["pegel"] = {"wert": rsc["wert"], "signale": rsc["signale"], "von": rsc["von"], "uebernommen": rsc.get("uebernommen") or {}, "stufe": rsc["stufe"], "status": stufen_cfg.get("status"),
+        ergebnis["pegel"] = {"wert": rsc["wert"], "genau": rsc.get("genau"), "signale": rsc["signale"], "von": rsc["von"], "uebernommen": rsc.get("uebernommen") or {}, "stufe": rsc["stufe"], "status": stufen_cfg.get("status"),
                              "live_seit": rsc.get("live_seit"), "modell": rsc.get("modell"), "von_bausteine": rsc.get("von"), "reihe": rsc.pop("reihe_voll", rsc.get("reihe", [])),
                              "modell_pruefsumme": modell.pruefsumme(WURZEL / "config")[:12], "modell_aenderungen": (lese_optional(WURZEL / "config" / "modell.json") or {}).get("aenderungen", [])}
     else:
@@ -592,7 +593,10 @@ def vortag(stand, score_reihe, baustein_reihe, mcfg):
         if d:
             bew.append({"id": b["id"], "name": b.get("kurz") or b["name"], "name_en": b.get("kurz") or b["name_en"], "heute": round(h, 2), "gestern": round(g, 2), "delta": d})
     bew.sort(key=lambda x: (-abs(x["delta"]), x["id"]))
-    return {"stand": gestern, "wert": sg["wert"], "delta": sh["wert"] - sg["wert"], "bewegung": bew[:3]}
+    v = {"stand": gestern, "wert": sg["wert"], "delta": sh["wert"] - sg["wert"], "bewegung": bew[:3]}
+    if isinstance(sh.get("genau"), (int, float)) and isinstance(sg.get("genau"), (int, float)):
+        v["genau"], v["delta_genau"] = sg["genau"], round(sh["genau"] - sg["genau"], 1)
+    return v
 
 
 def _vortag(ergebnis, stand):
@@ -612,7 +616,8 @@ def _schmale_pegelreihe(ergebnis):
     lang = pg.get("reihe") or []
     if len(lang) > 1 and all(date.fromisoformat(lang[i + 1]["stand"]) - date.fromisoformat(lang[i]["stand"]) == timedelta(days=1) for i in range(len(lang) - 1)):
         pg["reihe_k"] = {"start": lang[0]["stand"], "a": [x["ausnutzung"] for x in lang], "n": [x["n"] for x in lang],
-                         "live": {x["stand"]: [x["wert"], x["signale"]] for x in lang if x.get("wert") is not None}}
+                         "live": {x["stand"]: [x["wert"], x["signale"]] for x in lang if x.get("wert") is not None},
+                         "genau": {x["stand"]: x["genau"] for x in lang if x.get("genau") is not None}}
         del pg["reihe"]
 
 

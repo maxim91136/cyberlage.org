@@ -366,3 +366,11 @@ Außerdem steht der Anteil mit bekannter Ransomware-Nutzung (KEV-Kennzeichen) al
 - Ist eine Detailseite nicht abrufbar, bleibt die Meldung ohne CVEs; geschätzt wird nichts.
 - Support-Ende: zusätzlich Apple iOS und iPadOS aus endoflife.date.
 - Kein Einfluss auf den Dreier-Pegel.
+
+## Nachtrag: Nachkommastelle und Linie statt Kerzen (22.12.2026)
+
+Reine Anzeige, Modell 1.0 bleibt: Bausteine, Schwellen, Gruppen, Deckel 2,0 und Stufengrenzen sind unverändert (festgelegt).
+
+- **Nachkommastelle:** Die große Zahl, der Zeiger, der Vergleich mit gestern und der Verlauf zeigen den Pegel mit einer Nachkommastelle (deutsch mit Komma, englisch mit Punkt). Stufe, Logbuch, Berichte, Meldungen, Einbett-Grafik und die Felder `wert`, `delta`, `verlauf` in `app.json` bleiben ganzzahlig. Deshalb kann nahe einer Grenze die Zahl 63,7 mit der Stufe „hoch“ (ab gerundet 64) stehen.
+- **Frühere Tage:** Die Nachkommastelle wurde einmalig aus den gespeicherten Tageswerten der Bausteine nachgetragen, nur wo sie gerundet genau den gespeicherten Pegel ergibt (26 von 28 Tagen). Am 28. und 29.11. weicht die Nachrechnung ab; dort bleibt die ganze Zahl. Kein gespeicherter Pegel wurde geändert.
+- **Verlauf seit 25.11.:** Eine Linie mit Fläche und Endpunkt statt Tageskerzen. Der Pegel hat nur einen Wert je Tag, Kerzen zeigten deshalb an ruhigen Tagen nur Striche.

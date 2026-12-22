@@ -15,7 +15,8 @@ def lade(pfad):
 
 
 def score(einzel, cfg):
-    """einzel: {baustein_id: ausschlag oder None}. Gibt {wert, signale, von, gruppen} zurück oder None ohne Messwert."""
+    """einzel: {baustein_id: ausschlag oder None}. Gibt {wert, genau, signale, von, gruppen} zurück oder None ohne Messwert.
+    genau ist derselbe Wert mit einer Nachkommastelle, nur zur Anzeige; Stufe und Logbuch folgen wert."""
     ob = cfg.get("obergrenze", 2.0)
     aktiv = [b for b in cfg["bausteine"] if b["status"] == "aktiv"]
     gruppen, werte = [], []
@@ -28,7 +29,8 @@ def score(einzel, cfg):
     n = sum(1 for b in aktiv if isinstance(einzel.get(b["id"]), (int, float)))
     if not werte:
         return None
-    return {"wert": round(sum(werte) / len(werte) / ob * 100), "signale": n, "von": len(aktiv), "gruppen": gruppen}
+    roh = sum(werte) / len(werte) / ob * 100
+    return {"wert": round(roh), "genau": round(roh, 1), "signale": n, "von": len(aktiv), "gruppen": gruppen}
 
 
 def nur_gruppe(cfg, gruppe):

@@ -238,9 +238,12 @@
     if (vt) {
       vt.hidden = !(vg && typeof vg.wert === "number" && typeof d.pegel.wert === "number");
       if (!vt.hidden) {
-        var dv = d.pegel.wert - vg.wert, bw = (vg.bewegung || []).slice(0, 2).map(function (b) { return pick(b.name, b.name_en) + " (" + (b.delta > 0 ? pick("gestiegen", "up") : pick("gesunken", "down")) + ")"; });
-        vt.textContent = pick("Gestern " + vg.wert + ", heute " + d.pegel.wert, "Yesterday " + vg.wert + ", today " + d.pegel.wert)
-          + " (" + (dv === 0 ? pick("unverändert", "unchanged") : (dv > 0 ? "+" : "−") + Math.abs(dv)) + ")."
+        var fein = typeof vg.genau === "number" && typeof d.pegel.genau === "number";
+        var z = function (v) { return fein ? pick(v.toFixed(1).replace(".", ","), v.toFixed(1)) : String(v); };
+        var gs = fein ? vg.genau : vg.wert, ht = fein ? d.pegel.genau : d.pegel.wert;
+        var dv = fein ? vg.delta_genau : ht - gs, bw = (vg.bewegung || []).slice(0, 2).map(function (b) { return pick(b.name, b.name_en) + " (" + (b.delta > 0 ? pick("gestiegen", "up") : pick("gesunken", "down")) + ")"; });
+        vt.textContent = pick("Gestern " + z(gs) + ", heute " + z(ht), "Yesterday " + z(gs) + ", today " + z(ht))
+          + " (" + (dv === 0 ? pick("unverändert", "unchanged") : (dv > 0 ? "+" : "−") + z(Math.abs(dv))) + ")."
           + (bw.length ? pick(" Am stärksten bewegt: ", " Moved most: ") + bw.join(pick(" und ", " and ")) + "." : "");
       }
     }
