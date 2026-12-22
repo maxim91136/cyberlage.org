@@ -108,7 +108,7 @@
 })();
 
 /* Zahlen in Festbreitenschrift: Komma und Punkt bekommen dort eine volle Zeichenzelle, „74 , 5“ sieht auseinandergerissen aus.
-   Das Trennzeichen zwischen zwei Ziffern wird deshalb enger gesetzt (.dz in matrix.css). Der Text selbst bleibt unverändert. */
+   Das Trennzeichen zwischen zwei Ziffern (und der Schlusspunkt eines Datums) wird deshalb enger gesetzt (.dz in matrix.css). Der Text selbst bleibt unverändert. */
 (function () {
   "use strict";
   var ZAHL = /\d[.,](?=\d)/;
@@ -116,7 +116,7 @@
     var e = n.parentNode;
     if (!e || !ZAHL.test(n.data) || e.closest("script,style,code,pre,textarea,title,.dz")) return;
     if (!/mono|Menlo|Consolas|Courier/i.test(getComputedStyle(e).fontFamily)) return;
-    var svg = !!e.ownerSVGElement, teile = n.data.split(/(?<=\d)([.,])(?=\d)/), neu = document.createDocumentFragment();
+    var svg = !!e.ownerSVGElement, teile = n.data.split(/((?<=\d)[.,](?=\d)|(?<=\d\.\d\d?)\.(?!\w))/), neu = document.createDocumentFragment();
     teile.forEach(function (t, i) {
       if (!t) return;
       var trenner = i % 2 === 1, nach = i > 0 && !trenner;
