@@ -4,11 +4,14 @@
   var txt = function () { return window.I18N.t.apply(null, arguments); };
   var pick = function (de, en) { var r = window.I18N.pick(de, en); return typeof dx === "function" ? dx(r) : r; };
   var zahl = function (n) { return typeof n === "number" ? n.toLocaleString(window.I18N.locale) : txt("keine"); };
+  // Datumsformat je Sprache einmal anlegen: toLocaleDateString baut es bei jedem Aufruf neu, bei gut tausend Daten kostet das am Handy eine halbe Sekunde
+  var dform = {};
   var datum = function (iso) {
     if (!iso) return txt("keine");
     var d = new Date(iso);
     if (isNaN(d)) return txt("keine");
-    var t = d.toLocaleDateString(window.I18N.locale, { timeZone: "UTC", day: "2-digit", month: "2-digit", year: "numeric" });
+    var lo = window.I18N.locale, f = dform[lo] || (dform[lo] = new Intl.DateTimeFormat(lo, { timeZone: "UTC", day: "2-digit", month: "2-digit", year: "numeric" }));
+    var t = f.format(d);
     // Mit Uhrzeit nur, wenn die Quelle eine liefert (ISO mit "T"); Tageswerte bleiben Datum
     return /T\d\d:\d\d/.test(String(iso)) ? t + ", " + d.toLocaleTimeString(window.I18N.locale, { timeZone: "UTC", hour: "2-digit", minute: "2-digit", hour12: false }) + " UTC" : t;
   };
@@ -118,10 +121,14 @@
     window.addEventListener("load", pruefen);
   }
 
-  fetch("/data/lage.json", { cache: "no-cache" })
+  (window.__lage || fetch("/data/lage.json", { cache: "no-cache" }))  // schon in modus.js angefordert
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(render)
-    .then(function () { if (window.__bereit) window.__bereit(); })
+    .then(function (d) {
+      render(d);
+      if (window.__bereit) window.__bereit();
+      // Pegel, Fazit, Ticker und Termine stehen: Seite zeigen. Die zugeklappten Teile folgen gleich danach, bei einem Sprungziel sofort.
+      if (location.hash) renderRest(d); else setTimeout(function () { try { renderRest(d); } catch (e) { if (window.console) console.error(e); } }, 30);
+    })
     .catch(function (err) { if (window.console) console.error(err);
       if (window.__bereit) window.__bereit();
       $("stand").textContent = txt("keine");
@@ -133,7 +140,6 @@
     var kq0 = (d.quellen || []).filter(function (q) { return q.id === "cisa-kev"; })[0] || {};
     $("stand").textContent = datum((d.radar && d.radar.abgerufen_am) || kq0.abgerufen_am || d.stand);
     window.__pegel = d.pegel || null;
-    zeigeLogbuch(d.logbuch || []);
     var fz = $("fazit"), f = d.fazit;
     if (fz && f) {
       fz.textContent = "";
@@ -260,6 +266,20 @@
     $("kall").textContent = zahl(k.gesamt);
     $("kr").textContent = zahl(k.ransomware_bekannt_30_tage);
 
+    var tl = d.telegram && d.telegram.link;
+    if (/^https:\/\/t\.me\//.test(tl || "")) { $("telegram-link").href = tl; $("telegram").hidden = false; }
+    d_stand = d.stand; d_skala = d.radar_skala || null;
+    zeigeRadar(d.radar, d);
+    zeigeKonsens(d.radar);
+    d_life = d.patches && d.patches.lifecycle || null; life_d = d_life;
+    d_prio = d.patches && d.patches.prioritaet || null;
+    zeigeTicker(d);
+    zeigeBoard(d);
+  }
+
+  /* Alles in den zugeklappten Teilen: Listen, Tabellen und Verläufe. Bringt nichts am sichtbaren Bild ins Rutschen. */
+  function renderRest(d) {
+    zeigeLogbuch(d.logbuch || []);
     var kq = (d.quellen || []).filter(function (q) { return q.id === "cisa-kev"; })[0] || {};
     var kk = $("kev-kopf"); if (kk) kk.textContent = pick("Quelle: CISA KEV-Katalog (US-Behörde) · Katalog veröffentlicht ", "Source: CISA KEV catalog (US agency) · catalog published ") + datum(kq.veroeffentlicht_am) + pick(" · abgerufen ", " · retrieved ") + datum(kq.abgerufen_am);
     $("kev-quelle").textContent = txt("kev_quelle", datum(kq.veroeffentlicht_am), datum(kq.abgerufen_am), pick(kq.lizenz, kq.lizenz_en) || txt("keine"));
@@ -311,22 +331,13 @@
     zeichneVerlauf(d.verlauf || [], d.schwellen || {});
     zeichneScoreVerlauf(d.pegel || null);
     window.neuZeichnen = function () { zeichneVerlauf(d.verlauf || [], d.schwellen || {}); zeichneScoreVerlauf(d.pegel || null); var zz = (d.radar || {}).zeit_bis_kev || {}; if (zz.verlauf) zeichneRadar(zz.verlauf); };
-    var tl = d.telegram && d.telegram.link;
-    if (/^https:\/\/t\.me\//.test(tl || "")) { $("telegram-link").href = tl; $("telegram").hidden = false; }
-    d_stand = d.stand; d_skala = d.radar_skala || null;
     zeigeBsi(d.cert_bund);
     zeigeEu(d.eu_kev);
     zeigeAusblick(d.ausblick);
-    zeigeRadar(d.radar, d);
-    zeigeKonsens(d.radar);
-    d_life = d.patches && d.patches.lifecycle || null; life_d = d_life;
-    zeigeTicker(d);
-    zeigeBoard(d);
     zeigeSchnell(d);
     zeigeTermine();
-    zeigeZuerst(d.patches && d.patches.prioritaet);
+    zeigeZuerst(d_prio);
     zeigeBereiche(d);
-    d_prio = d.patches && d.patches.prioritaet || null;
     zeigePatchLevel(d.patches && d.patches.microsoft, d_life);
     zeigeLebenszyklen(d_life);
     zeigeMicrosoft(d.patches && d.patches.microsoft);

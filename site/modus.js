@@ -9,6 +9,9 @@
   R.classList.add("lade");
   window.__bereit = function () { R.classList.remove("lade"); };
   setTimeout(window.__bereit, 3000);
+  /* Tagesdaten schon jetzt anfordern, während HTML und Skripte noch laden; app.js wartet auf dieselbe Antwort.
+     Ein Fehler wird dort behandelt, hier nur still gehalten. */
+  if (window.fetch) { window.__lage = fetch("/data/lage.json", { cache: "no-cache" }); window.__lage.catch(function () { }); }
   /* Skins aus skins.css: gespeichert als skin=NAME; ?skin=NAME gilt für den Aufruf. Früh gesetzt, damit nichts springt.
      Klassen: skin und skin-NAME, helle Skins zusätzlich skin-hell. */
   var SKINS = ["drive", "papier", "kontrast", "seismograph", "bernstein", "bauplan", "lagezentrum", "8bit"], HELL = ["papier", "seismograph"], skin = "klar";
