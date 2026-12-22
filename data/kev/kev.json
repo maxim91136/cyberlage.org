@@ -1,5 +1,5 @@
 {
-"meta": {"katalog_version": "2026.12.22", "veroeffentlicht_am": "2026-12-22T14:43:26.7539Z", "anzahl": 1861, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-22T16:12:36+00:00"},
+"meta": {"katalog_version": "2026.12.22", "veroeffentlicht_am": "2026-12-22T17:44:22.387Z", "anzahl": 1863, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-22T18:12:39+00:00"},
 "eintraege": [
 {"cve": "CVE-2010-5326", "hersteller": "SAP", "produkt": "NetWeaver", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": false, "cwes": []},
 {"cve": "CVE-2012-0158", "hersteller": "Microsoft", "produkt": "MSCOMCTL.OCX", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": true, "cwes": ["CWE-94"]},
@@ -1861,6 +1861,8 @@
 {"cve": "CVE-2026-152079", "hersteller": "Acronis", "produkt": "Acronis Backup", "hinzugefuegt": "2026-12-18", "frist": "2027-01-01", "ransomware_bekannt": false, "cwes": ["CWE-78"]},
 {"cve": "CVE-2026-155111", "hersteller": "Mitel", "produkt": "MiCollab", "hinzugefuegt": "2026-12-18", "frist": "2026-12-21", "ransomware_bekannt": false, "cwes": ["CWE-1188"]},
 {"cve": "CVE-2026-155112", "hersteller": "Mitel", "produkt": "MiCollab", "hinzugefuegt": "2026-12-18", "frist": "2026-12-21", "ransomware_bekannt": false, "cwes": ["CWE-78"]},
-{"cve": "CVE-2026-155117", "hersteller": "Mitel", "produkt": "MiCollab", "hinzugefuegt": "2026-12-18", "frist": "2026-12-21", "ransomware_bekannt": false, "cwes": ["CWE-426"]}
+{"cve": "CVE-2026-155117", "hersteller": "Mitel", "produkt": "MiCollab", "hinzugefuegt": "2026-12-18", "frist": "2026-12-21", "ransomware_bekannt": false, "cwes": ["CWE-426"]},
+{"cve": "CVE-2026-138442", "hersteller": "ServiceNow", "produkt": "ServiceNow AI Platform", "hinzugefuegt": "2026-12-22", "frist": "2026-12-25", "ransomware_bekannt": false, "cwes": ["CWE-470"]},
+{"cve": "CVE-2026-145459", "hersteller": "Apple", "produkt": "iOS and iPadOS", "hinzugefuegt": "2026-12-22", "frist": "2026-12-25", "ransomware_bekannt": false, "cwes": ["CWE-89"]}
 ]
 }

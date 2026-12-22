@@ -102,6 +102,17 @@
    "text_en": "The source delivered no value. For up to 3 days the component's last valid value applies; if it is missing longer, it does not count and the gauge is computed from the others.",
    "belege": [],
    "belege_en": []
+  },
+  {
+   "datum": "2026-12-22",
+   "art": "ereignis",
+   "schluessel": "ausfall:SANS Infocon",
+   "titel": "Baustein ohne Wert: SANS Infocon",
+   "titel_en": "Component without a value: SANS Infocon",
+   "text": "Die Quelle lieferte keinen Wert. Bis zu 3 Tage gilt der letzte gültige Wert des Bausteins; fehlt er länger, zählt er nicht mit, und der Pegel wird aus den übrigen gerechnet.",
+   "text_en": "The source delivered no value. For up to 3 days the component's last valid value applies; if it is missing longer, it does not count and the gauge is computed from the others.",
+   "belege": [],
+   "belege_en": []
   }
  ]
 }
