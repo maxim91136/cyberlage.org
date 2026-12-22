@@ -4140,13 +4140,10 @@
   ]
  },
  "stufe": "hoch",
- "zusammenfassung": "2026-12-21",
+ "zusammenfassung": "2026-12-22",
  "offen": {
   "kev": [],
-  "bsi": [
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5468\">Mitel MiCollab: Mehrere Schwachstellen ermöglichen Ausführen von beliebigem Programmcode mit Administratorrechten</a>",
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5457\">Red Hat OpenShift Container Platform: Mehrere Schwachstellen</a>"
-  ],
+  "bsi": [],
   "eu": [],
   "ms": []
  },
