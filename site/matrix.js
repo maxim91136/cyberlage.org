@@ -114,18 +114,21 @@
   var ZAHL = /\d[.,](?=\d)/;
   function setze(n) {
     var e = n.parentNode;
-    if (!e || !ZAHL.test(n.data) || e.closest("script,style,code,pre,textarea,title,.dz")) return;
+    if (!e || !ZAHL.test(n.data) || e.closest("script,style,code,pre,textarea,title,z-n,.dz")) return;
     if (!/mono|Menlo|Consolas|Courier/i.test(getComputedStyle(e).fontFamily)) return;
     var svg = !!e.ownerSVGElement, teile = n.data.split(/((?<=\d)[.,](?=\d)|(?<=\d\.\d\d?)\.(?!\w))/), neu = document.createDocumentFragment();
     teile.forEach(function (t, i) {
       if (!t) return;
       var trenner = i % 2 === 1, nach = i > 0 && !trenner;
       if (!trenner && !(svg && nach)) { neu.appendChild(document.createTextNode(t)); return; }
-      var s = svg ? document.createElementNS(e.namespaceURI, "tspan") : document.createElement("span");
+      var s = svg ? document.createElementNS(e.namespaceURI, "tspan") : document.createElement("z-d");
       s.setAttribute("class", "dz"); s.textContent = t;
       if (svg) s.setAttribute("dx", "-0.14em");   // im SVG wirken keine Ränder: Zeichen und Rest je ein Stück heranrücken
       neu.appendChild(s);
     });
+    // Eine Hülle um alle Teile: in Flex- oder Raster-Zellen würde sonst jedes Stück ein eigenes Feld und die Zahl zerreißt.
+    // Eigene Elementnamen, damit keine span-Regel der Seite hineingreift.
+    if (!svg) { var huelle = document.createElement("z-n"); huelle.appendChild(neu); neu = huelle; }
     e.replaceChild(neu, n);
   }
   function baum(w) {
