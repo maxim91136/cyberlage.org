@@ -106,3 +106,40 @@
   window.__matrix = { stufe: function () { return stufe; }, setze: function (n) { var war = stufe; setze(n, true); if (n > 0 && (war === 0 || !titel)) entschluesseln(); } };
   document.addEventListener("DOMContentLoaded", function () { setze(stufe, false); if (an) entschluesseln(); });
 })();
+
+/* Zahlen in Festbreitenschrift: Komma und Punkt bekommen dort eine volle Zeichenzelle, „74 , 5“ sieht auseinandergerissen aus.
+   Das Trennzeichen zwischen zwei Ziffern wird deshalb enger gesetzt (.dz in matrix.css). Der Text selbst bleibt unverändert. */
+(function () {
+  "use strict";
+  var ZAHL = /\d[.,](?=\d)/;
+  function setze(n) {
+    var e = n.parentNode;
+    if (!e || !ZAHL.test(n.data) || e.closest("script,style,code,pre,textarea,title,.dz")) return;
+    if (!/mono|Menlo|Consolas|Courier/i.test(getComputedStyle(e).fontFamily)) return;
+    var svg = !!e.ownerSVGElement, teile = n.data.split(/(?<=\d)([.,])(?=\d)/), neu = document.createDocumentFragment();
+    teile.forEach(function (t, i) {
+      if (!t) return;
+      var trenner = i % 2 === 1, nach = i > 0 && !trenner;
+      if (!trenner && !(svg && nach)) { neu.appendChild(document.createTextNode(t)); return; }
+      var s = svg ? document.createElementNS(e.namespaceURI, "tspan") : document.createElement("span");
+      s.setAttribute("class", "dz"); s.textContent = t;
+      if (svg) s.setAttribute("dx", "-0.14em");   // im SVG wirken keine Ränder: Zeichen und Rest je ein Stück heranrücken
+      neu.appendChild(s);
+    });
+    e.replaceChild(neu, n);
+  }
+  function baum(w) {
+    if (w.nodeType === 3) { setze(w); return; }
+    if (w.nodeType !== 1) return;
+    var g = document.createTreeWalker(w, NodeFilter.SHOW_TEXT), alle = [], n;
+    while ((n = g.nextNode())) if (ZAHL.test(n.data)) alle.push(n);
+    alle.forEach(setze);
+  }
+  function start() {
+    baum(document.body);
+    new MutationObserver(function (liste) {
+      liste.forEach(function (m) { if (m.type === "characterData") setze(m.target); else m.addedNodes.forEach(baum); });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
