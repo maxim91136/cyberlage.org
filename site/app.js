@@ -97,11 +97,13 @@
     ohneRaute(); setTimeout(ohneRaute, 1500);
     var navLinks = Array.prototype.slice.call(document.querySelectorAll(".navin a[data-sec], .navin summary[data-sec]"));
     var abschnitte = navLinks.map(function (a) { return document.getElementById(a.getAttribute("data-sec")); });
-    var ticks = false, letzterAktiv = -2, knopfAn = null;
+    var ticks = false, letzterAktiv = -2, letztesY = window.scrollY, knopfAus = 0;
     var pruefen = function () {
       ticks = false;
-      var an = window.scrollY > window.innerHeight * 1.2;
-      if (an !== knopfAn) { knopfAn = an; knopf.classList.toggle("on", an); }
+      // Der Knopf kommt nur beim Zurückscrollen und geht nach kurzer Ruhe, damit er nie dauerhaft Werte verdeckt
+      var y = window.scrollY, weg = y < window.innerHeight * 1.2 || y > letztesY;
+      if (y !== letztesY || weg) { clearTimeout(knopfAus); knopf.classList.toggle("on", !weg); if (!weg) knopfAus = setTimeout(function () { knopf.classList.remove("on"); }, 2500); }
+      letztesY = y;
       var aktiv = -1, grenze = window.scrollY + 120;
       abschnitte.forEach(function (sec, i) { if (!sec || sec.offsetParent === null) return; var r = sec.getBoundingClientRect(); if (r.top <= 120 && r.bottom > 120) aktiv = i; });
       if (aktiv < 0) [["teil1", "lage"], ["teil2", "patches"], ["teilb", "logbuch"], ["teil3", "info"]].forEach(function (p) {
