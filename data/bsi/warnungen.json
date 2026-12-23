@@ -3,10 +3,122 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-23T10:12:49+00:00",
-  "anzahl": 2186
+  "abgerufen_am": "2026-12-23T11:30:17+00:00",
+  "anzahl": 2201
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5506",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "OpenTofu: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5506"
+  },
+  {
+   "id": "WID-SEC-2026-5505",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Adobe Photoshop: Mehrere Schwachstellen ermöglichen Codeausführung",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5505"
+  },
+  {
+   "id": "WID-SEC-2026-5504",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Adobe Experience Manager Forms Cloud Service: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5504"
+  },
+  {
+   "id": "WID-SEC-2026-5503",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Pexip Infinity: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5503"
+  },
+  {
+   "id": "WID-SEC-2026-5502",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Kibana: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5502"
+  },
+  {
+   "id": "WID-SEC-2026-5501",
+   "schwere": "niedrig",
+   "status": "neu",
+   "titel": "Snipe-IT: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5501"
+  },
+  {
+   "id": "WID-SEC-2026-5500",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "dbus: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5500"
+  },
+  {
+   "id": "WID-SEC-2026-5499",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "IBM Semeru Runtime: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5499"
+  },
+  {
+   "id": "WID-SEC-2026-5498",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "OpenSSL: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5498"
+  },
+  {
+   "id": "WID-SEC-2026-5497",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "IBM DB2: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5497"
+  },
+  {
+   "id": "WID-SEC-2026-5496",
+   "schwere": "kritisch",
+   "status": "neu",
+   "titel": "Grafana: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5496"
+  },
+  {
+   "id": "WID-SEC-2026-5495",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Linux Kernel: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5495"
+  },
+  {
+   "id": "WID-SEC-2026-5494",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "IBM SPSS: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5494"
+  },
+  {
+   "id": "WID-SEC-2026-5493",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Red Hat Enterprise Linux (Camel, Quarkus): Mehrere Schwachstellen ermöglichen Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5493"
+  },
   {
    "id": "WID-SEC-2026-5492",
    "schwere": "kritisch",
@@ -504,6 +616,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4356"
   },
   {
+   "id": "WID-SEC-2026-4320",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "IBM WebSphere Application Server: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4320"
+  },
+  {
    "id": "WID-SEC-2026-4302",
    "schwere": "mittel",
    "status": "update",
@@ -646,6 +766,22 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-23",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3951"
+  },
+  {
+   "id": "WID-SEC-2026-3927",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "IBM WebSphere Application Server und Liberty: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3927"
+  },
+  {
+   "id": "WID-SEC-2026-3909",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "IBM WebSphere Application Server und Application Server Liberty: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3909"
   },
   {
    "id": "WID-SEC-2026-3867",
@@ -14974,22 +15110,6 @@
    "titel": "Xen: Mehrere Schwachstellen ermöglichen Umgehen von Sicherheitsvorkehrungen",
    "datum": "2026-11-30",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4308"
-  },
-  {
-   "id": "WID-SEC-2026-3927",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "IBM WebSphere Application Server und Liberty: Mehrere Schwachstellen",
-   "datum": "2026-11-30",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3927"
-  },
-  {
-   "id": "WID-SEC-2026-3909",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "IBM WebSphere Application Server und Application Server Liberty: Mehrere Schwachstellen",
-   "datum": "2026-11-30",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3909"
   },
   {
    "id": "WID-SEC-2026-3814",

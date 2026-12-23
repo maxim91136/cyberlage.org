@@ -1866,6 +1866,20 @@
    "CVE-2026-145459"
   ],
   "bsi": [
+   "WID-SEC-2026-5506",
+   "WID-SEC-2026-5505",
+   "WID-SEC-2026-5504",
+   "WID-SEC-2026-5503",
+   "WID-SEC-2026-5502",
+   "WID-SEC-2026-5501",
+   "WID-SEC-2026-5500",
+   "WID-SEC-2026-5499",
+   "WID-SEC-2026-5498",
+   "WID-SEC-2026-5497",
+   "WID-SEC-2026-5496",
+   "WID-SEC-2026-5495",
+   "WID-SEC-2026-5494",
+   "WID-SEC-2026-5493",
    "WID-SEC-2026-5492",
    "WID-SEC-2026-5434",
    "WID-SEC-2026-5391",
@@ -1928,6 +1942,7 @@
    "WID-SEC-2026-4419",
    "WID-SEC-2026-4414",
    "WID-SEC-2026-4356",
+   "WID-SEC-2026-4320",
    "WID-SEC-2026-4302",
    "WID-SEC-2026-4301",
    "WID-SEC-2026-4282",
@@ -1946,6 +1961,8 @@
    "WID-SEC-2026-4015",
    "WID-SEC-2026-4008",
    "WID-SEC-2026-3951",
+   "WID-SEC-2026-3927",
+   "WID-SEC-2026-3909",
    "WID-SEC-2026-3867",
    "WID-SEC-2026-3822",
    "WID-SEC-2026-3820",
@@ -3737,8 +3754,6 @@
    "WID-SEC-2026-4556",
    "WID-SEC-2026-4490",
    "WID-SEC-2026-4308",
-   "WID-SEC-2026-3927",
-   "WID-SEC-2026-3909",
    "WID-SEC-2026-3814",
    "WID-SEC-2026-3791",
    "WID-SEC-2026-3627",
@@ -4208,7 +4223,8 @@
  "offen": {
   "kev": [],
   "bsi": [
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5492\">Adobe Experience Manager: Schwachstelle ermöglicht Codeausführung</a>"
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5492\">Adobe Experience Manager: Schwachstelle ermöglicht Codeausführung</a>",
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5496\">Grafana: Mehrere Schwachstellen</a>"
   ],
   "eu": [],
   "ms": []
