@@ -4188,17 +4188,11 @@
   ]
  },
  "stufe": "hoch",
- "zusammenfassung": "2026-12-22",
+ "zusammenfassung": "2026-12-23",
  "offen": {
-  "kev": [
-   "• Apple iOS and iPadOS – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145459\">CVE-2026-145459</a>",
-   "• ServiceNow ServiceNow AI Platform – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-138442\">CVE-2026-138442</a>"
-  ],
+  "kev": [],
   "bsi": [],
-  "eu": [
-   "• Apple – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-163445\">CVE-2026-145459</a>",
-   "• Servicenow – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-160281\">CVE-2026-138442</a>"
-  ],
+  "eu": [],
   "ms": []
  },
  "patches": {
@@ -4303,9 +4297,9 @@
  },
  "fazit_gesendet": "hoch|hoch|erhoeht",
  "zuerst_gesendet": [
+  "Palo Alto Networks Security Advisories|CVE-2026-109618",
   "Cisco Security Advisories|CVE-2026-111497",
-  "Microsoft|CVE-2026-142748",
-  "Ubuntu Security Notices|CVE-2022-30333"
+  "Microsoft|CVE-2026-142748"
  ],
  "stufe_kandidat": null
 }
