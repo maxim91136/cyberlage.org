@@ -1,0 +1,67 @@
+name: notwache
+
+# Befristete Erreichbarkeitsprüfung der öffentlichen Seiten von Dreier Labs, 23. bis 31. Dezember 2026. Der Zeitplan endet von selbst.
+# Meldet nur, wenn eine Seite dreimal hintereinander nicht richtig antwortet, per Telegram in den privaten Audit-Kanal. Liest nur, schreibt nichts.
+on:
+  schedule:
+    - cron: "23 */3 23-31 12 *"
+  workflow_dispatch:
+    inputs:
+      testmeldung:
+        description: "Kurze Meldung auch ohne Ausfall senden (Test)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Seiten prüfen
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_AUDIT_CHAT_ID: ${{ secrets.TELEGRAM_AUDIT_CHAT_ID }}
+          TEST: ${{ inputs.testmeldung && '1' || '' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.parse, urllib.request
+          SEITEN = {
+              "https://dreierlabs.com/": "Dreier", "https://cyberlage.org/": "Cyberlage",
+              "https://cyberlage.org/data/status.json": '"vollstaendig":true', "https://cyberlage.com/": "Cyberlage",
+              "https://3kings.dev/": "3Kings", "https://notsodefi.com/": "NotSoDeFi", "https://nosinglepoint.com/": "Nostr",
+              "https://satoshisgrid.com/": "SATOSHIS", "https://bittensor-labs.com/": "Bittensor", "https://daumenprobe.com/": "Daumenprobe",
+              "https://beweislage.com/": "Beweislage", "https://alltimepeak.com/": "AllTimePeak", "https://burstdeck.dev/": "Burstdeck",
+              "https://betrugsstopp.app/": "Betrugsstopp", "https://betrugsstopp.app/app/app.js": "116 116",
+          }
+
+          def fehler(url, wort):
+              try:
+                  anfrage = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (notwache)"})
+                  with urllib.request.urlopen(anfrage, timeout=30) as r:
+                      text = r.read(3_000_000).decode("utf-8", "replace")
+                  return None if wort in text else "Inhalt fehlt"
+              except Exception as e:
+                  return str(getattr(e, "code", type(e).__name__))
+
+          aus = dict(SEITEN)
+          gruende = {}
+          for versuch in range(3):
+              if versuch:
+                  time.sleep(60)
+              gruende = {u: f for u, w in aus.items() if (f := fehler(u, w))}
+              aus = {u: aus[u] for u in gruende}
+              if not aus:
+                  break
+          for u, g in gruende.items():
+              print("AUSFALL", u, g)
+          print(f"{len(SEITEN) - len(gruende)} von {len(SEITEN)} in Ordnung")
+          text = "\n".join(["Notwache: Ausfall"] + [f"{u} ({g})" for u, g in gruende.items()]) if gruende else (
+              f"Notwache läuft: {len(SEITEN)} Adressen in Ordnung. Sie meldet sich nur bei Ausfällen, bis 31.12." if os.environ["TEST"] else "")
+          if text:
+              daten = urllib.parse.urlencode({"chat_id": os.environ["TELEGRAM_AUDIT_CHAT_ID"], "text": text}).encode()
+              with urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage", daten, timeout=30) as r:
+                  print("Telegram:", json.load(r).get("ok"))
+          sys.exit(1 if gruende else 0)
+          PY
