@@ -3,10 +3,67 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-23T18:21:57+00:00",
-  "anzahl": 148
+  "abgerufen_am": "2026-12-23T19:00:56+00:00",
+  "anzahl": 152
  },
  "eintraege": [
+  {
+   "id": "EUVD-2026-165387",
+   "cve": [
+    "CVE-2026-144980"
+   ],
+   "hersteller": [
+    "Six Apart Ltd."
+   ],
+   "ausgenutzt_seit": "2026-12-23",
+   "veroeffentlicht": "2026-12-23",
+   "cvss": 8.7,
+   "epss": 0.0,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-165387"
+  },
+  {
+   "id": "EUVD-2026-162503",
+   "cve": [
+    "CVE-2026-156441"
+   ],
+   "hersteller": [
+    "Quantum"
+   ],
+   "ausgenutzt_seit": "2026-12-23",
+   "veroeffentlicht": "2026-12-21",
+   "cvss": 9.1,
+   "epss": 0.82,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-162503"
+  },
+  {
+   "id": "EUVD-2026-162494",
+   "cve": [
+    "CVE-2026-156442"
+   ],
+   "hersteller": [
+    "Quantum"
+   ],
+   "ausgenutzt_seit": "2026-12-23",
+   "veroeffentlicht": "2026-12-21",
+   "cvss": 7.7,
+   "epss": 0.46,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-162494"
+  },
+  {
+   "id": "EUVD-2026-139969",
+   "cve": [
+    "CVE-2026-125615"
+   ],
+   "hersteller": [
+    "Alfasado Inc.",
+    "Six Apart Ltd."
+   ],
+   "ausgenutzt_seit": "2026-12-23",
+   "veroeffentlicht": "2026-12-01",
+   "cvss": 9.3,
+   "epss": 26.41,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-139969"
+  },
   {
    "id": "EUVD-2026-163445",
    "cve": [

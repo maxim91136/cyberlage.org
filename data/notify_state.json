@@ -4085,6 +4085,10 @@
    "WID-SEC-2024-0534"
   ],
   "eu": [
+   "EUVD-2026-165387",
+   "EUVD-2026-162503",
+   "EUVD-2026-162494",
+   "EUVD-2026-139969",
    "EUVD-2026-163445",
    "EUVD-2026-160281",
    "EUVD-2026-159863",
@@ -4249,7 +4253,11 @@
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5496\">Grafana: Mehrere Schwachstellen</a>"
   ],
   "eu": [
-   "• F5 – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-151540\">CVE-2026-145717</a>"
+   "• F5 – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-151540\">CVE-2026-145717</a>",
+   "• Six Apart Ltd. – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-165387\">CVE-2026-144980</a>",
+   "• Quantum – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-162503\">CVE-2026-156441</a>",
+   "• Quantum – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-162494\">CVE-2026-156442</a>",
+   "• Alfasado Inc., Six Apart Ltd. – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-139969\">CVE-2026-125615</a>"
   ],
   "ms": []
  },
