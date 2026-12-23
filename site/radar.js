@@ -17,7 +17,7 @@
   var zeichneScope = function () { return window.CL.zeichneScope.apply(null, arguments); };
   var zeigeModell = function () { return window.CL.zeigeModell.apply(null, arguments); };
   function zeigeKonsens(r) {
-    var k = r && r.konsens, box = $("rd-signale"); box.textContent = "";
+    var k = r && r.konsens, sigBox = $("rd-signale"); sigBox.textContent = "";  // eigener Name: „box“ gehört weiter unten dem Chart
     if (!k || !k.bewertet) { $("rd-kon").textContent = txt("keine"); return; }
     var alleS = (k.signale || []).filter(function (x) { return typeof x.ausschlag === "number"; }), ueberS = alleS.filter(function (x) { return x.ausschlag >= 1; }).length;
     var satz = pick(ueberS + " von " + alleS.length + " Bausteinen liegen an oder über ihrer Schwelle.", ueberS + " of " + alleS.length + " components are at or above their threshold.");
@@ -186,8 +186,8 @@
       var b = el("div", "sg"), st = s.erhoeht === true ? ["●", "an"] : (s.erhoeht === false ? ["○", "aus"] : ["–", "kn"]);
       b.appendChild(el("span", "p mono " + st[1], st[0]));
       b.appendChild(el("span", "n", pick(s.name, s.name_en) + " · " + (s.erhoeht === true ? pick("an oder über der Schwelle", "at or above threshold") : (s.erhoeht === false ? pick("unter der Schwelle", "below threshold") : pick("noch keine Aussage", "no rating yet")))));
-b.appendChild(el("span", "g", s.erhoeht === false && s.ausschlag >= 1 ? pick("Messwert: knapp unter der Schwelle", "reading: just below the threshold") : typeof s.ausschlag === "number" ? pick("Messwert: das ", "reading: ") + s.ausschlag.toLocaleString(window.I18N.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + pick("-Fache der Schwelle", "x the threshold") : pick("noch kein Messwert", "no reading yet")));
-      box.appendChild(b);
+      b.appendChild(el("span", "g", s.erhoeht === false && s.ausschlag >= 1 ? pick("Messwert: knapp unter der Schwelle", "reading: just below the threshold") : typeof s.ausschlag === "number" ? pick("Messwert: das ", "reading: ") + s.ausschlag.toLocaleString(window.I18N.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + pick("-Fache der Schwelle", "x the threshold") : pick("noch kein Messwert", "no reading yet")));
+      sigBox.appendChild(b);
     });
   }
 

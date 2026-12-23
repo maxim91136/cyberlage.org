@@ -111,6 +111,7 @@
           <h4 class="guide-h mono">Listen: this site in under 4 minutes</h4>
           <audio controls preload="metadata" src="/guide-en.m4a" aria-label="This site explained in under four minutes, recording with two voices"></audio>
           <p class="fine dim">Generated with AI (Gemini Notebook) from a text by this site and checked against the rules. As of 1 December 2026, gauge version 1.0.</p>
+          <p class="fine dim">Changed since the recording: since 22 December 2026 the gauge since 25 November is drawn as a line; candles remain only under “1 year”. This also applies to the diagram.</p>
           <details class="guide-tx"><summary class="mono">Transcript</summary>
             <p>This recording was generated with AI from the text of this site.</p>
             <p>Our mission today is a quick, calm and factual guide on how to read this site for the very first time. It is a seismograph of the cyber threat level: worldwide, rule-based, openly sourced. It is a private project that is free, needs no sign-up and carries no advertising.</p>
@@ -190,7 +191,7 @@
       <p class="schlag" id="stufe-begr"></p>
       <div class="rd-skala" id="rd-skala" hidden></div>
       <div class="rd-score" id="rd-score" hidden></div>
-      <p class="dim fine pegel-menge" data-t="l_menge">Seit Mitte 2026 melden Hersteller und Behörden ein Vielfaches an Lücken: Microsoft zählte im Dezember 2025 72, im Dezember 2026 1.329. Bausteine, die Meldungen zählen, liegen deshalb dauerhaft über ihren Schwellen. Der Pegel bildet das ab.</p>
+      <p class="dim fine pegel-menge" data-t="l_menge">Seit Mitte 2026 melden Hersteller und Behörden ein Vielfaches an Lücken: Microsoft zählte im Dezember 2025 72, im Dezember 2026 1.329 (Stand 10.12.2026). Bausteine, die Meldungen zählen, liegen deshalb dauerhaft über ihren Schwellen. Der Pegel bildet das ab.</p>
     </div>
     <details id="radar" class="panel pad rd radar-box rd-klapp">
       <summary class="mono rd-sum"><h3 class="mono rd-t" data-t="rd_kon_h">Bausteine des Dreier-Pegels</h3><span class="dim rd-kurz" id="rd-kurz"></span></summary>
@@ -213,8 +214,8 @@
     <p class="mono dim klein">
       <span><span data-t="l_7">KEV neu · 7 Tage</span> <b id="k7">37</b></span>
       <span><span data-t="l_30">KEV neu · 30 Tage</span> <b id="k30">73</b></span>
+      <span><span data-t="l_rw">davon mit Ransomware</span> <b id="kr">1</b></span>
       <span><span data-t="l_ges">KEV-Katalog gesamt</span> <b id="kall">1.863</b></span>
-      <span><span data-t="l_rw">KEV mit Ransomware-Bezug</span> <b id="kr">1</b></span>
     </p>
     <noscript><!--ssr-start--><p class="panel pad"><b>The global cyber situation, as of 2026-12-22. Dreier Gauge on 2026-12-22: high, 74 out of 100 (from 10 of 10 components).</b> Newly added to the CISA catalogue of exploited vulnerabilities: 37 in 7 days, 73 in 30 days. Rule-based and openly sourced. A private project by Dreier Labs, not an official body. Data: <a href="/data/lage.json">data/lage.json</a>, rules: <a href="/RULES.md">RULES.md</a>. German version: <a href="/">cyberlage.org</a>.</p><!--ssr-end--></noscript>
   </section>
@@ -536,6 +537,7 @@
 <script src="/radar.js"></script>
 <script src="/verlauf.js"></script>
 <script src="/app.js"></script>
+<script src="/berichte.js"></script>
 <script src="/hilfe.js" defer></script>
 <script src="/tabellen.js"></script>
 </body>
