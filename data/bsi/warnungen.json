@@ -3,10 +3,58 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-23T11:30:17+00:00",
-  "anzahl": 2201
+  "abgerufen_am": "2026-12-23T11:51:37+00:00",
+  "anzahl": 2207
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5512",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "QEMU: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5512"
+  },
+  {
+   "id": "WID-SEC-2026-5511",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "OpenJPEG: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5511"
+  },
+  {
+   "id": "WID-SEC-2026-5510",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "HAProxy : Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5510"
+  },
+  {
+   "id": "WID-SEC-2026-5509",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "GNU Emacs: Mehrere Schwachstellen ermöglichen Codeausführung",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5509"
+  },
+  {
+   "id": "WID-SEC-2026-5508",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Red Hat OpenShift GitOps: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5508"
+  },
+  {
+   "id": "WID-SEC-2026-5507",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "libarchive: Schwachstelle ermöglicht Manipulation von Dateien",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5507"
+  },
   {
    "id": "WID-SEC-2026-5506",
    "schwere": "mittel",
