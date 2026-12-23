@@ -5,6 +5,9 @@ name: notwache
 on:
   schedule:
     - cron: "23 */3 23-31 12 *"
+  workflow_run:  # GitHubs Zeitplan startet oft Stunden zu spät; der Datenlauf kommt verlässlich alle 2 Stunden
+    workflows: [daten]
+    types: [completed]
   workflow_dispatch:
     inputs:
       testmeldung:
@@ -27,6 +30,8 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, sys, time, urllib.parse, urllib.request
+          if time.gmtime().tm_year > 2026:
+              sys.exit(0)  # befristet bis 31.12.2026
           SEITEN = {
               "https://dreierlabs.com/": "Dreier", "https://cyberlage.org/": "Cyberlage",
               "https://cyberlage.org/data/status.json": '"vollstaendig":true', "https://cyberlage.com/": "Cyberlage",
