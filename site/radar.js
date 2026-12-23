@@ -71,10 +71,10 @@
             });
             return { sv: sv, y9: y9, bw: bw, n9: n9, mn: mn, mx: mx };
           };
-          var w9 = el("div", "spark-w mono"), box = el("div", "spark-box"), ansicht = hatPegel ? "pegel" : "jahr", tabs = el("div", "kz-tabs"), tb = {};
+          var w9 = el("div", "spark-w mono"), kasten = el("div", "spark-box"), ansicht = hatPegel ? "pegel" : "jahr", tabs = el("div", "kz-tabs"), tb = {};
           tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", pick("Ansicht des Kerzencharts", "Candle chart view"));
           var zeige = function () {
-            box.textContent = "";
+            kasten.textContent = "";
             Object.keys(tb).forEach(function (k) { tb[k].setAttribute("aria-pressed", k === ansicht ? "true" : "false"); });
             var l9 = el("span", "dim spark-t");
             if (ansicht === "pegel") {
@@ -98,16 +98,16 @@
               n1("circle", { cx: px(dv.length - 1), cy: py(dv[dv.length - 1]), r: 4 }, "pl-punkt " + jetzt);
               n1("text", { x: W - re + 3, y: py(dv[dv.length - 1]) - 9, "text-anchor": "end" }, "pl-zahl pl-heute", z1(dv[dv.length - 1]));
               var k1 = { sv: sv1, mn: z1(mn9), mx: z1(mx9) };
-              box.appendChild(k1.sv);
+              kasten.appendChild(k1.sv);
               // Zeitachse unter den Kerzen: erster Tag, Mitte, letzter Tag (echte Daten, kein Wertebereich).
               var kd = function (t) { return datum(t).replace(/\s?\d{4}$/, "").replace(/\/$/, ""); }, ax = el("div", "kz-achse mono");
               ax.setAttribute("aria-hidden", "true");
               [tage9[0], tage9.length > 2 ? tage9[Math.floor((tage9.length - 1) / 2)] : "", tage9[tage9.length - 1]].forEach(function (t) { ax.appendChild(el("span", null, t ? kd(t) : "")); });
-              box.appendChild(ax);
+              kasten.appendChild(ax);
               l9.appendChild(el("b", null, pick("Pegel pro Tag seit dem " + datum(tage9[0]) + ": " + k1.mn + " bis " + k1.mx, "Gauge per day since " + datum(tage9[0]) + ": " + k1.mn + " to " + k1.mx)));
               l9.appendChild(el("span", null, pick("Ein Wert je Tag · Farbe = Stufe des Tages", "One value per day · colour = level of the day")));
               l9.appendChild(el("span", null, pick("Der volle Pegel mit allen 10 Bausteinen wird erst seit dem 25.11.2026 gespeichert, früher gibt es für BSI Cyber Index und SANS Infocon keine Daten. Jeden Tag kommt ein Wert dazu." + (hatJahr ? " Den Blick zurück zeigt „1 Jahr“, als Trend." : ""), "The full gauge with all 10 components has only been stored since 25 Nov 2026; there is no earlier data for BSI Cyber Index and SANS Infocon. One value is added every day." + (hatJahr ? " “1 year” shows the look back, as a trend." : ""))));
-              box.appendChild(l9);
+              kasten.appendChild(l9);
             } else {
               var alle = rk9.a, wj = [];
               for (var k9 = a9.length % 7; k9 < a9.length; k9 += 7) { var t9 = a9.slice(k9, k9 + 7), er = wj.length ? wj[wj.length - 1][1] : t9[0]; wj.push([er, t9[6], Math.max.apply(null, t9.concat(er)), Math.min.apply(null, t9.concat(er))]); }  // Eröffnung = Schluss der Vorwoche
@@ -132,7 +132,7 @@
               }
               var glSetze = function () { f9.hidden = !glAn || !f9.textContent; sv.classList.toggle("gl-aus", !glAn); gk.setAttribute("aria-pressed", glAn ? "true" : "false"); gz.textContent = pick(glAn ? "an" : "aus", glAn ? "on" : "off"); };
               gk.addEventListener("click", function () { glAn = !glAn; try { localStorage.setItem("cl_gl", glAn ? "1" : "0"); } catch (e) { /* egal */ } glSetze(); }); glSetze();
-              box.appendChild(sv);
+              kasten.appendChild(sv);
               l9.appendChild(el("b", null, pick("1 Jahr als Trend, nicht der Pegel: " + kj.mn + " bis " + kj.mx, "1 year as a trend, not the gauge: " + kj.mn + " to " + kj.mx)));
               l9.appendChild(f9);
               l9.appendChild(el("span", null, pick("grau, gefüllt = Woche gestiegen, hohl = gesunken", "grey, filled = week rose, hollow = fell")));
@@ -140,7 +140,7 @@
               l9.appendChild(el("span", null, pick("Trend der Bausteine mit Archiv (8 von 10), zurückgerechnet ohne BSI Cyber Index und SANS Infocon, auf eigener Skala; daher keine Stufenfarben." +
                 (typeof sc.wert === "number" ? " Heute steht der Trend bei " + h9 + ", der Pegel mit allen 10 Bausteinen bei " + sc.wert + "." : ""), "Trend of the components with an archive (8 of 10), back-calculated without BSI Cyber Index and SANS Infocon, on its own scale; hence no level colours." +
                 (typeof sc.wert === "number" ? " Today the trend stands at " + h9 + ", the gauge with all 10 components at " + sc.wert + "." : ""))));
-              box.appendChild(l9); box.appendChild(gk);
+              kasten.appendChild(l9); kasten.appendChild(gk);
             }
           };
           if (hatPegel && hatJahr) {
@@ -150,7 +150,7 @@
             });
             w9.appendChild(tabs);
           }
-          w9.appendChild(box); zeige();
+          w9.appendChild(kasten); zeige();
           tx.appendChild(w9);
         }
       }
