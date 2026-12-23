@@ -1,7 +1,7 @@
 /* Abgleich der eigenen Produktliste: links die Liste, rechts das Ergebnis, 1 : 1,618 */
 .ag-intro{max-width:62ch;margin:0 0 20px}
 .ag-raster{display:grid;grid-template-columns:1fr 1.618fr;gap:28px;align-items:start}
-.ag-form{position:sticky;top:16px;min-width:0}
+.ag-form{position:sticky;top:134px;min-width:0}
 .ag-form label{display:block;margin-bottom:6px;font-weight:600}
 .ag-form textarea{box-sizing:border-box;display:block;width:100%;min-height:310px;padding:12px 14px;resize:vertical;border:1px solid var(--dash);border-radius:4px;background:var(--bg3);color:var(--text);font:16px/1.6 ui-monospace,Menlo,Consolas,monospace}
 .ag-form textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}.ag-form textarea::placeholder{color:var(--dim);opacity:1}
@@ -9,7 +9,7 @@
 .ag-kn button,.ag-csv{min-height:44px;padding:8px 16px;border:1px solid var(--dash);border-radius:4px;background:transparent;color:var(--text);font-size:14px;cursor:pointer}
 .ag-kn button{flex:1 1 40%}.ag-kn button:hover,.ag-csv:hover{border-color:var(--green)}
 .ag-kn .ag-los{flex:1 1 100%;border-color:var(--green);background:var(--green);color:#04130a;font-weight:700}
-.ag-aus{min-width:0;scroll-margin-top:12px}.ag-aus:empty{display:none}
+.ag-aus{min-width:0;scroll-margin-top:114px}.ag-aus:empty{display:none}
 .ag-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .ag-z{margin:0;padding:10px 14px;border:1px solid var(--line);background:var(--panel)}
 .ag-z b{display:block;font-size:32px;line-height:1.15;font-variant-numeric:tabular-nums}.ag-z span{display:block;font-size:14px;line-height:1.3;color:var(--dim)}.ag-z-kev b{color:var(--warn)}

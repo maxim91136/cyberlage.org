@@ -19,7 +19,7 @@ T = {
            "g": ("Verglichen werden Namen, keine Versionen. Ein Treffer heißt: Für dieses Produkt gab es schon Angriffe. Ob deine Version betroffen ist, steht in der Meldung des Herstellers.",
                  "„Nicht gefunden“ ist keine Entwarnung. Der Katalog enthält nur Lücken, deren Ausnutzung die CISA belegt hat, und schreibt manche Namen anders.",
                  "Support-Enden kommen von endoflife.date und nur für die Systeme, die auch unter Lebenszyklen stehen. Dafür muss die Version in der Zeile stehen."),
-           "quelle": "Quellen: CISA KEV (CC0 1.0), endoflife.date. Regeln: ", "heute": "Dreier-Pegel heute", "zu": "Was jetzt zuerst patchen?", "start": "/", "patch": "/patchen/", "andere": "English", "projekt": "Ein privates Projekt von Dreier Labs, keine amtliche Stelle."},
+           "quelle": "Quellen: CISA KEV (CC0 1.0), endoflife.date. Regeln: ", "projekt": "Ein privates Projekt von Dreier Labs, keine amtliche Stelle."},
     "en": {"pfad": "/en/abgleich/", "titel": "Does this affect me? Check your products against the CISA KEV · Cyberlage",
            "beschr": "Paste your product list and see at once what is proven to be attacked, what to patch first this week and where support ends. The check runs in your browser, nothing is sent.",
            "h1": "Does this affect me?", "intro": "Paste your product list, one product per line. Spreadsheet rows work too. The page shows which of them are in the CISA catalogue of proven attacked flaws and where support ends.",
@@ -30,7 +30,7 @@ T = {
            "g": ("Names are compared, not versions. A match means: this product has been attacked before. Whether your version is affected is stated in the vendor's advisory.",
                  "“Not found” is not an all-clear. The catalogue only holds flaws whose exploitation CISA has confirmed, and it spells some names differently.",
                  "End-of-support dates come from endoflife.date and only for the systems also listed under lifecycles. The version has to be in the line."),
-           "quelle": "Sources: CISA KEV (CC0 1.0), endoflife.date. Rules: ", "heute": "Dreier Gauge today", "zu": "What to patch first?", "start": "/en/", "patch": "/en/patchen/", "andere": "Deutsch", "projekt": "A private project by Dreier Labs, not an official body."},
+           "quelle": "Sources: CISA KEV (CC0 1.0), endoflife.date. Rules: ", "projekt": "A private project by Dreier Labs, not an official body."},
 }
 _e = bs._e
 
@@ -62,7 +62,7 @@ def daten(kev, lage):
 
 
 def seite(sp):
-    t, a = T[sp], T["en" if sp == "de" else "de"]
+    t = T[sp]
     z = [bs._kopf(sp, t["titel"], t["beschr"], T["de"]["pfad"], T["en"]["pfad"], '\n<link rel="stylesheet" href="/abgleich.css"><script src="/abgleich.js" defer></script>'),
          '<main class="wrap bs-main ag"><h1>%s</h1>\n<p class="ag-intro">%s</p>\n<div class="ag-raster">\n' % (_e(t["h1"]), _e(t["intro"])),
          '<form class="ag-form" id="ag-form"><label for="ag-text">%s</label>\n<textarea id="ag-text" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="%s"></textarea>\n'
@@ -71,8 +71,7 @@ def seite(sp):
          % (_e(t["los"]), _e(t["bsp"]), _e(t["leeren"]), _e(t["privat"]), _e(t["noscript"])),
          '<section class="ag-aus" id="ag-aus" aria-live="polite"></section>\n</div>\n',
          '<h2 class="mono">%s</h2>\n<ul class="ag-g">%s</ul>\n<p class="fine dim">%s<a href="/RULES.md">RULES.md</a>.</p>\n' % (_e(t["g_h"]), "".join("<li>%s</li>" % _e(x) for x in t["g"]), _e(t["quelle"])),
-         '<p class="bs-nav mono"><a href="%s">%s</a> · <a href="%s">%s</a> · <a href="%s" hreflang="%s">%s</a></p>\n<p class="mono dim fine">%s</p>\n</main></body></html>\n'
-         % (t["patch"], _e(t["zu"]), t["start"], _e(t["heute"]), a["pfad"], "en" if sp == "de" else "de", _e(t["andere"]), _e(t["projekt"]))]
+         bs.wegweiser(sp, "abgleich") + '<p class="mono dim fine">%s</p>\n</main></body></html>\n' % _e(t["projekt"])]
     return "".join(z)
 
 

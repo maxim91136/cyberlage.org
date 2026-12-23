@@ -25,6 +25,8 @@
   // „Acronis Acronis Backup“: Steht der Hersteller schon im Produktnamen, reicht der Produktname
   var produktName = function (e) { var h = String(e.hersteller || ""), p = String(e.produkt || ""); return p.toLowerCase().indexOf(h.toLowerCase()) === 0 ? p : h + " " + p; };
   // Frist der CISA als Baustein: abgelaufen rot, in weniger als 7 Tagen gelb. Der Fristtag selbst zählt noch als „heute“.
+  /* Titel kürzen, nie mitten im Wort: Eine halbe CVE-Nummer sieht wie eine andere aus. */
+  var kuerze = function (t, n) { return t.length > n ? t.slice(0, n + 1).replace(/\s+\S*$/, "").replace(/[\s,:;(]+$/, "") + " …" : t; };
   var fristMarke = function (iso) {
     var t = Date.parse(iso), tage = (t - Date.now()) / 86400000;
     if (isNaN(t)) return el("span", "mono dim", datum(iso));
@@ -224,7 +226,7 @@
     if (hk && d.pegel && typeof d.pegel.wert === "number" && d.kev) {
       var tag = String(d.stand || "").slice(0, 10);
       hk.textContent = pick("Dreier-Pegel heute: " + (hatStufe ? name : "keine Bewertung") + ", " + pz + " von 100 (Stand " + datum(tag) + "), aus " + d.pegel.signale + " von " + d.pegel.von + " Bausteinen. Neu im CISA-Katalog ausgenutzter Schwachstellen: " + d.kev.neu_7_tage + " in 7 Tagen, " + d.kev.neu_30_tage + " in 30 Tagen.",
-        "Dreier Gauge today: " + (hatStufe ? name : "no rating") + ", score " + pz + " out of 100 (as of " + tag + "), from " + d.pegel.signale + " of " + d.pegel.von + " components. Newly added to the CISA catalogue of exploited vulnerabilities: " + d.kev.neu_7_tage + " in 7 days, " + d.kev.neu_30_tage + " in 30 days.") + ausfallHinweis(d);
+        "Dreier Gauge today: " + (hatStufe ? name : "no rating") + ", score " + pz + " out of 100 (as of " + datum(tag) + "), from " + d.pegel.signale + " of " + d.pegel.von + " components. Newly added to the CISA catalogue of exploited vulnerabilities: " + d.kev.neu_7_tage + " in 7 days, " + d.kev.neu_30_tage + " in 30 days.") + ausfallHinweis(d);
     }
     var ls = document.querySelector('[data-t="l_stufe"]');
     if (ls && d.pegel && d.pegel.modell) ls.textContent = pick("dreier-pegel " + d.pegel.modell + " · weltweit", "dreier gauge " + d.pegel.modell + " · worldwide");
@@ -604,7 +606,7 @@
       (m.nachtraege || []).forEach(function (x) { var a2 = (t0 - Date.parse(String(x.am).slice(0, 10))) / TAG; if (a2 >= 0 && a2 <= 7) add(pick("Out-of-Band-Update (Microsoft) ", "Out-of-band update (Microsoft) ") + datum(x.am) + ": " + x.neue_cves + pick(" neue Lücken", " new flaws") + (x.ausgenutzt_neu ? ", " + x.ausgenutzt_neu + pick(" ausgenutzt", " exploited") : ""), "#patches", x.ausgenutzt_neu ? "alarm" : "warn"); });
     }
     var pr = d.patches && d.patches.prioritaet && d.patches.prioritaet.liste && d.patches.prioritaet.liste[0];
-    if (pr) add(pick("Diese Woche zuerst: ", "This week first: ") + (pr.cves && pr.cves[0] ? pr.cves[0] + " – " : "") + pr.titel.slice(0, 70) + " (" + pr.quelle + ")", "#p-zuerst");
+    if (pr) add(pick("Diese Woche zuerst: ", "This week first: ") + (pr.cves && pr.cves[0] ? pr.cves[0] + " – " : "") + kuerze(pr.titel, 70) + " (" + pr.quelle + ")", "#p-zuerst");
     var k = d.kev || {};
     if (typeof k.neu_7_tage === "number") add(pick("CISA-KEV: ", "CISA KEV: ") + zahl(k.neu_7_tage) + pick(" neue ausgenutzte Lücken in 7 Tagen, ", " new exploited flaws in 7 days, ") + zahl(k.neu_30_tage) + pick(" in 30 Tagen", " in 30 days") + (k.ransomware_bekannt_30_tage ? " · " + zahl(k.ransomware_bekannt_30_tage) + pick(" mit Ransomware-Nutzung", " with ransomware use") : ""), "#lage", k.ransomware_bekannt_30_tage ? "warn" : "");
     if (window.DP) add(pick("Dreier-Pegel: ", "Dreier Gauge: ") + window.DP, "#lage");
@@ -700,7 +702,7 @@
             var zus = []; if (q.schwere_bekannt && q.kritisch_30) zus.push(pick(q.kritisch_30 + " kritisch", q.kritisch_30 + " critical")); if (q.im_kev_30) zus.push(pick(q.im_kev_30 + " mit Lücke im KEV", q.im_kev_30 + " with a KEV flaw"));
             if (zus.length) k.appendChild(el("div", "b-kz mono rw", zus.join(" · ")));
             var n1 = (q.letzte || [])[0];
-            if (n1) { var dv = el("div", "dim fine"); dv.appendChild(document.createTextNode(pick("zuletzt ", "latest ") + datum(n1.datum) + ": ")); dv.appendChild(link(n1.link, dx(String(n1.titel).slice(0, 70)))); k.appendChild(dv); }
+            if (n1) { var dv = el("div", "dim fine"); dv.appendChild(document.createTextNode(pick("zuletzt ", "latest ") + datum(n1.datum) + ": ")); dv.appendChild(link(n1.link, dx(kuerze(String(n1.titel), 70)))); k.appendChild(dv); }
           }
         }
         if (h.t) { var nt = naechster(h.t); if (nt) k.appendChild(el("div", "b-kz mono", pick("nächster Patch-Tag: ", "next patch day: ") + nt)); }
@@ -721,7 +723,7 @@
         var li = el("li", ""); li.appendChild(link(p.link, p.cves && p.cves.length ? p.cves[0] : dx(p.titel)));
         var mk = { 1: "KEV", 2: pick("ausgenutzt", "exploited"), 3: "EPSS", 4: pick("kritisch", "critical") }[p.stufe];
         if (mk) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "fz-mk mono", mk)); }
-        li.appendChild(document.createTextNode(" · " + dx(String(p.titel || "").replace(/^[A-Z]+-[\d:-]+:\s*/, "").slice(0, 90))));
+        li.appendChild(document.createTextNode(" · " + dx(kuerze(String(p.titel || "").replace(/^[A-Z]+-[\d:-]+:\s*/, ""), 90))));
         li.appendChild(el("span", "mono dim", " · " + p.quelle + " · " + datum(p.datum) + (gew.length !== 1 && bname[p.bereich] ? " · " + bname[p.bereich] : "")));
         if (p.frist) { li.appendChild(el("span", "mono dim", " · " + pick("CISA-Frist ", "CISA deadline "))); li.appendChild(fristMarke(p.frist)); }
         ol.appendChild(li);

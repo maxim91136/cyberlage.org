@@ -131,7 +131,7 @@
       '<div class="panel pad"><strong>Better blank than a guess</strong><p class="dim">If a sourced value is missing, it says “no data”.</p></div>' +
       '<div class="panel pad"><strong>Open rules</strong><p class="dim">Window, thresholds and derivation are in the <a href="/RULES.md">rules</a>.</p></div>',
     f_fuss: 'A project by <a href="https://dreierlabs.com">Dreier Labs™</a>. Private project, not an official body. It is made without commission from and without involvement of the BSI or any other authority. No warranty.',
-    f_abo: '<span class="fl">Read daily:</span> <span class="fi"><a href="https://t.me/cyberlage_org" rel="noopener">Telegram channel</a></span><span class="fi">RSS feed in the /subscribe menu</span><span class="fi"><a href="/en/patchen/">What to patch first?</a></span><span class="fi"><a href="/en/patch-day/">Patch Day review</a></span>',
+    f_abo: '<span class="fl">Read daily:</span> <span class="fi"><a href="https://t.me/cyberlage_org" rel="noopener">Telegram channel</a></span><span class="fi">RSS feed in the /subscribe menu</span><span class="fi"><a href="/en/patchen/">What to patch first?</a></span><span class="fi"><a href="/en/abgleich/">Does this affect me?</a></span><span class="fi"><a href="/en/lagezettel/">Briefing sheet</a></span><span class="fi"><a href="/en/patch-day/">Patch Day review</a></span>',
     f_links: '<span class="fi"><a href="/impressum.html">legal notice</a></span><span class="fi"><a href="/hinweise.html">notes &amp; privacy</a></span><span class="fi"><a href="/LICENSE">licence</a></span>',
     top: "Back to top",
     // hinweise.html
