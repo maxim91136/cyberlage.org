@@ -1,7 +1,7 @@
 {
-  "abgerufen_am": "2026-12-22T22:12:41+00:00",
+  "abgerufen_am": "2026-12-23T00:12:40+00:00",
   "fenster_tage": 14,
-  "geprueft": 9028,
+  "geprueft": 8868,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 2,
   "epss_datum": "2026-12-22",
@@ -67,16 +67,6 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-116625"
     },
     {
-      "cve": "CVE-2026-129244",
-      "epss": 0.05621,
-      "perzentil": 0.93328,
-      "veroeffentlicht": "2026-12-08",
-      "cvss": 6.9,
-      "beschreibung": "GeoServer is an open source server that allows users to share and edit geospatial data.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129244"
-    },
-    {
       "cve": "CVE-2026-100285",
       "epss": 0.05613,
       "perzentil": 0.93307,
@@ -105,6 +95,16 @@
       "beschreibung": "Iocharger firmware before 20261027 contains an OS command injection vulnerability in a Bluetooth LE transaction record management command that incorporates a user-suppli…",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-22669"
+    },
+    {
+      "cve": "CVE-2026-151073",
+      "epss": 0.05193,
+      "perzentil": 0.92885,
+      "veroeffentlicht": "2026-12-13",
+      "cvss": 9.3,
+      "beschreibung": "D-Link DIR-820LW rev A1 firmware through 1.01ALB12 contains an os command injection vulnerability in the ncc2 mydlink dispatcher via the api_page parameter.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151073"
     }
   ],
   "kandidaten": [
