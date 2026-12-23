@@ -44,6 +44,9 @@
   html,body.bs{background:#fff!important}body.bs::before,body.bs::after,canvas{display:none!important}
   .kopf,.lz-knoepfe,.bs-nav{display:none!important}.lz-rahmen{padding:0;margin:0;max-width:none}
   .lz{width:210mm;max-width:none;min-height:296mm;padding:11mm 14mm 9mm;border-radius:0;box-shadow:none;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .lz section{margin-top:17px}.lz td{padding:5px 8px 5px 0}.lz-unten li{padding:3px 0}
+  /* Luft für längere Tage und breitere Ersatzschriften: Namen höchstens zwei Zeilen, alles etwas enger */
+  .lz{font-size:12.5px;line-height:1.4}.lz table{font-size:11.5px}.lz td small,.lz th{font-size:10.5px}.lz th:nth-child(2){width:46%}
+  .lz td:nth-child(2) b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .lz section{margin-top:15px}.lz td{padding:4px 8px 4px 0}.lz-unten li{padding:2px 0}
   .lz footer{display:block!important;margin-top:auto}.lz tr,.lz section{break-inside:avoid}
 }
