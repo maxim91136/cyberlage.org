@@ -3,10 +3,42 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-23T12:44:05+00:00",
-  "anzahl": 2209
+  "abgerufen_am": "2026-12-23T14:12:59+00:00",
+  "anzahl": 2213
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5518",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Camunda: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5518"
+  },
+  {
+   "id": "WID-SEC-2026-5517",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "TeamViewer Full Client: Mehrere Schwachstellen ermöglichen Privilegieneskalation",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5517"
+  },
+  {
+   "id": "WID-SEC-2026-5516",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Proxmox Virtual Environment: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5516"
+  },
+  {
+   "id": "WID-SEC-2026-5515",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "OpenProject: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5515"
+  },
   {
    "id": "WID-SEC-2026-5514",
    "schwere": "hoch",
@@ -1206,6 +1238,22 @@
    "titel": "Node.js: Mehrere Schwachstellen",
    "datum": "2026-12-23",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2585"
+  },
+  {
+   "id": "WID-SEC-2026-2536",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2536"
+  },
+  {
+   "id": "WID-SEC-2026-2527",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2527"
   },
   {
    "id": "WID-SEC-2026-2428",
@@ -2758,22 +2806,6 @@
    "titel": "Redis: Schwachstelle ermöglicht Codeausführung",
    "datum": "2026-12-22",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2599"
-  },
-  {
-   "id": "WID-SEC-2026-2536",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-22",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2536"
-  },
-  {
-   "id": "WID-SEC-2026-2527",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-22",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2527"
   },
   {
    "id": "WID-SEC-2026-2511",
