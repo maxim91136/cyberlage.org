@@ -7,7 +7,7 @@ from datetime import date, timedelta
 import berichtseiten as bs
 
 PATCHES = 5
-TERMINE = 5
+TERMINE = 4
 TERMIN_TAGE = 60
 # Farben für weißes Papier, gleiche Stufen wie auf der Seite
 FARBEN = {"ruhig": "#1f8a54", "unauffaellig": "#6fae8c", "angespannt": "#c48a10", "hoch": "#d2503f", "ausserordentlich": "#a8123a"}
@@ -50,7 +50,7 @@ def termine(lage, heute, sp):
     for i in range(3):
         j, m = heute.year + (heute.month - 1 + i) // 12, (heute.month - 1 + i) % 12 + 1
         funde.append((_n_ter_dienstag(j, m, 2), "Microsoft Patch Day, Adobe, SAP, Fortinet, Ivanti, Citrix"))
-        funde.append((_n_ter_dienstag(j, m, 3), "Oracle Critical Patch Update"))
+        funde.append((_n_ter_dienstag(j, m, 3), "Oracle Critical Patch Update" if m in (1, 4, 7, 10) else "Oracle Critical Security Patch Update"))
     enden = {}
     for slug, p in (((lage.get("patches") or {}).get("lifecycle") or {}).get("produkte") or {}).items():
         for z in p.get("zyklen") or []:
