@@ -412,6 +412,7 @@ def pruefe_abgleich(pg, wurzel, sprache, p):
     pg.click(".ag-los")
     pg.wait_for_function("document.querySelectorAll('.ag-k').length === 1")
     if pg.viewport_size["width"] < 900:  # dort springt die Seite zum Ergebnis: es darf nicht unter dem festen Kopf liegen
+        pg.wait_for_function("window.scrollY > 0 && window.scrollY === window.__y || (window.__y = window.scrollY, false)", polling=250)  # weiches Scrollen abwarten
         luft = pg.evaluate("document.querySelector('.ag-sum').getBoundingClientRect().top - document.querySelector('.kopf').getBoundingClientRect().bottom")
         p.ok(luft >= 0, "Abgleich: Ergebnis liegt %d px unter dem Kopf" % -luft)
     p.ok("FortiOS" in pg.inner_text(".ag-k"), "Abgleich: FortiGate wird nicht als FortiOS gefunden")
