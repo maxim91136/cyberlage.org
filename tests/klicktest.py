@@ -411,6 +411,9 @@ def pruefe_abgleich(pg, wurzel, sprache, p):
     pg.fill("#ag-text", "FortiGate 100F")
     pg.click(".ag-los")
     pg.wait_for_function("document.querySelectorAll('.ag-k').length === 1")
+    if pg.viewport_size["width"] < 900:  # dort springt die Seite zum Ergebnis: es darf nicht unter dem festen Kopf liegen
+        luft = pg.evaluate("document.querySelector('.ag-sum').getBoundingClientRect().top - document.querySelector('.kopf').getBoundingClientRect().bottom")
+        p.ok(luft >= 0, "Abgleich: Ergebnis liegt %d px unter dem Kopf" % -luft)
     p.ok("FortiOS" in pg.inner_text(".ag-k"), "Abgleich: FortiGate wird nicht als FortiOS gefunden")
     pg.click("#ag-leer")
     p.ok(pg.locator(".ag-k").count() == 0 and pg.locator("#ag-text").input_value() == "", "Abgleich: Leeren räumt nicht auf")

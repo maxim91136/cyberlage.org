@@ -19,15 +19,15 @@ DRING = {"dringend": "dringend", "zeitnah": "zeitnah", "erhoeht": "erhöht", "no
 DRING_EN = {"dringend": "urgent", "zeitnah": "prompt", "erhoeht": "raised", "normal": "normal"}
 
 T = {
-    "de": {"p_pfad": "/patchen/", "d_pfad": "/patch-day/", "start": "/", "andere": "English", "heute": "Dreier-Pegel heute", "regeln": "Regeln",
+    "de": {"p_pfad": "/patchen/", "d_pfad": "/patch-day/",
            "p_titel": "Was jetzt zuerst patchen? Die Rangliste von heute · Cyberlage",
            "p_beschr": "Was jetzt zuerst patchen? Die tägliche Rangliste der Lücken, für die ein Patch vorliegt: zuerst nachweislich angegriffene, dann die wahrscheinlich ausgenutzten. Regelbasiert, mit Quelle.",
            "p_h1": "Was jetzt zuerst patchen?",
            "p_intro": ("Die Rangliste vom %s, neu berechnet mit jedem Datenlauf. Sie zeigt nur Lücken, für die ein Patch vorliegt oder im Advisory zu prüfen ist, und stammt aus offenen Quellen der Hersteller und Distributionen.",
                        "Die Regeln: %s",
                        "Die CISA-Frist gilt für US-Bundesbehörden. Für alle anderen ist sie ein guter Anhalt, wie eilig es ist."),
-           "stufe": "Stufe", "grund": "Warum", "patch": "Patch", "quelle": "Quelle", "stand": "Meldung vom", "frist": "CISA-Frist", "epss": "EPSS", "weitere": "Insgesamt %d Einträge in der Rangliste, hier die ersten %d. Die ganze Liste mit Filtern steht auf der Startseite unter „Zuerst patchen“.",
-           "p_hinweis": "Die Rangliste sagt nicht, was in Ihrer Umgebung läuft. Sie ersetzt keinen Abgleich mit dem eigenen Bestand und ist keine Beratung. Es gibt keine Garantie für Vollständigkeit.",
+           "stufe": "Stufe", "grund": "Warum", "patch": "Patch", "quelle": "Quelle", "stand": "Meldung vom", "frist": "CISA-Frist", "abgel": "abgelaufen", "epss": "EPSS", "weitere": "Insgesamt %d Einträge in der Rangliste, hier die ersten %d. Die ganze Liste mit Filtern steht auf der Startseite unter „Zuerst patchen“.",
+           "p_hinweis": "Die Rangliste sagt nicht, was bei dir läuft. Sie ersetzt keinen Abgleich mit dem eigenen Bestand und ist keine Beratung. Es gibt keine Garantie für Vollständigkeit.",
            "d_titel": "Microsoft Patch Day: Rückblick je Monat · Cyberlage",
            "d_beschr": "Microsoft Patch Day im Rückblick: je Monat Zahl der Lücken, kritische, bereits ausgenutzte und im CISA-KEV gelistete, mit Dringlichkeit und Quelle.",
            "d_h1": "Microsoft Patch Day: Rückblick",
@@ -35,16 +35,16 @@ T = {
                        "Die Einschätzung „Dringlichkeit“ folgt festen Regeln aus RULES.md und ist keine Vorhersage."),
            "th": ("Patch Day", "Lücken", "kritisch", "ausgenutzt", "im KEV", "öffentlich bekannt", "Dringlichkeit"), "vorab": "Vorabinfo, noch keine Patches",
            "d_hinweis": "Zählung je CVE, Stand des Abrufs: %s. Spätere Korrekturen von Microsoft können die Zahlen ändern.",
-           "d_leer": "Keine Patch-Day-Daten verfügbar.", "zu_p": "Was jetzt zuerst patchen?", "zu_d": "Patch-Day-Rückblick",
+           "d_leer": "Keine Patch-Day-Daten verfügbar.",
            "projekt": "Ein privates Projekt von Dreier Labs, keine amtliche Stelle. Feste Regeln, keine Vorhersage."},
-    "en": {"p_pfad": "/en/patchen/", "d_pfad": "/en/patch-day/", "start": "/en/", "andere": "Deutsch", "heute": "Dreier Gauge today", "regeln": "Rules",
+    "en": {"p_pfad": "/en/patchen/", "d_pfad": "/en/patch-day/",
            "p_titel": "What to patch first? Today's ranking · Cyberlage",
            "p_beschr": "What to patch first? The daily ranking of flaws that have a patch: proven-attacked ones first, then those likely to be exploited. Rule-based, with sources.",
            "p_h1": "What to patch first?",
            "p_intro": ("The ranking as of %s, recalculated with every data run. It only lists flaws that have a patch or an advisory to check, and comes from open vendor and distribution sources.",
                        "The rules: %s",
                        "The CISA deadline applies to US federal agencies. For everyone else it is a good guide to how urgent it is."),
-           "stufe": "Tier", "grund": "Why", "patch": "Patch", "quelle": "Source", "stand": "Advisory of", "frist": "CISA deadline", "epss": "EPSS", "weitere": "%d entries in the ranking in total, the first %d are shown. The full list with filters is on the home page under “Patch first”.",
+           "stufe": "Tier", "grund": "Why", "patch": "Patch", "quelle": "Source", "stand": "Advisory of", "frist": "CISA deadline", "abgel": "passed", "epss": "EPSS", "weitere": "%d entries in the ranking in total, the first %d are shown. The full list with filters is on the home page under “Patch first”.",
            "p_hinweis": "The ranking does not know what runs in your environment. It does not replace a check against your own inventory and is not advice. No guarantee of completeness.",
            "d_titel": "Microsoft Patch Day: month-by-month review · Cyberlage",
            "d_beschr": "Microsoft Patch Day in review: per month the number of flaws, critical, already exploited and CISA KEV-listed ones, with urgency and source.",
@@ -53,7 +53,7 @@ T = {
                        "The “urgency” assessment follows fixed rules in RULES.md and is not a forecast."),
            "th": ("Patch Day", "Flaws", "critical", "exploited", "in KEV", "publicly known", "Urgency"), "vorab": "advance notice, no patches yet",
            "d_hinweis": "Counted per CVE, as of the retrieval on %s. Later corrections by Microsoft can change the numbers.",
-           "d_leer": "No Patch Day data available.", "zu_p": "What to patch first?", "zu_d": "Patch Day review",
+           "d_leer": "No Patch Day data available.",
            "projekt": "A private project by Dreier Labs, not an official body. Fixed rules, no forecast."},
 }
 
@@ -63,13 +63,7 @@ def _e(t):
 
 
 def _fuss_seite(sp, art):
-    """Fuß mit Sprachwechsel auf die jeweils gleiche Seite der anderen Sprache."""
-    t = T[sp]
-    a = "en" if sp == "de" else "de"
-    ziel = T[a]["p_pfad"] if art == "p" else T[a]["d_pfad"]
-    return ('<p class="bs-nav mono"><a href="%s">%s</a> · <a href="%s">%s</a> · <a href="%s">%s</a> · <a href="/RULES.md">%s</a> · <a href="%s" hreflang="%s">%s</a></p>\n'
-            '<p class="mono dim fine">%s</p>\n</main></body></html>\n'
-            % (t["p_pfad"], _e(t["zu_p"]), t["d_pfad"], _e(t["zu_d"]), t["start"], _e(t["heute"]), _e(t["regeln"]), ziel, a, _e(t["andere"]), _e(t["projekt"])))
+    return bs.wegweiser(sp, "patchen" if art == "p" else "patch-day") + '<p class="mono dim fine">%s</p>\n</main></body></html>\n' % _e(T[sp]["projekt"])
 
 
 def _datum(iso, sp):
@@ -83,10 +77,10 @@ def _zahl(n, sp):
 
 def _kurz(text, n=110):
     text = " ".join(str(text).split())
-    return text if len(text) <= n else text[: n - 1].rstrip() + "…"
+    return text if len(text) <= n else text[:n].rsplit(" ", 1)[0].rstrip(" ,:;(") + " …"  # nie mitten im Wort: eine halbe CVE-Nummer sieht wie eine andere aus
 
 
-def _prio_karte(sp, t, x):
+def _prio_karte(sp, t, x, heute):
     """Eine Karte der Prioritätenliste."""
     stufe = x.get("stufe_name_en" if sp == "en" else "stufe_name") or x.get("stufe_name") or ""
     grund = x.get("grund_en" if sp == "en" else "grund") or x.get("grund") or ""
@@ -104,6 +98,8 @@ def _prio_karte(sp, t, x):
         meta.append("%s %s" % (t["stand"], _datum(x["datum"], sp)))
     if x.get("frist"):
         zeile += ". %s: %s" % (t["frist"], _datum(x["frist"], sp))
+        if x["frist"] < heute:
+            zeile += " (%s)" % t["abgel"]
     quelle = _e(x.get("quelle") or x.get("betrifft") or "")
     if x.get("link"):
         quelle = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (_e(x["link"]), quelle)
@@ -126,7 +122,7 @@ def prio_seite(sp, lage):
     if any(x.get("frist") for x in liste):
         z.append('<p class="dim ln-intro">%s</p>\n' % _e(t["p_intro"][2]))
     z.append('<div class="ln-liste">\n')
-    z.extend(_prio_karte(sp, t, x) for x in liste)
+    z.extend(_prio_karte(sp, t, x, str(lage["stand"])[:10]) for x in liste)
     z.append("</div>\n")
     if p.get("gesamt"):
         z.append('<p class="dim ln-intro">%s</p>\n' % _e(t["weitere"] % (p["gesamt"], len(liste))))

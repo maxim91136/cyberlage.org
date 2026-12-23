@@ -96,7 +96,7 @@ def kurztext(lage, en=False):
     zahl = "%.1f" % g if isinstance(g, (int, float)) else str(pg["wert"])
     if en:
         return "Dreier Gauge today: %s, score %s out of 100 (as of %s), from %s of %s components. Newly added to the CISA catalogue of exploited vulnerabilities: %s in 7 days, %s in 30 days." % (
-            stufe_en(lage) or "no rating", zahl, str(lage.get("stand"))[:10], pg.get("signale"), pg.get("von"), k.get("neu_7_tage"), k.get("neu_30_tage"))
+            stufe_en(lage) or "no rating", zahl, tag.replace(".", "/"), pg.get("signale"), pg.get("von"), k.get("neu_7_tage"), k.get("neu_30_tage"))
     return "Dreier-Pegel heute: %s, %s von 100 (Stand %s), aus %s von %s Bausteinen. Neu im CISA-Katalog ausgenutzter Schwachstellen: %s in 7 Tagen, %s in 30 Tagen." % (
         NAME.get(lage.get("stufe"), "keine Bewertung"), zahl.replace(".", ","), tag, pg.get("signale"), pg.get("von"), k.get("neu_7_tage"), k.get("neu_30_tage"))
 

@@ -21,7 +21,7 @@ T = {
            "leer": "Heute steht nichts in der Rangliste.", "termine": "Nächste Termine", "ende": "Support-Ende %s", "ende_erw": "Ende erweiterter Support %s", "zahlen": "Neu nachweislich angegriffen (CISA-KEV)",
            "z7": "in 7 Tagen", "z30": "in 30 Tagen", "zr": "davon mit Ransomware", "druck": "Drucken oder als PDF sichern", "teilen": "Link teilen", "kopiert": "Link kopiert",
            "fuss": "Stand %s. Feste Regeln, offene Quellen, keine Vorhersage. Der Zettel kennt das eigene Netz nicht und ersetzt keine Warnung des BSI. Fristen der CISA gelten für US-Bundesbehörden, für alle anderen sind sie ein Anhalt. Quellen und Regeln: cyberlage.org/RULES.md",
-           "ein": "Ein privates Projekt von Dreier Labs", "start": "/"},
+           "ein": "Ein privates Projekt von Dreier Labs"},
     "en": {"pfad": "/en/lagezettel/", "titel": "Briefing sheet: today's cyber situation on one page · Cyberlage",
            "beschr": "Today's cyber situation on one A4 page: Dreier Gauge, conclusion, what to patch first and the next dates. To print and pass on, new every day.",
            "h1": "Briefing sheet", "pegel": "Dreier Gauge · worldwide", "von": "out of 100", "gestern": "%s vs. the day before", "gleich": "unchanged from the day before", "verlauf": "Gauge per day since %s, enlarged section from %s to %s",
@@ -29,7 +29,7 @@ T = {
            "leer": "Nothing in the ranking today.", "termine": "Next dates", "ende": "End of support %s", "ende_erw": "End of extended support %s", "zahlen": "Newly proven attacked (CISA KEV)",
            "z7": "in 7 days", "z30": "in 30 days", "zr": "of these with ransomware", "druck": "Print or save as PDF", "teilen": "Share link", "kopiert": "Link copied",
            "fuss": "As of %s. Fixed rules, open sources, no forecast. This sheet does not know your network and does not replace official warnings. CISA deadlines apply to US federal agencies, for everyone else they are a guide. Sources and rules: cyberlage.org/RULES.md",
-           "ein": "A private project by Dreier Labs", "start": "/en/"},
+           "ein": "A private project by Dreier Labs"},
 }
 _e = bs._e
 
@@ -156,10 +156,8 @@ def seite(sp, lage):
         '<li><b>%s</b><span>%s</span></li>' % (_e(bs._datum(d.isoformat(), sp, d.year == heute.year)), _e(n)) for d, n in termine(lage, heute, sp))))
     z.append('<div><h2>%s</h2><p class="lz-kev">%s</p></div></section>\n' % (_e(t["zahlen"]), "".join(
         "<span><b>%s</b>%s</span>" % (_e(v), _e(n)) for v, n in ((k.get("neu_7_tage"), t["z7"]), (k.get("neu_30_tage"), t["z30"]), (k.get("ransomware_bekannt_30_tage"), t["zr"])) if v is not None)))
-    andere = T["de" if en else "en"]["pfad"]
     z.append('<footer><p>%s</p><p><b>cyberlage.org%s</b><span>%s</span></p></footer>\n</article>\n' % (_e(t["fuss"] % bs._datum(heute.isoformat(), sp)), t["pfad"], _e(t["ein"])))
-    z.append('<p class="bs-nav mono"><a href="%s">%s</a> · <a href="%s" hreflang="%s">%s</a></p>\n</main></body></html>\n' % (
-        t["start"], "Dreier Gauge today" if en else "Dreier-Pegel heute", andere, "de" if en else "en", "Deutsch" if en else "English"))
+    z.append(bs.wegweiser(sp, "lagezettel") + "</main></body></html>\n")
     return "".join(z)
 
 

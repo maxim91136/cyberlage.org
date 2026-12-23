@@ -67,6 +67,21 @@ def _kopf(sp, titel, beschreibung, pfad_de, pfad_en, extra=""):
             % (sp, _e(titel), _e(beschreibung), BASIS, eigen, BASIS, pfad_de, BASIS, pfad_en, BASIS, pfad_de, _e(titel), _e(beschreibung), BASIS, eigen, BASIS, extra, T[sp]["start"], T[sp]["start"], "← Back" if sp == "en" else "← Zurück"))
 
 
+# Wegweiser unter den Seiten zum Handeln: überall dieselben Ziele, die eigene Seite fehlt jeweils
+WEGE = (("patchen", "Was jetzt zuerst patchen?", "What to patch first?"), ("abgleich", "Was davon betrifft mich?", "Does this affect me?"),
+        ("lagezettel", "Lagezettel", "Briefing sheet"), ("patch-day", "Patch-Day-Rückblick", "Patch Day review"))
+
+
+def wegweiser(sp, eigene):
+    """Fußzeile mit Links auf die Schwesterseiten, die Startseite, die Regeln und dieselbe Seite in der anderen Sprache."""
+    en = sp == "en"
+    vor, andere = ("/en/", "/") if en else ("/", "/en/")
+    z = ['<a href="%s%s/">%s</a>' % (vor, pfad, _e(e if en else d)) for pfad, d, e in WEGE if pfad != eigene]
+    z += ['<a href="%s">%s</a>' % (vor, T[sp]["heute"]), '<a href="/RULES.md">%s</a>' % T[sp]["regeln"],
+          '<a href="%s%s/" hreflang="%s">%s</a>' % (andere, eigene, "de" if en else "en", T[sp]["andere"])]
+    return '<p class="bs-nav mono">%s</p>\n' % " · ".join(z)
+
+
 def _fuss(sp, andere_pfad):
     t = T[sp]
     return ('<p class="bs-nav mono"><a href="%s">%s</a> · <a href="%s">%s</a> · <a href="/RULES.md">%s</a> · <a href="%s" hreflang="%s">%s</a></p>\n'
