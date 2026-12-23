@@ -374,3 +374,7 @@ Reine Anzeige, Modell 1.0 bleibt: Bausteine, Schwellen, Gruppen, Deckel 2,0 und 
 - **Nachkommastelle:** Die große Zahl, der Zeiger, der Vergleich mit gestern, der Kurztext darunter und der Verlauf zeigen den Pegel mit einer Nachkommastelle (deutsch mit Komma, englisch mit Punkt). Stufe, Logbuch, Berichte, Meldungen, Einbett-Grafik und die Felder `wert`, `delta`, `verlauf` in `app.json` bleiben ganzzahlig. Deshalb kann nahe einer Grenze die Zahl 63,7 mit der Stufe „hoch“ (ab gerundet 64) stehen.
 - **Frühere Tage:** Die Nachkommastelle wurde einmalig aus den gespeicherten Tageswerten der Bausteine nachgetragen, nur wo sie gerundet genau den gespeicherten Pegel ergibt (26 von 28 Tagen). Am 28. und 29.11. weicht die Nachrechnung ab; dort bleibt die ganze Zahl. Kein gespeicherter Pegel wurde geändert.
 - **Verlauf seit 25.11.:** Eine Linie mit Fläche und Endpunkt statt Tageskerzen. Der Pegel hat nur einen Wert je Tag, Kerzen zeigten deshalb an ruhigen Tagen nur Striche.
+
+## Nachtrag: Frist der CISA in der Rangliste (23.12.2026)
+
+Reine Anzeige. Steht eine Lücke aus „Diese Woche zuerst“ im CISA-KEV, zeigt der Eintrag die dort genannte Frist (Feld `dueDate`), bei mehreren Lücken die früheste. Die Reihenfolge, die Stufen und der Dreier-Pegel ändern sich dadurch nicht. Die Frist gilt für US-Bundesbehörden; für alle anderen ist sie ein Anhalt. Ohne Frist im Katalog steht keine da.

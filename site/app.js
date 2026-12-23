@@ -4,11 +4,14 @@
   var txt = function () { return window.I18N.t.apply(null, arguments); };
   var pick = function (de, en) { var r = window.I18N.pick(de, en); return typeof dx === "function" ? dx(r) : r; };
   var zahl = function (n) { return typeof n === "number" ? n.toLocaleString(window.I18N.locale) : txt("keine"); };
+  // Datumsformat je Sprache einmal anlegen: toLocaleDateString baut es bei jedem Aufruf neu, bei gut tausend Daten kostet das am Handy eine halbe Sekunde
+  var dform = {};
   var datum = function (iso) {
     if (!iso) return txt("keine");
     var d = new Date(iso);
     if (isNaN(d)) return txt("keine");
-    var t = d.toLocaleDateString(window.I18N.locale, { timeZone: "UTC", day: "2-digit", month: "2-digit", year: "numeric" });
+    var lo = window.I18N.locale, f = dform[lo] || (dform[lo] = new Intl.DateTimeFormat(lo, { timeZone: "UTC", day: "2-digit", month: "2-digit", year: "numeric" }));
+    var t = f.format(d);
     // Mit Uhrzeit nur, wenn die Quelle eine liefert (ISO mit "T"); Tageswerte bleiben Datum
     return /T\d\d:\d\d/.test(String(iso)) ? t + ", " + d.toLocaleTimeString(window.I18N.locale, { timeZone: "UTC", hour: "2-digit", minute: "2-digit", hour12: false }) + " UTC" : t;
   };
@@ -19,9 +22,18 @@
     return e;
   };
 
+  // „Acronis Acronis Backup“: Steht der Hersteller schon im Produktnamen, reicht der Produktname
+  var produktName = function (e) { var h = String(e.hersteller || ""), p = String(e.produkt || ""); return p.toLowerCase().indexOf(h.toLowerCase()) === 0 ? p : h + " " + p; };
+  // Frist der CISA als Baustein: abgelaufen rot, in weniger als 7 Tagen gelb. Der Fristtag selbst zählt noch als „heute“.
+  var fristMarke = function (iso) {
+    var t = Date.parse(iso), tage = (t - Date.now()) / 86400000;
+    if (isNaN(t)) return el("span", "mono dim", datum(iso));
+    return el("span", "mono " + (tage < 0 ? "fr-over" : (tage < 7 ? "fr-bald" : "dim")), datum(iso) + (tage < -1 ? pick(" (abgelaufen)", " (passed)") : (tage < 0 ? pick(" (heute)", " (today)") : "")));
+  };
+
   /* Gemeinsame Helfer für die ausgelagerten Teile (termine.js, radar.js, verlauf.js, tabellen.js); sie lesen sie erst beim Aufruf. */
   window.CL = Object.assign(window.CL || {}, { "$": $, txt: txt, pick: pick, zahl: zahl, datum: datum, el: el, link: link, liste: liste,
-    zeigeModell: zeigeModell, skala: function () { return d_skala; } });
+    zeigeModell: zeigeModell, aufklappen: aufklappen, skala: function () { return d_skala; } });
   var TAG_MS = 86400000;
   var termine = window.CL.termine, inTagen = window.CL.inTagen, zeigeTermine = window.CL.zeigeTermine;
   var monatKurz = window.CL.monatKurz, monatName = window.CL.monatName, kpi = window.CL.kpi, zeichneVerlauf = window.CL.zeichneVerlauf,
@@ -118,10 +130,14 @@
     window.addEventListener("load", pruefen);
   }
 
-  fetch("/data/lage.json", { cache: "no-cache" })
+  (window.__lage || fetch("/data/lage.json", { cache: "no-cache" }))  // schon in modus.js angefordert
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(render)
-    .then(function () { if (window.__bereit) window.__bereit(); })
+    .then(function (d) {
+      render(d);
+      if (window.__bereit) window.__bereit();
+      // Pegel, Fazit, Ticker und Termine stehen: Seite zeigen. Die zugeklappten Teile folgen gleich danach, bei einem Sprungziel sofort.
+      if (location.hash) renderRest(d); else setTimeout(function () { try { renderRest(d); } catch (e) { if (window.console) console.error(e); } }, 30);
+    })
     .catch(function (err) { if (window.console) console.error(err);
       if (window.__bereit) window.__bereit();
       $("stand").textContent = txt("keine");
@@ -133,7 +149,6 @@
     var kq0 = (d.quellen || []).filter(function (q) { return q.id === "cisa-kev"; })[0] || {};
     $("stand").textContent = datum((d.radar && d.radar.abgerufen_am) || kq0.abgerufen_am || d.stand);
     window.__pegel = d.pegel || null;
-    zeigeLogbuch(d.logbuch || []);
     var fz = $("fazit"), f = d.fazit;
     if (fz && f) {
       fz.textContent = "";
@@ -260,6 +275,21 @@
     $("kall").textContent = zahl(k.gesamt);
     $("kr").textContent = zahl(k.ransomware_bekannt_30_tage);
 
+    var tl = d.telegram && d.telegram.link;
+    if (/^https:\/\/t\.me\//.test(tl || "")) { $("telegram-link").href = tl; $("telegram").hidden = false; }
+    d_stand = d.stand; d_skala = d.radar_skala || null;
+    zeigeRadar(d.radar, d);
+    zeigeKonsens(d.radar);
+    d_life = d.patches && d.patches.lifecycle || null; life_d = d_life;
+    d_prio = d.patches && d.patches.prioritaet || null;
+    zeigeTicker(d);
+    zeigeBoard(d);
+  }
+
+  /* Alles in den zugeklappten Teilen: Listen, Tabellen und Verläufe. Bringt nichts am sichtbaren Bild ins Rutschen. */
+  function renderRest(d) {
+    zeigeMenge(((d.patches || {}).microsoft || {}).monate);
+    zeigeLogbuch(d.logbuch || []);
     var kq = (d.quellen || []).filter(function (q) { return q.id === "cisa-kev"; })[0] || {};
     var kk = $("kev-kopf"); if (kk) kk.textContent = pick("Quelle: CISA KEV-Katalog (US-Behörde) · Katalog veröffentlicht ", "Source: CISA KEV catalog (US agency) · catalog published ") + datum(kq.veroeffentlicht_am) + pick(" · abgerufen ", " · retrieved ") + datum(kq.abgerufen_am);
     $("kev-quelle").textContent = txt("kev_quelle", datum(kq.veroeffentlicht_am), datum(kq.abgerufen_am), pick(kq.lizenz, kq.lizenz_en) || txt("keine"));
@@ -311,22 +341,13 @@
     zeichneVerlauf(d.verlauf || [], d.schwellen || {});
     zeichneScoreVerlauf(d.pegel || null);
     window.neuZeichnen = function () { zeichneVerlauf(d.verlauf || [], d.schwellen || {}); zeichneScoreVerlauf(d.pegel || null); var zz = (d.radar || {}).zeit_bis_kev || {}; if (zz.verlauf) zeichneRadar(zz.verlauf); };
-    var tl = d.telegram && d.telegram.link;
-    if (/^https:\/\/t\.me\//.test(tl || "")) { $("telegram-link").href = tl; $("telegram").hidden = false; }
-    d_stand = d.stand; d_skala = d.radar_skala || null;
     zeigeBsi(d.cert_bund);
     zeigeEu(d.eu_kev);
     zeigeAusblick(d.ausblick);
-    zeigeRadar(d.radar, d);
-    zeigeKonsens(d.radar);
-    d_life = d.patches && d.patches.lifecycle || null; life_d = d_life;
-    zeigeTicker(d);
-    zeigeBoard(d);
     zeigeSchnell(d);
     zeigeTermine();
-    zeigeZuerst(d.patches && d.patches.prioritaet);
+    zeigeZuerst(d_prio);
     zeigeBereiche(d);
-    d_prio = d.patches && d.patches.prioritaet || null;
     zeigePatchLevel(d.patches && d.patches.microsoft, d_life);
     zeigeLebenszyklen(d_life);
     zeigeMicrosoft(d.patches && d.patches.microsoft);
@@ -337,6 +358,18 @@
     var hw = window.I18N.lang === "en" && d.hinweise_en ? d.hinweise_en : (d.hinweise || []);
     h.textContent = "";
     hw.forEach(function (t) { h.appendChild(el("li", "", t)); });
+  }
+
+  /* Satz unter dem Pegel: Zahlen des jüngsten Patch Days und desselben Monats im Vorjahr aus den Daten, damit sie zur Patch-Day-Tabelle passen.
+     Fehlt ein Wert oder ist es kein Vielfaches mehr, bleibt der feste Satz mit seinem Stand stehen. */
+  function zeigeMenge(monate) {
+    var p = document.querySelector('[data-t="l_menge"]'); if (!p || !monate) return;
+    var id = Object.keys(monate).filter(function (k) { return !monate[k].vorab && monate[k].erste_veroeffentlichung; }).sort(function (a, b) { return String(monate[a].erste_veroeffentlichung) < String(monate[b].erste_veroeffentlichung) ? 1 : -1; })[0];
+    if (!id) return;
+    var vor = (+id.slice(0, 4) - 1) + id.slice(4), n = monate[id].cves, v = (monate[vor] || {}).cves;
+    if (typeof n !== "number" || typeof v !== "number" || n < 2 * v) return;
+    p.textContent = pick("Seit Mitte 2026 melden Hersteller und Behörden ein Vielfaches an Lücken: Microsoft zählte im " + monatName(vor) + " " + zahl(v) + ", im " + monatName(id) + " " + zahl(n) + ". Bausteine, die Meldungen zählen, liegen deshalb dauerhaft über ihren Schwellen. Der Pegel bildet das ab.",
+      "Since mid-2026, vendors and agencies have been reporting many times more flaws: Microsoft counted " + zahl(v) + " in " + monatName(vor) + " and " + zahl(n) + " in " + monatName(id) + ". Components that count reports therefore sit above their thresholds for good. The gauge reflects that.");
   }
 
   function waehleTab(name) {
@@ -629,7 +662,7 @@
       netzwerk: [{ n: "Cisco", q: "cisco" }, { n: "Fortinet", q: "fortinet", t: "fortinet" }, { n: "Palo Alto Networks", q: "paloalto" }, { n: "Ivanti", q: "ivanti", t: "ivanti" }],
       fernwartung: [{ n: "Ivanti", q: "ivanti", t: "ivanti" }, { n: "ConnectWise", ohne: 1 }, { n: "SolarWinds", ohne: 1 }],
       arbeitsplatz: [{ n: "Browser: Chrome, Edge, Firefox, Opera, Safari", n_en: "Browsers: Chrome, Edge, Firefox, Opera, Safari", a: "k-edge" }, { n: "Mozilla (Firefox, Thunderbird)", q: "mozilla" }, { n: "Adobe", t: "adobe", l: "https://helpx.adobe.com/security.html" }, { n: "Apple", q: "apple" }],
-      virtualisierung: [{ n: "VMware (Broadcom)", q: "vmware" }, { n: "Citrix (Cloud Software Group)", t: "citrix", l: "https://support.citrix.com/securitybulletins" }, { n: "Terminalserver und Remote-Desktop (Microsoft)", n_en: "Terminal servers and Remote Desktop (Microsoft)", t: "ms", a: "k-ms" }, { n: "VMware (Broadcom)", ohne: 1 }],
+      virtualisierung: [{ n: "VMware (Broadcom)", q: "vmware" }, { n: "Citrix (Cloud Software Group)", t: "citrix", l: "https://support.citrix.com/securitybulletins" }, { n: "Terminalserver und Remote-Desktop (Microsoft)", n_en: "Terminal servers and Remote Desktop (Microsoft)", t: "ms", a: "k-ms" }],
       windows: [{ n: "Microsoft Patch Day", t: "ms", a: "k-ms" }],
       zusammenarbeit: [{ n: "Microsoft (Exchange, SharePoint, Teams)", t: "ms", a: "k-ms" }, { n: "Atlassian", ohne: 1 }, { n: "Zimbra", ohne: 1 }],
       anwendungen: [{ n: "SAP", q: "sap", t: "sap" }, { n: "Oracle", t: "oracle", l: "https://www.oracle.com/security-alerts/" }],
@@ -689,6 +722,7 @@
         if (mk) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "fz-mk mono", mk)); }
         li.appendChild(document.createTextNode(" · " + dx(String(p.titel || "").replace(/^[A-Z]+-[\d:-]+:\s*/, "").slice(0, 90))));
         li.appendChild(el("span", "mono dim", " · " + p.quelle + " · " + datum(p.datum) + (gew.length !== 1 && bname[p.bereich] ? " · " + bname[p.bereich] : "")));
+        if (p.frist) { li.appendChild(el("span", "mono dim", " · " + pick("CISA-Frist ", "CISA deadline "))); li.appendChild(fristMarke(p.frist)); }
         ol.appendChild(li);
       });
       if (mein.length > 5) zbox.appendChild(el("p", "mono dim fine", pick("und " + (mein.length - 5) + " weitere in der Liste „Diese Woche zuerst“ darunter", "and " + (mein.length - 5) + " more in the list “This week first” below")));
@@ -709,13 +743,11 @@
       if (!mein.length) { ul.appendChild(el("li", "dim", pick("In dieser Auswahl kam in den letzten " + (d.fenster_tage || 30) + " Tagen nichts neu als angegriffen in den Katalog. Das heißt nicht, dass es nichts zu patchen gibt.", "Nothing in this choice was newly listed as attacked in the last " + (d.fenster_tage || 30) + " days. That does not mean there is nothing to patch."))); return; }
       mein.forEach(function (e) {
         var li = el("li", ""); li.appendChild(el("span", "mono dim", datum(e.hinzugefuegt) + " ")); li.appendChild(link(e.link, e.cve));
-        li.appendChild(document.createTextNode(" · " + e.hersteller + " " + e.produkt));
+        li.appendChild(document.createTextNode(" · " + produktName(e)));
         if (gew.length !== 1 && bname[e.bereich]) li.appendChild(el("span", "mono dim", " · " + bname[e.bereich]));
         if (e.ransomware_bekannt) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "fz-mk mono rw", "Ransomware")); }
-        // Frist wie in der Tabelle: abgelaufen rot, in weniger als 7 Tagen gelb
-        var fdL = Date.parse(e.frist), tgL = (fdL - Date.now()) / 86400000;
         li.appendChild(el("span", "mono dim", " · " + pick("Frist ", "deadline ")));
-        li.appendChild(el("span", "mono " + (isNaN(fdL) ? "dim" : (tgL < 0 ? "fr-over" : (tgL < 7 ? "fr-bald" : "dim"))), datum(e.frist) + (isNaN(fdL) ? "" : (tgL < -1 ? pick(" (abgelaufen)", " (passed)") : (tgL < 0 ? pick(" (heute)", " (today)") : "")))));
+        li.appendChild(fristMarke(e.frist));
         ul.appendChild(li);
       });
       /* Ohne Filter ist die Liste lang: die ersten zehn zeigen, der Rest per Knopf */
@@ -765,6 +797,7 @@
         var bwz = el("div", "p-w mono", pick("Bewertung: ", "Scores: ") + (bw.length ? bw.join(" · ") : pick("CVSS noch nicht verfügbar", "CVSS not available yet")) + (k.cves && k.cves.length > 3 ? " …" : ""));
         bwz.title = pick("CVSS: Schwere einer Lücke von 0 bis 10, vergeben vom Hersteller oder der NVD. EPSS: geschätzte Wahrscheinlichkeit, dass die Lücke in den nächsten 30 Tagen ausgenutzt wird (FIRST). KEV: Liste nachweislich ausgenutzter Lücken (CISA).", "CVSS: severity of a flaw from 0 to 10, assigned by the vendor or the NVD. EPSS: estimated probability that the flaw is exploited within the next 30 days (FIRST). KEV: list of flaws proven to be exploited (CISA).");
         li.appendChild(bwz);
+        if (k.frist) { var frz = el("div", "p-w mono", pick("CISA-Frist: ", "CISA deadline: ")); frz.appendChild(fristMarke(k.frist)); frz.title = pick("Gilt für US-Bundesbehörden, für alle anderen ein Anhalt.", "Applies to US federal agencies, a guide for everyone else."); li.appendChild(frz); }
         det.appendChild(el("div", "p-w mono dim fine", pick("Rang " + k.rang + ": Stufe " + k.stufe + " von 4 (", "Rank " + k.rang + ": level " + k.stufe + " of 4 (") + pick(k.stufe_name, k.stufe_name_en) + pick("). Innerhalb der Stufe zählt EPSS, dann CVSS.", "). Within a level EPSS counts, then CVSS.")));
         var fx = el("div", "p-fix"); fx.appendChild(el("b", "mono", pick("Lösung: ", "Fix: ")));
         var teile = [];
@@ -1266,97 +1299,6 @@
     box.appendChild(el("p", "mono dim fine", pick("Nur Zählung und Verweise auf die Meldungen der Hersteller, keine Texte. Schweregrade stammen von den Herstellern und fehlen, wo sie nicht geliefert werden (zum Beispiel bei Ubuntu und Debian).", "Counts and links to the vendors' advisories only, no texts. Severity comes from the vendors and is missing where they do not provide it (for example Ubuntu and Debian).")));
     box.hidden = false;
   }
-
-  // Berichte je Monat, Quartal und Jahr: werden erst geladen, wenn der Abschnitt aufgeht
-  (function () {
-    var sek = $("k-berichte"), box = $("br-box"), wahl = $("br-wahl"), tabs = $("br-art"); if (!sek || !box || !wahl || !tabs) return;
-    var daten = null, art = "monat", laedt = false;
-    var z1 = function (v, n) { return v.toLocaleString(window.I18N.locale, { minimumFractionDigits: n, maximumFractionDigits: n }); };
-    var kurz = function (iso) { return new Date(iso).toLocaleDateString(window.I18N.locale, { timeZone: "UTC", day: "numeric", month: "short" }); };
-    var mitVz = function (v, n) { return v === null || v === undefined ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "±") + z1(Math.abs(v), n); };
-    function kopiere(t, b) {
-      var fertig = function () { var alt = b.textContent; b.textContent = pick("Kopiert", "Copied"); setTimeout(function () { b.textContent = alt; }, 1600); };
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(fertig, function () { }); return; }
-      var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); fertig(); } catch (e) { } document.body.removeChild(ta);
-    }
-    function kennzahl(name, wert, zusatz) { var k = el("div", "br-kz"); k.appendChild(el("span", "mono dim", name)); k.appendChild(el("strong", "mono", wert)); if (zusatz) k.appendChild(el("span", "dim", zusatz)); return k; }
-    function zeige(b) {
-      box.textContent = ""; if (!b) { box.appendChild(el("p", "dim", pick("Für diesen Zeitraum gibt es noch keinen abgeschlossenen Bericht.", "There is no completed report for this period yet."))); return; }
-      var a = el("article", "br ra-" + b.stufe.ampel), kopf = el("div", "br-k");
-      kopf.appendChild(el("h3", "", pick(b.titel, b.titel_en)));
-      kopf.appendChild(el("span", "br-st mono", pick(b.stufe.name, b.stufe.name_en) + " · " + z1(b.mittel, 1)));
-      a.appendChild(kopf);
-      a.appendChild(el("p", "br-satz", pick(b.satz, b.satz_en)));
-      var kn = el("div", "br-kn"), k1 = el("button", "mono", pick("Text kopieren", "Copy text")), k2 = el("button", "mono", pick("Link kopieren", "Copy link"));
-      var link = location.origin + pick("/bericht/", "/en/bericht/") + b.id + "/";
-      k1.type = k2.type = "button";
-      k1.addEventListener("click", function () { kopiere(pick(b.satz, b.satz_en) + "\n\n" + link, k1); });
-      k2.addEventListener("click", function () { kopiere(link, k2); });
-      var k3 = el("a", "mono br-eig", pick("Eigene Seite", "Own page")); k3.href = pick("/bericht/", "/en/bericht/") + b.id + "/";
-      kn.appendChild(k1); kn.appendChild(k2); kn.appendChild(k3); a.appendChild(kn);
-      var vor = { monat: pick("Vormonat", "previous month"), quartal: pick("Vorquartal", "previous quarter"), jahr: pick("Vorjahr", "previous year") }[b.art];
-      var kz = el("div", "br-kzs");
-      kz.appendChild(kennzahl(pick("Mittel", "Average"), z1(b.mittel, 1), b.delta === null ? "" : mitVz(b.delta, 1) + pick(" zum ", " vs. ") + vor));
-      kz.appendChild(kennzahl(pick("Höchststand", "High"), String(b.hoch.wert), kurz(b.hoch.datum)));
-      kz.appendChild(kennzahl(pick("Tiefststand", "Low"), String(b.tief.wert), kurz(b.tief.datum)));
-      kz.appendChild(kennzahl(pick("Stufenwechsel", "Level changes"), String(b.wechsel), b.tage + pick(" Tage", " days")));
-      a.appendChild(kz);
-      a.appendChild(el("p", "lbl mono", pick("Tage je Stufe", "Days per level")));
-      var band = el("div", "br-band"), leg = el("p", "br-leg mono dim");
-      b.je_stufe.forEach(function (s, i) {
-        var seg = el("span", "sg ra-" + s.ampel); seg.style.width = (100 * s.tage / b.tage) + "%"; seg.title = pick(s.name, s.name_en) + ": " + s.tage; band.appendChild(seg);
-        var l = el("span", "br-li"); var p = el("i", "sg ra-" + s.ampel); l.appendChild(p); l.appendChild(document.createTextNode(pick(s.name, s.name_en) + " " + s.tage)); leg.appendChild(l);
-      });
-      a.appendChild(band); a.appendChild(leg);
-      if (b.bausteine.length) {
-        a.appendChild(el("p", "lbl mono", pick("Bausteine", "Components")));
-        var tw = el("div", "br-tab"), t = el("table"), th = el("thead"), tr = el("tr"), tb = el("tbody");
-        [pick("Baustein", "Component"), pick("Mittel", "Average"), pick("Tage ≥ 1", "Days ≥ 1"), "Δ"].forEach(function (x) { tr.appendChild(el("th", "", x)); });
-        th.appendChild(tr); t.appendChild(th);
-        b.bausteine.forEach(function (c) {
-          var r = el("tr"); r.appendChild(el("td", "", pick(c.name, c.name_en)));
-          r.appendChild(el("td", "mono" + (c.mittel >= 1 ? " rw" : ""), z1(c.mittel, 2)));
-          r.appendChild(el("td", "mono", c.ueber + " %")); r.appendChild(el("td", "mono dim", mitVz(c.delta, 2))); tb.appendChild(r);
-        });
-        t.appendChild(tb); tw.appendChild(t); a.appendChild(tw);
-        a.appendChild(el("p", "br-leg2 dim", pick("Mittel: Messwert im Verhältnis zur Schwelle, 1 = Schwelle erreicht, wie im Pegel höchstens 2. Tage ≥ 1: Anteil der Tage an oder über der Schwelle. Δ: Veränderung des Mittels zum ", "Average: reading relative to its threshold, 1 = threshold reached, capped at 2 as in the gauge. Days ≥ 1: share of days at or above the threshold. Δ: change of the average vs. the ") + vor + "."));
-      }
-      if (b.logbuch.length) {
-        a.appendChild(el("p", "lbl mono", pick("Logbuch im Zeitraum", "Logbook in this period")));
-        var ul = el("ul", "br-lb"); b.logbuch.forEach(function (e) { var li = el("li"); li.appendChild(el("time", "mono dim", datum(e.datum) + " ")); li.appendChild(document.createTextNode(pick(e.titel, e.titel_en))); ul.appendChild(li); });
-        a.appendChild(ul);
-      }
-      a.appendChild(el("p", "br-fuss mono dim", datum(b.von) + " – " + datum(b.bis) + " · " + (b.bis < daten.live_seit
-        ? pick("zurückgerechnet aus den Archivdaten, ohne die Gruppe Externe Einschätzungen", "back-calculated from the archive data, without the group external assessments")
-        : pick("ab " + datum(daten.live_seit) + " gespeicherter Tagesstand aller Bausteine, davor zurückgerechnet", "from " + datum(daten.live_seit) + " stored daily value of all components, back-calculated before"))));
-      box.appendChild(a);
-    }
-    function fuelle(id) {
-      var liste = daten.berichte.filter(function (b) { return b.art === art; });
-      wahl.textContent = ""; liste.forEach(function (b) { var o = el("option", "", pick(b.titel, b.titel_en)); o.value = b.id; wahl.appendChild(o); });
-      if (id) wahl.value = id;
-      zeige(liste.filter(function (b) { return b.id === wahl.value; })[0] || liste[0]);
-    }
-    function setzeArt(a2, id) {
-      art = a2; Array.prototype.forEach.call(tabs.querySelectorAll("button"), function (b) { var an = b.getAttribute("data-art") === art; b.setAttribute("aria-selected", an ? "true" : "false"); b.tabIndex = an ? 0 : -1; });
-      if (daten) fuelle(id);
-    }
-    function lade(id) {
-      if (daten || laedt) return; laedt = true; box.textContent = ""; box.appendChild(el("p", "dim", pick("Lädt …", "Loading …")));
-      fetch("/data/berichte.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-        daten = d;
-        var bi = document.querySelector('[data-t="br_intro"]');
-        if (bi && d.modell && !bi.getAttribute("data-mv")) { bi.textContent = bi.textContent + " " + pick("Modell Version ", "Model version ") + d.modell + "."; bi.setAttribute("data-mv", "1"); }
-        var ziel = id && d.berichte.filter(function (b) { return b.id === id; })[0];
-        if (ziel) setzeArt(ziel.art, ziel.id); else fuelle();
-      }).catch(function () { laedt = false; box.textContent = ""; box.appendChild(el("p", "dim", pick("Die Berichte ließen sich nicht laden.", "The reports could not be loaded."))); });
-    }
-    tabs.addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("button[data-art]") : null; if (b) setzeArt(b.getAttribute("data-art")); });
-    wahl.addEventListener("change", function () { fuelle(wahl.value); });
-    sek.addEventListener("toggle", function () { if (sek.open) lade(); });
-    var m = /[?&]bericht=([0-9]{4}(?:-(?:Q[1-4]|[01][0-9]))?)(?:&|$)/.exec(location.search);
-    if (m) { aufklappen(sek); sek.open = true; lade(m[1]); setTimeout(function () { sek.scrollIntoView(); }, 300); }
-  })();
 
   function zeigeLogbuch(liste) {
     var box = $("lb-liste"), sek = $("logbuch"); if (!box) return; box.textContent = "";

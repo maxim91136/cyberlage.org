@@ -8,6 +8,8 @@ on:
     paths:
       - "site/**"
       - "tests/klicktest.py"
+      - "tests/*.test.mjs"
+      - "tests/helfer/**"
       - "werkzeuge/**"
       - ".github/workflows/klicktest.yml"
   schedule:
@@ -30,6 +32,8 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
+      - name: Skripte der Seite ohne Browser (node --test, keine Pakete)
+        run: node --test tests/*.test.mjs
       - name: Browser einrichten
         run: |
           pip install "playwright==1.63.0"

@@ -112,10 +112,12 @@
 (function () {
   "use strict";
   var ZAHL = /\d[.,](?=\d)/;
-  function setze(n) {
+  function passt(n) {
     var e = n.parentNode;
-    if (!e || !ZAHL.test(n.data) || e.closest("script,style,code,pre,textarea,title,z-n,.dz")) return;
-    if (!/mono|Menlo|Consolas|Courier/i.test(getComputedStyle(e).fontFamily)) return;
+    return !!e && ZAHL.test(n.data) && !e.closest("script,style,code,pre,textarea,title,z-n,.dz") && /mono|Menlo|Consolas|Courier/i.test(getComputedStyle(e).fontFamily);
+  }
+  function setze(n) {
+    var e = n.parentNode; if (!e) return;
     var svg = !!e.ownerSVGElement, teile = n.data.split(/((?<=\d)[.,](?=\d)|(?<=\d\.\d\d?)\.(?!\w))/), neu = document.createDocumentFragment();
     teile.forEach(function (t, i) {
       if (!t) return;
@@ -131,17 +133,20 @@
     if (!svg) { var huelle = document.createElement("z-n"); huelle.appendChild(neu); neu = huelle; }
     e.replaceChild(neu, n);
   }
-  function baum(w) {
-    if (w.nodeType === 3) { setze(w); return; }
+  function sammle(w, alle) {
+    if (w.nodeType === 3) { if (ZAHL.test(w.data)) alle.push(w); return; }
     if (w.nodeType !== 1) return;
-    var g = document.createTreeWalker(w, NodeFilter.SHOW_TEXT), alle = [], n;
+    var g = document.createTreeWalker(w, NodeFilter.SHOW_TEXT), n;
     while ((n = g.nextNode())) if (ZAHL.test(n.data)) alle.push(n);
-    alle.forEach(setze);
   }
+  // Erst alle Schriften lesen, dann alle Zahlen schreiben: im Wechsel müsste der Browser den Stil nach jeder Zahl neu berechnen
+  function alleSetzen(alle) { Array.from(new Set(alle)).filter(passt).forEach(setze); }
   function start() {
-    baum(document.body);
+    var alle = []; sammle(document.body, alle); alleSetzen(alle);
     new MutationObserver(function (liste) {
-      liste.forEach(function (m) { if (m.type === "characterData") setze(m.target); else m.addedNodes.forEach(baum); });
+      var neu = [];
+      liste.forEach(function (m) { if (m.type === "characterData") sammle(m.target, neu); else m.addedNodes.forEach(function (k) { sammle(k, neu); }); });
+      alleSetzen(neu);
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

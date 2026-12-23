@@ -1272,6 +1272,10 @@ div.fine.absatz{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 /* Patch-Day-Rückblick: Tabelle scrollt auf dem Handy seitlich, die Seite bleibt schmal */
 .bs-tab{overflow-x:auto;margin:0 0 10px;-webkit-overflow-scrolling:touch}.bs-tab table{border-collapse:collapse;width:100%;font-size:14px}
 .bs-tab th,.bs-tab td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.bs-tab th{font-size:12px;color:var(--dim);font-weight:400}
+/* Patch-Day-Rückblick: Balken zur Zahl der Lücken; am Handy passen alle Spalten, die Dringlichkeit steht dann unter dem Datum */
+.pd-tab td:nth-child(2){min-width:140px}.pd-b{display:block;height:4px;margin-top:5px;border-radius:2px;background:var(--dim);opacity:.7}.pd-d{display:none}
+@media(max-width:600px){.pd-tab table{table-layout:fixed;min-width:0}.pd-tab th,.pd-tab td{padding:8px 3px}.pd-tab th{font-size:9.5px;letter-spacing:0;white-space:normal;hyphens:auto;overflow-wrap:anywhere;vertical-align:bottom}
+  .pd-tab td{font-size:13px}.pd-tab th:first-child{width:23%}.pd-tab td:nth-child(2){min-width:0;padding-right:8px}.pd-tab th:last-child,.pd-tab td:last-child{display:none}.pd-d{display:block;color:var(--dim);font-size:11.5px;margin-top:2px}}
 /* Angreifersicht (/angreifersicht/ und Abschnitt #angreifer): neutrale Kacheln, Balken ohne Alarmfarbe */
 .aw-frage{font-size:17px;max-width:62ch;margin:0 0 12px;text-wrap:pretty}
 .aw-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin:14px 0 10px}

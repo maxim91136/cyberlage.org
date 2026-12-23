@@ -65,6 +65,7 @@ Nur Python 3, keine weiteren Pakete:
 
 ```
 python3 -m unittest discover -s tests
+node --test tests/*.test.mjs   # Skripte der Seite, braucht nur Node
 python3 pipeline/fetch_kev.py
 python3 pipeline/score.py
 python3 pipeline/feed.py

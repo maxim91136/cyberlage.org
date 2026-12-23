@@ -496,6 +496,16 @@ def _stufe_und_fazit(ergebnis):
     return stufen_cfg, rsc
 
 
+def mit_frist(prio, kev):
+    """Frist der CISA je Eintrag der Rangliste, wenn eine seiner Lücken im KEV steht: die früheste. Nur Anzeige, die Reihenfolge ändert sich nicht."""
+    fristen = {e["cve"]: e["frist"] for e in (kev or {}).get("eintraege") or [] if e.get("cve") and e.get("frist")}
+    for e in prio["liste"]:
+        f = sorted(fristen[c] for c in e.get("cves") or [] if c in fristen)
+        if f:
+            e["frist"] = f[0]
+    return prio
+
+
 def _patches(ergebnis):
     """Patch-Daten (Microsoft, Priorität, Lifecycle, Hersteller) ins Ergebnis übernehmen."""
     ms = lese_optional(WURZEL / "data" / "patches" / "microsoft.json")
@@ -511,7 +521,7 @@ def _patches(ergebnis):
             nach_quelle = {q["name"]: q.get("bereich") for q in fetch_patches.QUELLEN}
             for e in prio["liste"]:
                 e["bereich"] = nach_quelle.get(e.get("quelle")) or bereiche.zuordnen("Microsoft", e.get("titel", ""), bcfg)
-        ergebnis.setdefault("patches", {})["prioritaet"] = prio
+        ergebnis.setdefault("patches", {})["prioritaet"] = mit_frist(prio, lese_optional(WURZEL / "data" / "kev" / "kev.json"))
     life = lese_optional(WURZEL / "data" / "patches" / "lifecycle.json")
     if life and life.get("produkte"):
         ergebnis.setdefault("patches", {})["lifecycle"] = life
