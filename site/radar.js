@@ -48,7 +48,7 @@
         var lv = ((window.__pegel || {}).reihe_k || {}).live || {}, tg = Object.keys(lv).sort(), gest = tg.length > 1 ? lv[tg[tg.length - 2]][0] : null;
         if (typeof gest === "number" && !(window.__pegel || {}).vortag) teile.push(pick("am Vortag " + gest, "previous day " + gest));  // steht sonst in der Zeile „Gestern …, heute …“ darüber
         if (teile.length) tx.appendChild(el("span", "mono", pick("Abstand: ", "Margin: ") + teile.join(" · ")));
-        // Kerzenchart mit Umschalter. Ansicht „Seit 25.11.“ (Standard): der volle Pegel mit allen 10 Bausteinen als Tageskerzen in der Farbe seiner Stufe
+        // Kerzenchart mit Umschalter. Ansicht „Seit 25.11.“ (Standard): der volle Pegel mit allen 10 Bausteinen als Linie in der Farbe der Stufe je Tag
         // (nur dort gespeichert, wo es ihn gibt: seit dem 25.11.2026). Ansicht „1 Jahr“: Trend der Bausteine mit Archiv (8 von 10, ohne BSI Cyber Index und SANS Infocon)
         // als graue Wochenkerzen auf eigener Skala. Beide Ansichten sind beschriftet, damit der Trend nicht mit dem Pegel verwechselt wird.
         var rk9 = (window.__pegel || {}).reihe_k, lv9 = (rk9 && rk9.live) || {}, tage9 = Object.keys(lv9).sort(), a9 = rk9 && rk9.a ? rk9.a.slice(-364) : [];
@@ -72,7 +72,7 @@
             return { sv: sv, y9: y9, bw: bw, n9: n9, mn: mn, mx: mx };
           };
           var w9 = el("div", "spark-w mono"), kasten = el("div", "spark-box"), ansicht = hatPegel ? "pegel" : "jahr", tabs = el("div", "kz-tabs"), tb = {};
-          tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", pick("Ansicht des Kerzencharts", "Candle chart view"));
+          tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", pick("Ansicht des Charts", "Chart view"));
           var zeige = function () {
             kasten.textContent = "";
             Object.keys(tb).forEach(function (k) { tb[k].setAttribute("aria-pressed", k === ansicht ? "true" : "false"); });
