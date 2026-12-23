@@ -190,22 +190,34 @@ export class Dokument extends Knoten {
   getElementById(id) { return this.querySelector('#' + id); }
 }
 
-/* Baut aus einfachem HTML (ohne Skripte) Knoten; reicht für die festen Gerüste der Seiten in den Tests. */
+const LEER = new Set(['img', 'input', 'br', 'meta', 'link', 'hr', 'source', 'path', 'circle', 'line', 'rect']);
+const OHNE = new Set(['script', 'style', 'noscript']);
+/* Baut aus einfachem HTML Knoten; reicht für die festen Gerüste der Seiten in den Tests. Kommentare, Skripte, Stile und noscript fallen weg.
+   Liest Zeichen für Zeichen weiter statt mit einem großen Muster: So bleibt es auch bei kaputtem HTML schnell. */
 export function html(doc, quelle, ziel) {
-  const stapel = [ziel];
-  const re = /<\/([\w-]+)\s*>|<([\w-]+)((?:\s+[\w:-]+(?:=(?:"[^"]*"|'[^']*'|[^\s>]+))?)*)\s*(\/?)>|([^<]+)/g;
-  const leer = new Set(['img', 'input', 'br', 'meta', 'link', 'hr', 'source', 'path', 'circle', 'line', 'rect']);
-  let m;
-  while ((m = re.exec(quelle))) {
+  const stapel = [ziel], ende = (was, ab) => { const k = quelle.indexOf(was, ab); return k < 0 ? quelle.length : k + was.length; };
+  let i = 0;
+  while (i < quelle.length) {
     const oben = stapel[stapel.length - 1];
-    if (m[1]) { stapel.pop(); continue; }
-    if (m[5]) { if (m[5].trim()) oben.append(m[5]); continue; }
-    const tag = m[2];
-    const imSvg = oben.namespaceURI && oben.namespaceURI.endsWith('svg');
+    if (quelle.startsWith('<!--', i)) { i = ende('-->', i + 4); continue; }
+    const auf = /<(\/?)([\w-]+)/y; auf.lastIndex = i;
+    const m = auf.exec(quelle);
+    if (!m) {
+      const k = quelle.indexOf('<', i + 1), text = quelle.slice(i, k < 0 ? quelle.length : k);
+      if (text.trim()) oben.append(text);
+      i += text.length; continue;
+    }
+    i = auf.lastIndex;
+    if (m[1]) { stapel.pop(); i = ende('>', i); continue; }
+    const tag = m[2], imSvg = oben.namespaceURI && oben.namespaceURI.endsWith('svg');
     const e = imSvg || /^(svg|g|path|line|circle|rect)$/.test(tag) ? doc.createElementNS('http://www.w3.org/2000/svg', tag) : doc.createElement(tag);
-    for (const a of m[3].matchAll(/([\w:-]+)(?:=(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) e.setAttribute(a[1], a[2] ?? a[3] ?? a[4] ?? '');
+    const merkmal = /\s+([\w:-]+)(?:=(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/y;
+    for (let a; merkmal.lastIndex = i, (a = merkmal.exec(quelle)); i = merkmal.lastIndex) e.setAttribute(a[1], a[2] ?? a[3] ?? a[4] ?? '');
+    const zu = ende('>', i), selbst = quelle[zu - 2] === '/';
+    i = zu;
+    if (OHNE.has(tag)) { i = ende('>', ende('</' + tag, i)); continue; }
     oben.append(e);
-    if (!m[4] && !leer.has(tag)) stapel.push(e);
+    if (!selbst && !LEER.has(tag)) stapel.push(e);
   }
   return ziel;
 }

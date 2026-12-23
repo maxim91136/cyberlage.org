@@ -14,9 +14,9 @@ export const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const lies = (pfad) => readFileSync(join(WURZEL, 'site', pfad), 'utf8');
 
 function koerper(pfad) {
-  const t = lies(pfad).replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, '');
-  const m = /<body[^>]*>([\s\S]*)<\/body>/i.exec(t);
-  return m ? m[1] : t;
+  const t = lies(pfad);
+  const a = t.indexOf('<body'), z = t.lastIndexOf('</body>');
+  return a < 0 ? t : t.slice(t.indexOf('>', a) + 1, z);   // Kommentare und Skripte lässt html() weg
 }
 
 const zeilen = (e) => e.children.filter((k) => k.localName === 'tr');
