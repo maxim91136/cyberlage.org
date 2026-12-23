@@ -423,6 +423,10 @@ def pruefe_lagezettel(pg, wurzel, sprache, p):
     p.ok(not MUELL.search(pg.inner_text("main")), "Lagezettel: Platzhalter im Text")
     seiten = len(re.findall(rb"/Type\s*/Page\b", pg.pdf(format="A4", prefer_css_page_size=True)))
     p.ok(seiten == 1, "Lagezettel druckt %d Seiten statt einer" % seiten)
+    # Breite Ersatzschrift: Der Zettel muss auch dann passen, wenn die eigene Schrift fehlt.
+    pg.add_style_tag(content='.lz,.lz *{font-family:"DejaVu Sans",Verdana,sans-serif!important}')
+    seiten = len(re.findall(rb"/Type\s*/Page\b", pg.pdf(format="A4", prefer_css_page_size=True)))
+    p.ok(seiten == 1, "Lagezettel druckt mit breiter Ersatzschrift %d Seiten statt einer" % seiten)
 
 
 def pruefe_en_zeile(pg, wurzel, sprache, p):
