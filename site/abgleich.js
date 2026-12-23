@@ -195,7 +195,7 @@
   }
   function karte(e) {
     var k = el("article", "ag-k ag-" + e.art), kopf = el("div", "ag-kopf"), neu = summe(e.treffer, "neu"), rang = besterRang(e.treffer);
-    kopf.appendChild(el("h3", "", e.zeile)); kopf.appendChild(el("span", "ag-m mono" + (rang || neu ? " ag-heiss" : ""), marke(e, rang, neu))); k.appendChild(kopf);
+    kopf.appendChild(el("h2", "", e.zeile)); kopf.appendChild(el("span", "ag-m mono" + (rang || neu ? " ag-heiss" : ""), marke(e, rang, neu))); k.appendChild(kopf);
     if (e.art === "kev") kevTeil(k, e, rang, neu);
     else if (e.art === "hersteller") {
       k.appendChild(el("p", "", pick("Das Produkt steht nicht im Katalog, aber der Hersteller: ", "The product is not in the catalogue, but the vendor is: ") + e.firmen.map(function (f) { return f.name + " (" + f.produkte + (f.produkte === 1 ? pick(" anderer Eintrag", " other entry") : pick(" andere Produkte", " other products")) + ")"; }).join(", ") + "."));

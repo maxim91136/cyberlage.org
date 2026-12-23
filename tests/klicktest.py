@@ -404,7 +404,7 @@ def pruefe_abgleich(pg, wurzel, sprache, p):
     pg.wait_for_selector(".ag-k")
     zeilen = len(pg.locator("#ag-text").input_value().split("\n"))
     p.ok(pg.locator(".ag-k").count() == zeilen, "Abgleich: %d Ergebnisse für %d Zeilen" % (pg.locator(".ag-k").count(), zeilen))
-    p.ok(all(a == "GET /data/abgleich.json" for a in abrufe), "Abgleich ruft mehr ab als die Vergleichsdatei: %s" % abrufe[:3])
+    p.ok(set(abrufe) - {"GET /favicon.svg"} == {"GET /data/abgleich.json"}, "Abgleich ruft anderes ab als die Vergleichsdatei: %s" % abrufe[:3])
     p.ok(rand(pg) <= 1, "Abgleich mit Ergebnis: %d px über dem Rand" % rand(pg))
     p.ok(not MUELL.search(pg.inner_text("main")), "Abgleich: Platzhalter im Text")
     barrieren(pg, p, "Abgleich mit Ergebnis")
