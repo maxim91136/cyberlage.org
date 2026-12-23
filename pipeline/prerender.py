@@ -168,6 +168,7 @@ def englisch(s, lage):
     s = re.sub(r"<!--sg-start-->.*?<!--sg-end-->", lambda m: "<!--sg-start-->" + siegel_fuss(True) + "<!--sg-end-->", s, count=1, flags=re.S)
     s = angreifer_block(s, lage, "en")
     s = s.replace('<a href="/angreifersicht/"', '<a href="/en/attacker-view/"')
+    s = s.replace('<a href="/abgleich/"', '<a href="/en/abgleich/"').replace('<a href="/lagezettel/"', '<a href="/en/lagezettel/"')
     s = s.replace('title="Blue Team: die Sicht der Verteidiger"', 'title="Blue Team: the defenders\' view"').replace('title="Red Team: so denkt der Gegner"', 'title="Red Team: how the opponent thinks"')
     s = s.replace('role="group" aria-label="Ansicht"', 'role="group" aria-label="View"')
     name = stufe_en(lage)
@@ -268,6 +269,16 @@ def main():
         bs += angreiferseiten.schreibe(WURZEL, lage)  # /angreifersicht/ und /en/attacker-view/
     except (OSError, ValueError, KeyError, TypeError, IndexError) as err:
         print("Hinweis: Angreifersicht nicht geschrieben:", err)
+    import lagezettel
+    try:
+        bs += lagezettel.schreibe(WURZEL, lage)  # /lagezettel/ und /en/lagezettel/
+    except (OSError, ValueError, KeyError, TypeError) as err:
+        print("Hinweis: Lagezettel nicht geschrieben:", err)
+    import abgleich
+    try:
+        bs += abgleich.schreibe(WURZEL, lage)  # /abgleich/, /en/abgleich/ und site/data/abgleich.json
+    except (OSError, ValueError, KeyError, TypeError) as err:
+        print("Hinweis: Abgleich nicht geschrieben:", err)
     (WURZEL / "site" / "pegel.svg").write_text(pegel_svg(lage), encoding="utf-8")  # Pegel zum Einbetten
     (WURZEL / "site" / "en" / "pegel.svg").write_text(pegel_svg(lage, en=True), encoding="utf-8")
     (WURZEL / "site" / "sitemap.xml").write_text(sitemap(lage, bs), encoding="utf-8")

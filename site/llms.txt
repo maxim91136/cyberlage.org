@@ -6,6 +6,8 @@
 - [Home (English)](https://cyberlage.org/en/): same content in English
 - [Monats-, Quartals- und Jahresberichte](https://cyberlage.org/bericht/): Rückblicke mit Zahlen
 - [Was jetzt zuerst patchen?](https://cyberlage.org/patchen/): tägliche Rangliste der Lücken mit Patch, nach Regeln
+- [Was davon betrifft mich?](https://cyberlage.org/abgleich/): eigene Produktliste im Browser mit dem CISA-KEV abgleichen, nichts wird gesendet (englisch: https://cyberlage.org/en/abgleich/)
+- [Lagezettel](https://cyberlage.org/lagezettel/): die Lage von heute auf einer Seite A4 (englisch: https://cyberlage.org/en/lagezettel/)
 - [Angreifersicht: so denkt der Gegner](https://cyberlage.org/angreifersicht/): wie schnell, wo und womit Angreifer vorgehen, sechs Kennzahlen aus CISA KEV und CISA SSVC, für Verteidiger (englisch: https://cyberlage.org/en/attacker-view/)
 - [Microsoft Patch Day: Rückblick](https://cyberlage.org/patch-day/): je Monat Zählung, ausgenutzt, im KEV
 - [Patches und Termine](https://cyberlage.org/#patches): Patch-Prioritäten, Patch Day, Support-Enden

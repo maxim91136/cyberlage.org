@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Does this affect me? Check your products against the CISA KEV · Cyberlage</title>
+<meta name="description" content="Paste your product list and see at once what is proven to be attacked, what to patch first this week and where support ends. The check runs in your browser, nothing is sent.">
+<link rel="canonical" href="https://cyberlage.org/en/abgleich/">
+<link rel="alternate" hreflang="de" href="https://cyberlage.org/abgleich/">
+<link rel="alternate" hreflang="en" href="https://cyberlage.org/en/abgleich/">
+<link rel="alternate" hreflang="x-default" href="https://cyberlage.org/abgleich/">
+<meta property="og:title" content="Does this affect me? Check your products against the CISA KEV · Cyberlage">
+<meta property="og:description" content="Paste your product list and see at once what is proven to be attacked, what to patch first this week and where support ends. The check runs in your browser, nothing is sent.">
+<meta property="og:url" content="https://cyberlage.org/en/abgleich/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://cyberlage.org/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#06090b">
+<link rel="stylesheet" href="/style.css"><!--matrix--><link rel="stylesheet" href="/matrix.css"><script src="/matrix.js" defer></script><!--/matrix-->
+<link rel="stylesheet" href="/abgleich.css"><script src="/abgleich.js" defer></script></head>
+<body class="bs"><header class="kopf"><div class="wrap marke"><a class="brand" href="/en/"><img src="/favicon.svg" width="30" height="30" alt=""><span>cyberlage<span class="dim">.org</span></span></a></div><div class="wrap bs-zurueck"><a class="mono" href="/en/">← Back</a></div></header>
+<main class="wrap bs-main ag"><h1>Does this affect me?</h1>
+<p class="ag-intro">Paste your product list, one product per line. The page shows which of them are in the CISA catalogue of proven attacked flaws and where support ends.</p>
+<div class="ag-raster">
+<form class="ag-form" id="ag-form"><label for="ag-text">Your products</label>
+<textarea id="ag-text" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Windows Server 2019&#10;FortiOS 7.4&#10;…"></textarea>
+<p class="ag-kn"><button type="submit" class="mono ag-los">Check</button><button type="button" class="mono" id="ag-bsp">Insert example</button><button type="button" class="mono" id="ag-leer">Clear</button></p>
+<p class="fine dim">The list stays in this browser window. It is not sent and not stored; it is gone when you close the page.</p>
+<noscript><p>The check needs JavaScript because it runs only in your browser.</p></noscript></form>
+<section class="ag-aus" id="ag-aus" aria-live="polite"></section>
+</div>
+<h2 class="mono">What this check can and cannot do</h2>
+<ul class="ag-g"><li>Names are compared, not versions. A match means: this product has been attacked before. Whether your version is affected is stated in the vendor&#x27;s advisory.</li><li>No entry does not mean safe. The catalogue only holds flaws whose exploitation CISA has confirmed, and it spells some names differently.</li><li>End-of-support dates come from endoflife.date and only for the systems also listed under lifecycles. The version has to be in the line.</li></ul>
+<p class="fine dim">Sources: CISA KEV (CC0 1.0), endoflife.date. Rules: <a href="/RULES.md">RULES.md</a>.</p>
+<p class="bs-nav mono"><a href="/en/patchen/">What to patch first?</a> · <a href="/en/">Dreier Gauge today</a> · <a href="/abgleich/" hreflang="de">Deutsch</a></p>
+<p class="mono dim fine">A private project by Dreier Labs, not an official body.</p>
+</main></body></html>

@@ -1318,3 +1318,13 @@ html.team-rot main>*:not(.hero):not(#rot),html.team-rot .nav-links,html.team-rot
 .sn-b img{display:block;height:40px;width:auto}
 .in-app .store-neu{display:none}
 @media (max-width:420px){.sn-z{font-size:13px}}
+/* Handy: Pegel auf dem ersten Bildschirm (app.js setzt Kurztext und App-Hinweis unter die Lage) */
+@media (max-width:600px){
+  .hero .lbl{margin-bottom:3px}.hero-laie{margin-top:4px;font-size:14px;line-height:1.5}.hero .pillen{margin-top:9px}
+  #lage>.hero-kurz{margin:18px auto 0}#lage>.store-neu{margin-top:16px}
+}
+/* Zwei Wege aus dem Bereich Patches: Abgleich und Lagezettel, im goldenen Schnitt */
+.zum-ag{display:grid;grid-template-columns:1.618fr 1fr;gap:12px;margin:14px 0}
+.zum-ag a{display:block;padding:12px 16px;border:1px solid var(--line);border-left:3px solid var(--green);background:var(--panel);text-decoration:none}
+.zum-ag a:hover{border-color:var(--green)}.zum-ag b,.zum-ag span{display:block}.zum-ag b::after{content:" ▸"}.zum-ag span{margin-top:2px;font-size:14px;line-height:1.45}
+@media (max-width:600px){.zum-ag{grid-template-columns:1fr}}

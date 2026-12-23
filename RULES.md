@@ -378,3 +378,15 @@ Reine Anzeige, Modell 1.0 bleibt: Bausteine, Schwellen, Gruppen, Deckel 2,0 und 
 ## Nachtrag: Frist der CISA in der Rangliste (23.12.2026)
 
 Reine Anzeige. Steht eine Lücke aus „Diese Woche zuerst“ im CISA-KEV, zeigt der Eintrag die dort genannte Frist (Feld `dueDate`), bei mehreren Lücken die früheste. Die Reihenfolge, die Stufen und der Dreier-Pegel ändern sich dadurch nicht. Die Frist gilt für US-Bundesbehörden; für alle anderen ist sie ein Anhalt. Ohne Frist im Katalog steht keine da.
+
+## Nachtrag: Abgleich mit der eigenen Produktliste und Lagezettel (23.12.2026)
+
+Reine Anzeige, ohne Einfluss auf Modell, Schwellen, Stufen und Rangliste.
+
+**Abgleich (`/abgleich/`).** Besucher fügen eine Produktliste ein, die Seite vergleicht sie im Browser mit `data/abgleich.json`. Die Liste wird nicht gesendet und nicht gespeichert.
+- **Daten:** alle Einträge des CISA-KEV, zusammengefasst nach Hersteller und Produkt in der Schreibweise des KEV (Zahl der Einträge, neu in 30 Tagen, mit Ransomware-Kennzeichen, die drei neuesten CVEs), dazu der Platz einer dieser CVEs in „Diese Woche zuerst“ und die Support-Enden aus endoflife.date, soweit sie unter Lebenszyklen stehen.
+- **Vergleich:** Groß- und Kleinschreibung, Akzente und Satzzeichen zählen nicht. Steht ein Hersteller aus dem KEV in der Zeile, werden nur seine Produkte verglichen. Ein Produkt passt, wenn alle kennzeichnenden Wörter seines Namens in der Zeile stehen; allgemeine Wörter wie „Server“ oder „Gateway“ reichen nie allein. Ohne Hersteller muss der Name am Zeilenanfang stehen oder eindeutig sein. Eine feste kurze Liste übersetzt gängige Namen (Chrome für „Chromium“, FortiGate für „FortiOS“). „Gefunden als“ zeigt immer, was der Katalog nennt.
+- **Ergebnis:** „im KEV“, „nur Hersteller“ (Hersteller im Katalog, dieses Produkt nicht) oder „kein Eintrag“. Einträge ohne einzelnes Produkt („Multiple Products“) stehen gesondert dabei.
+- **Grenzen:** Versionen werden mit dem KEV nicht verglichen, weil er keine nennt. Kein Eintrag heißt nicht sicher. Ein Support-Ende erscheint nur, wenn die Version in der Zeile steht, oder wenn von einem Windows alle normalen Versionen ausgelaufen sind.
+
+**Lagezettel (`/lagezettel/`).** Eine Seite A4 aus denselben Daten wie die Startseite: Pegel mit Verlauf, Fazit, die ersten Plätze der Rangliste, nächste Termine und die KEV-Zahlen. Keine eigene Rechnung. Der Stand steht auf dem Blatt; ein gedrucktes Blatt veraltet.

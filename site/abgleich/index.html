@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Was davon betrifft mich? Eigene Produkte mit dem CISA-KEV abgleichen · Cyberlage</title>
+<meta name="description" content="Eigene Produktliste einfügen und sofort sehen, was davon nachweislich angegriffen wird, was diese Woche zuerst zu patchen ist und wo der Support endet. Der Abgleich läuft im Browser, nichts wird gesendet.">
+<link rel="canonical" href="https://cyberlage.org/abgleich/">
+<link rel="alternate" hreflang="de" href="https://cyberlage.org/abgleich/">
+<link rel="alternate" hreflang="en" href="https://cyberlage.org/en/abgleich/">
+<link rel="alternate" hreflang="x-default" href="https://cyberlage.org/abgleich/">
+<meta property="og:title" content="Was davon betrifft mich? Eigene Produkte mit dem CISA-KEV abgleichen · Cyberlage">
+<meta property="og:description" content="Eigene Produktliste einfügen und sofort sehen, was davon nachweislich angegriffen wird, was diese Woche zuerst zu patchen ist und wo der Support endet. Der Abgleich läuft im Browser, nichts wird gesendet.">
+<meta property="og:url" content="https://cyberlage.org/abgleich/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://cyberlage.org/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#06090b">
+<link rel="stylesheet" href="/style.css"><!--matrix--><link rel="stylesheet" href="/matrix.css"><script src="/matrix.js" defer></script><!--/matrix-->
+<link rel="stylesheet" href="/abgleich.css"><script src="/abgleich.js" defer></script></head>
+<body class="bs"><header class="kopf"><div class="wrap marke"><a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt=""><span>cyberlage<span class="dim">.org</span></span></a></div><div class="wrap bs-zurueck"><a class="mono" href="/">← Zurück</a></div></header>
+<main class="wrap bs-main ag"><h1>Was davon betrifft mich?</h1>
+<p class="ag-intro">Produktliste einfügen, ein Produkt je Zeile. Die Seite zeigt, was davon im CISA-Katalog nachweislich angegriffener Lücken steht und wo der Support endet.</p>
+<div class="ag-raster">
+<form class="ag-form" id="ag-form"><label for="ag-text">Deine Produkte</label>
+<textarea id="ag-text" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Windows Server 2019&#10;FortiOS 7.4&#10;…"></textarea>
+<p class="ag-kn"><button type="submit" class="mono ag-los">Abgleichen</button><button type="button" class="mono" id="ag-bsp">Beispiel einsetzen</button><button type="button" class="mono" id="ag-leer">Leeren</button></p>
+<p class="fine dim">Die Liste bleibt in diesem Browserfenster. Sie wird nicht gesendet und nicht gespeichert; beim Schließen ist sie weg.</p>
+<noscript><p>Der Abgleich braucht JavaScript, weil er nur in deinem Browser läuft.</p></noscript></form>
+<section class="ag-aus" id="ag-aus" aria-live="polite"></section>
+</div>
+<h2 class="mono">Was der Abgleich kann und was nicht</h2>
+<ul class="ag-g"><li>Verglichen werden Namen, keine Versionen. Ein Treffer heißt: Für dieses Produkt gab es schon Angriffe. Ob deine Version betroffen ist, steht in der Meldung des Herstellers.</li><li>Kein Eintrag heißt nicht sicher. Der Katalog enthält nur Lücken, deren Ausnutzung die CISA belegt hat, und schreibt manche Namen anders.</li><li>Support-Enden kommen von endoflife.date und nur für die Systeme, die auch unter Lebenszyklen stehen. Dafür muss die Version in der Zeile stehen.</li></ul>
+<p class="fine dim">Quellen: CISA KEV (CC0 1.0), endoflife.date. Regeln: <a href="/RULES.md">RULES.md</a>.</p>
+<p class="bs-nav mono"><a href="/patchen/">Was jetzt zuerst patchen?</a> · <a href="/">Dreier-Pegel heute</a> · <a href="/en/abgleich/" hreflang="en">English</a></p>
+<p class="mono dim fine">Ein privates Projekt von Dreier Labs, keine amtliche Stelle.</p>
+</main></body></html>
