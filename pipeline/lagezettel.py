@@ -10,13 +10,13 @@ PATCHES = 5
 TERMINE = 4
 TERMIN_TAGE = 60
 # Farben für weißes Papier, gleiche Stufen wie auf der Seite
-FARBEN = {"ruhig": "#1f8a54", "unauffaellig": "#6fae8c", "angespannt": "#c48a10", "hoch": "#d2503f", "ausserordentlich": "#a8123a"}
+FARBEN = {"ruhig": "#1f8a54", "unauffaellig": "#6fae8c", "angespannt": "#c48a10", "hoch": "#c23b2a", "ausserordentlich": "#a8123a"}
 WOCHENTAG = ("Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag")
 WOCHENTAG_EN = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 T = {
     "de": {"pfad": "/lagezettel/", "titel": "Lagezettel: die Cyberlage von heute auf einer Seite · Cyberlage",
            "beschr": "Die Cyberlage des Tages auf einer Seite A4: Dreier-Pegel, Fazit, was zuerst zu patchen ist und die nächsten Termine. Zum Ausdrucken und Weitergeben, täglich neu.",
-           "h1": "Lagezettel", "pegel": "Dreier-Pegel · weltweit", "von": "von 100", "gestern": "%s zum Vortag", "gleich": "unverändert zum Vortag", "verlauf": "Pegel je Tag seit %s",
+           "h1": "Lagezettel", "pegel": "Dreier-Pegel · weltweit", "von": "von 100", "gestern": "%s zum Vortag", "gleich": "unverändert zum Vortag", "verlauf": "Pegel je Tag seit %s, vergrößerter Ausschnitt von %s bis %s",
            "fazit": "Lage", "empf": "Empfehlung", "zuerst": "Zuerst patchen", "th": ("", "Was", "Kennung", "CISA-Frist", "Was tun"), "abgel": "abgelaufen", "ohne": "–",
            "leer": "Heute steht nichts in der Rangliste.", "termine": "Nächste Termine", "ende": "Support-Ende %s", "ende_erw": "Ende erweiterter Support %s", "zahlen": "Neu nachweislich angegriffen (CISA-KEV)",
            "z7": "in 7 Tagen", "z30": "in 30 Tagen", "zr": "davon mit Ransomware", "druck": "Drucken oder als PDF sichern", "teilen": "Link teilen", "kopiert": "Link kopiert",
@@ -24,7 +24,7 @@ T = {
            "ein": "Ein privates Projekt von Dreier Labs", "start": "/"},
     "en": {"pfad": "/en/lagezettel/", "titel": "Briefing sheet: today's cyber situation on one page · Cyberlage",
            "beschr": "Today's cyber situation on one A4 page: Dreier Gauge, conclusion, what to patch first and the next dates. To print and pass on, new every day.",
-           "h1": "Briefing sheet", "pegel": "Dreier Gauge · worldwide", "von": "out of 100", "gestern": "%s vs. the day before", "gleich": "unchanged from the day before", "verlauf": "Gauge per day since %s",
+           "h1": "Briefing sheet", "pegel": "Dreier Gauge · worldwide", "von": "out of 100", "gestern": "%s vs. the day before", "gleich": "unchanged from the day before", "verlauf": "Gauge per day since %s, enlarged section from %s to %s",
            "fazit": "Situation", "empf": "Advice", "zuerst": "Patch first", "th": ("", "What", "Identifier", "CISA deadline", "What to do"), "abgel": "passed", "ohne": "–",
            "leer": "Nothing in the ranking today.", "termine": "Next dates", "ende": "End of support %s", "ende_erw": "End of extended support %s", "zahlen": "Newly proven attacked (CISA KEV)",
            "z7": "in 7 days", "z30": "in 30 days", "zr": "of these with ransomware", "druck": "Print or save as PDF", "teilen": "Share link", "kopiert": "Link copied",
@@ -66,16 +66,17 @@ def termine(lage, heute, sp):
 
 
 def _skala(stufen, wert):
-    """Band mit den fünf Stufen und Zeiger, 0 bis 100."""
+    """Band mit den fünf Stufen und Zeiger, 0 bis 100. Die heutige Stufe ist höher gezeichnet, damit sie auch schwarzweiß auffällt."""
     z, von = [], 0
     for s in stufen:
         bis = min(s["bis"], 100)
-        z.append('<rect x="%g" y="16" width="%g" height="10" fill="%s"/>' % (von * 6, (bis - von) * 6, FARBEN.get(s["ampel"], "#999")))
+        y, hoch = (12, 16) if von <= wert < bis or (bis == 100 and wert >= 100) else (17, 8)
+        z.append('<rect x="%g" y="%d" width="%g" height="%d" fill="%s"/>' % (von * 6, y, (bis - von) * 6 - (3 if bis < 100 else 0), hoch, FARBEN.get(s["ampel"], "#999")))
         z.append('<text x="%g" y="42" class="m"%s>%d</text>' % (von * 6, ' text-anchor="middle"' if von else "", von))
         von = bis
     z.append('<text x="600" y="42" class="m" text-anchor="end">100</text>')
     x = min(max(wert, 0), 100) * 6
-    z.append('<path d="M%g 14l-7 -11h14z" fill="#111"/><path d="M%g 14v14" stroke="#111" stroke-width="2.5"/>' % (x, x))
+    z.append('<path d="M%g 11l-7 -10h14z" fill="#111"/><path d="M%g 11v18" stroke="#111" stroke-width="2.5"/>' % (x, x))
     return '<svg viewBox="0 0 600 46" class="lz-skala" aria-hidden="true">%s</svg>' % "".join(z)
 
 
@@ -90,7 +91,7 @@ def _verlauf(reihe, sp, t, farbe):
     return ('<figure class="lz-v"><figcaption>%s</figcaption><svg viewBox="0 0 600 92" aria-hidden="true"><polygon points="0,72 %s 595,72" fill="%s" opacity=".12"/>'
             '<polyline points="%s" fill="none" stroke="%s" stroke-width="2.4" stroke-linejoin="round"/><circle cx="%.1f" cy="%.1f" r="4.5" fill="%s"/>'
             '<text x="0" y="88" class="m">%s: %s</text><text x="600" y="88" class="m" text-anchor="end">%s: %s</text></svg></figure>\n'
-            % (_e(t["verlauf"] % bs._datum(w[0][0], sp)), linie, farbe, linie, farbe, pkt[-1][0], pkt[-1][1], farbe,
+            % (_e(t["verlauf"] % (bs._datum(w[0][0], sp), bs._zahl(lo + 2, 1, sp), bs._zahl(hi - 2, 1, sp))), linie, farbe, linie, farbe, pkt[-1][0], pkt[-1][1], farbe,
                _e(bs._datum(w[0][0], sp, True)), bs._zahl(w[0][1], 1, sp), _e(bs._datum(w[-1][0], sp, True)), bs._zahl(w[-1][1], 1, sp)))
 
 
