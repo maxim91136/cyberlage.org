@@ -212,6 +212,7 @@
       fsg.href = pick("https://dreierlabs.com/audit/", "https://dreierlabs.com/en/audit/") + "#dl360-cyberlage.org"; fsg.querySelector("span").textContent = pick(fsg.getAttribute("data-de"), fsg.getAttribute("data-en"));
     });
     var nl = $("n-links"); if (nl) nl.href = pick("/links/", "/en/links/");
+    document.querySelectorAll("a[href$='/abgleich/'],a[href$='/lagezettel/']").forEach(function (a) { a.setAttribute("href", pick("", "/en") + a.getAttribute("href").replace("/en/", "/")); });
     var ausfallHinweis = function (d) {  // fällt ein Baustein kurz aus, gilt sein letzter gültiger Wert (RULES.md, Nachtrag 07.12.2026)
       var u = (d.pegel && d.pegel.uebernommen) || {}, namen = {};
       (((d.radar || {}).konsens || {}).score || {}).modell_gruppen && d.radar.konsens.score.modell_gruppen.forEach(function (g) { g.bausteine.forEach(function (b) { namen[b.id] = b.name; }); });
@@ -1398,6 +1399,14 @@
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (a && /^https?:$/.test(a.protocol) && a.host !== location.host && !a.target) { a.target = "_blank"; a.rel = "noopener"; }
   }, true);
+
+  // Handy: Der Pegel gehört auf den ersten Bildschirm. Kurztext und App-Hinweis stehen dort erst unter der Lage, am Desktop bleiben sie oben.
+  (function () {
+    var kopf = document.querySelector(".hero"), lage = $("lage"), pillen = kopf && kopf.querySelector(".pillen"), mq = window.matchMedia("(max-width:600px)"); if (!lage || !pillen) return;
+    var teile = [].slice.call(kopf.querySelectorAll(".hero-kurz,.store-neu"));
+    function ort() { teile.forEach(function (t) { if (mq.matches) lage.appendChild(t); else kopf.insertBefore(t, pillen); }); }
+    ort(); if (mq.addEventListener) mq.addEventListener("change", ort);
+  })();
 
   // Handy-Menü: Knopf „Menü“ klappt alle Punkte untereinander auf (bis 899 px per CSS)
   (function () {

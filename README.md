@@ -50,7 +50,7 @@ Cyberlage wird von Dreier Labs geprüft, zusammen mit den anderen Seiten von Dre
 | --- | --- |
 | `data/` | Quellenregister (`sources.csv`), Rohdaten und Verläufe (KEV, BSI, EU, ENISA, Patches, Radar, Pegel) |
 | `config/` | Regeln als Daten: `modell.json` (Dreier-Pegel), `regeln.json`, `bereiche.json`, `radar_stufen.json`, `telegram.json` |
-| `pipeline/` | Abruf und Auswertung (`fetch_*.py`, `pruefen.py`), Bewertung (`score.py`, `modell.py`), Seiten und Feed (`prerender.py`, `feed.py`, `berichtseiten.py`), kleine Lagedatei für Widgets und App (`app_daten.py` → `site/data/app.json`), Telegram (`notify.py`), gemeinsame Schutzfunktionen (`sicher.py`) |
+| `pipeline/` | Abruf und Auswertung (`fetch_*.py`, `pruefen.py`), Bewertung (`score.py`, `modell.py`), Seiten und Feed (`prerender.py`, `feed.py`, `berichtseiten.py`, `lagezettel.py`, `abgleich.py`), kleine Lagedatei für Widgets und App (`app_daten.py` → `site/data/app.json`), Telegram (`notify.py`), gemeinsame Schutzfunktionen (`sicher.py`) |
 | `tests/` | Unit-Tests und der Klicktest (`klicktest.py`, bedient die Seite im Browser) |
 | `site/` | Die Seite (Deutsch und Englisch), Ausgabedaten und Feed |
 | `werkzeuge/` | Feste Versionen von axe-core (Barrierefreiheit im Klicktest) und ESLint, per `npm ci` installiert |

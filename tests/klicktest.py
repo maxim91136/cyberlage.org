@@ -36,7 +36,7 @@ MUELL = re.compile(r"undefined|NaN|\[object|\bnull\b")
 AXE_DATEI = SITE.parent / "werkzeuge" / "node_modules" / "axe-core" / "axe.min.js"
 AXE_LAUF = """() => axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']}})
     .then(r => r.violations.map(v => v.id + ' (' + v.nodes.length + '×, ' + v.impact + '): ' + v.help + ' · ' + v.nodes[0].target.join(' ').slice(0, 80)))"""
-UNTERSEITEN = ("/hinweise.html", "/impressum.html", "/404.html", "/links/", "/en/links/")
+UNTERSEITEN = ("/hinweise.html", "/impressum.html", "/404.html", "/links/", "/en/links/", "/abgleich/", "/en/abgleich/", "/lagezettel/", "/en/lagezettel/")
 
 
 class Pruefer:
@@ -392,6 +392,39 @@ def pruefe_linkseite(pg, wurzel, sprache, p):
     p.ok(rand(pg) <= 1, "Linkseite: %d px über dem Rand" % rand(pg))
 
 
+def pruefe_abgleich(pg, wurzel, sprache, p):
+    """Menüpunkt führt zum Abgleich; das Beispiel liefert zu jeder Zeile ein Ergebnis. Geladen wird nur die Vergleichsdatei, gespeichert nichts."""
+    vor = "/en" if sprache == "en" else ""
+    lade(pg, wurzel + vor + "/", p)
+    p.ok(pg.locator(".zum-ag a").first.get_attribute("href") == vor + "/abgleich/", "Weg zum Abgleich zeigt auf %s" % pg.locator(".zum-ag a").first.get_attribute("href"))
+    pg.goto(wurzel + vor + "/abgleich/")
+    abrufe = []
+    pg.on("request", lambda r: abrufe.append(r.method + " " + r.url.replace(wurzel, "")))
+    pg.click("#ag-bsp")
+    pg.wait_for_selector(".ag-k")
+    zeilen = len(pg.locator("#ag-text").input_value().split("\n"))
+    p.ok(pg.locator(".ag-k").count() == zeilen, "Abgleich: %d Ergebnisse für %d Zeilen" % (pg.locator(".ag-k").count(), zeilen))
+    p.ok(set(abrufe) - {"GET /favicon.svg"} == {"GET /data/abgleich.json"}, "Abgleich ruft anderes ab als die Vergleichsdatei: %s" % abrufe[:3])
+    p.ok(rand(pg) <= 1, "Abgleich mit Ergebnis: %d px über dem Rand" % rand(pg))
+    p.ok(not MUELL.search(pg.inner_text("main")), "Abgleich: Platzhalter im Text")
+    barrieren(pg, p, "Abgleich mit Ergebnis")
+    pg.fill("#ag-text", "FortiGate 100F")
+    pg.click(".ag-los")
+    pg.wait_for_function("document.querySelectorAll('.ag-k').length === 1")
+    p.ok("FortiOS" in pg.inner_text(".ag-k"), "Abgleich: FortiGate wird nicht als FortiOS gefunden")
+    pg.click("#ag-leer")
+    p.ok(pg.locator(".ag-k").count() == 0 and pg.locator("#ag-text").input_value() == "", "Abgleich: Leeren räumt nicht auf")
+
+
+def pruefe_lagezettel(pg, wurzel, sprache, p):
+    """Der Lagezettel passt im Druck auf genau eine Seite A4 und ragt am Bildschirm nicht über den Rand."""
+    pg.goto(wurzel + ("/en" if sprache == "en" else "") + "/lagezettel/")
+    p.ok(rand(pg) <= 1, "Lagezettel: %d px über dem Rand" % rand(pg))
+    p.ok(not MUELL.search(pg.inner_text("main")), "Lagezettel: Platzhalter im Text")
+    seiten = len(re.findall(rb"/Type\s*/Page\b", pg.pdf(format="A4", prefer_css_page_size=True)))
+    p.ok(seiten == 1, "Lagezettel druckt %d Seiten statt einer" % seiten)
+
+
 def pruefe_en_zeile(pg, wurzel, sprache, p):
     """Hinweis für englische Browser: nur auf der deutschen Startseite, führt nach /en/, lässt sich dauerhaft ausblenden.
     Der Test-Browser meldet auf der deutschen Seite Englisch, auf der englischen Deutsch (siehe SPRACHEN)."""
@@ -432,7 +465,7 @@ def main():
                             ("Reiter", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_reiter(pg, p)), ("Alles offen", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_alles_offen(pg, p)),
                             ("Barrierefreiheit", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_barrieren(pg, basis + pfad, p)),
                             ("Direktlinks", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_direktlinks(pg, basis + pfad, p)), ("Sprachknopf", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_sprachknopf(pg, basis + pfad, sprache, p)),
-                            ("Menü und Kurztext", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_menue_und_kurztext(pg, basis + pfad, p)), ("Menüknopf", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_menueknopf(pg, basis + pfad, p)), ("Berichtsseiten", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_berichtseiten(pg, basis, sprache, p)), ("360-Siegel", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_fuss_siegel(pg, basis, sprache, p)), ("Linkseite", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_linkseite(pg, basis, sprache, p)), ("Hinweiszeile", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_en_zeile(pg, basis, sprache, p)))
+                            ("Menü und Kurztext", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_menue_und_kurztext(pg, basis + pfad, p)), ("Menüknopf", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_menueknopf(pg, basis + pfad, p)), ("Berichtsseiten", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_berichtseiten(pg, basis, sprache, p)), ("360-Siegel", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_fuss_siegel(pg, basis, sprache, p)), ("Linkseite", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_linkseite(pg, basis, sprache, p)), ("Abgleich", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_abgleich(pg, basis, sprache, p)), ("Lagezettel", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_lagezettel(pg, basis, sprache, p)), ("Hinweiszeile", lambda pg=pg, pfad=pfad, sprache=sprache: pruefe_en_zeile(pg, basis, sprache, p)))
                 try:
                     lade(pg, basis + pfad, p)
                     p.ok(pg.evaluate("document.documentElement.lang") == sprache, "Sprache der Seite %s ist %s" % (pfad, pg.evaluate("document.documentElement.lang")))
