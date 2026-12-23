@@ -3,10 +3,18 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-23T12:12:37+00:00",
-  "anzahl": 2208
+  "abgerufen_am": "2026-12-23T12:27:21+00:00",
+  "anzahl": 2209
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5514",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "SOS GmbH JobScheduler: Mehrere Schwachstellen",
+   "datum": "2026-12-23",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5514"
+  },
   {
    "id": "WID-SEC-2026-5513",
    "schwere": "hoch",
