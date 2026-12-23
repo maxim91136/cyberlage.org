@@ -1,5 +1,5 @@
 {
-"meta": {"katalog_version": "2026.12.22", "veroeffentlicht_am": "2026-12-22T17:44:22.387Z", "anzahl": 1863, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-23T18:12:40+00:00"},
+"meta": {"katalog_version": "2026.12.23", "veroeffentlicht_am": "2026-12-23T17:48:01.4745Z", "anzahl": 1867, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-23T18:21:57+00:00"},
 "eintraege": [
 {"cve": "CVE-2010-5326", "hersteller": "SAP", "produkt": "NetWeaver", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": false, "cwes": []},
 {"cve": "CVE-2012-0158", "hersteller": "Microsoft", "produkt": "MSCOMCTL.OCX", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": true, "cwes": ["CWE-94"]},
@@ -1863,6 +1863,10 @@
 {"cve": "CVE-2026-155112", "hersteller": "Mitel", "produkt": "MiCollab", "hinzugefuegt": "2026-12-18", "frist": "2026-12-21", "ransomware_bekannt": false, "cwes": ["CWE-78"]},
 {"cve": "CVE-2026-155117", "hersteller": "Mitel", "produkt": "MiCollab", "hinzugefuegt": "2026-12-18", "frist": "2026-12-21", "ransomware_bekannt": false, "cwes": ["CWE-426"]},
 {"cve": "CVE-2026-138442", "hersteller": "ServiceNow", "produkt": "ServiceNow AI Platform", "hinzugefuegt": "2026-12-22", "frist": "2026-12-25", "ransomware_bekannt": false, "cwes": ["CWE-470"]},
-{"cve": "CVE-2026-145459", "hersteller": "Apple", "produkt": "iOS and iPadOS", "hinzugefuegt": "2026-12-22", "frist": "2026-12-25", "ransomware_bekannt": false, "cwes": ["CWE-89"]}
+{"cve": "CVE-2026-145459", "hersteller": "Apple", "produkt": "iOS and iPadOS", "hinzugefuegt": "2026-12-22", "frist": "2026-12-25", "ransomware_bekannt": false, "cwes": ["CWE-89"]},
+{"cve": "CVE-2026-125615", "hersteller": "Six Apart", "produkt": "Movable Type", "hinzugefuegt": "2026-12-23", "frist": "2026-12-26", "ransomware_bekannt": false, "cwes": ["CWE-78"]},
+{"cve": "CVE-2026-144980", "hersteller": "Six Apart", "produkt": "Movable Type", "hinzugefuegt": "2026-12-23", "frist": "2026-12-26", "ransomware_bekannt": false, "cwes": ["CWE-203"]},
+{"cve": "CVE-2026-156441", "hersteller": "Quantum", "produkt": "CatDV", "hinzugefuegt": "2026-12-23", "frist": "2026-12-26", "ransomware_bekannt": false, "cwes": ["CWE-306"]},
+{"cve": "CVE-2026-156442", "hersteller": "Quantum", "produkt": "CatDV", "hinzugefuegt": "2026-12-23", "frist": "2026-12-26", "ransomware_bekannt": false, "cwes": ["CWE-89"]}
 ]
 }
