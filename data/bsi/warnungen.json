@@ -3,7 +3,7 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-24T11:57:58+00:00",
+  "abgerufen_am": "2026-12-24T12:12:58+00:00",
   "anzahl": 2272
  },
  "eintraege": [
@@ -206,6 +206,14 @@
    "titel": "Red Hat Enterprise Linux (shadow-utils, OpenTelemetry, speech-tools): Mehrere Schwachstellen ermöglichen Erlangen von Administratorrechten",
    "datum": "2026-12-24",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5434"
+  },
+  {
+   "id": "WID-SEC-2026-5409",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "HAProxy: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-24",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5409"
   },
   {
    "id": "WID-SEC-2026-5399",
@@ -5590,14 +5598,6 @@
    "titel": "SonicWall SMA: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
    "datum": "2026-12-18",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5410"
-  },
-  {
-   "id": "WID-SEC-2026-5409",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "HAProxy: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-18",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5409"
   },
   {
    "id": "WID-SEC-2026-5407",
