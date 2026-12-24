@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2026-12-24T14:12:40+00:00",
+  "abgerufen_am": "2026-12-24T16:12:44+00:00",
   "fenster_tage": 14,
-  "geprueft": 8392,
+  "geprueft": 8814,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 2,
-  "epss_datum": "2026-12-23",
+  "epss_datum": "2026-12-24",
   "liste": [
     {
       "cve": "CVE-2026-127507",
       "epss": 0.50645,
-      "perzentil": 0.98976,
+      "perzentil": 0.98977,
       "veroeffentlicht": "2026-12-15",
       "cvss": 9.8,
       "beschreibung": "Vulnerability in the XML Database component of Oracle Database Server.",
@@ -19,7 +19,7 @@
     {
       "cve": "CVE-2026-143945",
       "epss": 0.17675,
-      "perzentil": 0.97316,
+      "perzentil": 0.97319,
       "veroeffentlicht": "2026-12-17",
       "cvss": 9.8,
       "beschreibung": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory.",
@@ -29,7 +29,7 @@
     {
       "cve": "CVE-2026-155121",
       "epss": 0.07019,
-      "perzentil": 0.94487,
+      "perzentil": 0.94494,
       "veroeffentlicht": "2026-12-18",
       "cvss": 10.0,
       "beschreibung": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…",
@@ -39,7 +39,7 @@
     {
       "cve": "CVE-2026-154683",
       "epss": 0.06175,
-      "perzentil": 0.93865,
+      "perzentil": 0.93873,
       "veroeffentlicht": "2026-12-21",
       "cvss": 9.3,
       "beschreibung": "Joomla Extension - joomcoder.com - Unauthenticated OS command injection in Audio field in JoomCCK extension 1.0-6.4.4 - The file conversion method of the Audio field cou…",
@@ -49,7 +49,7 @@
     {
       "cve": "CVE-2026-100285",
       "epss": 0.05613,
-      "perzentil": 0.93327,
+      "perzentil": 0.93335,
       "veroeffentlicht": "2026-12-10",
       "cvss": 8.6,
       "beschreibung": "Multiple OS command injection vulnerabilities in the USB backup page (/web/backups/usb_backup.php) of the Western Digital My Cloud OS 3 web interface allow a remote atta…",
@@ -59,7 +59,7 @@
     {
       "cve": "CVE-2026-35017",
       "epss": 0.0526,
-      "perzentil": 0.9298,
+      "perzentil": 0.9299,
       "veroeffentlicht": "2026-12-11",
       "cvss": 8.6,
       "beschreibung": "Iocharger firmware before 20261027 contains an OS command injection vulnerability that allows authenticated users to execute commands as root by submitting crafted input…",
@@ -69,7 +69,7 @@
     {
       "cve": "CVE-2026-22669",
       "epss": 0.05228,
-      "perzentil": 0.92952,
+      "perzentil": 0.92961,
       "veroeffentlicht": "2026-12-11",
       "cvss": 8.6,
       "beschreibung": "Iocharger firmware before 20261027 contains an OS command injection vulnerability in a Bluetooth LE transaction record management command that incorporates a user-suppli…",
@@ -79,7 +79,7 @@
     {
       "cve": "CVE-2026-151073",
       "epss": 0.05193,
-      "perzentil": 0.92906,
+      "perzentil": 0.92916,
       "veroeffentlicht": "2026-12-13",
       "cvss": 9.3,
       "beschreibung": "D-Link DIR-820LW rev A1 firmware through 1.01ALB12 contains an os command injection vulnerability in the ncc2 mydlink dispatcher via the api_page parameter.",
@@ -89,7 +89,7 @@
     {
       "cve": "CVE-2026-100284",
       "epss": 0.05029,
-      "perzentil": 0.92711,
+      "perzentil": 0.92721,
       "veroeffentlicht": "2026-12-10",
       "cvss": 9.3,
       "beschreibung": "Multiple OS command injection vulnerabilities in the SNMP management CGI (/cgi-bin/snmp_mgr.cgi) of Western Digital My Cloud OS 3 firmware allow a remote, unauthenticate…",
@@ -99,7 +99,7 @@
     {
       "cve": "CVE-2026-155119",
       "epss": 0.04972,
-      "perzentil": 0.92648,
+      "perzentil": 0.92657,
       "veroeffentlicht": "2026-12-18",
       "cvss": 9.8,
       "beschreibung": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…",
