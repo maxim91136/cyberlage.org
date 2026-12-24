@@ -3,10 +3,18 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-24T06:12:40+00:00",
+  "abgerufen_am": "2026-12-24T08:12:40+00:00",
   "anzahl": 2213
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5510",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "HAProxy : Mehrere Schwachstellen",
+   "datum": "2026-12-24",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5510"
+  },
   {
    "id": "WID-SEC-2026-5518",
    "schwere": "hoch",
@@ -70,14 +78,6 @@
    "titel": "OpenJPEG: Mehrere Schwachstellen",
    "datum": "2026-12-23",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5511"
-  },
-  {
-   "id": "WID-SEC-2026-5510",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "HAProxy : Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-23",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5510"
   },
   {
    "id": "WID-SEC-2026-5509",
