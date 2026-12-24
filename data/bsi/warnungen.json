@@ -3,10 +3,50 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-24T12:12:58+00:00",
-  "anzahl": 2272
+  "abgerufen_am": "2026-12-24T12:35:45+00:00",
+  "anzahl": 2277
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5540",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "MongoDB Ops Manager, MCP Server und Compass: Mehrere Schwachstellen",
+   "datum": "2026-12-24",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5540"
+  },
+  {
+   "id": "WID-SEC-2026-5539",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Amazon Deep Java Library: Mehrere Schwachstellen ermöglichen Codeausführung",
+   "datum": "2026-12-24",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5539"
+  },
+  {
+   "id": "WID-SEC-2026-5538",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "vllm: Schwachstellen ermöglicht Denial of Service",
+   "datum": "2026-12-24",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5538"
+  },
+  {
+   "id": "WID-SEC-2026-5537",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Keycloak: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-24",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5537"
+  },
+  {
+   "id": "WID-SEC-2026-5536",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Webmin: Mehrere Schwachstellen ermöglichen Erlangen von Administratorrechten",
+   "datum": "2026-12-24",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5536"
+  },
   {
    "id": "WID-SEC-2026-5535",
    "schwere": "mittel",
