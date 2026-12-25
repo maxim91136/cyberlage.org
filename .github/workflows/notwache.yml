@@ -32,9 +32,10 @@ jobs:
           import json, os, sys, time, urllib.parse, urllib.request
           if time.gmtime().tm_year > 2026:
               sys.exit(0)  # befristet bis 31.12.2026
+          # status.json: nur fehlende Pegel-Bausteine zählen; eine einzelne stumme Nebenquelle ist kein Ausfall.
           SEITEN = {
               "https://dreierlabs.com/": "Dreier", "https://cyberlage.org/": "Cyberlage",
-              "https://cyberlage.org/data/status.json": '"vollstaendig":true', "https://cyberlage.com/": "Cyberlage",
+              "https://cyberlage.org/data/status.json": '"bausteine":10,"von":10,', "https://cyberlage.com/": "Cyberlage",
               "https://3kings.dev/": "3Kings", "https://notsodefi.com/": "NotSoDeFi", "https://nosinglepoint.com/": "Nostr",
               "https://satoshisgrid.com/": "SATOSHIS", "https://bittensor-labs.com/": "Bittensor", "https://daumenprobe.com/": "Daumenprobe",
               "https://beweislage.com/": "Beweislage", "https://alltimepeak.com/": "AllTimePeak", "https://burstdeck.dev/": "Burstdeck",
