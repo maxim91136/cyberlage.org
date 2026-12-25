@@ -38,7 +38,9 @@ jobs:
               "https://3kings.dev/": "3Kings", "https://notsodefi.com/": "NotSoDeFi", "https://nosinglepoint.com/": "Nostr",
               "https://satoshisgrid.com/": "SATOSHIS", "https://bittensor-labs.com/": "Bittensor", "https://daumenprobe.com/": "Daumenprobe",
               "https://beweislage.com/": "Beweislage", "https://alltimepeak.com/": "AllTimePeak", "https://burstdeck.dev/": "Burstdeck",
-              "https://betrugsstopp.app/": "Betrugsstopp", "https://betrugsstopp.app/app/app.js": "116 116",
+              "https://betrugsstopp.app/": "Betrugsstopp", "https://betrugsstopp.app/app/app.js": "BETRUGSSTOPP_LAENDER",
+              "https://betrugsstopp.app/app/texte.js": "BETRUGSSTOPP_TEXTE",
+              "https://betrugsstopp.app/app/laender.js": "sperre: '116 116'",
           }
 
           def fehler(url, wort):
