@@ -1,7 +1,9 @@
 name: notwache
 
 # Befristete Erreichbarkeitsprüfung der öffentlichen Seiten von Dreier Labs, 23. bis 31. Dezember 2026. Der Zeitplan endet von selbst.
-# Meldet nur, wenn eine Seite dreimal hintereinander nicht richtig antwortet, per Telegram in den privaten Audit-Kanal. Liest nur, schreibt nichts.
+# Meldet nur, wenn eine Seite dreimal hintereinander nicht richtig antwortet, per Telegram in den privaten Audit-Kanal. Liest nur.
+# Ein Ausfall wird beim Auftreten gemeldet, danach höchstens einmal am Tag, und bekommt eine Entwarnung. Den Merker dafür
+# schreibt jeder Lauf als Hinweis an sich selbst, der nächste liest ihn (ohne Zusatzrechte, ohne Cache und Artefakte).
 on:
   schedule:
     - cron: "23 */3 23-31 12 *"
@@ -17,6 +19,8 @@ on:
 
 permissions: {}
 
+concurrency: notwache  # nacheinander, damit jeder Lauf den Merker des vorigen sieht
+
 jobs:
   pruefen:
     runs-on: ubuntu-latest
@@ -24,6 +28,7 @@ jobs:
     steps:
       - name: Seiten prüfen
         env:
+          GH_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_AUDIT_CHAT_ID: ${{ secrets.TELEGRAM_AUDIT_CHAT_ID }}
           TEST: ${{ inputs.testmeldung && '1' || '' }}
@@ -65,11 +70,50 @@ jobs:
           for u, g in gruende.items():
               print("AUSFALL", u, g)
           print(f"{len(SEITEN) - len(gruende)} von {len(SEITEN)} in Ordnung")
-          text = "\n".join(["Notwache: Ausfall"] + [f"{u} ({g})" for u, g in gruende.items()]) if gruende else (
-              f"Notwache läuft: {len(SEITEN)} Adressen in Ordnung. Sie meldet sich nur bei Ausfällen, bis 31.12." if os.environ["TEST"] else "")
-          if text:
-              daten = urllib.parse.urlencode({"chat_id": os.environ["TELEGRAM_AUDIT_CHAT_ID"], "text": text}).encode()
+
+          def api(pfad):
+              anfrage = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{pfad}",
+                  headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "User-Agent": "notwache"})
+              with urllib.request.urlopen(anfrage, timeout=30) as r:
+                  return json.load(r)
+
+          def merker_lesen():
+              try:
+                  for lauf in api("actions/workflows/notwache.yml/runs?branch=main&status=completed&per_page=10")["workflow_runs"]:
+                      for job in api(f"actions/runs/{lauf['id']}/jobs")["jobs"]:
+                          for hinweis in api(f"check-runs/{job['id']}/annotations"):
+                              if hinweis.get("title") == "merker":
+                                  print("Merker aus Lauf", lauf["id"])
+                                  return json.loads(hinweis["message"])
+                  print("Kein Merker gefunden")
+              except Exception as e:  # im Zweifel lieber doppelt melden als schweigen
+                  print("Merker nicht lesbar:", getattr(e, "code", type(e).__name__))
+              return {}
+
+          alt, jetzt, merker, melden, wieder = merker_lesen(), int(time.time()), {}, [], []
+          for u, g in gruende.items():
+              art = g if g == "Inhalt fehlt" else "nicht erreichbar"
+              vorher = alt.get(u)
+              if vorher and vorher["art"] == art and jetzt - vorher["gemeldet"] < 86400:
+                  merker[u] = vorher
+                  continue
+              noch = " besteht weiter" if vorher and vorher["art"] == art else ""
+              melden.append(f"{u} ({g}){noch}")
+              merker[u] = {"art": art, "gemeldet": jetzt}
+          wieder = [u for u in alt if u in SEITEN and u not in gruende]
+
+          teile = []
+          if melden:
+              teile.append("\n".join(["Notwache: Ausfall"] + melden))
+          if wieder:
+              teile.append("\n".join(["Notwache: Entwarnung, wieder in Ordnung"] + wieder))
+          if os.environ["TEST"] and not gruende:
+              teile.append(f"Notwache läuft: {len(SEITEN)} Adressen in Ordnung. Sie meldet sich nur bei Ausfällen, bis 31.12.")
+          if teile:
+              daten = urllib.parse.urlencode({"chat_id": os.environ["TELEGRAM_AUDIT_CHAT_ID"], "text": "\n\n".join(teile)}).encode()
               with urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage", daten, timeout=30) as r:
                   print("Telegram:", json.load(r).get("ok"))
-          sys.exit(1 if gruende else 0)
+          # erst nach dem Senden: scheitert Telegram, meldet der nächste Lauf erneut
+          print("::notice title=merker::" + json.dumps(merker).replace("%", "%25"))
+          sys.exit(1 if melden else 0)  # rot (und GitHub-Mail) nur, wenn neu gemeldet wird
           PY
