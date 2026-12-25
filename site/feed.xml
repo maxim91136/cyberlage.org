@@ -5,7 +5,7 @@
 <description>Dreier-Pegel: hoch. Gesamtscore 76 von 100 aus 10 von 10 Bausteinen. Regelbasiertes Lagebild aus offenen Quellen. Ein Projekt von Dreier Labs.</description>
 <language>de</language>
 <atom:link href="https://cyberlage.org/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 24 Dec 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 12:00:00 +0000</lastBuildDate>
 <item><title>CERT-Bund kritisch: Grafana: Mehrere Schwachstellen</title><link>https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5496</link><guid isPermaLink="false">wid-WID-SEC-2026-5496</guid><pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate><description>Warnung WID-SEC-2026-5496 vom 2026-12-24. Quelle: CERT-Bund / BSI Warn- und Informationsdienst.</description></item>
 <item><title>KEV: CVE-2026-156442 – Quantum CatDV</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-156442</link><guid isPermaLink="false">kev-CVE-2026-156442</guid><pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-12-23). Frist für Bundesbehörden der USA: 2026-12-26. Quelle: CISA KEV.</description></item>
 <item><title>KEV: CVE-2026-156441 – Quantum CatDV</title><link>https://nvd.nist.gov/vuln/detail/CVE-2026-156441</link><guid isPermaLink="false">kev-CVE-2026-156441</guid><pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate><description>Neu im CISA-Katalog ausgenutzter Schwachstellen (2026-12-23). Frist für Bundesbehörden der USA: 2026-12-26. Quelle: CISA KEV.</description></item>

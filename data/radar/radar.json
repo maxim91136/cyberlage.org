@@ -1,5 +1,5 @@
 {
- "abgerufen_am": "2026-12-24T23:01:01+00:00",
+ "abgerufen_am": "2026-12-25T00:15:34+00:00",
  "zeit_bis_kev": {
   "verlauf": [
    {
@@ -424,21 +424,21 @@
    }
   ],
   "jetzt": {
-   "bis": "2026-12-24",
+   "bis": "2026-12-25",
    "n": 137,
    "n_frisch": 112,
    "median_frisch": 4.0,
    "anteil_30": 0.715
   },
   "vor_12_monaten": {
-   "bis": "2025-12-24",
+   "bis": "2025-12-25",
    "n": 66,
    "n_frisch": 49,
    "median_frisch": 10,
    "anteil_30": 0.455
   },
   "vor_24_monaten": {
-   "bis": "2024-12-24",
+   "bis": "2024-12-25",
    "n": 57,
    "n_frisch": 43,
    "median_frisch": 6,
@@ -447,11 +447,6 @@
   "frisch_tage": 365,
   "ohne_datum": 4,
   "tempo_reihe": [
-   {
-    "stand": "2023-12-20",
-    "wert": 5.0,
-    "n": 46
-   },
    {
     "stand": "2023-12-21",
     "wert": 5.5,
@@ -5951,14 +5946,19 @@
     "stand": "2026-12-24",
     "wert": 4.0,
     "n": 112
+   },
+   {
+    "stand": "2026-12-25",
+    "wert": 4.0,
+    "n": 112
    }
   ]
  },
  "trefferquote": {
   "prognosen": 30,
   "eingetreten": 3,
-  "offen": 12,
-  "reif": 15,
+  "offen": 9,
+  "reif": 18,
   "reif_eingetreten": 0,
   "quote_reif": 0.0,
   "median_tage_bis_eintritt": 13,
@@ -5975,7 +5975,7 @@
  },
  "sans": {
   "status": "green",
-  "abgerufen_am": "2026-12-24T23:00:59+00:00"
+  "abgerufen_am": "2026-12-25T00:15:32+00:00"
  },
  "ncsc": {
   "advisories_30": 25,
