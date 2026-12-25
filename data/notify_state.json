@@ -4304,12 +4304,10 @@
   ]
  },
  "stufe": "hoch",
- "zusammenfassung": "2026-12-24",
+ "zusammenfassung": "2026-12-25",
  "offen": {
   "kev": [],
-  "bsi": [
-   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2024-2230\">PHP: Mehrere Schwachstellen</a>"
-  ],
+  "bsi": [],
   "eu": [],
   "ms": []
  },
