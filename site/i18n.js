@@ -231,7 +231,11 @@
     b.lang = L === "de" ? "en" : "de";
     b.addEventListener("click", function () {
       try { localStorage.setItem("lang", L === "de" ? "en" : "de"); } catch (e) { }
-      if (START) location.href = (L === "de" ? "/en/" : "/") + location.search + location.hash; else location.reload();
+      if (!START) { location.reload(); return; }
+      // Zurück nach Deutsch mit ?lang=de, sonst leitet die Sprachwahl auf "/" manche Browser gleich wieder nach /en/.
+      var q = new URLSearchParams(location.search); q.delete("lang"); if (L === "en") q.set("lang", "de");
+      var s = q.toString();
+      location.href = (L === "de" ? "/en/" : "/") + (s ? "?" + s : "") + location.hash;
     });
   }
 })();
