@@ -17,6 +17,11 @@ class Sprachwahl(unittest.TestCase):
         self.assertEqual(cfg["assets"]["run_worker_first"], ["/"])
         self.assertEqual(cfg["assets"]["binding"], "ASSETS")
 
+    def test_schalter_zurueck_nach_deutsch_mit_lang(self):
+        # Ohne ?lang=de leitet die Weiche auf "/" manche Browser gleich wieder nach /en/.
+        js = (WURZEL / "site" / "i18n.js").read_text(encoding="utf-8")
+        self.assertIn('q.set("lang", "de")', js)
+
     def test_kein_cookie_kein_speicher(self):
         for datei in (WURZEL / "rand").glob("*.mjs"):
             if datei.name.endswith(".test.mjs"):
