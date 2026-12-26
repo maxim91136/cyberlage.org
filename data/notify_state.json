@@ -4303,7 +4303,7 @@
   ]
  },
  "stufe": "hoch",
- "zusammenfassung": "2026-12-25",
+ "zusammenfassung": "2026-12-26",
  "offen": {
   "kev": [],
   "bsi": [],
@@ -4414,7 +4414,7 @@
  "zuerst_gesendet": [
   "Palo Alto Networks Security Advisories|CVE-2026-109618",
   "Red Hat Security Advisories|CVE-2026-111497",
-  "Microsoft|CVE-2026-142748"
+  "Microsoft|CVE-2026-105519"
  ],
  "stufe_kandidat": null
 }

@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2026-12-26T14:12:40+00:00",
+  "abgerufen_am": "2026-12-26T16:13:04+00:00",
   "fenster_tage": 14,
-  "geprueft": 8312,
+  "geprueft": 8516,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 3,
-  "epss_datum": "2026-12-25",
+  "hoch_wahrscheinlich": 4,
+  "epss_datum": "2026-12-26",
   "liste": [
     {
       "cve": "CVE-2026-127507",
       "epss": 0.50645,
-      "perzentil": 0.98977,
+      "perzentil": 0.98975,
       "veroeffentlicht": "2026-12-15",
       "cvss": 9.8,
       "beschreibung": "Vulnerability in the XML Database component of Oracle Database Server.",
@@ -19,7 +19,7 @@
     {
       "cve": "CVE-2026-143945",
       "epss": 0.17705,
-      "perzentil": 0.97324,
+      "perzentil": 0.97322,
       "veroeffentlicht": "2026-12-17",
       "cvss": 9.8,
       "beschreibung": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory.",
@@ -27,9 +27,19 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945"
     },
     {
+      "cve": "CVE-2026-155980",
+      "epss": 0.12996,
+      "perzentil": 0.9655,
+      "veroeffentlicht": "2026-12-20",
+      "cvss": 9.3,
+      "beschreibung": "A vulnerability was determined in TRENDnet TEW-921DAP 2.13B02/2.18B03.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155980"
+    },
+    {
       "cve": "CVE-2026-151084",
       "epss": 0.11291,
-      "perzentil": 0.96208,
+      "perzentil": 0.96205,
       "veroeffentlicht": "2026-12-13",
       "cvss": 9.8,
       "beschreibung": "Image::ExifTool versions from 13.20 before 13.68 for Perl evaluate Perl code from a JSON object in image metadata when copying tags.",
@@ -37,9 +47,19 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151084"
     },
     {
+      "cve": "CVE-2026-156569",
+      "epss": 0.09284,
+      "perzentil": 0.95628,
+      "veroeffentlicht": "2026-12-21",
+      "cvss": 9.3,
+      "beschreibung": "Webmin through 2.680 contains an authentication bypass vulnerability in miniserv's full PAM conversation login that allows unauthenticated attackers to forge successful…",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156569"
+    },
+    {
       "cve": "CVE-2026-155101",
       "epss": 0.08832,
-      "perzentil": 0.95464,
+      "perzentil": 0.95459,
       "veroeffentlicht": "2026-12-22",
       "cvss": 9.3,
       "beschreibung": "A Unicode case-handling mismatch in the password reset feature of MongoDB Ops Manager lets an unauthenticated party, on installations where self-registration is enabled…",
@@ -49,7 +69,7 @@
     {
       "cve": "CVE-2026-151113",
       "epss": 0.07437,
-      "perzentil": 0.94761,
+      "perzentil": 0.94756,
       "veroeffentlicht": "2026-12-17",
       "cvss": 9.2,
       "beschreibung": "PHP Apache module use-after-free during internal redirects.",
@@ -59,7 +79,7 @@
     {
       "cve": "CVE-2026-155121",
       "epss": 0.07027,
-      "perzentil": 0.945,
+      "perzentil": 0.94493,
       "veroeffentlicht": "2026-12-18",
       "cvss": 10.0,
       "beschreibung": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…",
@@ -69,7 +89,7 @@
     {
       "cve": "CVE-2026-154683",
       "epss": 0.06175,
-      "perzentil": 0.93875,
+      "perzentil": 0.93867,
       "veroeffentlicht": "2026-12-21",
       "cvss": 9.3,
       "beschreibung": "Joomla Extension - joomcoder.com - Unauthenticated OS command injection in Audio field in JoomCCK extension 1.0-6.4.4 - The file conversion method of the Audio field cou…",
@@ -77,34 +97,14 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154683"
     },
     {
-      "cve": "CVE-2026-157914",
-      "epss": 0.05834,
-      "perzentil": 0.93569,
-      "veroeffentlicht": "2026-12-22",
+      "cve": "CVE-2026-151073",
+      "epss": 0.06092,
+      "perzentil": 0.93797,
+      "veroeffentlicht": "2026-12-13",
       "cvss": 9.3,
-      "beschreibung": "Lucee before 5.4.4.22 and 6.0 before 6.0.1.1 contains a missing authentication vulnerability in the Admin.cfc invoke() method that lets unauthenticated attackers reach t…",
+      "beschreibung": "D-Link DIR-820LW rev A1 firmware through 1.01ALB12 contains an os command injection vulnerability in the ncc2 mydlink dispatcher via the api_page parameter.",
       "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-157914"
-    },
-    {
-      "cve": "CVE-2026-158921",
-      "epss": 0.0568,
-      "perzentil": 0.93405,
-      "veroeffentlicht": "2026-12-23",
-      "cvss": 10.0,
-      "beschreibung": "A command injection vulnerability, MTLVULN-1666, has been identified in the Feedback Module of the MiCollab Client Service component of Mitel MiCollab and MiVoice Busine…",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-158921"
-    },
-    {
-      "cve": "CVE-2026-158924",
-      "epss": 0.0568,
-      "perzentil": 0.93405,
-      "veroeffentlicht": "2026-12-23",
-      "cvss": 9.8,
-      "beschreibung": "A command injection vulnerability, MTLVULN-1694, has been identified in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab which, if successfully e…",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-158924"
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151073"
     }
   ],
   "kandidaten": [
@@ -117,6 +117,11 @@
       "cve": "CVE-2026-143945",
       "epss": 0.17705,
       "veroeffentlicht": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-155980",
+      "epss": 0.12996,
+      "veroeffentlicht": "2026-12-20"
     },
     {
       "cve": "CVE-2026-151084",
