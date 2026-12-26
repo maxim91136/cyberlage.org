@@ -319,7 +319,7 @@ def pruefe_sprachknopf(pg, basis, sprache, p):
     pg.wait_for_timeout(500)
     p.ok(pg.evaluate("document.getElementById('sprache').textContent.trim().toLowerCase()") == sprache, "Sprachknopf zeigt nach dem Wechsel nicht „%s“" % sprache.upper())
     pfad = pg.evaluate("location.pathname + location.search")
-    p.ok(pfad == ("/en/" if andere == "en" else "/") + "?bericht=2025", "Sprachknopf führt nach %s" % pfad)
+    p.ok(pfad == ("/en/?bericht=2025" if andere == "en" else "/?bericht=2025&lang=de"), "Sprachknopf führt nach %s" % pfad)
     kopf = pg.evaluate("({kanon: document.querySelector('link[rel=canonical]').href, titel: document.title, alt: document.querySelectorAll('link[hreflang]').length})")
     p.ok(kopf["kanon"].endswith("/en/" if andere == "en" else "cyberlage.org/") and kopf["alt"] == 3, "Kopf nach Sprachwechsel: %s" % kopf)
     p.ok(("threat level" in kopf["titel"]) == (andere == "en"), "Titel passt nicht zur Sprache: %s" % kopf["titel"])
