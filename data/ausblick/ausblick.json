@@ -1,7 +1,7 @@
 {
-  "abgerufen_am": "2026-12-27T16:12:43+00:00",
+  "abgerufen_am": "2026-12-27T18:12:41+00:00",
   "fenster_tage": 14,
-  "geprueft": 8572,
+  "geprueft": 8540,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 4,
   "epss_datum": "2026-12-27",
@@ -97,14 +97,14 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154683"
     },
     {
-      "cve": "CVE-2026-151073",
-      "epss": 0.06092,
-      "perzentil": 0.93801,
-      "veroeffentlicht": "2026-12-13",
+      "cve": "CVE-2026-157914",
+      "epss": 0.05834,
+      "perzentil": 0.93563,
+      "veroeffentlicht": "2026-12-22",
       "cvss": 9.3,
-      "beschreibung": "D-Link DIR-820LW rev A1 firmware through 1.01ALB12 contains an os command injection vulnerability in the ncc2 mydlink dispatcher via the api_page parameter.",
+      "beschreibung": "Lucee before 5.4.4.22 and 6.0 before 6.0.1.1 contains a missing authentication vulnerability in the Admin.cfc invoke() method that lets unauthenticated attackers reach t…",
       "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151073"
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-157914"
     }
   ],
   "kandidaten": [
