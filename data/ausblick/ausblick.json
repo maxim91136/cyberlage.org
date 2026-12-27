@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2026-12-27T14:12:42+00:00",
+  "abgerufen_am": "2026-12-27T16:12:43+00:00",
   "fenster_tage": 14,
-  "geprueft": 8316,
+  "geprueft": 8572,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 4,
-  "epss_datum": "2026-12-26",
+  "epss_datum": "2026-12-27",
   "liste": [
     {
       "cve": "CVE-2026-127507",
       "epss": 0.50645,
-      "perzentil": 0.98975,
+      "perzentil": 0.98976,
       "veroeffentlicht": "2026-12-15",
       "cvss": 9.8,
       "beschreibung": "Vulnerability in the XML Database component of Oracle Database Server.",
@@ -19,7 +19,7 @@
     {
       "cve": "CVE-2026-143945",
       "epss": 0.17705,
-      "perzentil": 0.97322,
+      "perzentil": 0.97323,
       "veroeffentlicht": "2026-12-17",
       "cvss": 9.8,
       "beschreibung": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory.",
@@ -29,7 +29,7 @@
     {
       "cve": "CVE-2026-155980",
       "epss": 0.12996,
-      "perzentil": 0.9655,
+      "perzentil": 0.96551,
       "veroeffentlicht": "2026-12-20",
       "cvss": 9.3,
       "beschreibung": "A vulnerability was determined in TRENDnet TEW-921DAP 2.13B02/2.18B03.",
@@ -39,7 +39,7 @@
     {
       "cve": "CVE-2026-151084",
       "epss": 0.11291,
-      "perzentil": 0.96205,
+      "perzentil": 0.96206,
       "veroeffentlicht": "2026-12-13",
       "cvss": 9.8,
       "beschreibung": "Image::ExifTool versions from 13.20 before 13.68 for Perl evaluate Perl code from a JSON object in image metadata when copying tags.",
@@ -49,7 +49,7 @@
     {
       "cve": "CVE-2026-156569",
       "epss": 0.09284,
-      "perzentil": 0.95628,
+      "perzentil": 0.95629,
       "veroeffentlicht": "2026-12-21",
       "cvss": 9.3,
       "beschreibung": "Webmin through 2.680 contains an authentication bypass vulnerability in miniserv's full PAM conversation login that allows unauthenticated attackers to forge successful…",
@@ -59,7 +59,7 @@
     {
       "cve": "CVE-2026-155101",
       "epss": 0.08832,
-      "perzentil": 0.95459,
+      "perzentil": 0.95461,
       "veroeffentlicht": "2026-12-22",
       "cvss": 9.3,
       "beschreibung": "A Unicode case-handling mismatch in the password reset feature of MongoDB Ops Manager lets an unauthenticated party, on installations where self-registration is enabled…",
@@ -69,7 +69,7 @@
     {
       "cve": "CVE-2026-151113",
       "epss": 0.07437,
-      "perzentil": 0.94756,
+      "perzentil": 0.94758,
       "veroeffentlicht": "2026-12-17",
       "cvss": 9.2,
       "beschreibung": "PHP Apache module use-after-free during internal redirects.",
@@ -79,7 +79,7 @@
     {
       "cve": "CVE-2026-155121",
       "epss": 0.07027,
-      "perzentil": 0.94493,
+      "perzentil": 0.94496,
       "veroeffentlicht": "2026-12-18",
       "cvss": 10.0,
       "beschreibung": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…",
@@ -89,7 +89,7 @@
     {
       "cve": "CVE-2026-154683",
       "epss": 0.06175,
-      "perzentil": 0.93867,
+      "perzentil": 0.93871,
       "veroeffentlicht": "2026-12-21",
       "cvss": 9.3,
       "beschreibung": "Joomla Extension - joomcoder.com - Unauthenticated OS command injection in Audio field in JoomCCK extension 1.0-6.4.4 - The file conversion method of the Audio field cou…",
@@ -99,7 +99,7 @@
     {
       "cve": "CVE-2026-151073",
       "epss": 0.06092,
-      "perzentil": 0.93797,
+      "perzentil": 0.93801,
       "veroeffentlicht": "2026-12-13",
       "cvss": 9.3,
       "beschreibung": "D-Link DIR-820LW rev A1 firmware through 1.01ALB12 contains an os command injection vulnerability in the ncc2 mydlink dispatcher via the api_page parameter.",
