@@ -3,17 +3,33 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-28T06:41:35+00:00",
+  "abgerufen_am": "2026-12-28T08:12:41+00:00",
   "anzahl": 2277
  },
  "eintraege": [
   {
    "id": "WID-SEC-2026-5540",
    "schwere": "hoch",
-   "status": "neu",
+   "status": "update",
    "titel": "MongoDB Ops Manager, MCP Server und Compass: Mehrere Schwachstellen",
-   "datum": "2026-12-24",
+   "datum": "2026-12-28",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5540"
+  },
+  {
+   "id": "WID-SEC-2026-5444",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Argo Workflows: Mehrere Schwachstellen",
+   "datum": "2026-12-28",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5444"
+  },
+  {
+   "id": "WID-SEC-2026-5346",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Argo CD: Mehrere Schwachstellen",
+   "datum": "2026-12-28",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5346"
   },
   {
    "id": "WID-SEC-2026-5539",
@@ -4704,14 +4720,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5445"
   },
   {
-   "id": "WID-SEC-2026-5444",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "Argo Workflows: Mehrere Schwachstellen",
-   "datum": "2026-12-21",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5444"
-  },
-  {
    "id": "WID-SEC-2026-5443",
    "schwere": "mittel",
    "status": "neu",
@@ -7526,14 +7534,6 @@
    "titel": "Redis: Mehrere Schwachstellen ermöglichen Ausführen von beliebigem Programmcode mit Administratorrechten",
    "datum": "2026-12-17",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2022-0070"
-  },
-  {
-   "id": "WID-SEC-2026-5346",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "Argo CD: Mehrere Schwachstellen",
-   "datum": "2026-12-16",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5346"
   },
   {
    "id": "WID-SEC-2026-5345",
