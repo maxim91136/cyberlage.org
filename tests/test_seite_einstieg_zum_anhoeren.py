@@ -22,9 +22,9 @@ class EinstiegZumAnhoeren(unittest.TestCase):
         site = Path(__file__).resolve().parent.parent / "site"
         de = (site / "index.html").read_text(encoding="utf-8")
         en = (site / "en" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<div class="guide-audio nur-en" hidden>', de)  # auf Deutsch verborgen
+        self.assertIn('<div class="guide-audio nur-en" lang="en" hidden>', de)  # auf Deutsch verborgen
         self.assertIn('<audio controls preload="none" src="/guide-en.m4a"', de)  # und lädt dort nichts
-        self.assertIn('<div class="guide-audio nur-en">', en)
+        self.assertIn('<div class="guide-audio nur-en" lang="en">', en)
         self.assertIn('<audio controls preload="metadata" src="/guide-en.m4a"', en)
         self.assertIn("Generated with AI", en)
         self.assertIn('src="/at-a-glance-small.webp"', en)

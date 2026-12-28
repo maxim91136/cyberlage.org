@@ -15,7 +15,7 @@ class LogbuchTests(unittest.TestCase):
         wer hier die Prüfsumme anpasst, muss config/modell.json (version, aenderungen) und RULES.md im selben Commit mitführen."""
         from pathlib import Path
         wurzel = Path(__file__).resolve().parents[1]
-        self.assertEqual(modell.pruefsumme(wurzel / "config"), "5056511dcf8ce68b534d259e2706fc50bbcca3afd40ac2c99e8bb036ed75a79d")  # 10.12.2026: Stufengrenzen bestätigt (Status fest), Modell 1.0 unverändert
+        self.assertEqual(modell.pruefsumme(wurzel / "config"), "614fd6beeea852dc7dded6406a66c0193f9357a5ac6e8e1ce13689627a184cdc")  # 28.12.2026: nur Wortlaut in den Regeldateien, Modell 1.0 unverändert
         cfg = json.loads((wurzel / "config" / "modell.json").read_text(encoding="utf-8"))
         self.assertEqual(cfg["aenderungen"][-1]["version"], cfg["version"])  # jede Version hat ihren Protokolleintrag
         self.assertIn("Modell " + cfg["version"], (wurzel / "RULES.md").read_text(encoding="utf-8"))

@@ -10,6 +10,7 @@ Schlägt eine Quelle fehl, bleibt die alte Datei bestehen und der Lauf meldet de
 import json
 import re
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -21,7 +22,7 @@ WURZEL = Path(__file__).resolve().parent.parent
 UA = "cyberlage.org (privates Projekt von Dreier Labs, https://cyberlage.org)"
 BSI_URL = "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
 EU_URLS = [
-    "https://euvdservices.enisa.europa.eu/api/search?exploited=true&size=100&page=0",
+    "https://euvdservices.enisa.europa.eu/api/search?exploited=true&size=100&page=%d",
     "https://euvdservices.enisa.europa.eu/api/exploitedvulnerabilities",
 ]
 BSI_DATEI = WURZEL / "data" / "bsi" / "warnungen.json"
@@ -134,11 +135,28 @@ def lauf_bsi(jetzt):
     print(f"OK: {BSI_DATEI.relative_to(WURZEL)} ({len(eintraege)} Einträge)")
 
 
+def hole_eu_seiten(url, holen, max_seiten=40, pause=0.5):
+    """Alle Seiten der EUVD-Suche (100 je Seite). Eine Adresse ohne Seitenzahl wird einmal geholt."""
+    if "%d" not in url:
+        return parse_eu(holen(url))
+    neu = {}
+    for p in range(max_seiten):
+        daten = json.loads(holen(url % p))
+        items = daten.get("items") if isinstance(daten, dict) else daten
+        if p and not items:
+            break
+        neu.update(parse_eu(json.dumps(daten)))
+        if len(items) < 100:
+            break
+        time.sleep(pause)
+    return neu
+
+
 def lauf_eu(jetzt):
     fehler = []
     for url in EU_URLS:
         try:
-            neu = parse_eu(lade(url))
+            neu = hole_eu_seiten(url, lade)
             break
         except Exception as e:  # nächste Adresse versuchen
             fehler.append(f"{url}: {e}")

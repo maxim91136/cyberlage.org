@@ -344,7 +344,7 @@
     zeichneVerlauf(d.verlauf || [], d.schwellen || {});
     zeichneScoreVerlauf(d.pegel || null);
     window.neuZeichnen = function () { zeichneVerlauf(d.verlauf || [], d.schwellen || {}); zeichneScoreVerlauf(d.pegel || null); var zz = (d.radar || {}).zeit_bis_kev || {}; if (zz.verlauf) zeichneRadar(zz.verlauf); };
-    zeigeBsi(d.cert_bund);
+    zeigeBsi(d.cert_bund, (((d.radar || {}).konsens || {}).signale || []).filter(function (x) { return x.baustein === "cert_bund"; })[0]);
     zeigeEu(d.eu_kev);
     zeigeAusblick(d.ausblick);
     zeigeSchnell(d);
@@ -451,11 +451,12 @@
     return new Date(q.daten_seit + "T00:00:00Z") > von ? txt("luecke", datum(q.daten_seit)) : "";
   }
   var d_stand = null, d_skala = null;
-  function zeigeBsi(b) {
+  function zeigeBsi(b, pegel) {
     if (!b) { $("bsi-info").textContent = txt("keine"); $("bsi-liste").textContent = txt("keine"); return; }
     // Solange noch keine 7 Tage gesammelt sind, wäre die 7-Tage-Zahl dieselbe wie die 30-Tage-Zahl: dann nur eine Zahl zeigen
     var jung = b.daten_seit && d_stand && (Date.parse(d_stand) - Date.parse(b.daten_seit)) < 7 * 86400000;
-    $("bsi-info").textContent = txt("bsi_info", b.fenster_tage, b.kritisch_30_tage, b.hoch_30_tage, jung ? null : b.kritisch_7_tage, b.hoch_7_tage, datum(b.abgerufen_am)) + luecke(b, d_stand);
+    $("bsi-info").textContent = txt("bsi_info", b.fenster_tage, b.kritisch_30_tage, b.hoch_30_tage, jung ? null : b.kritisch_7_tage, b.hoch_7_tage, datum(b.abgerufen_am)) + luecke(b, d_stand)
+      + (pegel && typeof pegel.wert === "number" ? pick(" Die Zahlen enthalten aktualisierte Meldungen; im Dreier-Pegel zählen nur neu erschienene (" + zahl(pegel.wert) + ").", " These figures include updated advisories; the Dreier Gauge counts newly published ones only (" + zahl(pegel.wert) + ").") : "");
     liste("bsi-liste", (b.liste || []).map(function (e) {
       var r = el("div", "row zeile");
       r.appendChild(el("span", "mono dim", datum(e.datum)));

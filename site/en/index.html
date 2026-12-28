@@ -106,8 +106,8 @@
 <div class="wrap guide-wrap">
     <details class="guide" id="guide">
       <summary class="mono"><span data-t="g_sum">Neu hier? So liest du die Seite</span></summary>
-      <div class="guide-body">
-        <div class="guide-audio nur-en">
+      <div class="guide-body" data-nosnippet>
+        <div class="guide-audio nur-en" lang="en">
           <h4 class="guide-h mono">Listen: this site in under 4 minutes</h4>
           <audio controls preload="metadata" src="/guide-en.m4a" aria-label="This site explained in under four minutes, recording with two voices"></audio>
           <p class="fine dim">Generated with AI (Gemini Notebook) from a text by this site and checked against the rules. As of 1 December 2026, gauge version 1.0.</p>
@@ -127,7 +127,7 @@
           </details>
           <h4 class="guide-h mono">The site on one page</h4>
           <p class="guide-blatt"><a href="/at-a-glance.webp"><img src="/at-a-glance-small.webp" width="1000" height="558" loading="lazy" decoding="async" alt="Diagram with four panels. Panel 1: The gauge is a number from 0 to 100 with five levels: calm below 35, unremarkable 35 to 49, tense 50 to 63, high 64 to 79, exceptional from 80. The gauge is at 50 when the signals reach their threshold on average. Panel 2: Ten components in four groups: exploitation four, warnings two, attack activity two, external assessments two. A component counts as notable when its value lies in the upper quarter of its own 36 months. Panel 3: The candle chart shows what was and predicts nothing. Filled candle: the week rose. Hollow candle: the week fell. Comparison series from 8 of 10 components. Panel 4: One number, five levels, ten components, all sourced. Worldwide, rule-based, openly sourced. No forecast, no warning for individuals."><span class="mono">Enlarge image ▸</span></a></p>
-          <p class="fine dim">Image generated with AI (Gemini Notebook) from the German version. All English text set by hand and checked word for word. As of 30 November 2026, gauge version 1.0.</p>
+          <p class="fine dim">Image generated with AI (Gemini Notebook) from the German version. All English text set by hand and checked word for word. As of 30 November 2026, gauge version 1.0. More precisely: the upper quarter applies to eight components; the BSI Cyber Index and SANS Infocon have fixed marks.</p>
         </div>
         <h4 class="guide-h mono" data-t="ez_h1">Was du siehst</h4>
         <dl class="guide-dl">
@@ -284,7 +284,7 @@
   <section id="wie" class="wrap" aria-labelledby="h-wie">
     <details class="sek" id="k-wie">
       <summary><h2 id="h-wie" class="mono" data-t="k_wie">## so entsteht der pegel</h2></summary>
-    <p class="lead" data-t="h_lead">Der Dreier-Pegel fasst zehn Bausteine nach offenen Regeln zu einem Score von 0 bis 100 zusammen, weltweit und über alle Hersteller. Wie ein Seismograph zeigt er die Lage, er sagt nichts voraus.</p><p class="lead lead-2" data-t="h_lead2">Ein eigener Score von Dreier Labs, keine Aussage über ein Land oder einen Sektor. Gedacht für alle, die Systeme schützen, vom Admin bis zum Sicherheitsteam.</p>
+    <p class="lead" data-t="h_lead">Der Dreier-Pegel ist ein regelbasierter Indikator für die Anspannung der internationalen Cyberlage. Er verdichtet zehn öffentlich verfügbare Beobachtungen zu Ausnutzung, Warnungen, Angriffsaktivität und externen Einschätzungen zu einem Wert von 0 bis 100. Er zählt keine einzelnen Angriffe, ist keine Angriffswahrscheinlichkeit und sagt nichts voraus.</p><p class="lead lead-2" data-t="h_lead2">Ein eigener Score von Dreier Labs, keine Aussage über ein Land oder einen Sektor. Gedacht für alle, die Systeme schützen, vom Admin bis zum Sicherheitsteam.</p>
     <p class="mono fine faqlink"><a href="#info" data-offen="i-faq" data-t="l_faq">▸ Neu hier? Fragen und Antworten (FAQ)</a></p>
     <details class="akk" id="l-rechnung"><summary class="mono" data-t="l_wie">so entsteht der dreier-pegel</summary>
       <div id="rechnung" class="rechnung"></div>
@@ -434,7 +434,7 @@
       <dl class="begriffe" data-t="i_dl">
         <dt>Dreier-Pegel</dt><dd>Ein eigener Score von 0 bis 100 in fünf Stufen, gebildet aus zehn Bausteinen. Er zeigt die Lage, er sagt nichts voraus.</dd>
         <dt>Baustein</dt><dd>Ein einzelnes Signal hinter dem Pegel, zum Beispiel die Zahl neuer KEV-Einträge. Jeder Baustein hat eine feste Regel, eine Quelle und einen Stand.</dd>
-        <dt>Schwelle</dt><dd>Der Wert, ab dem ein Baustein als erhöht gilt. Hier: das obere Viertel seiner eigenen Historie.</dd>
+        <dt>Schwelle</dt><dd>Der Wert, ab dem ein Baustein als erhöht gilt. Meist das obere Viertel seiner eigenen Historie; BSI Cyber Index und SANS Infocon haben gesetzte Marken.</dd>
         <dt>Perzentil</dt><dd>Der Wert, unter dem ein bestimmter Anteil aller Messwerte liegt. Das 75. Perzentil trennt das obere Viertel ab.</dd>
         <dt>Median</dt><dd>Der mittlere Wert: Die Hälfte der Messwerte liegt darunter, die Hälfte darüber.</dd>
         <dt>Tempo bis KEV</dt><dd>Wie viele Tage zwischen der Veröffentlichung einer Lücke und ihrer Aufnahme in die KEV-Liste liegen. Je kürzer, desto schneller werden Lücken ausgenutzt.</dd>
@@ -469,7 +469,7 @@
       <h3 class="mono faq-q" data-t="f1cq">Warum heißt er „Dreier“-Pegel?</h3>
       <p class="dim faq-a" data-t="f1ca">Der Name kommt von Dreier Labs, dem Projekt hinter Cyberlage, und hat nichts mit der Zahl der Stufen zu tun: Der Pegel hat fünf Stufen (ruhig, unauffällig, angespannt, hoch, außergewöhnlich).</p>
       <h3 class="mono faq-q" data-t="f1bq">Aus welchen Bausteinen besteht er?</h3>
-      <div class="dim faq-a absatz" data-t="f1ba"><p>Aus zehn Bausteinen in vier Gruppen:</p><ul class="absatz-liste"><li><b>Ausnutzung:</b> KEV-Menge (neu im CISA-Katalog, 30 Tage), Tempo bis KEV (wie schnell neue Lücken ausgenutzt werden), EU-KEV (neu als ausgenutzt gemeldet) und Microsoft (ausgenutzte Lücken im letzten Patch Day).</li><li><b>Warnungen:</b> CERT-Bund (neue kritische und hohe Warnungen, 30 Tage) und NCSC-NL (neue Advisories, 30 Tage).</li><li><b>Angriffsaktivität:</b> DShield (angreifende Quellen je Tag im weltweiten Sensornetz des SANS Internet Storm Center) und Ransomware (neue Opfer-Einträge auf den Leak-Seiten der Täter in 30 Tagen, gezählt von RansomLook).</li><li><b>Externe Einschätzungen:</b> BSI Cyber Index und SANS Infocon.</li></ul><p>Jeder Baustein wird an seiner eigenen Schwelle gemessen, dem oberen Viertel seiner Historie. Erst wird je Gruppe gemittelt, dann über die Gruppen. 50 heißt: Die Schwellen sind im Schnitt erreicht.</p></div>
+      <div class="dim faq-a absatz" data-t="f1ba"><p>Aus zehn Bausteinen in vier Gruppen:</p><ul class="absatz-liste"><li><b>Ausnutzung:</b> KEV-Menge (neu im CISA-Katalog, 30 Tage), Tempo bis KEV (wie schnell neue Lücken ausgenutzt werden), EU-KEV (neu als ausgenutzt gemeldet) und Microsoft (ausgenutzte Lücken im letzten Patch Day).</li><li><b>Warnungen:</b> CERT-Bund (neue kritische und hohe Warnungen, 30 Tage) und NCSC-NL (neue Advisories, 30 Tage).</li><li><b>Angriffsaktivität:</b> DShield (angreifende Quellen je Tag im weltweiten Sensornetz des SANS Internet Storm Center) und Ransomware (neue Opfer-Einträge auf den Leak-Seiten der Täter in 30 Tagen, gezählt von RansomLook).</li><li><b>Externe Einschätzungen:</b> BSI Cyber Index und SANS Infocon.</li></ul><p>Jeder Baustein wird an seiner eigenen Schwelle gemessen: bei acht das obere Viertel der eigenen Historie, beim BSI Cyber Index und SANS Infocon eine gesetzte Marke. Erst wird je Gruppe gemittelt, dann über die Gruppen. 50 heißt: Die Schwellen sind im Schnitt erreicht. Die Bausteine sind nicht unabhängig voneinander; besonders CISA-KEV und EU-KEV überschneiden sich stark.</p></div>
       <h3 class="mono faq-q" data-t="f2q">Woher kommen die Daten?</h3>
       <div class="dim faq-a absatz" data-t="f2a"><p>Aus öffentlichen Quellen, täglich abgerufen: CISA-KEV, CVE-Liste, EU-KEV (ENISA), Microsoft MSRC, CERT-Bund, NCSC-NL, BSI Cyber Index, SANS ISC (Infocon und DShield) und RansomLook.</p><p>Alle zehn Bausteine gehen in den Score ein. Jeder Wert nennt Quelle und Stand.</p></div>
       <h3 class="mono faq-q" data-t="f3q">Was sind KEV und CISA?</h3>
@@ -495,14 +495,14 @@
     <details class="akk" id="i-begruendung"><summary class="mono" data-t="i_begr">begründung des modells</summary>
       <div class="dim absatz" data-t="bg_intro"><p>Jede Festlegung im Dreier-Pegel ist eine Entscheidung. Hier steht in Kurzform, warum sie so getroffen wurde und was die Prüfung an drei Jahren Daten ergibt (25.11.2023 bis 25.11.2026).</p><p>Die vollständige Fassung mit allen Zahlen steht in den <a href="/RULES.md">Regeln</a>.</p></div>
       <ul class="an-liste">
-        <li><b data-t="bg_1k">Verhältnis zur Schwelle.</b> <span class="dim" data-t="bg_1">Die Bausteine haben verschiedene Einheiten. Erst das Verhältnis zur eigenen Schwelle macht sie vergleichbar. Jeder Baustein lag an 25 bis 33 Prozent der Tage über seiner Schwelle, sie sind also gleich streng.</span></li>
-        <li><b data-t="bg_2k">Schwelle beim oberen Viertel.</b> <span class="dim" data-t="bg_2">„Auffällig“ heißt: höher als an drei von vier Tagen der eigenen Historie. Das ist unempfindlich gegen einzelne Ausreißer. Das obere Viertel ist eine übliche Festlegung, kein Naturgesetz.</span></li>
+        <li><b data-t="bg_1k">Verhältnis zur Schwelle.</b> <span class="dim" data-t="bg_1">Die Bausteine haben verschiedene Einheiten. Erst das Verhältnis zur eigenen Schwelle macht sie vergleichbar. Die acht Bausteine mit Archiv lagen je an 25 bis 33 Prozent der Tage über ihrer Schwelle.</span></li>
+        <li><b data-t="bg_2k">Schwelle beim oberen Viertel.</b> <span class="dim" data-t="bg_2">„Auffällig“ heißt: höher als an drei von vier Tagen der eigenen Historie. Das ist unempfindlich gegen einzelne Ausreißer. Das obere Viertel ist eine übliche Festlegung, kein Naturgesetz. BSI Cyber Index und SANS Infocon haben kein Archiv; ihre Marken sind gesetzt.</span></li>
         <li><b data-t="bg_3k">Kappung bei 2,0.</b> <span class="dim" data-t="bg_3">Ein einzelner Ausreißer soll den Pegel nicht bestimmen. Ohne Kappung wäre der Pegel an einzelnen Tagen um bis zu 35 Punkte abgewichen.</span></li>
-        <li><b data-t="bg_4k">Gruppen.</b> <span class="dim" data-t="bg_4">Was dasselbe misst, soll nicht mehrfach zählen. EU-KEV und KEV-Menge laufen fast gleich (Korrelation 0,99), CERT-Bund und NCSC-NL ähnlich (0,72).</span></li>
+        <li><b data-t="bg_4k">Gruppen.</b> <span class="dim" data-t="bg_4">Was dasselbe misst, soll nicht mehrfach zählen. EU-KEV und KEV-Menge laufen fast gleich (Korrelation 0,99 über 36 Monate), CERT-Bund und NCSC-NL ähnlich (0,72). Die Gruppe begrenzt diese Doppelung, hebt sie aber nicht auf.</span></li>
         <li><b data-t="bg_5k">Gleiches Gewicht je Gruppe.</b> <span class="dim" data-t="bg_5">Für eine andere Gewichtung gibt es keine belastbare Grundlage. Gleichgewicht ist die Annahme mit den wenigsten Voraussetzungen.</span></li>
-        <li><b data-t="bg_6k">Hängt der Pegel an einem einzelnen Baustein?</b> <div class="dim absatz" data-t="bg_6"><p>Lässt man einen der acht Bausteine mit Archiv weg, ändert sich der Pegel im Mittel um 1 bis 3 Punkte. An 78 bis 92 Prozent der Tage bleibt er in derselben Stufe.</p><p>Kein einzelner Baustein bestimmt den Pegel; deshalb hat jede Gruppe mindestens zwei.</p></div></li>
+        <li><b data-t="bg_6k">Hängt der Pegel an einem einzelnen Baustein?</b> <div class="dim absatz" data-t="bg_6"><p>Lässt man einen der acht Bausteine mit Archiv weg, ändert sich der Pegel im Mittel um 1 bis 3 Punkte. An 78 bis 92 Prozent der Tage bleibt er in derselben Stufe.</p><p>Jede Gruppe hat mindestens zwei Bausteine. Mit allen zehn wirken in den gespeicherten Tagen BSI und SANS stark: Ohne einen der beiden läge der Pegel um rund 6 Punkte anders.</p></div></li>
         <li><b data-t="bg_8k">Test mit getrennten Zeiträumen.</b> <div class="dim absatz" data-t="bg_8"><p>Schwellen nur aus den ersten zwei Jahren abgeleitet und am dritten Jahr geprüft: Der Verlauf des Pegels bleibt fast gleich (Korrelation 0,99; 1,00 wäre deckungsgleich). Sein Niveau läge aber im Mittel 7 Punkte höher.</p><p>Grund ist ein Sprung im Jahr 2026 bei allem, was Lücken, Warnungen und Ransomware-Einträge zählt. CERT-Bund lag an 92 Prozent der Tage über der Schwelle der Vorjahre.</p><p>Der Pegel misst also die Abweichung von einem Bezugszeitraum. Deshalb bleiben die Schwellen fest und werden nur zu den Terminen im Prüfkalender überprüft.</p></div></li>
-        <li><b data-t="bg_7k">Grenzen.</b> <span class="dim" data-t="bg_7">Es gibt keine unabhängige Messung der wahren Bedrohung, an der sich der Pegel eichen ließe. Prüfen lässt sich nur, ob er in sich stimmig ist.</span></li>
+        <li><b data-t="bg_7k">Grenzen.</b> <span class="dim" data-t="bg_7">Es gibt keine unabhängige Messung der wahren Bedrohung, an der sich der Pegel eichen ließe. Prüfen lässt sich nur, ob er in sich stimmig ist. Die Quellen decken nicht alle Weltregionen ab, und der Pegel unterscheidet nicht sicher zwischen mehr Meldungen und mehr Angriffen.</span></li>
       </ul>
     </details>
     <details class="akk" id="i-andere"><summary class="mono" data-t="i_andere">andere lagebilder</summary>
