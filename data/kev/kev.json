@@ -1,5 +1,5 @@
 {
-"meta": {"katalog_version": "2026.12.23", "veroeffentlicht_am": "2026-12-23T17:48:01.4745Z", "anzahl": 1867, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-28T19:05:06+00:00"},
+"meta": {"katalog_version": "2026.12.28", "veroeffentlicht_am": "2026-12-28T18:50:03.3861Z", "anzahl": 1870, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-28T20:12:36+00:00"},
 "eintraege": [
 {"cve": "CVE-2010-5326", "hersteller": "SAP", "produkt": "NetWeaver", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": false, "cwes": []},
 {"cve": "CVE-2012-0158", "hersteller": "Microsoft", "produkt": "MSCOMCTL.OCX", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": true, "cwes": ["CWE-94"]},
@@ -1867,6 +1867,9 @@
 {"cve": "CVE-2026-125615", "hersteller": "Six Apart", "produkt": "Movable Type", "hinzugefuegt": "2026-12-23", "frist": "2026-12-26", "ransomware_bekannt": false, "cwes": ["CWE-78"]},
 {"cve": "CVE-2026-144980", "hersteller": "Six Apart", "produkt": "Movable Type", "hinzugefuegt": "2026-12-23", "frist": "2026-12-26", "ransomware_bekannt": false, "cwes": ["CWE-203"]},
 {"cve": "CVE-2026-156441", "hersteller": "Quantum", "produkt": "CatDV", "hinzugefuegt": "2026-12-23", "frist": "2026-12-26", "ransomware_bekannt": false, "cwes": ["CWE-306"]},
-{"cve": "CVE-2026-156442", "hersteller": "Quantum", "produkt": "CatDV", "hinzugefuegt": "2026-12-23", "frist": "2026-12-26", "ransomware_bekannt": false, "cwes": ["CWE-89"]}
+{"cve": "CVE-2026-156442", "hersteller": "Quantum", "produkt": "CatDV", "hinzugefuegt": "2026-12-23", "frist": "2026-12-26", "ransomware_bekannt": false, "cwes": ["CWE-89"]},
+{"cve": "CVE-2026-139968", "hersteller": "Six Apart", "produkt": "Movable Type", "hinzugefuegt": "2026-12-28", "frist": "2026-12-31", "ransomware_bekannt": false, "cwes": ["CWE-94"]},
+{"cve": "CVE-2026-152654", "hersteller": "SonicWall", "produkt": "SMA1000 Appliances", "hinzugefuegt": "2026-12-28", "frist": "2026-12-31", "ransomware_bekannt": false, "cwes": ["CWE-288"]},
+{"cve": "CVE-2026-155261", "hersteller": "Rocket Software", "produkt": "Rocket Terminal Emulator", "hinzugefuegt": "2026-12-28", "frist": "2026-12-31", "ransomware_bekannt": false, "cwes": ["CWE-306", "CWE-441"]}
 ]
 }
