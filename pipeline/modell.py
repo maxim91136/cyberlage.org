@@ -6,12 +6,18 @@ Wer ein neues Modell (v2) einführt, rechnet es aus den gespeicherten Einzelwert
 Nur Standardbibliothek.
 """
 import json
+import math
 from datetime import timedelta
 from pathlib import Path
 
 
 def lade(pfad):
     return json.loads(pfad.read_text(encoding="utf-8"))
+
+
+def gueltig(x):
+    """Ein Ausschlag zählt nur als endliche Zahl ab 0; alles andere gilt wie ein fehlender Wert."""
+    return isinstance(x, (int, float)) and math.isfinite(x) and x >= 0
 
 
 def score(einzel, cfg):
@@ -21,12 +27,12 @@ def score(einzel, cfg):
     aktiv = [b for b in cfg["bausteine"] if b["status"] == "aktiv"]
     gruppen, werte = [], []
     for g in cfg["gruppen"]:
-        xs = [min(einzel[b["id"]], ob) for b in aktiv if b["gruppe"] == g["id"] and isinstance(einzel.get(b["id"]), (int, float))]
+        xs = [min(einzel[b["id"]], ob) for b in aktiv if b["gruppe"] == g["id"] and gueltig(einzel.get(b["id"]))]
         if xs:
             m = sum(xs) / len(xs)
             werte.append(m)
             gruppen.append({"id": g["id"], "name": g["name"], "name_en": g["name_en"], "ausschlag": round(m, 2), "n": len(xs)})
-    n = sum(1 for b in aktiv if isinstance(einzel.get(b["id"]), (int, float)))
+    n = sum(1 for b in aktiv if gueltig(einzel.get(b["id"])))
     if not werte:
         return None
     roh = sum(werte) / len(werte) / ob * 100
