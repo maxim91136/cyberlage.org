@@ -3,7 +3,7 @@
   "status": "fest",
   "geprueft_am": "2026-11-27",
   "obergrenze": 2.0,
-  "regel": "Pegel = Mittelwert der Gruppenwerte; Gruppenwert = Mittelwert der Ausschläge der aktiven Bausteine der Gruppe (je höchstens obergrenze), umgerechnet auf 0 bis 100. Ausschlag = Messwert im Verhältnis zur Schwelle. Die Schwelle jedes zählenden Bausteins ist das 75. Perzentil seiner eigenen Historie (oberes Viertel). Gruppen ohne Messwert zählen nicht mit.",
+  "regel": "Pegel = Mittelwert der Gruppenwerte; Gruppenwert = Mittelwert der Ausschläge der aktiven Bausteine der Gruppe (je höchstens obergrenze), umgerechnet auf 0 bis 100. Ausschlag = Messwert im Verhältnis zur Schwelle. Die Schwelle der acht Bausteine mit Archiv ist das obere Viertel ihrer eigenen Historie; BSI Cyber Index und SANS Infocon haben gesetzte Marken. Gruppen ohne Messwert zählen nicht mit.",
   "gruppen": [
     {
       "id": "ausnutzung",
@@ -180,6 +180,12 @@
       "datum": "2026-12-10",
       "text": "Stufengrenzen 35/50/64/80 nach gut zwei Wochen Live-Betrieb unverändert bestätigt; Modell und Pegel ändern sich nicht.",
       "text_en": "Level limits 35/50/64/80 confirmed unchanged after just over two weeks live; model and gauge do not change."
+    },
+    {
+      "version": "1.0",
+      "datum": "2026-12-28",
+      "text": "Nur Wortlaut berichtigt (Herkunft der Schwellen, Stufensatz, Begründung der Grenzen). Bausteine, Rechenweg, Schwellen, Grenzen und Pegel unverändert.",
+      "text_en": "Wording corrected only (origin of thresholds, level sentence, rationale of limits). Components, calculation, thresholds, limits and gauge unchanged."
     }
   ]
 }

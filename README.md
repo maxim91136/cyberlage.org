@@ -30,7 +30,7 @@ Der **Dreier-Pegel** (englisch *Dreier Gauge*) ist der eigene Gesamtscore: eine 
 - **Angriffsaktivität:** DShield, Ransomware-Opfereinträge
 - **Externe Einschätzungen:** BSI Cyber Index, SANS Infocon
 
-Jeder Baustein folgt einer festen Regel mit Schwelle (abgeleitet aus 36 Monaten Verlauf, wo die Quelle so weit zurückreicht). Das Modell ist versioniert (`config/modell.json`), ein Entwurf, und wird nur zusammen mit einem Eintrag in [RULES.md](RULES.md) geändert. Der Name steht für Dreier Labs. Daneben zeigt der **Radar** weitere Messungen, ohne sie mit dem Pegel zu vermischen.
+Jeder Baustein folgt einer festen Regel mit Schwelle (abgeleitet aus 36 Monaten Verlauf, wo die Quelle so weit zurückreicht). Das Modell ist versioniert (`config/modell.json`, Version 1.0) und wird nur zusammen mit einem Eintrag in [RULES.md](RULES.md) geändert. Der Name steht für Dreier Labs. Daneben zeigt der **Radar** weitere Messungen, ohne sie mit dem Pegel zu vermischen.
 
 ## Grundregeln
 
@@ -38,7 +38,7 @@ Jeder Baustein folgt einer festen Regel mit Schwelle (abgeleitet aus 36 Monaten 
 - **Regeln statt Bauchgefühl.** Die Bewertung folgt den offenen Regeln in [RULES.md](RULES.md). Schwellen, Stufen und Bausteine ändern sich nur zusammen mit einem Eintrag dort.
 - **Lieber leer als geschätzt.** Was nicht belegt ist, heißt „keine Daten“.
 - **Keine einzelnen Betroffenen.** Es wird nur gezeigt, was die Quellen veröffentlichen.
-- **Lizenzen zuerst.** Eine Quelle wird nur genutzt, wenn ihre Bedingungen es erlauben, sonst wird nur verlinkt. Siehe [data/sources.csv](data/sources.csv).
+- **Lizenzen zuerst.** Wo die Nutzungsbedingungen nicht ausdrücklich geklärt sind, werden nur Zahlen, Kennungen, Titel und Links mit Quellenangabe übernommen; ausgeschlossene Quellen werden nur verlinkt. Siehe [data/sources.csv](data/sources.csv).
 
 ## Prüfung von außen
 
