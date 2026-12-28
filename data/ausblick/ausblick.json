@@ -1,9 +1,9 @@
 {
-  "abgerufen_am": "2026-12-27T22:12:40+00:00",
+  "abgerufen_am": "2026-12-27T23:57:44+00:00",
   "fenster_tage": 14,
-  "geprueft": 8524,
+  "geprueft": 8515,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 4,
+  "hoch_wahrscheinlich": 3,
   "epss_datum": "2026-12-27",
   "liste": [
     {
@@ -35,16 +35,6 @@
       "beschreibung": "A vulnerability was determined in TRENDnet TEW-921DAP 2.13B02/2.18B03.",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155980"
-    },
-    {
-      "cve": "CVE-2026-151084",
-      "epss": 0.11291,
-      "perzentil": 0.96206,
-      "veroeffentlicht": "2026-12-13",
-      "cvss": 9.8,
-      "beschreibung": "Image::ExifTool versions from 13.20 before 13.68 for Perl evaluate Perl code from a JSON object in image metadata when copying tags.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151084"
     },
     {
       "cve": "CVE-2026-156569",
@@ -105,6 +95,16 @@
       "beschreibung": "Lucee before 5.4.4.22 and 6.0 before 6.0.1.1 contains a missing authentication vulnerability in the Admin.cfc invoke() method that lets unauthenticated attackers reach t…",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-157914"
+    },
+    {
+      "cve": "CVE-2026-158921",
+      "epss": 0.0568,
+      "perzentil": 0.93399,
+      "veroeffentlicht": "2026-12-23",
+      "cvss": 10.0,
+      "beschreibung": "A command injection vulnerability, MTLVULN-1666, has been identified in the Feedback Module of the MiCollab Client Service component of Mitel MiCollab and MiVoice Busine…",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-158921"
     }
   ],
   "kandidaten": [
@@ -122,11 +122,6 @@
       "cve": "CVE-2026-155980",
       "epss": 0.12996,
       "veroeffentlicht": "2026-12-20"
-    },
-    {
-      "cve": "CVE-2026-151084",
-      "epss": 0.11291,
-      "veroeffentlicht": "2026-12-13"
     }
   ]
 }
