@@ -3,7 +3,7 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-28T08:12:41+00:00",
+  "abgerufen_am": "2026-12-28T10:12:40+00:00",
   "anzahl": 2277
  },
  "eintraege": [
@@ -22,6 +22,14 @@
    "titel": "Argo Workflows: Mehrere Schwachstellen",
    "datum": "2026-12-28",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5444"
+  },
+  {
+   "id": "WID-SEC-2026-5374",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "PgBouncer: Mehrere Schwachstellen",
+   "datum": "2026-12-28",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5374"
   },
   {
    "id": "WID-SEC-2026-5346",
@@ -6854,14 +6862,6 @@
    "titel": "M-Files M-Files Server: Mehrere Schwachstellen ermöglichen Offenlegung von Informationen",
    "datum": "2026-12-17",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5375"
-  },
-  {
-   "id": "WID-SEC-2026-5374",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "PgBouncer: Mehrere Schwachstellen",
-   "datum": "2026-12-17",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5374"
   },
   {
    "id": "WID-SEC-2026-5373",
