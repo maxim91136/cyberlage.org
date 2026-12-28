@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2026-12-28T14:31:19+00:00",
+  "abgerufen_am": "2026-12-28T16:13:37+00:00",
   "fenster_tage": 14,
-  "geprueft": 8297,
+  "geprueft": 8609,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 3,
-  "epss_datum": "2026-12-27",
+  "epss_datum": "2026-12-28",
   "liste": [
     {
       "cve": "CVE-2026-127507",
       "epss": 0.50645,
-      "perzentil": 0.98976,
+      "perzentil": 0.98977,
       "veroeffentlicht": "2026-12-15",
       "cvss": 9.8,
       "beschreibung": "Vulnerability in the XML Database component of Oracle Database Server.",
@@ -19,7 +19,7 @@
     {
       "cve": "CVE-2026-143945",
       "epss": 0.17705,
-      "perzentil": 0.97323,
+      "perzentil": 0.97324,
       "veroeffentlicht": "2026-12-17",
       "cvss": 9.8,
       "beschreibung": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory.",
@@ -29,7 +29,7 @@
     {
       "cve": "CVE-2026-155980",
       "epss": 0.12996,
-      "perzentil": 0.96551,
+      "perzentil": 0.96553,
       "veroeffentlicht": "2026-12-20",
       "cvss": 9.3,
       "beschreibung": "A vulnerability was determined in TRENDnet TEW-921DAP 2.13B02/2.18B03.",
@@ -39,7 +39,7 @@
     {
       "cve": "CVE-2026-156569",
       "epss": 0.09284,
-      "perzentil": 0.95629,
+      "perzentil": 0.95634,
       "veroeffentlicht": "2026-12-21",
       "cvss": 9.3,
       "beschreibung": "Webmin through 2.680 contains an authentication bypass vulnerability in miniserv's full PAM conversation login that allows unauthenticated attackers to forge successful…",
@@ -49,7 +49,7 @@
     {
       "cve": "CVE-2026-155101",
       "epss": 0.08832,
-      "perzentil": 0.95461,
+      "perzentil": 0.95466,
       "veroeffentlicht": "2026-12-22",
       "cvss": 9.3,
       "beschreibung": "A Unicode case-handling mismatch in the password reset feature of MongoDB Ops Manager lets an unauthenticated party, on installations where self-registration is enabled…",
@@ -59,7 +59,7 @@
     {
       "cve": "CVE-2026-151113",
       "epss": 0.07437,
-      "perzentil": 0.94758,
+      "perzentil": 0.94762,
       "veroeffentlicht": "2026-12-17",
       "cvss": 9.2,
       "beschreibung": "PHP Apache module use-after-free during internal redirects.",
@@ -69,7 +69,7 @@
     {
       "cve": "CVE-2026-155121",
       "epss": 0.07027,
-      "perzentil": 0.94496,
+      "perzentil": 0.94501,
       "veroeffentlicht": "2026-12-18",
       "cvss": 10.0,
       "beschreibung": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…",
@@ -79,7 +79,7 @@
     {
       "cve": "CVE-2026-154683",
       "epss": 0.06175,
-      "perzentil": 0.93871,
+      "perzentil": 0.93876,
       "veroeffentlicht": "2026-12-21",
       "cvss": 9.3,
       "beschreibung": "Joomla Extension - joomcoder.com - Unauthenticated OS command injection in Audio field in JoomCCK extension 1.0-6.4.4 - The file conversion method of the Audio field cou…",
@@ -89,7 +89,7 @@
     {
       "cve": "CVE-2026-157914",
       "epss": 0.05834,
-      "perzentil": 0.93563,
+      "perzentil": 0.9357,
       "veroeffentlicht": "2026-12-22",
       "cvss": 9.3,
       "beschreibung": "Lucee before 5.4.4.22 and 6.0 before 6.0.1.1 contains a missing authentication vulnerability in the Admin.cfc invoke() method that lets unauthenticated attackers reach t…",
@@ -99,7 +99,7 @@
     {
       "cve": "CVE-2026-158921",
       "epss": 0.0568,
-      "perzentil": 0.93399,
+      "perzentil": 0.93406,
       "veroeffentlicht": "2026-12-23",
       "cvss": 10.0,
       "beschreibung": "A command injection vulnerability, MTLVULN-1666, has been identified in the Feedback Module of the MiCollab Client Service component of Mitel MiCollab and MiVoice Busine…",
