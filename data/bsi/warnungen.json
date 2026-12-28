@@ -3,10 +3,66 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-28T12:12:38+00:00",
-  "anzahl": 2303
+  "abgerufen_am": "2026-12-28T13:43:33+00:00",
+  "anzahl": 2310
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5566",
+   "schwere": "niedrig",
+   "status": "neu",
+   "titel": "QT: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-28",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5566"
+  },
+  {
+   "id": "WID-SEC-2026-5565",
+   "schwere": "niedrig",
+   "status": "neu",
+   "titel": "Sonatype Nexus Repository Manager: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-28",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5565"
+  },
+  {
+   "id": "WID-SEC-2026-5564",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "wpa_supplicant und hostapd: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-28",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5564"
+  },
+  {
+   "id": "WID-SEC-2026-5563",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "PostgreSQL ODBC Driver: Mehrere Schwachstellen",
+   "datum": "2026-12-28",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5563"
+  },
+  {
+   "id": "WID-SEC-2026-5562",
+   "schwere": "niedrig",
+   "status": "neu",
+   "titel": "Gitea: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-28",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5562"
+  },
+  {
+   "id": "WID-SEC-2026-5561",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "OpenBSD: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-28",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5561"
+  },
+  {
+   "id": "WID-SEC-2026-5560",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "vllm: Mehrere Schwachstellen",
+   "datum": "2026-12-28",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5560"
+  },
   {
    "id": "WID-SEC-2026-5559",
    "schwere": "mittel",
@@ -81,7 +137,7 @@
   },
   {
    "id": "WID-SEC-2026-5550",
-   "schwere": "mittel",
+   "schwere": "hoch",
    "status": "neu",
    "titel": "vim: Mehrere Schwachstellen ermöglichen Codeausführung",
    "datum": "2026-12-28",
