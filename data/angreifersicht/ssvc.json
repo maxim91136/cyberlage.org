@@ -1,5 +1,5 @@
 {
-"meta": {"quelle": "CISA Vulnrichment (SSVC)", "quelle_url": "https://github.com/cisagov/vulnrichment", "lizenz": "CC0 1.0", "abgerufen_am": "2026-12-29T18:15:45+00:00", "regel": "erste Erfassung je CVE zählt und wird nicht überschrieben"},
+"meta": {"quelle": "CISA Vulnrichment (SSVC)", "quelle_url": "https://github.com/cisagov/vulnrichment", "lizenz": "CC0 1.0", "abgerufen_am": "2026-12-29T20:15:24+00:00", "regel": "erste Erfassung je CVE zählt und wird nicht überschrieben"},
 "cves": {
 "CVE-2007-0671": {"automatable": "no", "impact": "total", "zeit": "2025-08-12", "erfasst": "2026-12-11"},
 "CVE-2008-0015": {"automatable": "no", "impact": "total", "zeit": "2026-02-17", "erfasst": "2026-12-11"},
@@ -49,6 +49,7 @@
 "CVE-2019-9875": {"automatable": "no", "impact": "total", "zeit": "2025-03-26", "erfasst": "2026-12-11"},
 "CVE-2020-11023": {"automatable": "no", "impact": "partial", "zeit": "2025-01-23", "erfasst": "2026-12-11"},
 "CVE-2020-15069": {"automatable": "yes", "impact": "total", "zeit": "2025-02-07", "erfasst": "2026-12-11"},
+"CVE-2020-15175": {"automatable": "no", "impact": "total", "zeit": "2026-12-29", "erfasst": "2026-12-29"},
 "CVE-2020-24363": {"automatable": "no", "impact": "total", "zeit": "2025-08-30", "erfasst": "2026-12-11"},
 "CVE-2020-25078": {"automatable": "yes", "impact": "partial", "zeit": "2025-08-05", "erfasst": "2026-12-11"},
 "CVE-2020-25079": {"automatable": "no", "impact": "total", "zeit": "2025-08-05", "erfasst": "2026-12-11"},
@@ -506,6 +507,7 @@
 "CVE-2026-156441": {"automatable": "yes", "impact": "total", "zeit": "2026-12-21", "erfasst": "2026-12-23"},
 "CVE-2026-156442": {"automatable": "no", "impact": "total", "zeit": "2026-12-21", "erfasst": "2026-12-23"},
 "CVE-2026-1603": {"automatable": "yes", "impact": "total", "zeit": "2026-03-09", "erfasst": "2026-12-11"},
+"CVE-2026-161211": {"automatable": "yes", "impact": "total", "zeit": "2026-12-29", "erfasst": "2026-12-29"},
 "CVE-2026-16232": {"automatable": "yes", "impact": "total", "zeit": "2026-07-23", "erfasst": "2026-12-11"},
 "CVE-2026-16812": {"automatable": "yes", "impact": "total", "zeit": "2026-07-27", "erfasst": "2026-12-11"},
 "CVE-2026-1731": {"automatable": "yes", "impact": "total", "zeit": "2026-02-14", "erfasst": "2026-12-11"},
@@ -603,6 +605,7 @@
 "CVE-2026-49869": {"automatable": "yes", "impact": "total", "zeit": "2026-09-02", "erfasst": "2026-12-11"},
 "CVE-2026-50522": {"automatable": "yes", "impact": "total", "zeit": "2026-07-14", "erfasst": "2026-12-11"},
 "CVE-2026-50751": {"automatable": "yes", "impact": "total", "zeit": "2026-06-09", "erfasst": "2026-12-11"},
+"CVE-2026-52728": {"automatable": "no", "impact": "total", "zeit": "2026-12-29", "erfasst": "2026-12-29"},
 "CVE-2026-5281": {"automatable": "no", "impact": "total", "zeit": "2026-04-01", "erfasst": "2026-12-11"},
 "CVE-2026-52910": {"automatable": "no", "impact": "total", "zeit": "2026-10-16", "erfasst": "2026-12-11"},
 "CVE-2026-53266": {"automatable": "no", "impact": "total", "zeit": "2026-09-18", "erfasst": "2026-12-11"},
