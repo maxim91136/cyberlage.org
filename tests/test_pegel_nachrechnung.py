@@ -31,6 +31,15 @@ class TestNachrechnung(unittest.TestCase):
             if p.get("genau") is not None:
                 self.assertAlmostEqual(sc["genau"], p["genau"], delta=0.1001, msg=p["stand"])
 
+    def test_beispiel_in_den_regeln(self):
+        # Das Rechenbeispiel muss dem gespeicherten Tagesstand entsprechen, nicht einem Zwischenstand
+        zeile = next(z for z in (W / "RULES.md").read_text(encoding="utf-8").splitlines() if z.startswith("**Beispiel 28.12.2026.**"))
+        reihe = json.loads((W / "data" / "radar" / "bausteine.json").read_text(encoding="utf-8"))["reihe"]
+        tag = next(x for x in reihe if x["stand"] == "2026-12-28")["aktiv"]
+        angriffe = "Angriffsaktivität (%s + 2,000) / 2" % ("%.3f" % tag["dshield"]).replace(".", ",")
+        self.assertIn(angriffe, zeile)
+        self.assertIn("angezeigt %s" % str(modell.score(tag, CFG)["genau"]).replace(".", ","), zeile)
+
     def test_eigenschaften(self):
         self.assertIsNone(modell.score({}, CFG))
         for x, soll in ((0, 0), (1, 50), (2, 100), (99, 100)):
