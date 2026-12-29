@@ -26,7 +26,7 @@ import sicher
 from hersteller_parser import (  # noqa: F401  (einige nur für Tests und quellen_test.py unter altem Namen)
     _datum, _kind, _tag, ALMA_URLS, AMAZON_URLS, APPLE_DETAIL_MAX, APPLE_URL, CHROME_URL, CVE_RE, FEEDS, MONATE_EN, MONATSNAMEN, MOZILLA_URL,
     neueste_je_kanal, neueste_safari, parse_alma, parse_amazon, parse_apple, parse_apple_detail, parse_chrome, parse_cisco, parse_debian, parse_feed,
-    parse_mozilla, parse_redhat, parse_redhat_csv, parse_rocky, parse_sap, parse_suse, parse_ubuntu, QuellFehler, ROCKY_URL, SUSE_URL)
+    parse_mozilla, parse_redhat, parse_redhat_csv, parse_rocky, parse_suse, parse_ubuntu, QuellFehler, ROCKY_URL, SUSE_URL)
 
 WURZEL = Path(__file__).resolve().parent.parent
 UA = "cyberlage.org (privates Projekt von Dreier Labs, https://cyberlage.org)"
@@ -571,7 +571,6 @@ REDHAT_URLS = ["https://access.redhat.com/hydra/rest/securitydata/csaf.json?afte
 REDHAT_CSV = ["https://security.access.redhat.com/data/csaf/v2/advisories/releases.csv", "https://security.access.redhat.com/data/csaf/v2/advisories/changes.csv"]  # releases: Veröffentlichungsdatum, changes: letzte Änderung
 DEBIAN_URLS = ["https://www.debian.org/security/dsa-long.rdf", "https://www.debian.org/security/dsa.rdf", "https://www.debian.org/security/dsa-long.en.rdf", "https://www.debian.org/security/dsa.en.rdf"]
 CISCO_URL = "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml"
-SAP_URL = "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/%s-%d.html"
 HERSTELLER_DATEI = WURZEL / "data" / "patches" / "hersteller.json"
 PRIO_DATEI = WURZEL / "data" / "patches" / "prioritaet.json"
 FENSTER = 30
@@ -742,12 +741,11 @@ def verdichte_quelle(items, heute, kev=()):
 QUELLEN = [
     {"id": "ubuntu", "bereich": "linux", "name": "Ubuntu Security Notices", "typ": "distribution", "url": "https://ubuntu.com/security/notices", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "debian", "bereich": "linux", "name": "Debian Security Advisories", "typ": "distribution", "url": "https://www.debian.org/security/", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
-    {"id": "redhat", "bereich": "linux", "name": "Red Hat Security Advisories", "typ": "distribution", "url": "https://access.redhat.com/security/security-updates/", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
+    {"id": "redhat", "bereich": "linux", "name": "Red Hat Security Advisories", "typ": "distribution", "url": "https://access.redhat.com/security/security-updates/", "lizenz": "CC BY 4.0 (access.redhat.com/security/data), nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "suse", "bereich": "linux", "name": "SUSE Security Updates", "typ": "distribution", "url": "https://www.suse.com/support/update/", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "alma", "bereich": "linux", "name": "AlmaLinux Errata", "typ": "distribution", "url": "https://errata.almalinux.org/", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "rocky", "bereich": "linux", "name": "Rocky Linux Errata", "typ": "distribution", "url": "https://errata.rockylinux.org/", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "amazon", "bereich": "linux", "name": "Amazon Linux Security Center", "typ": "distribution", "url": "https://alas.aws.amazon.com/", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
-    {"id": "sap", "bereich": "anwendungen", "name": "SAP Security Patch Day", "typ": "hersteller", "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html", "lizenz": "Öffentliche Monatsseite ohne Konto; nur Zählung, CVE, Priorität, Link. Die Sicherheitshinweise selbst liegen hinter SAP for Me."},
     {"id": "cisco", "bereich": "netzwerk", "name": "Cisco Security Advisories", "typ": "hersteller", "url": "https://sec.cloudapps.cisco.com/security/center/publicationListing.x", "lizenz": "Feed nennt nur ein Urheberrecht, keine Nutzungsbedingungen; nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "fortinet", "bereich": "netzwerk", "name": "Fortinet PSIRT Advisories", "typ": "hersteller", "url": "https://www.fortiguard.com/psirt", "lizenz": "Öffentlicher Feed des Herstellers, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "paloalto", "bereich": "netzwerk", "name": "Palo Alto Networks Security Advisories", "typ": "hersteller", "url": "https://security.paloaltonetworks.com/", "lizenz": "Öffentlicher Feed des Herstellers, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Kennung, Titel, Datum, Link"},
@@ -805,21 +803,6 @@ def _hole_debian(heute, lade):
     raise QuellFehler("Debian: %s" % letzter)
 
 
-def _hole_sap(heute, lade):
-    alle, fehler = [], None
-    for rueck in (0, 1, 2):
-        j, mo = heute.year, heute.month - rueck
-        while mo < 1:
-            mo, j = mo + 12, j - 1
-        u = SAP_URL % (MONATE_EN[mo - 1], j)
-        try:
-            alle += parse_sap(lade(u).decode("utf-8", "replace"), u)
-        except Exception as e:
-            fehler = e
-    if not alle and fehler:
-        raise QuellFehler("SAP: %s" % fehler)
-    return alle
-
 
 def _hole_suse(heute, lade):
     vor = (heute.replace(day=1) - timedelta(days=1))
@@ -854,7 +837,7 @@ def _hole_feed(qid, lade):
 def hole_quelle(qid, heute, lade=lade_roh):
     # Reihenfolge wie bisher: erst die Einzelquellen, dann die Feeds, dann Mozilla und Apple
     einzel = {"ubuntu": lambda: _hole_ubuntu(heute, lade), "redhat": lambda: _hole_redhat(heute, lade),
-              "debian": lambda: _hole_debian(heute, lade), "sap": lambda: _hole_sap(heute, lade),
+              "debian": lambda: _hole_debian(heute, lade),
               "suse": lambda: _hole_suse(heute, lade),
               "alma": lambda: _mehrere(ALMA_URLS, parse_alma, lade, "AlmaLinux"),
               "amazon": lambda: _mehrere(AMAZON_URLS, parse_amazon, lade, "Amazon Linux"),
@@ -876,7 +859,8 @@ def hole_quelle(qid, heute, lade=lade_roh):
 
 def aktualisiere_hersteller(alt, heute, jetzt, lade=lade_roh, kev=()):
     alt = alt or {}
-    quellen = dict(alt.get("quellen", {}))
+    bekannt = {q["id"] for q in QUELLEN}  # eine gestrichene Quelle verschwindet auch mit ihrem gespeicherten Stand
+    quellen = {k: v for k, v in alt.get("quellen", {}).items() if k in bekannt}
     for q in QUELLEN:
         vorher = quellen.get(q["id"], {})
         try:

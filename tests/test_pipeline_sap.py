@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
 
 class SapTests(unittest.TestCase):
     def test_parse_sap(self):
-        import fetch_patches as fp
+        import hersteller_parser as fp  # der Parser bleibt; abgerufen wird nichts mehr, SAP wird nur verlinkt
         h = ("<p>On 10th of March 2026, SAP security patch day saw the release of 2 new security notes.</p>"
              "<td>[CVE-2026-0001] Missing authorization in SAP S/4HANA</td><td>Product - SAP S/4HANA</td><td>High</td><td>7.5</td><td>3698553</td>"
              "<td>[CVE-2026-0002] Hot thing in SAP Commerce</td><td>Product - X</td><td>Critical</td><td>9.1</td>"
