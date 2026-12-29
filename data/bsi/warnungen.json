@@ -3,10 +3,26 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-29T12:36:30+00:00",
-  "anzahl": 2337
+  "abgerufen_am": "2026-12-29T13:07:38+00:00",
+  "anzahl": 2339
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5589",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Rsync: Mehrere Schwachstellen ermöglichen Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-29",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5589"
+  },
+  {
+   "id": "WID-SEC-2026-5588",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "MLflow: Schwachstelle ermöglicht Offenlegung von Informationen",
+   "datum": "2026-12-29",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5588"
+  },
   {
    "id": "WID-SEC-2026-5587",
    "schwere": "kritisch",
@@ -238,6 +254,14 @@
    "titel": "Mattermost: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
    "datum": "2026-12-29",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4946"
+  },
+  {
+   "id": "WID-SEC-2026-4889",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-29",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4889"
   },
   {
    "id": "WID-SEC-2026-4695",
@@ -974,14 +998,6 @@
    "titel": "Red Hat Enterprise Linux (perl-Net-DNS, libmodulemd, json-glib, libreswan, idna): Mehrere Schwachstellen",
    "datum": "2026-12-28",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4896"
-  },
-  {
-   "id": "WID-SEC-2026-4889",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Linux Kernel: Mehrere Schwachstellen",
-   "datum": "2026-12-28",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4889"
   },
   {
    "id": "WID-SEC-2026-4865",
