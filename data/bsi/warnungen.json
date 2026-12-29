@@ -3,10 +3,18 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-29T06:13:01+00:00",
+  "abgerufen_am": "2026-12-29T08:12:36+00:00",
   "anzahl": 2310
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-4946",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Mattermost: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+   "datum": "2026-12-29",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4946"
+  },
   {
    "id": "WID-SEC-2026-5566",
    "schwere": "niedrig",
@@ -14262,14 +14270,6 @@
    "titel": "vBulletin: Mehrere Schwachstellen",
    "datum": "2026-12-03",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4947"
-  },
-  {
-   "id": "WID-SEC-2026-4946",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "Mattermost: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
-   "datum": "2026-12-03",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4946"
   },
   {
    "id": "WID-SEC-2026-4943",
