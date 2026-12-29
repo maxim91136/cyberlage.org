@@ -3,10 +3,18 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-29T12:12:40+00:00",
-  "anzahl": 2336
+  "abgerufen_am": "2026-12-29T12:36:30+00:00",
+  "anzahl": 2337
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5587",
+   "schwere": "kritisch",
+   "status": "neu",
+   "titel": "xwiki: Mehrere Schwachstellen",
+   "datum": "2026-12-29",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5587"
+  },
   {
    "id": "WID-SEC-2026-5586",
    "schwere": "mittel",

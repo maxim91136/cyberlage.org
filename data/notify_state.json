@@ -1873,6 +1873,7 @@
    "CVE-2026-155261"
   ],
   "bsi": [
+   "WID-SEC-2026-5587",
    "WID-SEC-2026-5586",
    "WID-SEC-2026-5585",
    "WID-SEC-2026-5584",
@@ -4428,7 +4429,9 @@
  "zusammenfassung": "2026-12-29",
  "offen": {
   "kev": [],
-  "bsi": [],
+  "bsi": [
+   "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5587\">xwiki: Mehrere Schwachstellen</a>"
+  ],
   "eu": [
    "• Systancia – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-168758\">CVE-2026-145723</a>",
    "• Systancia – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-168757\">CVE-2026-145722</a>"
