@@ -3,8 +3,8 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-29T10:12:57+00:00",
-  "anzahl": 209
+  "abgerufen_am": "2026-12-29T12:12:40+00:00",
+  "anzahl": 211
  },
  "eintraege": [
   {
@@ -777,6 +777,34 @@
    "cvss": 3.5,
    "epss": 2.66,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-131648"
+  },
+  {
+   "id": "EUVD-2026-168758",
+   "cve": [
+    "CVE-2026-145723"
+   ],
+   "hersteller": [
+    "Systancia"
+   ],
+   "ausgenutzt_seit": "2026-12-07",
+   "veroeffentlicht": "2026-12-28",
+   "cvss": 8.5,
+   "epss": 0.0,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-168758"
+  },
+  {
+   "id": "EUVD-2026-168757",
+   "cve": [
+    "CVE-2026-145722"
+   ],
+   "hersteller": [
+    "Systancia"
+   ],
+   "ausgenutzt_seit": "2026-12-07",
+   "veroeffentlicht": "2026-12-28",
+   "cvss": 10.0,
+   "epss": 0.0,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-168757"
   },
   {
    "id": "EUVD-2026-146968",
