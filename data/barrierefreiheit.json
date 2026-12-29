@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-01",
+ "stand": "2026-12-29",
  "werkzeug": "axe-core",
  "version": "4.14.1",
  "massstab": "WCAG 2.0, 2.1 und 2.2, Stufe A und AA, dazu Best Practices",
  "massstab_en": "WCAG 2.0, 2.1 and 2.2, levels A and AA, plus best practices",
- "ansichten": 33,
+ "ansichten": 41,
  "beanstandungen": 0,
  "regeln": [],
  "hinweis": "Automatische Prüfung im Klicktest (tests/klicktest.py). Sie findet nur einen Teil der Barrieren und ersetzt keinen BITV-Test."
