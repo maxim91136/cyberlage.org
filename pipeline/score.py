@@ -343,18 +343,23 @@ def werte_aus(kev, regeln, enisa, stand, bsi=None, eu=None, telegram_link=None, 
 def _archiv_signale(ergebnis, mcfg, stand):
     """Archiv-Bausteine einrechnen und Signale ordnen; liefert Einzelwerte und Archiv-Ausschläge."""
     import modell
-    aus = {x["name_en"]: x.get("ausschlag") for x in ergebnis["radar"]["konsens"]["signale"]}
-    einzel = {b["id"]: aus.get(b.get("signal")) for b in mcfg["bausteine"] if b["status"] == "aktiv" and b.get("signal")}
+    kon = ergebnis["radar"]["konsens"]
+    for x in kon["signale"]:
+        if x.get("ausschlag") is not None and not modell.gueltig(x["ausschlag"]):
+            x["ausschlag"] = x["erhoeht"] = None
+    aus = {x["name_en"]: x.get("ausschlag") for x in kon["signale"]}
+    # jeder aktive Baustein steht in der Liste, auch ohne Wert: nur so greifen Ersatzwert und Ausfallmeldung
+    einzel = {b["id"]: aus.get(b["signal"]) if b.get("signal") else None for b in mcfg["bausteine"] if b["status"] == "aktiv"}
     # Archiv-Bausteine: Tageswerte aus echten Meldungen (data/radar/historie), Ausschlag = Wert / Schwelle
     hd = WURZEL / "data" / "radar" / "historie"
     archiv = modell.archiv_reihen({k: lese_optional(hd / (k + ".json")) for k in ("cert_bund", "ncsc_nl", "eu_kev", "microsoft", "dshield", "ransomware")}, stand.isoformat())
     arch_aus = {}
-    kon = ergebnis["radar"]["konsens"]
     for bst in mcfg["bausteine"]:
-        if bst["status"] != "aktiv" or not bst.get("schwelle") or bst["id"] not in archiv:
+        if bst["status"] != "aktiv" or not bst.get("schwelle"):
             continue
-        reihe_b = [x for x in archiv[bst["id"]] if x["wert"] is not None]
-        arch_aus[bst["id"]] = {x["stand"]: x["wert"] / bst["schwelle"] for x in reihe_b}
+        reihe_b = [x for x in archiv.get(bst["id"], []) if modell.gueltig(x["wert"])]
+        if bst["id"] in archiv:
+            arch_aus[bst["id"]] = {x["stand"]: x["wert"] / bst["schwelle"] for x in reihe_b}
         heute_w = reihe_b[-1]["wert"] if reihe_b and reihe_b[-1]["stand"] == stand.isoformat() else None
         einzel[bst["id"]] = None if heute_w is None else heute_w / bst["schwelle"]
         kon["signale"].append({"name": bst["kurz"], "name_en": bst["kurz"], "erhoeht": None if heute_w is None else heute_w >= bst["schwelle"],
@@ -382,10 +387,12 @@ def _modell_gruppen(ergebnis, mcfg, stand, roh):
     ms = modell.score(einzel, mcfg)
     if ms:
         rs.update(wert=ms["wert"], genau=ms["genau"], signale=ms["signale"], von=ms["von"], gruppen=ms["gruppen"], modell=mcfg["version"])
+    else:  # kein einziger gültiger Wert: kein Pegel, auch nicht der vorläufige aus dem Radarlauf
+        rs.update(wert=None, genau=None, signale=0, von=sum(1 for b in mcfg["bausteine"] if b["status"] == "aktiv"), gruppen=[])
     beob = modell.beobachtung_heute(stand, lese_optional(WURZEL / "data" / "bsi" / "warnungen.json"), lese_optional(WURZEL / "data" / "eu" / "kev.json"),
                                     lese_optional(WURZEL / "data" / "patches" / "microsoft.json"), ergebnis["radar"].get("ncsc"))
     beob = {b["id"]: beob.get(b["id"]) for b in mcfg["bausteine"] if b["status"] == "beobachtung"}
-    bp.write_text(json.dumps(modell.speichern(lese_optional(bp), stand, mcfg["version"], roh, beob), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    bp.write_text(json.dumps(modell.speichern(lese_optional(bp), stand, mcfg["version"], roh, beob), ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
     rs["beobachtung"] = [dict(b, wert=beob.get(b["id"])) for b in mcfg["bausteine"] if b["status"] == "beobachtung"]
     rs["modell_gruppen"] = [dict(g, bausteine=[{"id": b["id"], "signal": b.get("signal") or b.get("kurz"), "name": b.get("kurz") or b["name"], "name_en": b.get("kurz") or b["name_en"], "status": b["status"], "historie": b.get("historie"),
                                                 "ausschlag": None if einzel.get(b["id"]) is None else round(einzel[b["id"]], 2), "uebernommen_von": uebernommen.get(b["id"])}
@@ -399,9 +406,13 @@ def _live_reihe(ergebnis, mcfg, stand, arch_aus):
     sp = WURZEL / "data" / "radar" / "score.json"
     rs = ergebnis["radar"]["konsens"]["score"]
     sr = [p for p in (lese_optional(sp) or {}).get("reihe", []) if p["stand"] < stand.isoformat()]
+    if rs["wert"] is None:  # ohne Messwert wird nichts gespeichert, die Reihe bleibt wie sie ist
+        sr = (lese_optional(sp) or {}).get("reihe", [])
+        rs["live_seit"], rs["reihe"] = sr[0]["stand"] if sr else None, sr[-90:]
+        return sr
     sr.append({"stand": stand.isoformat(), "wert": rs["wert"], "genau": rs.get("genau"), "signale": rs["signale"], "von": rs["von"], "modell": rs.get("modell")})
     sp.write_text(json.dumps({"meta": {"name": "Dreier-Pegel (Gesamtscore)", "hinweis": "Tagesstand des vollen Pegels, live gespeichert; die Rückrechnung aus den Archivdaten steht in lage.json"},
-                              "reihe": sr}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+                              "reihe": sr}, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
     rs["live_seit"] = sr[0]["stand"]
     rs["reihe"] = sr[-90:]
     return sr
@@ -425,13 +436,16 @@ def _rueckrechnung(ergebnis, regeln, mcfg, stand, reihe, arch_aus, sr):
     scfg = lese_optional(WURZEL / "config" / "radar_stufen.json") or {}
     if scfg.get("stufen"):
         namen_b = {b["id"]: (b.get("kurz") or b["name"], b.get("kurz") or b["name_en"]) for b in mcfg["bausteine"]}
-        ber = modell.berichte([{"stand": x["stand"], "wert": live[x["stand"]]["wert"] if x["stand"] in live else x["ausnutzung"]} for x in alt],
+        # ab Beginn der Live-Reihe zählt nur der gespeicherte Tagesstand: eine Lücke dort bleibt eine Lücke
+        live_ab = sr[0]["stand"] if sr else "9999"
+        ber = modell.berichte([{"stand": x["stand"], "wert": live[x["stand"]]["wert"] if x["stand"] in live else x["ausnutzung"]}
+                               for x in alt if x["stand"] in live or x["stand"] < live_ab],
                               [{"id": b["id"], "name": namen_b[b["id"]][0], "name_en": namen_b[b["id"]][1], "aus": ar[b["id"]]} for b in mcfg["bausteine"] if b["id"] in ar],
                               lese_optional(WURZEL / "data" / "logbuch.json") or {}, scfg["stufen"], stand.isoformat(), obergrenze=mcfg.get("obergrenze", 2.0))
         (WURZEL / "site" / "data").mkdir(parents=True, exist_ok=True)
         (WURZEL / "site" / "data" / "berichte.json").write_text(json.dumps({
             "hinweis": "Berichte je abgeschlossenem Monat, Quartal und Jahr. Vor dem %s aus den Archivdaten zurückgerechnet (acht Bausteine, ohne die Gruppe Externe Einschätzungen), ab dann der gespeicherte Tagesstand aller Bausteine. Regeln: RULES.md, Abschnitt Berichte." % sr[0]["stand"],
-            "stand": stand.isoformat(), "modell": mcfg["version"], "daten_seit": alt[0]["stand"] if alt else None, "live_seit": sr[0]["stand"], "berichte": ber}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+            "stand": stand.isoformat(), "modell": mcfg["version"], "daten_seit": alt[0]["stand"] if alt else None, "live_seit": sr[0]["stand"], "berichte": ber}, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
     rs["reihe_voll"] = [{"stand": x["stand"], "ausnutzung": x["ausnutzung"], "n": x["n"],
                          "wert": live[x["stand"]]["wert"] if x["stand"] in live else None,
                          "signale": live[x["stand"]]["signale"] if x["stand"] in live else None,
@@ -485,7 +499,7 @@ def _stufe_und_fazit(ergebnis):
     """Radar-Stufe und Fazit setzen; liefert Stufen-Konfiguration und Radar-Score."""
     stufen_cfg = lese_optional(WURZEL / "config" / "radar_stufen.json")
     rsc = ((ergebnis.get("radar") or {}).get("konsens") or {}).get("score")
-    if rsc and stufen_cfg:
+    if rsc and rsc.get("wert") is not None and stufen_cfg:
         st = radar_stufe(rsc["wert"], stufen_cfg)
         if st:
             rsc["stufe"] = {"name": st["name"], "name_en": st["name_en"], "ampel": st.get("ampel"), "satz": st["satz"], "satz_en": st["satz_en"], "status": stufen_cfg.get("status")}
@@ -570,7 +584,7 @@ def _logbuch(ergebnis):
             if ergebnis.get("stand") and (ergebnis.get("pegel") or {}).get("von"):
                 neu += modell.logbuch_ausfall(lb, ergebnis["stand"], ohne)
             if neu:
-                lbp.write_text(json.dumps(lb, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                lbp.write_text(json.dumps(lb, ensure_ascii=False, allow_nan=False, indent=1) + "\n", encoding="utf-8")
     except Exception as e:  # das Logbuch darf den Lauf nicht aufhalten
         print("Hinweis: Logbuch nicht fortgeschrieben:", e)
     ergebnis["logbuch"] = sorted(lb.get("eintraege", []), key=lambda e: e["datum"], reverse=True)[:40]
@@ -585,7 +599,8 @@ def vortag(stand, score_reihe, baustein_reihe, mcfg):
     sw = {x.get("stand"): x for x in score_reihe or []}
     bw = {x.get("stand"): x for x in baustein_reihe or []}
     sh, sg, bh, bg = sw.get(heute), sw.get(gestern), bw.get(heute), bw.get(gestern)
-    if not (sh and sg and bh and bg) or not isinstance(sg.get("wert"), (int, float)) or not isinstance(sh.get("wert"), (int, float)):
+    from modell import gueltig
+    if not (sh and sg and bh and bg) or not gueltig(sg.get("wert")) or not gueltig(sh.get("wert")):
         return None
     if len({sh.get("modell"), sg.get("modell"), bh.get("modell"), bg.get("modell")}) != 1:
         return None
@@ -595,7 +610,7 @@ def vortag(stand, score_reihe, baustein_reihe, mcfg):
         if b.get("status") != "aktiv":
             continue
         h, g = (bh.get("aktiv") or {}).get(b["id"]), (bg.get("aktiv") or {}).get(b["id"])
-        if not isinstance(h, (int, float)) or not isinstance(g, (int, float)):
+        if not gueltig(h) or not gueltig(g):
             continue
         if isinstance(ober, (int, float)):
             h, g = min(h, ober), min(g, ober)
@@ -650,7 +665,7 @@ def _status_schreiben(ergebnis):
     status = {"stand": ergebnis.get("stand"), "abgerufen_am": (ergebnis.get("radar") or {}).get("abgerufen_am"), "stufe": ergebnis.get("stufe"),
               "pegel": pgs.get("wert"), "bausteine": pgs.get("signale"), "von": pgs.get("von"), "fehlend": fehlend,
               "vollstaendig": bool(pgs.get("von")) and pgs.get("signale") == pgs.get("von") and not fehlend}
-    (WURZEL / "site" / "data" / "status.json").write_text(json.dumps(status, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    (WURZEL / "site" / "data" / "status.json").write_text(json.dumps(status, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 def main(argv):
@@ -673,10 +688,12 @@ def main(argv):
     pfad.write_text(json.dumps({"meta": {"name": "KEV-Menge", "wert": "neu aufgenommene KEV-Einträge in den letzten 30 Tagen",
                                           "marken": {"erhoeht_ab": regeln.get("erhoeht_ab"), "hoch_ab": regeln.get("hoch_ab")},
                                           "hinweis": "live = am Stichtag berechnet und nicht mehr verändert; rueckgerechnet = nachträglich mit den heutigen Schwellen"},
-                                  "reihe": reihe}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+                                  "reihe": reihe}, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
     (WURZEL / "site" / "data").mkdir(parents=True, exist_ok=True)
     (WURZEL / "site" / "data" / "pegel.json").write_text(pfad.read_text(encoding="utf-8"), encoding="utf-8")  # auch unter cyberlage.org/data/pegel.json abrufbar
-    if ergebnis.get("radar") and (ergebnis["radar"].get("konsens") or {}).get("score"):
+    kon = (ergebnis.get("radar") or {}).get("konsens")
+    if kon:  # auch wenn der Radarlauf selbst keinen Wert hatte: die Archiv-Bausteine rechnen trotzdem
+        kon["score"] = kon.get("score") or {}
         _radar_score(ergebnis, regeln, stand, reihe)
     _tempo(ergebnis, regeln, stand)
     stufen_cfg, rsc = _stufe_und_fazit(ergebnis)
@@ -688,7 +705,7 @@ def main(argv):
     _logbuch(ergebnis)
     _vortag(ergebnis, stand)
     _schmale_pegelreihe(ergebnis)
-    ziel.write_text(json.dumps(ergebnis, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    ziel.write_text(json.dumps(ergebnis, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
     _status_schreiben(ergebnis)
     print(f"OK: {ziel.relative_to(WURZEL)} (Stand {stand}, Dreier-Pegel: {ergebnis['stufe']}, KEV-Menge: {ergebnis['kev_stufe']})")
     return 0

@@ -17,7 +17,7 @@ def lade(pfad):
 
 def gueltig(x):
     """Ein Ausschlag zählt nur als endliche Zahl ab 0; alles andere gilt wie ein fehlender Wert."""
-    return isinstance(x, (int, float)) and math.isfinite(x) and x >= 0
+    return (type(x) is int and x >= 0) or (type(x) is float and math.isfinite(x) and x >= 0)  # True/False sind keine Messwerte
 
 
 def score(einzel, cfg):
@@ -91,13 +91,13 @@ def uebernimm_ausfall(einzel, alt, stand, max_tage=AUSFALL_TAGE):
     s = stand if isinstance(stand, date) else date.fromisoformat(str(stand)[:10])
     grenze = (s - timedelta(days=max_tage)).isoformat()
     reihe = sorted((p for p in (alt or {}).get("reihe", []) if grenze <= p["stand"] < s.isoformat()), key=lambda p: p["stand"], reverse=True)
-    werte, uebernommen = dict(einzel), {}
-    for k, v in einzel.items():
-        if v is not None:
+    werte, uebernommen = {k: v if gueltig(v) else None for k, v in einzel.items()}, {}
+    for k in einzel:
+        if werte[k] is not None:
             continue
         for p in reihe:
             w = (p.get("aktiv") or {}).get(k)
-            if isinstance(w, (int, float)):
+            if gueltig(w):
                 werte[k], uebernommen[k] = w, p["stand"]
                 break
     return werte, uebernommen
@@ -105,9 +105,10 @@ def uebernimm_ausfall(einzel, alt, stand, max_tage=AUSFALL_TAGE):
 
 def speichern(alt, stand, version, aktiv, beobachtung):
     """Tageswerte fortschreiben (ein Eintrag je Tag, der Stichtag wird ersetzt)."""
-    reihe = [p for p in (alt or {}).get("reihe", []) if p["stand"] != stand.isoformat()]
+    nur_gueltig = lambda a: {k: v if gueltig(v) else None for k, v in a.items()}
+    reihe = [dict(p, aktiv=nur_gueltig(p.get("aktiv") or {})) for p in (alt or {}).get("reihe", []) if p["stand"] != stand.isoformat()]
     reihe.append({"stand": stand.isoformat(), "modell": version,
-                  "aktiv": {k: (None if v is None else round(v, 3)) for k, v in aktiv.items()}, "beobachtung": beobachtung})
+                  "aktiv": {k: (None if v is None else round(v, 3)) for k, v in nur_gueltig(aktiv).items()}, "beobachtung": beobachtung})
     return {"meta": {"hinweis": "Einzelwerte je Tag: aktiv = Ausschlag, beobachtung = Rohwert. Ein neues Modell rechnet daraus rückwirkend neu."}, "reihe": reihe}
 
 
@@ -183,7 +184,8 @@ def archiv_reihen(hist, bis):
         d0, d1 = date.fromisoformat(tage[0]) + timedelta(days=7), date.fromisoformat(bis)
         reihe, t = [], d0
         while t <= d1:
-            fenster = [dsh[x][2] for x in ((t - timedelta(days=n)).isoformat() for n in range(1, 8)) if x in dsh]
+            zeilen = (dsh.get((t - timedelta(days=n)).isoformat()) for n in range(1, 8))
+            fenster = [z[2] for z in zeilen if isinstance(z, list) and len(z) > 2 and gueltig(z[2])]
             if len(fenster) >= 5:
                 reihe.append({"stand": t.isoformat(), "wert": round(sum(fenster) / len(fenster))})
             t += timedelta(days=1)
@@ -191,9 +193,11 @@ def archiv_reihen(hist, bis):
     rw = (hist.get("ransomware") or {}).get("tage")
     if rw:
         # neue Einträge auf Leak-Seiten in den 30 vollständigen Tagen vor dem Stichtag (der laufende Tag ist unvollständig)
-        liste = [d for d, n in rw.items() for _ in range(int(n))]
+        liste = [d for d, n in rw.items() if gueltig(n) for _ in range(int(n))]
+        defekt = [d for d, n in rw.items() if not gueltig(n)]  # eine Summe mit unbrauchbarem Tag ist kein Messwert
         gestern = plus(bis, -1)
-        out["ransomware"] = [{"stand": plus(x["stand"], 1), "wert": x["wert"]} for x in fenster_reihe(liste, 30, plus(min(rw), 30), gestern)]
+        out["ransomware"] = [{"stand": plus(x["stand"], 1), "wert": x["wert"]} for x in fenster_reihe(liste, 30, plus(min(rw), 30), gestern)
+                             if not any(plus(x["stand"], -30) < d <= x["stand"] for d in defekt)]
     m = (hist.get("microsoft") or {}).get("monate")
     if m:
         xs = sorted(m.values(), key=lambda x: x["tag"])
@@ -353,7 +357,7 @@ def _baustein_mittel(bausteine, alle, vor, mindest_anteil, obergrenze):
     """Mittel je Baustein im Zeitraum (Ausschläge höchstens `obergrenze`); `roh` für den Vergleich mit dem nächsten Zeitraum."""
     bs = []
     for b in bausteine:
-        v = [min(b["aus"][d], obergrenze) for d in alle if b["aus"].get(d) is not None]
+        v = [min(b["aus"][d], obergrenze) for d in alle if gueltig(b["aus"].get(d))]
         if len(v) < mindest_anteil * len(alle):
             continue
         bm = sum(v) / len(v)
@@ -399,7 +403,7 @@ def berichte(tage, bausteine, logbuch, stufen, stand, mindest_anteil=0.9, obergr
     from datetime import date, timedelta
     if not tage:
         return []
-    wert = {x["stand"]: x["wert"] for x in tage}
+    wert = {x["stand"]: x["wert"] for x in tage if gueltig(x["wert"]) and x["wert"] <= 100}
     stufe = lambda w: next((s for s in stufen if w < s["bis"]), stufen[-1])
     out, vorher = [], {}
     for art, kennung, von, bis, titel, titel_en in _zeitraeume(date.fromisoformat(tage[0]["stand"]), date.fromisoformat(stand) - timedelta(days=1)):
