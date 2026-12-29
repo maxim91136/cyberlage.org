@@ -118,7 +118,7 @@ Der Dreier-Pegel lässt sich mit diesem Abschnitt und den Rohdaten im Repo nachr
 
 Bei vollständigen Daten ist das Gewicht je Baustein der Ausnutzung 6,25 %, je Baustein der anderen Gruppen 12,5 %. Fällt ein Baustein aus, übernehmen die übrigen seiner Gruppe dessen Gewicht; fällt eine Gruppe ganz aus, verteilt es sich auf die anderen Gruppen. Ein Ausfall kann den Pegel deshalb bewegen, ohne dass sich die Lage geändert hat; die Zahl der beteiligten Bausteine steht am Pegel.
 
-**Beispiel 28.12.2026.** Ausnutzung (2,000 + 1,000 + 2,000 + 1,333) / 4 = 1,583; Warnungen (2,000 + 1,721) / 2 = 1,861; Angriffsaktivität (0,965 + 2,000) / 2 = 1,482; Externe Einschätzungen (1,42 + 0,40) / 2 = 0,910. Pegel 50 × (1,583 + 1,861 + 1,482 + 0,910) / 4 = 72,95, angezeigt 73,0, Stufe hoch.
+**Beispiel 28.12.2026.** Ausnutzung (2,000 + 1,000 + 2,000 + 1,333) / 4 = 1,583; Warnungen (2,000 + 1,721) / 2 = 1,861; Angriffsaktivität (1,008 + 2,000) / 2 = 1,504; Externe Einschätzungen (1,42 + 0,40) / 2 = 0,910. Pegel 50 × (1,583 + 1,861 + 1,504 + 0,910) / 4 = 73,22, angezeigt 73,2, Stufe hoch. Gerechnet mit dem gespeicherten Tagesstand; bis zum 29.12.2026 stand hier ein Zwischenstand vom Mittag (DShield 0,965, Anzeige 73,0).
 
 Der Tagesstand wird seit dem 25.11.2026 in `data/radar/score.json` gespeichert, die Ausschläge je Tag in `data/radar/bausteine.json`. Frühere Fassungen dieses Abschnitts beschrieben eine Gleichgewichtung aller Signale; so wurde in Modell v1 und 1.0 nie gerechnet, maßgeblich ist der Rechenweg oben.
 
