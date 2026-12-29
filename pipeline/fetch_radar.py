@@ -26,6 +26,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import sicher
 
+import modell
+
 WURZEL = Path(__file__).resolve().parent.parent
 RADAR = WURZEL / "data" / "radar"
 UA = "cyberlage.org (privates Projekt von Dreier Labs, https://cyberlage.org)"
@@ -281,7 +283,7 @@ def radar_score(signale, obergrenze=2.0):
     """Experimentell: gleich gewichteter Mittelwert der Ausschläge (Messwert im Verhältnis zur Regelschwelle) aller Signale,
     die einen Wert haben, umgerechnet auf 0 bis 100 (50 = Schwelle im Schnitt erreicht, 100 = im Schnitt doppelt so weit).
     Die Zeiträume der Signale sind verschieden. Kein objektives Maß, fließt in keine Stufe ein."""
-    werte = [min(x["ausschlag"], obergrenze) for x in signale if isinstance(x.get("ausschlag"), (int, float))]
+    werte = [min(x["ausschlag"], obergrenze) for x in signale if modell.gueltig(x.get("ausschlag"))]
     if not werte:
         return None
     return {"wert": round(sum(werte) / len(werte) / obergrenze * 100), "signale": len(werte), "von": len(signale)}
@@ -289,6 +291,8 @@ def radar_score(signale, obergrenze=2.0):
 
 def _signal(name, name_en, wert, grund, grund_en, art="extern", ausschlag=None):
     """ausschlag: Messwert im Verhältnis zur Regelschwelle (1,0 = Schwelle erreicht), nur für die Radar-Grafik."""
+    if ausschlag is not None and not modell.gueltig(ausschlag):
+        wert, ausschlag = None, None
     return {"name": name, "name_en": name_en, "erhoeht": wert, "grund": grund, "grund_en": grund_en, "art": art,
             "ausschlag": None if ausschlag is None else round(ausschlag, 2)}
 
