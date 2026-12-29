@@ -665,12 +665,12 @@
     var KAT = {
       netzwerk: [{ n: "Cisco", q: "cisco" }, { n: "Fortinet", q: "fortinet", t: "fortinet" }, { n: "Palo Alto Networks", q: "paloalto" }, { n: "Ivanti", q: "ivanti", t: "ivanti" }],
       fernwartung: [{ n: "Ivanti", q: "ivanti", t: "ivanti" }, { n: "ConnectWise", ohne: 1 }, { n: "SolarWinds", ohne: 1 }],
-      arbeitsplatz: [{ n: "Browser: Chrome, Edge, Firefox, Opera, Safari", n_en: "Browsers: Chrome, Edge, Firefox, Opera, Safari", a: "k-edge" }, { n: "Mozilla (Firefox, Thunderbird)", q: "mozilla" }, { n: "Adobe", t: "adobe", l: "https://helpx.adobe.com/security.html" }, { n: "Apple", q: "apple" }],
+      arbeitsplatz: [{ n: "Browser: Chrome, Edge, Firefox, Opera, Safari", n_en: "Browsers: Chrome, Edge, Firefox, Opera, Safari", a: "k-edge" }, { n: "Mozilla (Firefox, Thunderbird)", q: "mozilla" }, { n: "Adobe", t: "adobe", l: "https://helpx.adobe.com/security.html" }, { n: "Apple", l: "https://support.apple.com/en-us/100100", nur: 1 }],
       virtualisierung: [{ n: "VMware (Broadcom)", q: "vmware" }, { n: "Citrix (Cloud Software Group)", t: "citrix", l: "https://support.citrix.com/securitybulletins" }, { n: "Terminalserver und Remote-Desktop (Microsoft)", n_en: "Terminal servers and Remote Desktop (Microsoft)", t: "ms", a: "k-ms" }],
       windows: [{ n: "Microsoft Patch Day", t: "ms", a: "k-ms" }],
       zusammenarbeit: [{ n: "Microsoft (Exchange, SharePoint, Teams)", t: "ms", a: "k-ms" }, { n: "Atlassian", ohne: 1 }, { n: "Zimbra", ohne: 1 }],
-      anwendungen: [{ n: "SAP", t: "sap", l: "https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html" }, { n: "Oracle", t: "oracle", l: "https://www.oracle.com/security-alerts/" }],
-      linux: [{ n: "Ubuntu", q: "ubuntu" }, { n: "Debian", q: "debian" }, { n: "Red Hat", q: "redhat" }, { n: "SUSE", q: "suse" }, { n: "AlmaLinux", q: "alma" }, { n: "Rocky Linux", q: "rocky" }, { n: "Amazon Linux", q: "amazon" }]
+      anwendungen: [{ n: "SAP", t: "sap", l: "https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html", nur: 1 }, { n: "Oracle", t: "oracle", l: "https://www.oracle.com/security-alerts/" }],
+      linux: [{ n: "Ubuntu", q: "ubuntu" }, { n: "Debian", q: "debian" }, { n: "Red Hat", q: "redhat" }, { n: "SUSE", q: "suse" }, { n: "AlmaLinux", q: "alma" }, { n: "Rocky Linux", q: "rocky" }, { n: "Amazon Linux", l: "https://alas.aws.amazon.com/", nur: 1 }]
     };
     function naechster(art) {
       var g = termine(new Date(), 14).filter(function (x) { return x.ev.some(function (e) { return e.art === art; }); })[0];
@@ -706,8 +706,9 @@
             if (n1) { var dv = el("div", "dim fine"); dv.appendChild(document.createTextNode(pick("zuletzt ", "latest ") + datum(n1.datum) + ": ")); dv.appendChild(link(n1.link, dx(kuerze(String(n1.titel), 70)))); k.appendChild(dv); }
           }
         }
+        if (h.nur) k.appendChild(el("div", "dim fine", h.t ? pick("Nur Termin und Verweis: Der Hersteller untersagt den automatischen Abruf.", "Date and link only: the vendor forbids automated retrieval.") : pick("Nur Verweis: Der Hersteller untersagt den automatischen Abruf.", "Link only: the vendor forbids automated retrieval.")));
         if (h.t) { var nt = naechster(h.t); if (nt) k.appendChild(el("div", "b-kz mono", pick("nächster Patch-Tag: ", "next patch day: ") + nt)); }
-        if (h.t && !h.q && !h.a) k.appendChild(el("div", "dim fine", pick("Nur der Termin: Der Hersteller bietet keine offene Quelle, die sich ohne Konto abrufen lässt.", "Date only: the vendor offers no open source that can be fetched without an account.")));
+        if (h.t && !h.q && !h.a && !h.nur) k.appendChild(el("div", "dim fine", pick("Nur der Termin: Der Hersteller bietet keine offene Quelle, die sich ohne Konto abrufen lässt.", "Date only: the vendor offers no open source that can be fetched without an account.")));
         if (h.a && !h.t) k.appendChild(el("div", "dim fine", pick("Versionen und Lücken im Abschnitt weiter unten", "versions and flaws in the section further down")));
         if (h.a && h.t) k.appendChild(el("div", "dim fine", pick("Zahlen und Bewertung im Abschnitt weiter unten", "figures and rating in the section further down")));
         if (h.ohne) k.appendChild(el("div", "dim fine", pick("Noch keine offene Quelle angebunden. Angegriffenes steht trotzdem in der Liste darunter.", "No public data source connected yet. Attacked flaws still appear in the list below.")));
@@ -1229,7 +1230,7 @@
   /* Weitere Browser neben Chromium: nur Firmenversionen (Firefox ESR); wo keine offene Quelle angebunden ist, steht „keine Daten“ */
   function zeigeBrowser(hs) {
     var box = $("p-browser"); if (!box) return;
-    var qs = hs && hs.quellen ? hs.quellen : {}, chr = qs.chrome && qs.chrome.kanaele ? qs.chrome.kanaele : {}, saf = qs.apple && qs.apple.safari ? qs.apple.safari : null, moz = qs.mozilla && qs.mozilla.letzte ? qs.mozilla.letzte : [], app = qs.apple && qs.apple.letzte ? qs.apple.letzte : [];
+    var qs = hs && hs.quellen ? hs.quellen : {}, chr = qs.chrome && qs.chrome.kanaele ? qs.chrome.kanaele : {}, moz = qs.mozilla && qs.mozilla.letzte ? qs.mozilla.letzte : [];
     box.textContent = "";
     box.appendChild(el("h3", "mono rd-t", pick("Neueste Version je Browser", "Newest version per browser")));
     function zeile(name, fn) { var p = el("p", "", ""); p.appendChild(el("b", "mono", name + ": ")); fn(p); box.appendChild(p); }
@@ -1254,17 +1255,16 @@
       p.appendChild(link("https://blogs.opera.com/desktop/", pick("Opera-Versionshinweise", "Opera release notes")));
     });
     zeile(pick("Safari (Apple)", "Safari (Apple)"), function (p) {
-      if (saf) { p.appendChild(link(saf.link, saf.titel)); p.appendChild(document.createTextNode(" (" + datum(saf.datum) + pick("). Kommt mit Apples System-Updates.", "). Comes with Apple's system updates."))); return; }
-      p.appendChild(document.createTextNode(pick("Kommt mit Apples System-Updates. In der abgerufenen Apple-Liste steht kein Safari-Eintrag: keine Daten. ", "Comes with Apple's system updates. The Apple list retrieved holds no Safari entry: no data. ")));
-      p.appendChild(link("https://support.apple.com/en-us/100100", pick("Apple Security Releases", "Apple Security Releases")));
+      p.appendChild(document.createTextNode(pick("Kommt mit Apples System-Updates. Nur Verweis, Apple untersagt den automatischen Abruf: ", "Comes with Apple's system updates. Link only, Apple forbids automated retrieval: ")));
+      p.appendChild(link("https://support.apple.com/en-us/100100", "Apple Security Releases"));
     });
-    box.appendChild(el("p", "mono dim fine", pick("Quellen: Chrome-Releases-Blog (Google), Mozilla Security Advisories, Apple Security Releases, Opera. Nichts ist geschätzt.", "Sources: Chrome Releases blog (Google), Mozilla Security Advisories, Apple Security Releases, Opera. Nothing is estimated.")));
+    box.appendChild(el("p", "mono dim fine", pick("Quellen: Chrome-Releases-Blog (Google), Mozilla Security Advisories, Opera. Nichts ist geschätzt.", "Sources: Chrome Releases blog (Google), Mozilla Security Advisories, Opera. Nothing is estimated.")));
     box.hidden = false;
   }
   function zeigeHersteller(hs) {
     zeigeBrowser(hs);
     var alle = hs && hs.quellen ? Object.keys(hs.quellen).map(function (k) { return hs.quellen[k]; }) : [];
-    herstellerTabelle($("p-hv"), alle.filter(function (q) { return q.typ === "hersteller" && q.id !== "chrome"; }), pick("Hersteller: Netzwerk, Anwendungen, Browser, Apple", "Vendors: network, applications, browsers, Apple"), true);
+    herstellerTabelle($("p-hv"), alle.filter(function (q) { return q.typ === "hersteller" && q.id !== "chrome"; }), pick("Hersteller: Netzwerk, Anwendungen, Browser", "Vendors: network, applications, browsers"), true);
     herstellerTabelle($("p-hs"), alle.filter(function (q) { return q.typ !== "hersteller"; }), pick("Linux-Distributionen", "Linux distributions"), false);
   }
   function herstellerTabelle(box, qs, titel, mitAdobe) {
@@ -1298,8 +1298,9 @@
     });
     var ad = el("p", "mono dim fine", pick("Adobe: keine maschinenlesbare Quelle ohne Konto, daher nur Verweis auf die ", "Adobe: no machine-readable source without an account, so a link only to the "));
     ad.appendChild(link("https://www.adobe.com/trust/security/bulletins-and-advisories.html", pick("Adobe-Sicherheitshinweise", "Adobe security bulletins")));
-    ad.appendChild(document.createTextNode(pick(" (Patch Day: zweiter Dienstag, siehe Patch-Kalender). SAP wird ebenfalls nur verlinkt: Die Nutzungsbedingungen von SAP untersagen den automatischen Abruf.", " (patch day: second Tuesday, see patch calendar). SAP is linked only as well: SAP's terms of use forbid automated retrieval.")));
+    ad.appendChild(document.createTextNode(pick(" (Patch Day: zweiter Dienstag, siehe Patch-Kalender). SAP und Apple werden ebenfalls nur verlinkt: Ihre Nutzungsbedingungen untersagen den automatischen Abruf.", " (patch day: second Tuesday, see patch calendar). SAP and Apple are linked only as well: their terms of use forbid automated retrieval.")));
     if (mitAdobe) box.appendChild(ad);
+    else box.appendChild(el("p", "mono dim fine", pick("Amazon Linux wird nur verlinkt, die Nutzungsbedingungen untersagen den automatischen Abruf: ", "Amazon Linux is linked only, its terms of use forbid automated retrieval: "))).appendChild(link("https://alas.aws.amazon.com/", "Amazon Linux Security Center"));
     box.appendChild(el("p", "mono dim fine", pick("Nur Zählung und Verweise auf die Meldungen der Hersteller, keine Texte. Schweregrade stammen von den Herstellern und fehlen, wo sie nicht geliefert werden (zum Beispiel bei Ubuntu und Debian).", "Counts and links to the vendors' advisories only, no texts. Severity comes from the vendors and is missing where they do not provide it (for example Ubuntu and Debian).")));
     box.hidden = false;
   }

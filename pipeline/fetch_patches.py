@@ -6,7 +6,7 @@ Stufe 1: Microsoft Security Response Center, CVRF v3.0 (JSON). Je Monat ein Beri
 Ausgenommen und getrennt gezählt: Chromium-Lücken im Edge und Paketlücken von Azure Linux (frühere Bezeichnung Mariner), weil sie den Patch Day sonst um ein Vielfaches aufblähen. Gezählt wird nur: Lücken je Schweregrad, ausgenutzt, öffentlich bekannt, Auswirkungsart, betroffene Produktfamilie,
 Überschneidung mit dem CISA-KEV. Keine Beschreibungstexte, keine Eigenbewertung der Schwere.
 
-Stufe 2 und 3: Sicherheitsmeldungen von Linux-Distributionen (Ubuntu, Debian, Red Hat, SUSE, AlmaLinux, Rocky Linux, Amazon Linux) und von Cisco, nur als Zählung
+Stufe 2 und 3: Sicherheitsmeldungen von Linux-Distributionen (Ubuntu, Debian, Red Hat, SUSE, AlmaLinux, Rocky Linux) und von Cisco, nur als Zählung
 (neu in 7 und 30 Tagen, davon kritisch, genannte CVEs) mit Kennung, Titel, Datum und Link der letzten Meldungen. Keine Texte.
 Schreibt data/patches/microsoft.json und data/patches/hersteller.json. Schlägt die Quelle fehl, bleibt die alte Datei bestehen und der Lauf meldet es.
 """
@@ -738,6 +738,7 @@ def verdichte_quelle(items, heute, kev=()):
             "letzte": [{"id": i["id"], "datum": i["datum"].isoformat(), "titel": i["titel"][:140], "link": i["link"], "schwere": i["schwere"]} for i in letzte]}
 
 
+# SAP, Apple und Amazon Linux werden nur verlinkt: Ihre Nutzungsbedingungen untersagen den automatischen Abruf.
 QUELLEN = [
     {"id": "ubuntu", "bereich": "linux", "name": "Ubuntu Security Notices", "typ": "distribution", "url": "https://ubuntu.com/security/notices", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "debian", "bereich": "linux", "name": "Debian Security Advisories", "typ": "distribution", "url": "https://www.debian.org/security/", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
@@ -745,13 +746,11 @@ QUELLEN = [
     {"id": "suse", "bereich": "linux", "name": "SUSE Security Updates", "typ": "distribution", "url": "https://www.suse.com/support/update/", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "alma", "bereich": "linux", "name": "AlmaLinux Errata", "typ": "distribution", "url": "https://errata.almalinux.org/", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "rocky", "bereich": "linux", "name": "Rocky Linux Errata", "typ": "distribution", "url": "https://errata.rockylinux.org/", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
-    {"id": "amazon", "bereich": "linux", "name": "Amazon Linux Security Center", "typ": "distribution", "url": "https://alas.aws.amazon.com/", "lizenz": "Lizenz nicht ausdrücklich geklärt, nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "cisco", "bereich": "netzwerk", "name": "Cisco Security Advisories", "typ": "hersteller", "url": "https://sec.cloudapps.cisco.com/security/center/publicationListing.x", "lizenz": "Feed nennt nur ein Urheberrecht, keine Nutzungsbedingungen; nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "fortinet", "bereich": "netzwerk", "name": "Fortinet PSIRT Advisories", "typ": "hersteller", "url": "https://www.fortiguard.com/psirt", "lizenz": "Öffentlicher Feed des Herstellers, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "paloalto", "bereich": "netzwerk", "name": "Palo Alto Networks Security Advisories", "typ": "hersteller", "url": "https://security.paloaltonetworks.com/", "lizenz": "Öffentlicher Feed des Herstellers, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Kennung, Titel, Datum, Link"},
     {"id": "vmware", "bereich": "virtualisierung", "name": "VMware Security Advisories (Broadcom)", "typ": "hersteller", "url": "https://support.broadcom.com/web/ecx/security-advisory?segment=VC", "lizenz": "Öffentliche Abfrage des Herstellers (von Broadcom dokumentiert, ohne Anmeldung), Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Kennung, Titel, Datum, Schweregrad, Link"},
     {"id": "ivanti", "bereich": "fernwartung", "name": "Ivanti Security Advisories", "typ": "hersteller", "url": "https://www.ivanti.com/blog/topics/security-advisory", "lizenz": "Öffentlicher Feed des Herstellers, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Titel, Datum, Link"},
-    {"id": "apple", "bereich": "arbeitsplatz", "name": "Apple Security Releases", "typ": "hersteller", "url": "https://support.apple.com/en-us/100100", "lizenz": "Öffentliche Übersichts- und Detailseiten, Nutzungsbedingungen nicht ausdrücklich geklärt; nur Zählung, Name, Datum, CVE-Kennungen, Link"},
     {"id": "chrome", "bereich": "arbeitsplatz", "name": "Chrome Releases (Stable, Extended Stable)", "typ": "hersteller", "url": "https://chromereleases.googleblog.com/", "lizenz": "Öffentlicher Atom-Feed des Herstellers, nur Versionsnummer, Kanal, Datum und Verweis"},
     {"id": "mozilla", "bereich": "arbeitsplatz", "name": "Mozilla Security Advisories (Firefox, Thunderbird)", "typ": "hersteller", "url": "https://www.mozilla.org/en-US/security/advisories/", "lizenz": "Öffentliche Übersichtsseite (Inhalte unter CC BY-SA); nur Zählung, Kennung, Titel, Datum, Link"},
 ]
