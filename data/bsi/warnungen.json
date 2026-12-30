@@ -3,10 +3,74 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-30T10:12:37+00:00",
-  "anzahl": 2344
+  "abgerufen_am": "2026-12-30T11:55:29+00:00",
+  "anzahl": 2352
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5602",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "rsyslog: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5602"
+  },
+  {
+   "id": "WID-SEC-2026-5601",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Apache ActiveMQ / Artemis: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5601"
+  },
+  {
+   "id": "WID-SEC-2026-5600",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Linux Kernel: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5600"
+  },
+  {
+   "id": "WID-SEC-2026-5599",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Zabbix: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen und Offenlegung von Informationen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5599"
+  },
+  {
+   "id": "WID-SEC-2026-5598",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Ubiquiti UniFi OS: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5598"
+  },
+  {
+   "id": "WID-SEC-2026-5597",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "PJSIP: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5597"
+  },
+  {
+   "id": "WID-SEC-2026-5596",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "OpenSSL: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5596"
+  },
+  {
+   "id": "WID-SEC-2026-5595",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "IBM MQ Agent: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5595"
+  },
   {
    "id": "WID-SEC-2026-5594",
    "schwere": "niedrig",
@@ -54,6 +118,14 @@
    "titel": "Exim: Schwachstelle ermöglicht Denial of Service",
    "datum": "2026-12-30",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5574"
+  },
+  {
+   "id": "WID-SEC-2026-5522",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "IBM App Connect Enterprise Certified Container: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5522"
   },
   {
    "id": "WID-SEC-2026-5495",
@@ -2254,14 +2326,6 @@
    "titel": "IBM Business Automation Workflow: Mehrere Schwachstellen",
    "datum": "2026-12-24",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5523"
-  },
-  {
-   "id": "WID-SEC-2026-5522",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "IBM App Connect Enterprise Certified Container: Mehrere Schwachstellen",
-   "datum": "2026-12-24",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5522"
   },
   {
    "id": "WID-SEC-2026-5521",

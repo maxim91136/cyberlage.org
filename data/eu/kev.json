@@ -3,10 +3,24 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-30T10:12:37+00:00",
-  "anzahl": 214
+  "abgerufen_am": "2026-12-30T11:55:29+00:00",
+  "anzahl": 215
  },
  "eintraege": [
+  {
+   "id": "EUVD-2026-158386",
+   "cve": [
+    "CVE-2026-145930"
+   ],
+   "hersteller": [
+    "Linux"
+   ],
+   "ausgenutzt_seit": "2026-12-30",
+   "veroeffentlicht": "2026-12-16",
+   "cvss": 7.8,
+   "epss": 0.63,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-158386"
+  },
   {
    "id": "EUVD-2026-169040",
    "cve": [

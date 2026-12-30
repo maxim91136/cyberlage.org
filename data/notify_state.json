@@ -1877,12 +1877,21 @@
    "CVE-2026-52728"
   ],
   "bsi": [
+   "WID-SEC-2026-5602",
+   "WID-SEC-2026-5601",
+   "WID-SEC-2026-5600",
+   "WID-SEC-2026-5599",
+   "WID-SEC-2026-5598",
+   "WID-SEC-2026-5597",
+   "WID-SEC-2026-5596",
+   "WID-SEC-2026-5595",
    "WID-SEC-2026-5594",
    "WID-SEC-2026-5593",
    "WID-SEC-2026-5592",
    "WID-SEC-2026-5591",
    "WID-SEC-2026-5590",
    "WID-SEC-2026-5574",
+   "WID-SEC-2026-5522",
    "WID-SEC-2026-5495",
    "WID-SEC-2026-5450",
    "WID-SEC-2026-5398",
@@ -2158,7 +2167,6 @@
    "WID-SEC-2026-5526",
    "WID-SEC-2026-5524",
    "WID-SEC-2026-5523",
-   "WID-SEC-2026-5522",
    "WID-SEC-2026-5521",
    "WID-SEC-2026-5520",
    "WID-SEC-2026-5519",
@@ -4223,6 +4231,7 @@
    "WID-SEC-2024-0851"
   ],
   "eu": [
+   "EUVD-2026-158386",
    "EUVD-2026-169040",
    "EUVD-2026-166065",
    "EUVD-2020-7244",
@@ -4446,7 +4455,9 @@
   "bsi": [
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5592\">PaperCut NG/MF: Mehrere Schwachstellen ermöglichen Ausführen von beliebigem Programmcode mit Administratorrechten</a>"
   ],
-  "eu": [],
+  "eu": [
+   "• Linux – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-158386\">CVE-2026-145930</a>"
+  ],
   "ms": []
  },
  "patches": {
