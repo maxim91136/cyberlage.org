@@ -3,10 +3,34 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-30T12:19:33+00:00",
-  "anzahl": 2355
+  "abgerufen_am": "2026-12-30T12:56:10+00:00",
+  "anzahl": 2358
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5608",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "GNOME Evolution: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5608"
+  },
+  {
+   "id": "WID-SEC-2026-5607",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "OpenBSD: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5607"
+  },
+  {
+   "id": "WID-SEC-2026-5606",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Foxit PDF Editor: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5606"
+  },
   {
    "id": "WID-SEC-2026-5605",
    "schwere": "mittel",
