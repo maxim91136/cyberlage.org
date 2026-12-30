@@ -3,10 +3,18 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-30T06:12:39+00:00",
+  "abgerufen_am": "2026-12-30T08:12:38+00:00",
   "anzahl": 2339
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5114",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "GNU libc: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5114"
+  },
   {
    "id": "WID-SEC-2026-5589",
    "schwere": "mittel",
@@ -934,14 +942,6 @@
    "titel": "Netty: Mehrere Schwachstellen",
    "datum": "2026-12-28",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5126"
-  },
-  {
-   "id": "WID-SEC-2026-5114",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "GNU libc: Mehrere Schwachstellen",
-   "datum": "2026-12-28",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5114"
   },
   {
    "id": "WID-SEC-2026-5091",
