@@ -3,10 +3,26 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-30T11:55:29+00:00",
-  "anzahl": 2352
+  "abgerufen_am": "2026-12-30T12:12:40+00:00",
+  "anzahl": 2354
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5604",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "OpenCTI: Schwachstelle ermöglicht Privilegieneskalation",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5604"
+  },
+  {
+   "id": "WID-SEC-2026-5603",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "xwiki: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5603"
+  },
   {
    "id": "WID-SEC-2026-5602",
    "schwere": "mittel",
@@ -126,6 +142,14 @@
    "titel": "IBM App Connect Enterprise Certified Container: Mehrere Schwachstellen",
    "datum": "2026-12-30",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5522"
+  },
+  {
+   "id": "WID-SEC-2026-5512",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "QEMU: Mehrere Schwachstellen",
+   "datum": "2026-12-30",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5512"
   },
   {
    "id": "WID-SEC-2026-5495",
@@ -2350,14 +2374,6 @@
    "titel": "IBM Concert Software: Mehrere Schwachstellen",
    "datum": "2026-12-24",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5519"
-  },
-  {
-   "id": "WID-SEC-2026-5512",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "QEMU: Mehrere Schwachstellen",
-   "datum": "2026-12-24",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5512"
   },
   {
    "id": "WID-SEC-2026-5510",
