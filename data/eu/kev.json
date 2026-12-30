@@ -3,10 +3,66 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-30T16:12:39+00:00",
-  "anzahl": 215
+  "abgerufen_am": "2026-12-30T18:12:39+00:00",
+  "anzahl": 222
  },
  "eintraege": [
+  {
+   "id": "EUVD-2026-169247",
+   "cve": [
+    "CVE-2026-160618"
+   ],
+   "hersteller": [
+    "PaperCut"
+   ],
+   "ausgenutzt_seit": "2026-12-30",
+   "veroeffentlicht": "2026-12-28",
+   "cvss": 5.9,
+   "epss": 0.61,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-169247"
+  },
+  {
+   "id": "EUVD-2026-169244",
+   "cve": [
+    "CVE-2026-160616"
+   ],
+   "hersteller": [
+    "PaperCut"
+   ],
+   "ausgenutzt_seit": "2026-12-30",
+   "veroeffentlicht": "2026-12-28",
+   "cvss": 7.1,
+   "epss": 0.54,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-169244"
+  },
+  {
+   "id": "EUVD-2026-169242",
+   "cve": [
+    "CVE-2026-160619"
+   ],
+   "hersteller": [
+    "PaperCut"
+   ],
+   "ausgenutzt_seit": "2026-12-30",
+   "veroeffentlicht": "2026-12-28",
+   "cvss": 9.2,
+   "epss": 1.25,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-169242"
+  },
+  {
+   "id": "EUVD-2026-159986",
+   "cve": [
+    "CVE-2026-149566"
+   ],
+   "hersteller": [
+    "VMware"
+   ],
+   "ausgenutzt_seit": "2026-12-30",
+   "veroeffentlicht": "2026-12-17",
+   "cvss": 7.2,
+   "epss": 1.26,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-159986"
+  },
   {
    "id": "EUVD-2026-158386",
    "cve": [
@@ -20,6 +76,20 @@
    "cvss": 7.8,
    "epss": 0.63,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-158386"
+  },
+  {
+   "id": "EUVD-2026-152394",
+   "cve": [
+    "CVE-2026-94182"
+   ],
+   "hersteller": [
+    "PaperCut"
+   ],
+   "ausgenutzt_seit": "2026-12-30",
+   "veroeffentlicht": "2026-12-10",
+   "cvss": 9.3,
+   "epss": 0.76,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-152394"
   },
   {
    "id": "EUVD-2026-169040",
@@ -149,6 +219,20 @@
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-162494"
   },
   {
+   "id": "EUVD-2026-161267",
+   "cve": [
+    "CVE-2026-149359"
+   ],
+   "hersteller": [
+    "UBIKA SAS"
+   ],
+   "ausgenutzt_seit": "2026-12-23",
+   "veroeffentlicht": "2026-12-18",
+   "cvss": 7.2,
+   "epss": 0.47,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-161267"
+  },
+  {
    "id": "EUVD-2026-139969",
    "cve": [
     "CVE-2026-125615"
@@ -162,6 +246,20 @@
    "cvss": 9.3,
    "epss": 82.46,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-139969"
+  },
+  {
+   "id": "EUVD-2026-120808",
+   "cve": [
+    "CVE-2026-13312"
+   ],
+   "hersteller": [
+    "Axis Communications AB"
+   ],
+   "ausgenutzt_seit": "2026-12-23",
+   "veroeffentlicht": "2026-11-10",
+   "cvss": 9.9,
+   "epss": 0.37,
+   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-120808"
   },
   {
    "id": "EUVD-2026-163445",

@@ -1,5 +1,5 @@
 {
- "abgerufen_am": "2026-12-30T16:15:20+00:00",
+ "abgerufen_am": "2026-12-30T18:15:01+00:00",
  "zeit_bis_kev": {
   "verlauf": [
    {
@@ -417,18 +417,18 @@
    },
    {
     "monat": "2026-12",
-    "n": 62,
-    "n_frisch": 47,
-    "median_frisch": 1,
-    "anteil_30": 0.661
+    "n": 70,
+    "n_frisch": 55,
+    "median_frisch": 2,
+    "anteil_30": 0.7
    }
   ],
   "jetzt": {
    "bis": "2026-12-30",
-   "n": 138,
-   "n_frisch": 112,
+   "n": 146,
+   "n_frisch": 120,
    "median_frisch": 5.0,
-   "anteil_30": 0.71
+   "anteil_30": 0.726
   },
   "vor_12_monaten": {
    "bis": "2025-12-30",
@@ -5950,7 +5950,7 @@
    {
     "stand": "2026-12-30",
     "wert": 5.0,
-    "n": 112
+    "n": 120
    }
   ]
  },
@@ -5967,15 +5967,15 @@
   "reif_nach_tagen": 30
  },
  "europa": {
-  "eu_eintraege": 215,
-  "auch_im_cisa": 186,
-  "nur_eu": 29,
+  "eu_eintraege": 222,
+  "auch_im_cisa": 194,
+  "nur_eu": 28,
   "median_abstand_tage": 0.0,
-  "eu_datum_frueher": 22
+  "eu_datum_frueher": 25
  },
  "sans": {
   "status": "green",
-  "abgerufen_am": "2026-12-30T16:15:17+00:00"
+  "abgerufen_am": "2026-12-30T18:15:00+00:00"
  },
  "ncsc": {
   "advisories_30": 25,

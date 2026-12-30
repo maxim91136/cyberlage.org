@@ -1874,7 +1874,15 @@
    "CVE-2020-15175",
    "CVE-2026-149358",
    "CVE-2026-161211",
-   "CVE-2026-52728"
+   "CVE-2026-52728",
+   "CVE-2026-107101",
+   "CVE-2026-107105",
+   "CVE-2026-13403",
+   "CVE-2026-149566",
+   "CVE-2026-160616",
+   "CVE-2026-160618",
+   "CVE-2026-160619",
+   "CVE-2026-94182"
   ],
   "bsi": [
    "WID-SEC-2026-5608",
@@ -4237,7 +4245,12 @@
    "WID-SEC-2024-0851"
   ],
   "eu": [
+   "EUVD-2026-169247",
+   "EUVD-2026-169244",
+   "EUVD-2026-169242",
+   "EUVD-2026-159986",
    "EUVD-2026-158386",
+   "EUVD-2026-152394",
    "EUVD-2026-169040",
    "EUVD-2026-166065",
    "EUVD-2020-7244",
@@ -4247,7 +4260,9 @@
    "EUVD-2026-165387",
    "EUVD-2026-162503",
    "EUVD-2026-162494",
+   "EUVD-2026-161267",
    "EUVD-2026-139969",
+   "EUVD-2026-120808",
    "EUVD-2026-163445",
    "EUVD-2026-160281",
    "EUVD-2026-159863",
@@ -4457,12 +4472,28 @@
  "stufe": "hoch",
  "zusammenfassung": "2026-12-30",
  "offen": {
-  "kev": [],
+  "kev": [
+   "• Broadcom VMware vCenter – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-149566\">CVE-2026-149566</a>",
+   "• PaperCut PaperCut NG/MF – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-160616\">CVE-2026-160616</a>",
+   "• PaperCut NG/MF – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-160618\">CVE-2026-160618</a>",
+   "• PaperCut MF – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-160619\">CVE-2026-160619</a>",
+   "• PaperCut PaperCut NG/MF – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-94182\">CVE-2026-94182</a>",
+   "• Trellix Trellix HX Console – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-107101\">CVE-2026-107101</a>",
+   "• Trellix Trellix HX Console – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-107105\">CVE-2026-107105</a>",
+   "• Trellix Trellix HX Console – <a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-13403\">CVE-2026-13403</a>"
+  ],
   "bsi": [
    "• <a href=\"https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5592\">PaperCut NG/MF: Mehrere Schwachstellen ermöglichen Ausführen von beliebigem Programmcode mit Administratorrechten</a>"
   ],
   "eu": [
-   "• Linux – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-158386\">CVE-2026-145930</a>"
+   "• Linux – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-158386\">CVE-2026-145930</a>",
+   "• PaperCut – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-169247\">CVE-2026-160618</a>",
+   "• PaperCut – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-169244\">CVE-2026-160616</a>",
+   "• PaperCut – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-169242\">CVE-2026-160619</a>",
+   "• VMware – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-159986\">CVE-2026-149566</a>",
+   "• PaperCut – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-152394\">CVE-2026-94182</a>",
+   "• UBIKA SAS – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-161267\">CVE-2026-149359</a>",
+   "• Axis Communications AB – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-120808\">CVE-2026-13312</a>"
   ],
   "ms": []
  },
