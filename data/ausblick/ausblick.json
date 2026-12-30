@@ -1,15 +1,25 @@
 {
-  "abgerufen_am": "2026-12-30T14:13:11+00:00",
+  "abgerufen_am": "2026-12-30T16:13:10+00:00",
   "fenster_tage": 14,
-  "geprueft": 7189,
+  "geprueft": 8006,
   "schwelle_hoch": 0.1,
-  "hoch_wahrscheinlich": 2,
-  "epss_datum": "2026-12-29",
+  "hoch_wahrscheinlich": 4,
+  "epss_datum": "2026-12-30",
   "liste": [
+    {
+      "cve": "CVE-2026-149118",
+      "epss": 0.29311,
+      "perzentil": 0.98279,
+      "veroeffentlicht": "2026-12-27",
+      "cvss": 8.1,
+      "beschreibung": "Apache ActiveMQ does not sufficiently restrict transport-factory selection during WebSocket subprotocol negotiation.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149118"
+    },
     {
       "cve": "CVE-2026-143945",
       "epss": 0.17705,
-      "perzentil": 0.97327,
+      "perzentil": 0.97333,
       "veroeffentlicht": "2026-12-17",
       "cvss": 9.8,
       "beschreibung": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory.",
@@ -17,9 +27,19 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945"
     },
     {
+      "cve": "CVE-2026-149407",
+      "epss": 0.14625,
+      "perzentil": 0.96864,
+      "veroeffentlicht": "2026-12-21",
+      "cvss": 7.2,
+      "beschreibung": "Improper isolation or compartmentalization vulnerability in Apache Syncope.",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149407"
+    },
+    {
       "cve": "CVE-2026-155980",
       "epss": 0.12996,
-      "perzentil": 0.96556,
+      "perzentil": 0.96568,
       "veroeffentlicht": "2026-12-20",
       "cvss": 9.3,
       "beschreibung": "A vulnerability was determined in TRENDnet TEW-921DAP 2.13B02/2.18B03.",
@@ -29,7 +49,7 @@
     {
       "cve": "CVE-2026-156569",
       "epss": 0.09284,
-      "perzentil": 0.95638,
+      "perzentil": 0.95651,
       "veroeffentlicht": "2026-12-21",
       "cvss": 9.3,
       "beschreibung": "Webmin through 2.680 contains an authentication bypass vulnerability in miniserv's full PAM conversation login that allows unauthenticated attackers to forge successful…",
@@ -39,7 +59,7 @@
     {
       "cve": "CVE-2026-155101",
       "epss": 0.08832,
-      "perzentil": 0.95472,
+      "perzentil": 0.95485,
       "veroeffentlicht": "2026-12-22",
       "cvss": 9.3,
       "beschreibung": "A Unicode case-handling mismatch in the password reset feature of MongoDB Ops Manager lets an unauthenticated party, on installations where self-registration is enabled…",
@@ -49,7 +69,7 @@
     {
       "cve": "CVE-2026-121278",
       "epss": 0.0825,
-      "perzentil": 0.95199,
+      "perzentil": 0.95214,
       "veroeffentlicht": "2026-12-22",
       "cvss": 9.9,
       "beschreibung": "Adobe Experience Manager is affected by an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability that could result in arbitrary co…",
@@ -59,7 +79,7 @@
     {
       "cve": "CVE-2026-151113",
       "epss": 0.07437,
-      "perzentil": 0.94767,
+      "perzentil": 0.94783,
       "veroeffentlicht": "2026-12-17",
       "cvss": 9.2,
       "beschreibung": "PHP Apache module use-after-free during internal redirects.",
@@ -69,7 +89,7 @@
     {
       "cve": "CVE-2026-155121",
       "epss": 0.07027,
-      "perzentil": 0.94514,
+      "perzentil": 0.94528,
       "veroeffentlicht": "2026-12-18",
       "cvss": 10.0,
       "beschreibung": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…",
@@ -79,39 +99,29 @@
     {
       "cve": "CVE-2026-154683",
       "epss": 0.06175,
-      "perzentil": 0.93883,
+      "perzentil": 0.93897,
       "veroeffentlicht": "2026-12-21",
       "cvss": 9.3,
       "beschreibung": "Joomla Extension - joomcoder.com - Unauthenticated OS command injection in Audio field in JoomCCK extension 1.0-6.4.4 - The file conversion method of the Audio field cou…",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154683"
-    },
-    {
-      "cve": "CVE-2026-157914",
-      "epss": 0.05834,
-      "perzentil": 0.93576,
-      "veroeffentlicht": "2026-12-22",
-      "cvss": 9.3,
-      "beschreibung": "Lucee before 5.4.4.22 and 6.0 before 6.0.1.1 contains a missing authentication vulnerability in the Admin.cfc invoke() method that lets unauthenticated attackers reach t…",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-157914"
-    },
-    {
-      "cve": "CVE-2026-160555",
-      "epss": 0.05734,
-      "perzentil": 0.93468,
-      "veroeffentlicht": "2026-12-27",
-      "cvss": 9.3,
-      "beschreibung": "brook-web through 1.1 contains an OS command injection vulnerability in the AddPort resource that allows unauthenticated attackers to execute commands via /api/addport.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160555"
     }
   ],
   "kandidaten": [
     {
+      "cve": "CVE-2026-149118",
+      "epss": 0.29311,
+      "veroeffentlicht": "2026-12-27"
+    },
+    {
       "cve": "CVE-2026-143945",
       "epss": 0.17705,
       "veroeffentlicht": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-149407",
+      "epss": 0.14625,
+      "veroeffentlicht": "2026-12-21"
     },
     {
       "cve": "CVE-2026-155980",
