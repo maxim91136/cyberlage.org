@@ -3,10 +3,50 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-31T09:28:35+00:00",
-  "anzahl": 2367
+  "abgerufen_am": "2026-12-31T10:12:36+00:00",
+  "anzahl": 2372
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5617",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "SQLite: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5617"
+  },
+  {
+   "id": "WID-SEC-2026-5616",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "DENX U-Boot: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5616"
+  },
+  {
+   "id": "WID-SEC-2026-5615",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "OpenCTI: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5615"
+  },
+  {
+   "id": "WID-SEC-2026-5614",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Asterisk: Schwachstelle ermöglicht Denial of Service und Manipulation von Daten",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5614"
+  },
+  {
+   "id": "WID-SEC-2026-5613",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "CyberPanel: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5613"
+  },
   {
    "id": "WID-SEC-2026-5612",
    "schwere": "mittel",
