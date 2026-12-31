@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2026-12-31T14:13:11+00:00",
+  "abgerufen_am": "2026-12-31T16:13:10+00:00",
   "fenster_tage": 14,
-  "geprueft": 7339,
+  "geprueft": 7387,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 4,
-  "epss_datum": "2026-12-30",
+  "epss_datum": "2026-12-31",
   "liste": [
     {
       "cve": "CVE-2026-149118",
       "epss": 0.29311,
-      "perzentil": 0.98279,
+      "perzentil": 0.9828,
       "veroeffentlicht": "2026-12-27",
       "cvss": 8.1,
       "beschreibung": "Apache ActiveMQ does not sufficiently restrict transport-factory selection during WebSocket subprotocol negotiation.",
@@ -19,7 +19,7 @@
     {
       "cve": "CVE-2026-143945",
       "epss": 0.17705,
-      "perzentil": 0.97333,
+      "perzentil": 0.97337,
       "veroeffentlicht": "2026-12-17",
       "cvss": 9.8,
       "beschreibung": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory.",
@@ -29,7 +29,7 @@
     {
       "cve": "CVE-2026-149407",
       "epss": 0.14625,
-      "perzentil": 0.96864,
+      "perzentil": 0.96868,
       "veroeffentlicht": "2026-12-21",
       "cvss": 7.2,
       "beschreibung": "Improper isolation or compartmentalization vulnerability in Apache Syncope.",
@@ -39,7 +39,7 @@
     {
       "cve": "CVE-2026-155980",
       "epss": 0.12996,
-      "perzentil": 0.96568,
+      "perzentil": 0.96572,
       "veroeffentlicht": "2026-12-20",
       "cvss": 9.3,
       "beschreibung": "A vulnerability was determined in TRENDnet TEW-921DAP 2.13B02/2.18B03.",
@@ -49,7 +49,7 @@
     {
       "cve": "CVE-2026-156569",
       "epss": 0.09284,
-      "perzentil": 0.95651,
+      "perzentil": 0.95655,
       "veroeffentlicht": "2026-12-21",
       "cvss": 9.3,
       "beschreibung": "Webmin through 2.680 contains an authentication bypass vulnerability in miniserv's full PAM conversation login that allows unauthenticated attackers to forge successful…",
@@ -59,7 +59,7 @@
     {
       "cve": "CVE-2026-155101",
       "epss": 0.08832,
-      "perzentil": 0.95485,
+      "perzentil": 0.95491,
       "veroeffentlicht": "2026-12-22",
       "cvss": 9.3,
       "beschreibung": "A Unicode case-handling mismatch in the password reset feature of MongoDB Ops Manager lets an unauthenticated party, on installations where self-registration is enabled…",
@@ -69,7 +69,7 @@
     {
       "cve": "CVE-2026-121278",
       "epss": 0.0825,
-      "perzentil": 0.95214,
+      "perzentil": 0.95218,
       "veroeffentlicht": "2026-12-22",
       "cvss": 9.9,
       "beschreibung": "Adobe Experience Manager is affected by an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability that could result in arbitrary co…",
@@ -77,19 +77,9 @@
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121278"
     },
     {
-      "cve": "CVE-2026-151113",
-      "epss": 0.07437,
-      "perzentil": 0.94783,
-      "veroeffentlicht": "2026-12-17",
-      "cvss": 9.2,
-      "beschreibung": "PHP Apache module use-after-free during internal redirects.",
-      "produkt": "",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151113"
-    },
-    {
       "cve": "CVE-2026-155121",
       "epss": 0.07027,
-      "perzentil": 0.94528,
+      "perzentil": 0.94534,
       "veroeffentlicht": "2026-12-18",
       "cvss": 10.0,
       "beschreibung": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to…",
@@ -99,12 +89,22 @@
     {
       "cve": "CVE-2026-154683",
       "epss": 0.06175,
-      "perzentil": 0.93897,
+      "perzentil": 0.93903,
       "veroeffentlicht": "2026-12-21",
       "cvss": 9.3,
       "beschreibung": "Joomla Extension - joomcoder.com - Unauthenticated OS command injection in Audio field in JoomCCK extension 1.0-6.4.4 - The file conversion method of the Audio field cou…",
       "produkt": "",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154683"
+    },
+    {
+      "cve": "CVE-2026-156125",
+      "epss": 0.05842,
+      "perzentil": 0.93605,
+      "veroeffentlicht": "2026-12-20",
+      "cvss": 9.3,
+      "beschreibung": "Grokability Snipe-IT before 8.8.1 contains an authentication bypass vulnerability in LoginController::loginViaRemoteUser that allows unauthenticated attackers to log in…",
+      "produkt": "",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156125"
     }
   ],
   "kandidaten": [
