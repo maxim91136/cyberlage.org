@@ -3,10 +3,90 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-31T10:12:36+00:00",
-  "anzahl": 2372
+  "abgerufen_am": "2026-12-31T12:12:41+00:00",
+  "anzahl": 2382
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5627",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "Siemens Ruggedcom ROS: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5627"
+  },
+  {
+   "id": "WID-SEC-2026-5626",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "PJSIP: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5626"
+  },
+  {
+   "id": "WID-SEC-2026-5625",
+   "schwere": "niedrig",
+   "status": "neu",
+   "titel": "Linux Kernel: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5625"
+  },
+  {
+   "id": "WID-SEC-2026-5624",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "DrayTek Vigor AP (805, 905, und 962C): Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5624"
+  },
+  {
+   "id": "WID-SEC-2026-5623",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "Webmin: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5623"
+  },
+  {
+   "id": "WID-SEC-2026-5622",
+   "schwere": "mittel",
+   "status": "neu",
+   "titel": "QT: Schwachstelle ermöglicht Manipulation von Dateien und Offenlegung von Informationen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5622"
+  },
+  {
+   "id": "WID-SEC-2026-5621",
+   "schwere": "kritisch",
+   "status": "neu",
+   "titel": "HCL BigFix Server Automation: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5621"
+  },
+  {
+   "id": "WID-SEC-2026-5620",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "IBM FlashSystem und SAN Volume Controller: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5620"
+  },
+  {
+   "id": "WID-SEC-2026-5619",
+   "schwere": "niedrig",
+   "status": "neu",
+   "titel": "Keycloak: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5619"
+  },
+  {
+   "id": "WID-SEC-2026-5618",
+   "schwere": "hoch",
+   "status": "neu",
+   "titel": "homebrew: Schwachstelle ermöglicht Manipulation von Dateien und Offenlegung von Informationen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5618"
+  },
   {
    "id": "WID-SEC-2026-5617",
    "schwere": "mittel",
@@ -96,6 +176,22 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5600"
   },
   {
+   "id": "WID-SEC-2026-5563",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "PostgreSQL ODBC Driver: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5563"
+  },
+  {
+   "id": "WID-SEC-2026-5510",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "HAProxy : Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5510"
+  },
+  {
    "id": "WID-SEC-2026-5495",
    "schwere": "mittel",
    "status": "update",
@@ -112,6 +208,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5473"
   },
   {
+   "id": "WID-SEC-2026-5440",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "MIT Kerberos 5: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5440"
+  },
+  {
    "id": "WID-SEC-2026-5426",
    "schwere": "hoch",
    "status": "update",
@@ -120,12 +224,44 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5426"
   },
   {
+   "id": "WID-SEC-2026-5425",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "SQLite: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5425"
+  },
+  {
+   "id": "WID-SEC-2026-5409",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "HAProxy: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5409"
+  },
+  {
    "id": "WID-SEC-2026-5390",
    "schwere": "hoch",
    "status": "update",
    "titel": "VMware Cloud Foundation: Mehrere Schwachstellen",
    "datum": "2026-12-31",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5390"
+  },
+  {
+   "id": "WID-SEC-2026-5387",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Samba: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5387"
+  },
+  {
+   "id": "WID-SEC-2026-5378",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "SQLite: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5378"
   },
   {
    "id": "WID-SEC-2026-5366",
@@ -152,12 +288,52 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5331"
   },
   {
+   "id": "WID-SEC-2026-5328",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "SQLite: Schwachstelle ermöglicht Denial of Service und Offenlegung von Informationen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5328"
+  },
+  {
+   "id": "WID-SEC-2026-5284",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "MIT Kerberos: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5284"
+  },
+  {
    "id": "WID-SEC-2026-5214",
    "schwere": "mittel",
    "status": "update",
    "titel": "wpa_supplicant: Schwachstelle ermöglicht Denial of Service",
    "datum": "2026-12-31",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5214"
+  },
+  {
+   "id": "WID-SEC-2026-5212",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "Grub: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5212"
+  },
+  {
+   "id": "WID-SEC-2026-5167",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Grub: Mehrere Schwachstellen ermöglichen Codeausführung",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5167"
+  },
+  {
+   "id": "WID-SEC-2026-5128",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Valkey: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5128"
   },
   {
    "id": "WID-SEC-2026-5114",
@@ -184,6 +360,14 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5040"
   },
   {
+   "id": "WID-SEC-2026-5036",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "GRUB2: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5036"
+  },
+  {
    "id": "WID-SEC-2026-4956",
    "schwere": "hoch",
    "status": "update",
@@ -192,12 +376,28 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4956"
   },
   {
+   "id": "WID-SEC-2026-4891",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "GIMP Plugins: Mehrere Schwachstellen ermöglichen Codeausführung und DoS",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4891"
+  },
+  {
    "id": "WID-SEC-2026-4889",
    "schwere": "hoch",
    "status": "update",
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-31",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4889"
+  },
+  {
+   "id": "WID-SEC-2026-4879",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "GIMP: Schwachstelle ermöglicht Denial of Service",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4879"
   },
   {
    "id": "WID-SEC-2026-4873",
@@ -214,6 +414,14 @@
    "titel": "Linux Kernel: Mehrere Schwachstellen",
    "datum": "2026-12-31",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4816"
+  },
+  {
+   "id": "WID-SEC-2026-4798",
+   "schwere": "hoch",
+   "status": "update",
+   "titel": "Valkey: Mehrere Schwachstellen",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4798"
   },
   {
    "id": "WID-SEC-2026-4712",
@@ -720,28 +928,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5398"
   },
   {
-   "id": "WID-SEC-2026-5387",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Samba: Mehrere Schwachstellen",
-   "datum": "2026-12-30",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5387"
-  },
-  {
    "id": "WID-SEC-2026-5384",
    "schwere": "hoch",
    "status": "update",
    "titel": "PHP: Mehrere Schwachstellen",
    "datum": "2026-12-30",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5384"
-  },
-  {
-   "id": "WID-SEC-2026-5378",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "SQLite: Mehrere Schwachstellen",
-   "datum": "2026-12-30",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5378"
   },
   {
    "id": "WID-SEC-2026-5340",
@@ -1632,14 +1824,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5564"
   },
   {
-   "id": "WID-SEC-2026-5563",
-   "schwere": "hoch",
-   "status": "neu",
-   "titel": "PostgreSQL ODBC Driver: Mehrere Schwachstellen",
-   "datum": "2026-12-28",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5563"
-  },
-  {
    "id": "WID-SEC-2026-5562",
    "schwere": "niedrig",
    "status": "neu",
@@ -1856,14 +2040,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5444"
   },
   {
-   "id": "WID-SEC-2026-5440",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "MIT Kerberos 5: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-28",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5440"
-  },
-  {
    "id": "WID-SEC-2026-5437",
    "schwere": "hoch",
    "status": "update",
@@ -1878,14 +2054,6 @@
    "titel": "Red Hat Enterprise Linux (shadow-utils, OpenTelemetry, speech-tools): Mehrere Schwachstellen ermöglichen Erlangen von Administratorrechten",
    "datum": "2026-12-28",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5434"
-  },
-  {
-   "id": "WID-SEC-2026-5425",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "SQLite: Mehrere Schwachstellen",
-   "datum": "2026-12-28",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5425"
   },
   {
    "id": "WID-SEC-2026-5400",
@@ -1952,28 +2120,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5339"
   },
   {
-   "id": "WID-SEC-2026-5328",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "SQLite: Schwachstelle ermöglicht Denial of Service und Offenlegung von Informationen",
-   "datum": "2026-12-28",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5328"
-  },
-  {
    "id": "WID-SEC-2026-5326",
    "schwere": "mittel",
    "status": "update",
    "titel": "Netty: Schwachstelle ermöglicht Denial of Service",
    "datum": "2026-12-28",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5326"
-  },
-  {
-   "id": "WID-SEC-2026-5284",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "MIT Kerberos: Mehrere Schwachstellen",
-   "datum": "2026-12-28",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5284"
   },
   {
    "id": "WID-SEC-2026-5267",
@@ -1992,14 +2144,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5257"
   },
   {
-   "id": "WID-SEC-2026-5212",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "Grub: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-28",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5212"
-  },
-  {
    "id": "WID-SEC-2026-5185",
    "schwere": "mittel",
    "status": "update",
@@ -2008,28 +2152,12 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5185"
   },
   {
-   "id": "WID-SEC-2026-5167",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Grub: Mehrere Schwachstellen ermöglichen Codeausführung",
-   "datum": "2026-12-28",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5167"
-  },
-  {
    "id": "WID-SEC-2026-5154",
    "schwere": "hoch",
    "status": "update",
    "titel": "Unbound: Mehrere Schwachstellen",
    "datum": "2026-12-28",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5154"
-  },
-  {
-   "id": "WID-SEC-2026-5128",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Valkey: Mehrere Schwachstellen",
-   "datum": "2026-12-28",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5128"
   },
   {
    "id": "WID-SEC-2026-5126",
@@ -2054,14 +2182,6 @@
    "titel": "WebKitGTK: Schwachstelle ermöglicht Cross-Site Scripting",
    "datum": "2026-12-28",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5056"
-  },
-  {
-   "id": "WID-SEC-2026-5036",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "GRUB2: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-28",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5036"
   },
   {
    "id": "WID-SEC-2026-5032",
@@ -2094,14 +2214,6 @@
    "titel": "ffmpeg: Schwachstelle ermöglicht Offenlegung von Informationen",
    "datum": "2026-12-28",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4818"
-  },
-  {
-   "id": "WID-SEC-2026-4798",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "Valkey: Mehrere Schwachstellen",
-   "datum": "2026-12-28",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4798"
   },
   {
    "id": "WID-SEC-2026-4795",
@@ -2672,14 +2784,6 @@
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5519"
   },
   {
-   "id": "WID-SEC-2026-5510",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "HAProxy : Mehrere Schwachstellen",
-   "datum": "2026-12-24",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5510"
-  },
-  {
    "id": "WID-SEC-2026-5496",
    "schwere": "kritisch",
    "status": "update",
@@ -2710,14 +2814,6 @@
    "titel": "Red Hat Enterprise Linux (criu): Schwachstelle ermöglicht Manipulation von Dateien",
    "datum": "2026-12-24",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5472"
-  },
-  {
-   "id": "WID-SEC-2026-5409",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "HAProxy: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-24",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5409"
   },
   {
    "id": "WID-SEC-2026-5399",
@@ -14222,22 +14318,6 @@
    "titel": "dormakaba Access Manager: Mehrere Schwachstellen",
    "datum": "2026-12-04",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4934"
-  },
-  {
-   "id": "WID-SEC-2026-4891",
-   "schwere": "hoch",
-   "status": "update",
-   "titel": "GIMP Plugins: Mehrere Schwachstellen ermöglichen Codeausführung und DoS",
-   "datum": "2026-12-04",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4891"
-  },
-  {
-   "id": "WID-SEC-2026-4879",
-   "schwere": "mittel",
-   "status": "update",
-   "titel": "GIMP: Schwachstelle ermöglicht Denial of Service",
-   "datum": "2026-12-04",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4879"
   },
   {
    "id": "WID-SEC-2026-4871",
