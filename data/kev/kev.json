@@ -1,5 +1,5 @@
 {
-"meta": {"katalog_version": "2026.12.31", "veroeffentlicht_am": "2026-12-31T14:44:20.9052Z", "anzahl": 1882, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-31T16:12:39+00:00"},
+"meta": {"katalog_version": "2026.12.31", "veroeffentlicht_am": "2026-12-31T16:00:17.7836Z", "anzahl": 1883, "lizenz": "CC0 1.0 (laut LICENSE-Datei von cisagov/kev-data)", "quelle": "cisa.gov", "quelle_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "abgerufen_am": "2026-12-31T17:55:43+00:00"},
 "eintraege": [
 {"cve": "CVE-2010-5326", "hersteller": "SAP", "produkt": "NetWeaver", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": false, "cwes": []},
 {"cve": "CVE-2012-0158", "hersteller": "Microsoft", "produkt": "MSCOMCTL.OCX", "hinzugefuegt": "2021-11-03", "frist": "2022-05-03", "ransomware_bekannt": true, "cwes": ["CWE-94"]},
@@ -1882,6 +1882,7 @@
 {"cve": "CVE-2026-160616", "hersteller": "PaperCut", "produkt": "PaperCut NG/MF", "hinzugefuegt": "2026-12-30", "frist": "2027-01-13", "ransomware_bekannt": false, "cwes": ["CWE-1220"]},
 {"cve": "CVE-2026-160618", "hersteller": "PaperCut", "produkt": "NG/MF", "hinzugefuegt": "2026-12-30", "frist": "2027-01-13", "ransomware_bekannt": false, "cwes": ["CWE-73"]},
 {"cve": "CVE-2026-160619", "hersteller": "PaperCut", "produkt": "MF", "hinzugefuegt": "2026-12-30", "frist": "2027-01-02", "ransomware_bekannt": false, "cwes": ["CWE-502"]},
-{"cve": "CVE-2026-94182", "hersteller": "PaperCut", "produkt": "PaperCut NG/MF", "hinzugefuegt": "2026-12-30", "frist": "2027-01-02", "ransomware_bekannt": false, "cwes": ["CWE-1390"]}
+{"cve": "CVE-2026-94182", "hersteller": "PaperCut", "produkt": "PaperCut NG/MF", "hinzugefuegt": "2026-12-30", "frist": "2027-01-02", "ransomware_bekannt": false, "cwes": ["CWE-1390"]},
+{"cve": "CVE-2026-160777", "hersteller": "Halo Service Solutions", "produkt": "HaloPSA", "hinzugefuegt": "2026-12-31", "frist": "2027-01-03", "ransomware_bekannt": false, "cwes": ["CWE-288"]}
 ]
 }
