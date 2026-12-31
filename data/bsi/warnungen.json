@@ -3,10 +3,18 @@
   "quelle": "CERT-Bund / BSI Warn- und Informationsdienst",
   "quelle_url": "https://wid.cert-bund.de/",
   "hinweis": "Nur Kennung, Schweregrad, Titel, Datum und Link. Beschreibungstexte werden nicht übernommen.",
-  "abgerufen_am": "2026-12-31T06:12:39+00:00",
+  "abgerufen_am": "2026-12-31T08:12:40+00:00",
   "anzahl": 2358
  },
  "eintraege": [
+  {
+   "id": "WID-SEC-2026-5602",
+   "schwere": "mittel",
+   "status": "update",
+   "titel": "rsyslog: Mehrere Schwachstellen ermöglichen Denial of Service",
+   "datum": "2026-12-31",
+   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5602"
+  },
   {
    "id": "WID-SEC-2026-5608",
    "schwere": "mittel",
@@ -54,14 +62,6 @@
    "titel": "xwiki: Mehrere Schwachstellen",
    "datum": "2026-12-30",
    "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5603"
-  },
-  {
-   "id": "WID-SEC-2026-5602",
-   "schwere": "mittel",
-   "status": "neu",
-   "titel": "rsyslog: Mehrere Schwachstellen ermöglichen Denial of Service",
-   "datum": "2026-12-30",
-   "link": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5602"
   },
   {
    "id": "WID-SEC-2026-5601",
