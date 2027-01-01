@@ -7,9 +7,6 @@ name: notwache
 on:
   schedule:
     - cron: "23 */3 23-31 12 *"
-  workflow_run:  # GitHubs Zeitplan startet oft Stunden zu spät; der Datenlauf kommt verlässlich alle 2 Stunden
-    workflows: [daten]
-    types: [completed]
   workflow_dispatch:
     inputs:
       testmeldung:
