@@ -3,8 +3,8 @@
   "quelle": "EU-KEV über die EU-Schwachstellendatenbank (EUVD) von ENISA",
   "quelle_url": "https://euvd.enisa.europa.eu/",
   "hinweis": "Lizenz nicht ausdrücklich geklärt. Nur Kennung, CVE, Hersteller, Werte, Datum und Link.",
-  "abgerufen_am": "2026-12-31T23:38:24+00:00",
-  "anzahl": 223
+  "abgerufen_am": "2027-01-01T00:12:33+00:00",
+  "anzahl": 214
  },
  "eintraege": [
   {
@@ -3005,132 +3005,6 @@
    "cvss": 8.8,
    "epss": 65.39,
    "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-70702"
-  },
-  {
-   "id": "EUVD-2026-70647",
-   "cve": [
-    "CVE-2026-63219"
-   ],
-   "hersteller": [
-    "geonetwork"
-   ],
-   "ausgenutzt_seit": "2026-09-02",
-   "veroeffentlicht": "2026-09-03",
-   "cvss": 8.6,
-   "epss": 1.63,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-70647"
-  },
-  {
-   "id": "EUVD-2026-70645",
-   "cve": [
-    "CVE-2026-58400"
-   ],
-   "hersteller": [
-    "geonetwork"
-   ],
-   "ausgenutzt_seit": "2026-09-02",
-   "veroeffentlicht": "2026-09-03",
-   "cvss": 9.1,
-   "epss": 5.05,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-70645"
-  },
-  {
-   "id": "EUVD-2026-69707",
-   "cve": [
-    "CVE-2026-83549"
-   ],
-   "hersteller": [
-    "SonicWall"
-   ],
-   "ausgenutzt_seit": "2026-09-02",
-   "veroeffentlicht": "2026-09-01",
-   "cvss": 7.8,
-   "epss": 70.34,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-69707"
-  },
-  {
-   "id": "EUVD-2026-69704",
-   "cve": [
-    "CVE-2026-83548"
-   ],
-   "hersteller": [
-    "SonicWall"
-   ],
-   "ausgenutzt_seit": "2026-09-02",
-   "veroeffentlicht": "2026-09-01",
-   "cvss": 10.0,
-   "epss": 81.1,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-69704"
-  },
-  {
-   "id": "EUVD-2026-67861",
-   "cve": [
-    "CVE-2026-82329"
-   ],
-   "hersteller": [
-    "JFrog"
-   ],
-   "ausgenutzt_seit": "2026-09-02",
-   "veroeffentlicht": "2026-08-28",
-   "cvss": 9.8,
-   "epss": 91.96,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-67861"
-  },
-  {
-   "id": "EUVD-2026-45205",
-   "cve": [
-    "CVE-2026-9586"
-   ],
-   "hersteller": [
-    "Sangoma"
-   ],
-   "ausgenutzt_seit": "2026-09-02",
-   "veroeffentlicht": "2026-07-17",
-   "cvss": 9.3,
-   "epss": 43.61,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-45205"
-  },
-  {
-   "id": "EUVD-2026-42359",
-   "cve": [
-    "CVE-2026-59822"
-   ],
-   "hersteller": [
-    "berriai"
-   ],
-   "ausgenutzt_seit": "2026-09-02",
-   "veroeffentlicht": "2026-07-08",
-   "cvss": 8.8,
-   "epss": 13.54,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-42359"
-  },
-  {
-   "id": "EUVD-2026-39922",
-   "cve": [
-    "CVE-2026-49869"
-   ],
-   "hersteller": [
-    "kestra-io"
-   ],
-   "ausgenutzt_seit": "2026-09-02",
-   "veroeffentlicht": "2026-06-26",
-   "cvss": 10.0,
-   "epss": 50.35,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-39922"
-  },
-  {
-   "id": "EUVD-2026-32016",
-   "cve": [
-    "CVE-2026-48710"
-   ],
-   "hersteller": [
-    "Kludex"
-   ],
-   "ausgenutzt_seit": "2026-09-02",
-   "veroeffentlicht": "2026-05-26",
-   "cvss": 6.5,
-   "epss": 74.04,
-   "link": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-32016"
   }
  ]
 }
