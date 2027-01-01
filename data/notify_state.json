@@ -4270,6 +4270,8 @@
    "WID-SEC-2024-0851"
   ],
   "eu": [
+   "EUVD-2026-83208",
+   "EUVD-2026-121216",
    "EUVD-2026-169051",
    "EUVD-2026-169247",
    "EUVD-2026-169244",
@@ -4493,7 +4495,9 @@
   "kev": [],
   "bsi": [],
   "eu": [
-   "• CAREL Industries S.p.A. – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-172500\">CVE-2026-149358</a>"
+   "• CAREL Industries S.p.A. – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-172500\">CVE-2026-149358</a>",
+   "• Icinga – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-83208\">CVE-2026-61550</a>",
+   "• Apache Software Foundation – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-121216\">CVE-2026-87756</a>"
   ],
   "ms": []
  },
