@@ -4277,6 +4277,7 @@
    "EUVD-2026-159986",
    "EUVD-2026-158386",
    "EUVD-2026-152394",
+   "EUVD-2026-172500",
    "EUVD-2026-169040",
    "EUVD-2026-166065",
    "EUVD-2020-7244",
@@ -4491,7 +4492,9 @@
  "offen": {
   "kev": [],
   "bsi": [],
-  "eu": [],
+  "eu": [
+   "• CAREL Industries S.p.A. – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-172500\">CVE-2026-149358</a>"
+  ],
   "ms": []
  },
  "patches": {
