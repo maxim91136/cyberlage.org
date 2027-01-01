@@ -254,6 +254,8 @@ def main():
     except (OSError, ValueError, KeyError) as err:  # ohne Berichte bleibt die Startseite trotzdem aktuell
         print("Hinweis: Berichtsseiten nicht geschrieben:", err)
         bs = []
+    if (WURZEL / "site" / "jahresbericht" / "2026" / "index.html").exists():  # festes Dokument, einmal erzeugt
+        bs.append(("/jahresbericht/2026/", "/en/jahresbericht/2026/", None))
     import linkseiten
     try:
         bs += linkseiten.schreibe(WURZEL)  # Linkseite aus data/links.json

@@ -136,11 +136,13 @@ def seite(b, sp, daten, davor=None, danach=None):
     return "".join(z)
 
 
-def uebersicht(berichte, sp, modell=None):
+def uebersicht(berichte, sp, modell=None, jahresbericht=False):
     t, en = T[sp], sp == "en"
     intro = t["intro"] + (" " + t["modell"] % modell + "." if modell else "")
     z = [_kopf(sp, t["h_alle"] + " · Cyberlage", t["intro"], "/bericht/", "/en/bericht/"),
          '<main class="wrap bs-main"><h1>%s</h1>\n<p class="dim">%s</p>\n' % (_e(t["h_alle"]), _e(intro))]
+    if jahresbericht:
+        z.append('<p><a href="%s">%s</a></p>\n' % (("/en" if en else "") + "/jahresbericht/2026/", "Annual report 2026" if en else "Jahresbericht 2026"))
     for art in ("jahr", "quartal", "monat"):
         liste = [b for b in berichte if b["art"] == art]
         if not liste:
@@ -161,7 +163,7 @@ def schreibe(site, daten):
     for sp in ("de", "en"):
         ziel = site / T[sp]["pfad"].strip("/")
         ziel.mkdir(parents=True, exist_ok=True)
-        (ziel / "index.html").write_text(uebersicht(berichte, sp, daten.get("modell")), encoding="utf-8")
+        (ziel / "index.html").write_text(uebersicht(berichte, sp, daten.get("modell"), (site / "jahresbericht" / "2026" / "index.html").exists()), encoding="utf-8")
         for art in ("monat", "quartal", "jahr"):
             reihe = sorted([b for b in berichte if b["art"] == art], key=lambda b: b["bis"])
             for i, b in enumerate(reihe):
