@@ -1,15 +1,15 @@
 {
-  "abgerufen_am": "2027-01-02T14:13:05+00:00",
+  "abgerufen_am": "2027-01-02T15:22:33+00:00",
   "fenster_tage": 14,
-  "geprueft": 6847,
+  "geprueft": 7074,
   "schwelle_hoch": 0.1,
   "hoch_wahrscheinlich": 3,
-  "epss_datum": "2027-01-01",
+  "epss_datum": "2027-01-02",
   "liste": [
     {
       "cve": "CVE-2026-149118",
       "epss": 0.29311,
-      "perzentil": 0.98282,
+      "perzentil": 0.98283,
       "veroeffentlicht": "2026-12-27",
       "cvss": 8.1,
       "beschreibung": "Apache ActiveMQ does not sufficiently restrict transport-factory selection during WebSocket subprotocol negotiation.",
@@ -29,7 +29,7 @@
     {
       "cve": "CVE-2026-155980",
       "epss": 0.12996,
-      "perzentil": 0.96575,
+      "perzentil": 0.96576,
       "veroeffentlicht": "2026-12-20",
       "cvss": 9.3,
       "beschreibung": "A vulnerability was determined in TRENDnet TEW-921DAP 2.13B02/2.18B03.",
@@ -49,7 +49,7 @@
     {
       "cve": "CVE-2026-155101",
       "epss": 0.08832,
-      "perzentil": 0.95494,
+      "perzentil": 0.95496,
       "veroeffentlicht": "2026-12-22",
       "cvss": 9.3,
       "beschreibung": "A Unicode case-handling mismatch in the password reset feature of MongoDB Ops Manager lets an unauthenticated party, on installations where self-registration is enabled…",
@@ -59,7 +59,7 @@
     {
       "cve": "CVE-2026-121278",
       "epss": 0.0825,
-      "perzentil": 0.95223,
+      "perzentil": 0.95225,
       "veroeffentlicht": "2026-12-22",
       "cvss": 9.9,
       "beschreibung": "Adobe Experience Manager is affected by an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability that could result in arbitrary co…",
@@ -69,7 +69,7 @@
     {
       "cve": "CVE-2026-154683",
       "epss": 0.06175,
-      "perzentil": 0.93909,
+      "perzentil": 0.93912,
       "veroeffentlicht": "2026-12-21",
       "cvss": 9.3,
       "beschreibung": "Joomla Extension - joomcoder.com - Unauthenticated OS command injection in Audio field in JoomCCK extension 1.0-6.4.4 - The file conversion method of the Audio field cou…",
@@ -79,7 +79,7 @@
     {
       "cve": "CVE-2026-156125",
       "epss": 0.05842,
-      "perzentil": 0.93612,
+      "perzentil": 0.93614,
       "veroeffentlicht": "2026-12-20",
       "cvss": 9.3,
       "beschreibung": "Grokability Snipe-IT before 8.8.1 contains an authentication bypass vulnerability in LoginController::loginViaRemoteUser that allows unauthenticated attackers to log in…",
@@ -89,7 +89,7 @@
     {
       "cve": "CVE-2026-157914",
       "epss": 0.05834,
-      "perzentil": 0.93603,
+      "perzentil": 0.93606,
       "veroeffentlicht": "2026-12-22",
       "cvss": 9.3,
       "beschreibung": "Lucee before 5.4.4.22 and 6.0 before 6.0.1.1 contains a missing authentication vulnerability in the Admin.cfc invoke() method that lets unauthenticated attackers reach t…",
@@ -99,7 +99,7 @@
     {
       "cve": "CVE-2026-160555",
       "epss": 0.05734,
-      "perzentil": 0.93495,
+      "perzentil": 0.93497,
       "veroeffentlicht": "2026-12-27",
       "cvss": 9.3,
       "beschreibung": "brook-web through 1.1 contains an OS command injection vulnerability in the AddPort resource that allows unauthenticated attackers to execute commands via /api/addport.",
