@@ -4490,15 +4490,11 @@
   ]
  },
  "stufe": "hoch",
- "zusammenfassung": "2027-01-01",
+ "zusammenfassung": "2027-01-02",
  "offen": {
   "kev": [],
   "bsi": [],
-  "eu": [
-   "• CAREL Industries S.p.A. – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-172500\">CVE-2026-149358</a>",
-   "• Icinga – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-83208\">CVE-2026-61550</a>",
-   "• Apache Software Foundation – <a href=\"https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-121216\">CVE-2026-87756</a>"
-  ],
+  "eu": [],
   "ms": []
  },
  "patches": {
